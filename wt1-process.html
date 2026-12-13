@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Writing Task 1 Process: 100 Soal Quiz Interaktif &amp; Pola Band 7+</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .tab-active { background-color: #0f172a; color: #ffffff; }
+    .tab-inactive { background-color: #f1f5f9; color: #475569; }
+    .tab-inactive:hover { background-color: #e2e8f0; color: #0f172a; }
+    .option-btn { transition: all 0.15s ease; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen antialiased">
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800">IELTS Writing Task 1</span>
+          <span class="text-xs text-slate-500 font-medium">Process Diagram &amp; Band 7+ Accuracy</span>
+        </div>
+        <h1 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">Process Writing Mastery: 100 Soal &amp; Pola Band 7+</h1>
+      </div>
+      <nav class="flex items-center gap-2" aria-label="Navigasi Utama">
+        <button id="btn-tab-quiz" type="button" class="tab-active px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer">
+          Quiz Interaktif (100 Soal)
+        </button>
+        <button id="btn-tab-guide" type="button" class="tab-inactive px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer">
+          Pola Band 7+ &amp; Vocab
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- SECTION 1: QUIZ (DEFAULT) -->
+    <section id="section-quiz" class="space-y-5">
+      <!-- Sticky Score & Filter Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm sticky top-[76px] z-20">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="bg-slate-100 rounded-xl px-3.5 py-2">
+              <span class="text-xs text-slate-500 block">Terjawab</span>
+              <span id="stat-answered" class="text-base font-bold text-slate-900">0 / 100</span>
+            </div>
+            <div class="bg-emerald-50 rounded-xl px-3.5 py-2">
+              <span class="text-xs text-emerald-700 block">Benar</span>
+              <span id="stat-correct" class="text-base font-bold text-emerald-800">0</span>
+            </div>
+            <div class="bg-indigo-50 rounded-xl px-3.5 py-2">
+              <span class="text-xs text-indigo-700 block">Akurasi</span>
+              <span id="stat-accuracy" class="text-base font-bold text-indigo-800">0%</span>
+            </div>
+            <div class="bg-amber-50 rounded-xl px-3.5 py-2">
+              <span class="text-xs text-amber-800 block">Estimasi Band</span>
+              <span id="stat-band" class="text-base font-bold text-amber-900">-</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="filter-category" class="bg-slate-50 border border-slate-300 text-slate-800 text-xs sm:text-sm rounded-lg px-3 py-2 font-medium">
+              <option value="all">Semua Bagian (100 Soal)</option>
+              <option value="A">Bagian A: Struktur, Overview &amp; Paraphrase (1–20)</option>
+              <option value="B">Bagian B: Passive vs Active &amp; Jebakan Verb (21–40)</option>
+              <option value="C">Bagian C: Sequencing &amp; Klausa Band 7+ (41–60)</option>
+              <option value="D">Bagian D: Vocab Fleksibilitas &amp; Nominalisasi (61–80)</option>
+              <option value="E">Bagian E: Error Spotting, Label &amp; Band 8 Upgrade (81–100)</option>
+            </select>
+            <button id="btn-toggle-wrong" type="button" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer">
+              Hanya Salah (0)
+            </button>
+            <button id="btn-reset-quiz" type="button" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 cursor-pointer">
+              Reset
+            </button>
+          </div>
+        </div>
+        <div class="w-full bg-slate-100 h-2 rounded-full mt-3.5 overflow-hidden">
+          <div id="quiz-progress-bar" class="bg-indigo-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Questions Container -->
+      <div id="quiz-container" class="space-y-4"></div>
+
+      <!-- Empty State -->
+      <div id="quiz-empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center">
+        <p class="text-slate-700 font-semibold">Tidak ada soal yang cocok dengan filter saat ini.</p>
+        <p class="text-sm text-slate-500 mt-1">Jika filter "Hanya Salah" aktif, artinya belum ada jawaban yang salah pada bagian ini.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 2: BAND 7+ GUIDE & VOCAB BANK -->
+    <section id="section-guide" class="hidden space-y-6">
+      <div class="bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-2xl p-6 shadow-sm">
+        <h2 class="text-lg sm:text-xl font-bold">Pola Kunci Band 7+ &amp; Fleksibilitas Kosakata Process Task 1</h2>
+        <p class="text-slate-200 text-sm sm:text-base mt-2 leading-relaxed">
+          Untuk menembus Band 7–8+ pada <strong>Task Achievement, Coherence &amp; Cohesion, Lexical Resource, dan Grammatical Range &amp; Accuracy</strong>, hindari kalimat pendek yang repetitif (<em>"First... Then... Next..."</em>) dan kuasai variasi struktur aktif-pasif, nominalisasi, serta klausa kompleks.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-indigo-100 text-indigo-800">1. VOICE: PASSIVE vs ACTIVE</span>
+          <ul class="mt-3 space-y-2 text-sm text-slate-700">
+            <li><strong>Man-made Process (Passive):</strong> Fokus pada bahan/produk, bukan pekerja. <em>"The cocoa beans <strong>are harvested, fermented, and dried</strong>."</em></li>
+            <li><strong>Natural Cycle (Active):</strong> Alam/hewan bekerja sendiri. <em>"Water <strong>evaporates</strong> from the ocean and <strong>condenses</strong> into clouds."</em></li>
+            <li><strong>Intransitive Trap (NO Passive):</strong> Jangan pernah mempasifkan <em>happen, occur, rise, fall, consist of, disappear, turn into, emerge</em>.</li>
+            <li><strong>Agent Prepositions:</strong> <em>by</em> (pelaku/mesin/gaya), <em>with</em> (alat/bahan pengisi: <em>cut with a knife, filled with smoke</em>), <em>of</em> (bahan terlihat: <em>made of wood</em>), <em>from</em> (bahan berubah wujud: <em>made from olives</em>).</li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800">2. POLA KLAUSA KOMPLEKS BAND 7+</span>
+          <ul class="mt-3 space-y-2 text-sm text-slate-700">
+            <li><strong>Once / After + Present Perfect Passive:</strong> <em>"<strong>Once the milk has been pasteurized</strong>, it is poured into moulds."</em></li>
+            <li><strong>Gerund Passive vs Active:</strong> <em>"<strong>Before being packed</strong>, the bread is cooled."</em> (Subjek = bread) vs <em>"<strong>After heating</strong> the metal, workers shape it."</em> (Subjek = workers).</li>
+            <li><strong>Perfect Participle (Passive):</strong> <em>"<strong>Having been dried</strong> in the sun, the beans are roasted."</em></li>
+            <li><strong>Relative &amp; Result Clauses:</strong> <em>"...to a grinder, <strong>where</strong> it is milled into flour."</em> / <em>"...producing a thick paste, <strong>resulting in</strong> a smooth mixture."</em></li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-amber-100 text-amber-800">3. NOMINALISASI &amp; FLEKSIBILITAS VOCAB</span>
+          <ul class="mt-3 space-y-2 text-sm text-slate-700">
+            <li><strong>Ubah Verb → Noun Phrase:</strong> Alih-alih <em>"The mixture is heated"</em>, tulis <em>"The mixture <strong>undergoes a heating process</strong>"</em> atau <em>"<strong>Following filtration</strong>, the pulp..."</em></li>
+            <li><strong>Upgrade Kata Dasar:</strong> Hindari <em>put into / make / get</em> → gunakan <em>fed into, transferred to, channeled into, pulverized into, converted into, extracted from, expelled from</em>.</li>
+            <li><strong>Language of Composition:</strong> <em>is composed of, consists of, is made up of, constitutes, is formed of</em> (sangat krusial untuk diagram campuran seperti beton/kue).</li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-sky-100 text-sky-800">4. STRUKTUR 4 PARAGRAF &amp; OVERVIEW</span>
+          <ul class="mt-3 space-y-2 text-sm text-slate-700">
+            <li><strong>Intro (1 kalimat):</strong> Parafrase soal (<em>illustrates / depicts / outlines</em> + <em>how X is manufactured / the stages involved in...</em>).</li>
+            <li><strong>Overview (2–3 kalimat):</strong> Sebutkan jumlah tahap, jenis proses (<em>linear / cyclical, man-made / natural</em>), titik awal &amp; akhir, atau pengelompokan besar (<em>mechanical vs chemical</em>). <strong>Dilarang memasukkan angka detail/suhu/waktu!</strong></li>
+            <li><strong>BP1 &amp; BP2:</strong> Bagi tahap secara seimbang (misal Stage 1–4 dan 5–7) tanpa melewati satu tahap pun dan tanpa opini pribadi.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <h3 class="text-base font-bold text-indigo-950">Siap Latihan 100 Soal?</h3>
+          <p class="text-sm text-indigo-800 mt-0.5">Uji ketepatan struktur, kosakata, dan pola kalimat Band 7+ Anda sekarang.</p>
+        </div>
+        <button id="btn-back-to-quiz" type="button" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm rounded-xl shadow-sm cursor-pointer shrink-0">
+          Kembali ke Quiz 100 Soal &rarr;
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const QUESTIONS = [
+      // ==========================================
+      // BAGIAN A: STRUKTUR, OVERVIEW & PARAPHRASE (1-20)
+      // ==========================================
+      {
+        id: 1, cat: 'A', tag: 'Struktur Task 1',
+        q: 'Berapa paragraf standar yang paling direkomendasikan untuk IELTS Writing Task 1 Process Diagram tanpa menulis judul/heading seperti "Introduction" atau "Overview"?',
+        opts: ['2 paragraf (Intro + Body)', '3 paragraf (Intro + Overview + 1 Body)', '4 paragraf (Intro, Overview, Body 1, Body 2)', '5 paragraf termasuk Kesimpulan opini'],
+        ans: 2,
+        exp: 'Struktur ideal adalah 4 paragraf polos (tanpa heading): Paragraf 1 Introduction, Paragraf 2 Overview, Paragraf 3 Detail 1, Paragraf 4 Detail 2.'
+      },
+      {
+        id: 2, cat: 'A', tag: 'Aturan Overview',
+        q: 'Manakah hal yang TIDAK BOLEH dimasukkan ke dalam paragraf Overview pada Process Diagram?',
+        opts: [
+          'Total jumlah tahapan (stages)',
+          'Jenis proses (linear/cyclical atau man-made/natural)',
+          'Angka detail seperti suhu (100°C) atau persentase bahan (50% gravel)',
+          'Titik awal dan titik akhir proses'
+        ],
+        ans: 2,
+        exp: 'Overview hanya merangkum gambaran umum (jumlah tahap, sifat linear/siklus, awal & akhir). Angka spesifik, suhu, dan pengukuran masuk ke Body Paragraphs.'
+      },
+      {
+        id: 3, cat: 'A', tag: 'Task Achievement',
+        q: 'Mengapa kalimat "I think recycling plastic bottles is very important for protecting the environment" menurunkan skor Task Achievement?',
+        opts: [
+          'Karena memakai present simple',
+          'Karena Task 1 melarang pemberian opini atau alasan pribadi',
+          'Karena kata "plastic bottles" harus diparafrase',
+          'Karena kalimatnya terlalu pendek'
+        ],
+        ans: 1,
+        exp: 'Task 1 hanya meminta laporan objektif atas apa yang terlihat di diagram—tidak boleh memberi opini, evaluasi baik/buruk, atau alasan eksternal.'
+      },
+      {
+        id: 4, cat: 'A', tag: 'Paraphrasing Intro',
+        q: 'Soal: "The diagram below shows the process of making bread on an industrial scale." Parafrase Band 7+ manakah yang paling tepat?',
+        opts: [
+          'The diagram below shows how bread is made in industries.',
+          'The illustration outlines the stages involved in the commercial production of bread.',
+          'The picture is showing the process of making bread on an industrial scale.',
+          'The chart illustrates why bread is manufactured for sale in shops.'
+        ],
+        ans: 1,
+        exp: '"shows" -> "outlines", "diagram" -> "illustration", "process of making bread on an industrial scale" -> "stages involved in the commercial production of bread". Opsi C memakai continuous tense dan menyalin mentah; D mengubah makna dengan "why".'
+      },
+      {
+        id: 5, cat: 'A', tag: 'Overview Linear vs Cyclical',
+        q: 'Jika sebuah proses dimulai dari penanaman bambu (Stage 1) hingga menjadi kaos dan kaus kaki (Stage 9) tanpa kembali ke Stage 1, proses tersebut disebut:',
+        opts: ['Cyclical process', 'Linear process', 'Continuous natural cycle', 'Reverse process'],
+        ans: 1,
+        exp: 'Proses yang memiliki titik awal dan akhir yang jelas dan tidak berulang disebut "linear process" (proses linear).'
+      },
+      {
+        id: 6, cat: 'A', tag: 'Overview Band 7+',
+        q: 'Pilih kalimat Overview Band 7+ terbaik untuk proses pembuatan kain bambu (9 tahap: menanam, panen, memotong, menghancurkan, menyaring, melembutkan, memintal, menenun menjadi pakaian):',
+        opts: [
+          'Overall, there are 9 stages and in stage 4 the strips are crushed into liquid pulp.',
+          'Overall, the procedure transforms raw bamboo into wearable textiles through nine stages, divided into mechanical preparation and chemical fibre treatment.',
+          'In conclusion, bamboo fabric is very useful and takes 9 steps to finish.',
+          'Overall, the diagram shows how bamboo is planted in spring and harvested in autumn.'
+        ],
+        ans: 1,
+        exp: 'Opsi B merangkum gambaran besar (transformasi bahan mentah ke produk akhir, jumlah tahap, dan pengelompokan besar mechanical vs chemical) tanpa detail mikro.'
+      },
+      {
+        id: 7, cat: 'A', tag: 'Natural Cycle Overview',
+        q: 'Untuk diagram "Life cycle of a butterfly" (4 tahap berulang), kalimat Overview mana yang paling akurat?',
+        opts: [
+          'Overall, the process is entirely man-made and ends when the butterfly dies.',
+          'Overall, the cycle is continuous with no clear beginning or end, involving four distinct stages from egg to adult butterfly.',
+          'Overall, there are four stages, and the caterpillar eats leaves for three weeks.',
+          'Overall, the butterfly is manufactured in four natural stages.'
+        ],
+        ans: 1,
+        exp: 'Siklus alami digambarkan sebagai "continuous with no clear beginning or end" dan menyebut jumlah tahap tanpa detail durasi mingguan.'
+      },
+      {
+        id: 8, cat: 'A', tag: 'Paraphrasing Intro',
+        q: 'Soal: "The diagrams below show the stages and equipment used in the cement-making process, and how cement is used to produce concrete." Parafrase terbaik:',
+        opts: [
+          'The two representations illustrate the steps and tools required for producing cement and converting it into concrete for construction purposes.',
+          'The diagrams below show the stages and equipment used in cement making and concrete.',
+          'The picture illustrates the cement-making process and how cement is made.',
+          'The flow chart is showing how cement and concrete are produced.'
+        ],
+        ans: 0,
+        exp: '"diagrams" -> "two representations", "show" -> "illustrate", "stages and equipment" -> "steps and tools", "used in" -> "required for", "produce concrete" -> "converting it into concrete".'
+      },
+      {
+        id: 9, cat: 'A', tag: 'Pengelompokan Body Paragraph',
+        q: 'Pada diagram 2 proses terpisah (Cement Production = 4 tahap; Concrete Production = 1 tahap pencampuran), bagaimana pembagian Body Paragraph terbaik?',
+        opts: [
+          'BP1 membahas setengah Cement; BP2 membahas setengah Cement + Concrete.',
+          'BP1 khusus membahas Cement Production; BP2 khusus membahas Concrete Production serta perbandingannya.',
+          'Semua digabung dalam satu Body Paragraph panjang.',
+          'BP1 membahas bahan baku; BP2 membahas Overview.'
+        ],
+        ans: 1,
+        exp: 'Jika ada 2 diagram/proses berbeda, dedikasikan BP1 untuk proses pertama (Cement) dan BP2 untuk proses kedua (Concrete) sambil membandingkan kompleksitasnya.'
+      },
+      {
+        id: 10, cat: 'A', tag: 'Paraphrasing Verbs',
+        q: 'Kata kerja manakah yang TIDAK alami untuk menggantikan "shows" dalam kalimat pembuka "The diagram shows..."?',
+        opts: ['illustrates', 'depicts', 'outlines', 'argues'],
+        ans: 3,
+        exp: '"argues" menyiratkan opini/perdebatan (untuk Task 2), sedangkan diagram Task 1 hanya "illustrates, depicts, outlines, demonstrates, presents".'
+      },
+      {
+        id: 11, cat: 'A', tag: 'Overview Life Cycle',
+        q: 'Pada diagram "Life cycle of the salmon" (egg -> fry -> smolt -> adult salmon, total durasi ~9–10 tahun di sungai dan laut), apa poin kunci Overview Band 7+?',
+        opts: [
+          'Menyebutkan 3 tahap utama, total durasi sekitar 9–10 tahun, dan perpindahan habitat dari sungai ke laut.',
+          'Menyebutkan ukuran fry 3–8 cm dan smolt 12–15 cm.',
+          'Menjelaskan mengapa salmon harus berenang ke laut.',
+          'Menggunakan kalimat pasif untuk semua aksi ikan salmon.'
+        ],
+        ans: 0,
+        exp: 'Overview merangkum jumlah tahap, total rentang waktu (~9–10 tahun), dan perubahan besar (perpindahan habitat), sedangkan ukuran cm masuk ke Body Paragraph.'
+      },
+      {
+        id: 12, cat: 'A', tag: 'Paraphrasing Nouns',
+        q: 'Manakah padanan parafrase yang tepat untuk kata "rubbish" atau "used items" dalam diagram daur ulang?',
+        opts: ['waste / refuse / discarded materials', 'raw ingredients', 'finished goods', 'chemical substances'],
+        ans: 0,
+        exp: 'Dalam konteks daur ulang, "rubbish" dapat diparafrase menjadi "waste", "refuse", "litter", atau "discarded materials".'
+      },
+      {
+        id: 13, cat: 'A', tag: 'Paraphrasing Intro',
+        q: 'Dalam menulis Introduction, pola manakah yang bebas dari kesalahan grammar "indirect question"?',
+        opts: [
+          'The diagram illustrates how is sugar produced from sugar cane.',
+          'The diagram illustrates how sugar is produced from sugar cane.',
+          'The diagram illustrates that how sugar is produced from sugar cane.',
+          'The diagram illustrates how does sugar produce.'
+        ],
+        ans: 1,
+        exp: 'Setelah "how" dalam kalimat berita (indirect question), susunannya harus Subject + Verb ("how sugar is produced"), bukan "how is sugar produced".'
+      },
+      {
+        id: 14, cat: 'A', tag: 'Overview Sugar Production',
+        q: 'Pada proses pembuatan gula tebu (7 tahap: growing, harvesting, crushing, purifying, evaporating, centrifuging, drying/cooling), cara terbaik mengelompokkannya di Overview adalah:',
+        opts: [
+          'Menyebutkan empat fase besar: farming, crushing, separating, and drying.',
+          'Menyebutkan semua 7 tahap satu per satu dengan detail filter batu kapur.',
+          'Hanya menulis "Overall, sugar is sweet and comes from cane."',
+          'Menyebutkan durasi 12–18 bulan di awal kalimat Overview saja tanpa akhir proses.'
+        ],
+        ans: 0,
+        exp: 'Mengelompokkan 7 tahap menjadi 4 fase makro (farming, crushing, separating, drying) menunjukkan kemampuan sintesis Band 7–8.'
+      },
+      {
+        id: 15, cat: 'A', tag: 'Word Count & Completeness',
+        q: 'Apa risiko terbesar jika Anda melewatkan satu tahap kecil (misalnya tahap pendinginan) dalam Body Paragraph?',
+        opts: [
+          'Skor Lexical Resource turun',
+          'Skor Task Achievement turun karena diagram tidak dilaporkan secara utuh',
+          'Tidak berpengaruh selama kata melebihi 150 kata',
+          'Hanya memengaruhi Coherence'
+        ],
+        ans: 1,
+        exp: 'Dalam Process Task 1, setiap tahap yang digambarkan wajib dilaporkan berurutan; melewatkan tahap langsung membatasi Task Achievement.'
+      },
+      {
+        id: 16, cat: 'A', tag: 'Paraphrasing Places',
+        q: 'Sinonim akademis yang paling tepat untuk kata "factory" dalam Process Task 1 adalah:',
+        opts: ['production plant / manufacturing facility / mill', 'office building', 'warehouse only', 'retail outlet'],
+        ans: 0,
+        exp: '"factory" bisa diparafrase menjadi "production plant", "manufacturing facility", "processing plant", atau "mill" (untuk tepung/kertas).'
+      },
+      {
+        id: 17, cat: 'A', tag: 'Overview Framing',
+        q: 'Manakah frasa pembuka Overview yang paling natural dan formal untuk IELTS Task 1?',
+        opts: [
+          'To sum up,',
+          'Overall, it can be clearly seen that...',
+          'In my opinion, the process...',
+          'All in all, let us look at...'
+        ],
+        ans: 1,
+        exp: '"Overall," adalah penanda Overview standar Band 7–9. Hindari "To sum up" / "In conclusion" (itu untuk kesimpulan Task 2).'
+      },
+      {
+        id: 18, cat: 'A', tag: 'Unnumbered Process',
+        q: 'Jika diagram proses TIDAK memiliki nomor tahap (unnumbered process, seperti Cement & Concrete), langkah pertama saat planning adalah:',
+        opts: [
+          'Menulis dari kanan ke kiri secara acak',
+          'Mengikuti arah panah untuk menentukan titik awal, urutan alur, dan apakah ada cabang paralel',
+          'Mengarang nomor tahap sendiri di teks ("Stage 1, Stage 2...")',
+          'Menghilangkan Overview'
+        ],
+        ans: 1,
+        exp: 'Pada unnumbered process, ikuti panah dari input awal hingga output akhir dan perhatikan jika ada proses paralel atau percabangan.'
+      },
+      {
+        id: 19, cat: 'A', tag: 'Paraphrasing Intro',
+        q: 'Soal: "The diagram below shows how rainwater is collected and reused in households." Parafrase terbaik:',
+        opts: [
+          'The chart depicts the method by which rainwater is harvested and recycled for domestic purposes.',
+          'The diagram shows rainwater collecting and reusing at home.',
+          'The picture tells us how people collect rain at their house.',
+          'The diagram illustrates the rainwater that is collected.'
+        ],
+        ans: 0,
+        exp: '"collected and reused" -> "harvested and recycled", "in households" -> "for domestic purposes", "how" -> "the method by which".'
+      },
+      {
+        id: 20, cat: 'A', tag: 'Overview Rainwater',
+        q: 'Pada diagram pengumpulan air hujan (7 tahap dari atap -> talang -> filter -> tangki -> pompa -> digunakan di rumah), manakah Overview yang akurat?',
+        opts: [
+          'Overall, the system comprises seven stages, starting with rainfall on the roof and culminating in the distribution of filtered water for domestic use.',
+          'Overall, water is pumped into toilets and washing machines.',
+          'Overall, it is a natural water cycle with no human equipment.',
+          'Overall, the diagram has 7 steps and uses a downpipe.'
+        ],
+        ans: 0,
+        exp: 'Opsi A menyebut jumlah tahap, titik awal (rainfall on the roof), dan titik akhir (distribution for domestic use) secara ringkas dan akademis.'
+      },
+
+      // ==========================================
+      // BAGIAN B: PASSIVE vs ACTIVE & JEBAKAN VERB (21-40)
+      // ==========================================
+      {
+        id: 21, cat: 'B', tag: 'Man-made Voice',
+        q: 'Untuk proses industri (man-made) seperti pembuatan cokelat atau kertas daur ulang, bentuk kalimat mana yang lebih natural di IELTS?',
+        opts: [
+          'Workers collect the used paper and put it on a belt.',
+          'They crush the cocoa beans into nibs.',
+          'Used paper is placed onto a conveyor belt and transported to a tank.',
+          'People are heating the mixture to 100 degrees.'
+        ],
+        ans: 2,
+        exp: 'Pada proses buatan manusia, fokus ada pada objek/materialnya, bukan pekerja ("workers/they/people"). Present Simple Passive adalah standar terbaik.'
+      },
+      {
+        id: 22, cat: 'B', tag: 'Natural Process Voice',
+        q: 'Dalam mendeskripsikan siklus air alami (Water Cycle), manakah kalimat yang paling akurat?',
+        opts: [
+          'Water is evaporated from the ocean by nature.',
+          'Water evaporates from the ocean surface and rises into the atmosphere.',
+          'Clouds are formed themselves in the sky.',
+          'Rain is fallen onto the mountains.'
+        ],
+        ans: 1,
+        exp: '"evaporate", "rise", dan "fall" adalah kata kerja intransitif dalam proses alami, sehingga wajib memakai Active Voice ("evaporates", "rises").'
+      },
+      {
+        id: 23, cat: 'B', tag: 'Intransitive Verb Trap',
+        q: 'Temukan kalimat yang SALAH karena mempasifkan kata kerja intransitif:',
+        opts: [
+          'The mixture is heated to 80 degrees Celsius.',
+          'Gas pollution rises into the air and turns into acid rain.',
+          'The temperature was risen sharply during the third stage.',
+          'The liquid is then cooled before being bottled.'
+        ],
+        ans: 2,
+        exp: '"rise" (naik/meningkat) tidak memiliki objek (intransitive), sehingga TIDAK BISA dipasifkan ("was risen" salah; seharusnya "rose" atau "rises").'
+      },
+      {
+        id: 24, cat: 'B', tag: 'Intransitive Verb Trap',
+        q: 'Pilih kalimat yang BENAR secara gramatikal:',
+        opts: [
+          'The process is consisted of six main stages.',
+          'The process consists of six main stages.',
+          'The process is consisting of six main stages.',
+          'Six main stages are consisted by the process.'
+        ],
+        ans: 1,
+        exp: '"consist of" tidak pernah dipakai dalam bentuk pasif maupun continuous. Selalu aktif: "consists of".'
+      },
+      {
+        id: 25, cat: 'B', tag: 'Irregular Past Participle',
+        q: 'Lengkapi kalimat pembuatan kain bambu: "After the fibres are softened, they are _____ into yarn and _____ into sheets of fabric."',
+        opts: ['spinned / weaved', 'spun / woven', 'spun / weaved', 'spin / wove'],
+        ans: 1,
+        exp: 'Bentuk V3 tidak beraturan (irregular): spin -> spun, weave -> woven.'
+      },
+      {
+        id: 26, cat: 'B', tag: 'Irregular Past Participle',
+        q: 'Lengkapi kalimat pembuatan cokelat: "The roasted cocoa nibs are _____ into a thick paste."',
+        opts: ['grinded', 'ground', 'grind', 'grounded'],
+        ans: 1,
+        exp: 'V3 dari "grind" (menggiling) adalah "ground" ("grounded" artinya mendarat/dilarang keluar, bukan digiling!).'
+      },
+      {
+        id: 27, cat: 'B', tag: 'Turn into vs Is turned into',
+        q: 'Perhatikan perbedaan makna: (1) "Juice turns into syrup." vs (2) "Juice is turned into syrup." Manakah pernyataan yang tepat?',
+        opts: [
+          '(1) salah karena tidak pasif.',
+          'Keduanya benar: (1) bermakna berubah secara alami/spontan; (2) menekankan ada proses/agen pemanas yang mengubahnya.',
+          '(2) salah karena "turn" tidak punya bentuk pasif.',
+          'Keduanya memiliki arti yang 100% identik tanpa nuansa berbeda.'
+        ],
+        ans: 1,
+        exp: '"turn into" bisa intransitif (berubah menjadi) maupun transitif-pasif ("is turned into" = diubah menjadi oleh mesin/proses).'
+      },
+      {
+        id: 28, cat: 'B', tag: 'Passive Ellipsis',
+        q: 'Dalam kalimat "Used paper is placed onto a conveyor belt and _____ into a tank," bentuk manakah yang paling rapi dan akurat?',
+        opts: ['is sending', 'sent', 'sends', 'be sent'],
+        ans: 1,
+        exp: 'Passive ellipsis: "is placed ... and (is) sent ...". Tidak perlu mengulang "is", cukup langsung V3 "sent" (bukan "sends" atau "sending").'
+      },
+      {
+        id: 29, cat: 'B', tag: 'Agent Prepositions',
+        q: 'Lengkapi dengan preposisi yang tepat: "The bamboo strips are cut _____ a saw, and the paste is made _____ crushed cocoa beans."',
+        opts: ['by / of', 'with / from', 'from / with', 'with / by'],
+        ans: 1,
+        exp: '"with + alat/instrumen" (with a saw); "made from + bahan yang berubah wujud" (made from crushed cocoa beans).'
+      },
+      {
+        id: 30, cat: 'B', tag: 'Agent Prepositions',
+        q: 'Pilih preposisi yang benar: "The table is made _____ solid wood, whereas paper is made _____ recycled pulp."',
+        opts: ['from / of', 'of / from', 'of / by', 'by / from'],
+        ans: 1,
+        exp: '"made of" digunakan jika bahan dasarnya masih terlihat/berwujud sama (wood); "made from" jika bahan telah berubah total wujudnya (pulp -> paper).'
+      },
+      {
+        id: 31, cat: 'B', tag: 'Present Perfect Passive',
+        q: 'Manakah penggunaan Present Perfect Passive yang tepat untuk menunjukkan satu tahap telah tuntas sebelum tahap berikutnya?',
+        opts: [
+          'Once the milk has pasteurized, it is cooled.',
+          'Once the milk has been pasteurized, it is cooled.',
+          'Once the milk is been pasteurized, it is cooled.',
+          'Once the milk had been pasteurized, it is cooled.'
+        ],
+        ans: 1,
+        exp: 'Rumus Present Perfect Passive: "has/have + been + V3" -> "has been pasteurized". Jangan pakai "had been" jika kalimat utamanya Present Simple ("is cooled").'
+      },
+      {
+        id: 32, cat: 'B', tag: 'Natural Cycle Mixed Voice',
+        q: 'Dalam siklus hidup salmon, kalimat mana yang mencampurkan Passive dan Active secara tepat?',
+        opts: [
+          'The eggs are deposited atop small stones, and once they hatch, the fry swim downstream.',
+          'The eggs deposit atop small stones, and the fry are swum downstream.',
+          'The eggs are hatched themselves, and the fry are grown for four years.',
+          'The adult salmon is returned to the upper river to be laid eggs.'
+        ],
+        ans: 0,
+        exp: 'Telur "are deposited" (diletakkan -> pasif), lalu menetas "hatch" & anak ikan berenang "swim" (aktif).'
+      },
+      {
+        id: 33, cat: 'B', tag: 'Intransitive Verbs',
+        q: 'Manakah kalimat yang SALAH dalam mendeskripsikan tahap siklus hidup?',
+        opts: [
+          'After about one week, a caterpillar hatches from each egg.',
+          'The caterpillar feeds on leaves for roughly three weeks.',
+          'During this stage, several physical changes are occurred.',
+          'Eventually, an adult butterfly emerges from the pupa.'
+        ],
+        ans: 2,
+        exp: '"occur" adalah kata kerja intransitif (tidak punya objek), sehingga salah jika ditulis "are occurred". Seharusnya "several physical changes occur".'
+      },
+      {
+        id: 34, cat: 'B', tag: 'Irregular Past Participle',
+        q: 'Lengkapi kalimat proses daur ulang kertas: "Excess water is _____ out through heated rollers, and the paper is _____ into rolls."',
+        opts: ['squeezed / cut', 'squeezed / cutted', 'squeeze / cut', 'squeezing / cutting'],
+        ans: 0,
+        exp: 'V3 dari "cut" tetap "cut" (bukan "cutted").'
+      },
+      {
+        id: 35, cat: 'B', tag: 'Passive Infinitive',
+        q: 'Lengkapi kalimat dengan Passive Infinitive yang tepat: "The raw wheat needs _____ thoroughly before it can be milled into flour."',
+        opts: ['to clean', 'to be cleaned', 'cleaning by', 'cleaned'],
+        ans: 1,
+        exp: 'Subjeknya "The raw wheat" (benda pasif), sehingga memakai "needs to be cleaned" (atau informal "needs cleaning", namun "needs to be cleaned" lebih formal).'
+      },
+      {
+        id: 36, cat: 'B', tag: 'Subject-Verb Agreement',
+        q: 'Pilih verb yang tepat: "A mixture of 50% gravel, 15% cement, 10% water, and 25% sand _____ placed into a concrete mixer."',
+        opts: ['are', 'is', 'were', 'have'],
+        ans: 1,
+        exp: 'Inti subjeknya adalah kata tunggal "A mixture" (sebuah campuran), bukan bahan-bahan di dalam frasa "of...". Jadi verb tunggal: "is placed".'
+      },
+      {
+        id: 37, cat: 'B', tag: 'Passive Present Continuous',
+        q: 'Kapan kita menggunakan Present Continuous Passive ("is being + V3") dalam Process Task 1?',
+        opts: [
+          'Untuk semua tahap dari awal sampai akhir.',
+          'Setelah kata hubung waktu simultan seperti "While the mixture is being heated, it is stirred."',
+          'Untuk menyatakan tahap yang sudah selesai.',
+          'Untuk siklus alam.'
+        ],
+        ans: 1,
+        exp: '"While + S + is/are being + V3" sangat efektif untuk menggambarkan dua proses yang berjalan bersamaan (simultaneous actions).'
+      },
+      {
+        id: 38, cat: 'B', tag: 'Future / Map Process',
+        q: 'Jika sebuah diagram proses atau peta menunjukkan rencana di masa depan (misalnya tahun 2030), tense pasif yang digunakan adalah:',
+        opts: [
+          'Present Simple Passive (is built)',
+          'Future Passive (will be built / is projected to be built)',
+          'Past Simple Passive (was built)',
+          'Past Perfect Passive (had been built)'
+        ],
+        ans: 1,
+        exp: 'Sesuaikan tense dengan linimasa diagram: rencana masa depan menggunakan "will be + V3" atau "is projected/expected to be + V3".'
+      },
+      {
+        id: 39, cat: 'B', tag: 'Preposition with Equipment',
+        q: 'Lengkapi kalimat: "The limestone and clay are pulverized into fine powder _____ a mechanical crusher."',
+        opts: ['using', 'with using', 'by use', 'from'],
+        ans: 0,
+        exp: '"using + equipment" (atau "by means of + equipment" / "with the aid of + equipment") adalah struktur akurat untuk menyebut alat.'
+      },
+      {
+        id: 40, cat: 'B', tag: 'Verb Form Accuracy',
+        q: 'Temukan kalimat yang 100% akurat tanpa kesalahan bentuk pasif:',
+        opts: [
+          'The bottles are sort by colour and crush into flakes.',
+          'The bottles are sorted by colour and crushed into flakes.',
+          'The bottles sorted by colour and are crushed into flakes.',
+          'The bottles are being sort by colour and crushed into flakes.'
+        ],
+        ans: 1,
+        exp: 'Kedua verb pasif paralel setelah "are": "are sorted ... and (are) crushed ...".'
+      },
+
+      // ==========================================
+      // BAGIAN C: SEQUENCING & KLAUSA BAND 7+ (41-60)
+      // ==========================================
+      {
+        id: 41, cat: 'C', tag: 'Gerund Passive vs Active',
+        q: 'Pilih kalimat yang BENAR secara logika subjek dan tata bahasa:',
+        opts: [
+          'Before packing, the bread is left to cool.',
+          'Before being packed, the bread is left to cool.',
+          'Before being packing, the bread is left to cool.',
+          'Before packed, the bread is left to cool.'
+        ],
+        ans: 1,
+        exp: 'Subjek klausa utama adalah "the bread" (yang menerima tindakan dikemas -> pasif). Jadi wajib "Before being packed" (bukan "Before packing" karena roti tidak mengemas dirinya sendiri).'
+      },
+      {
+        id: 42, cat: 'C', tag: 'Gerund Passive vs Active',
+        q: 'Bandingkan: "After _____ the metal to 500°C, technicians shape it into rods."',
+        opts: ['being heated', 'heating', 'heated', 'to heat'],
+        ans: 1,
+        exp: 'Subjek klausa utama adalah "technicians" (pelaku aktif yang memanaskan). Maka memakai Gerund aktif: "After heating".'
+      },
+      {
+        id: 43, cat: 'C', tag: 'Perfect Participle Passive',
+        q: 'Lengkapi pola Band 8 ini: "_____ in the sun for three days, the cocoa beans are transported to the factory."',
+        opts: ['Having dried', 'Having been dried', 'Being drying', 'To have dried'],
+        ans: 1,
+        exp: 'Karena biji kakao dikeringkan (pasif) SEBELUM dikirim, gunakan Passive Perfect Participle: "Having been dried".'
+      },
+      {
+        id: 44, cat: 'C', tag: 'Relative Adverb "where"',
+        q: 'Pilih penggabungan kalimat Band 7+ yang paling akurat:',
+        opts: [
+          'The pulp is sent to a perforated tank, where it is filtered.',
+          'The pulp is sent to a perforated tank, which it is filtered.',
+          'The pulp is sent to a perforated tank, where is filtered.',
+          'The pulp is sent to a perforated tank, that it is filtered.'
+        ],
+        ans: 0,
+        exp: 'Pola: "... [Place/Equipment], where + Subject + Passive Verb". Jangan gunakan "which" jika sudah ada subjek "it", dan jangan gunakan "that" setelah koma.'
+      },
+      {
+        id: 45, cat: 'C', tag: 'Relative Clause "after which"',
+        q: 'Lengkapi kalimat: "The mixture is heated in a rotating cylinder, _____ it is ground into fine cement."',
+        opts: ['after that', 'after which', 'after what', 'following which that'],
+        ans: 1,
+        exp: '", after which + Subject + Verb" adalah cara elegan menggabungkan dua tahap berurutan tanpa membuat comma splice (catatan: ", after that it is..." adalah comma splice!).'
+      },
+      {
+        id: 46, cat: 'C', tag: 'Relative Clause "at which point"',
+        q: 'Manakah kalimat yang menggunakan ", at which point" dengan tepat?',
+        opts: [
+          'The milk is cooled to 40°C, at which point live yogurt cultures are added.',
+          'The milk is cooled to 40°C, at which point, so yogurt is added.',
+          'At which point the milk is cooled, yogurt is added.',
+          'The milk is cooled to 40°C, which point yogurt is added.'
+        ],
+        ans: 0,
+        exp: '", at which point + Subject + Verb" berarti "pada titik waktu tersebut" dan sangat bagus untuk variasi kohesi Band 7.5+.'
+      },
+      {
+        id: 47, cat: 'C', tag: 'Result Participle Phrase',
+        q: 'Lengkapi kalimat untuk menjelaskan hasil tahap: "The bamboo strips undergo a crushing process, _____ a liquid pulp."',
+        opts: ['resulted in', 'resulting in', 'results in', 'which resulting in'],
+        ans: 1,
+        exp: '", resulting in + Noun Phrase" (Present Participle Phrase) menjelaskan hasil langsung dari proses sebelumnya.'
+      },
+      {
+        id: 48, cat: 'C', tag: 'Followed by vs Which is followed by',
+        q: 'Pilih penggunaan "followed by" yang tepat secara gramatikal:',
+        opts: [
+          'The wheat is cleaned, followed by it is milled into flour.',
+          'The wheat is cleaned, followed by milling into flour.',
+          'The wheat is cleaned, following by milling into flour.',
+          'Followed by the wheat is cleaned, it is milled.'
+        ],
+        ans: 1,
+        exp: '"followed by" wajib diikuti NOUN PHRASE / GERUND ("followed by milling" atau "followed by the milling stage"), BUKAN klausa lengkap (S+V).'
+      },
+      {
+        id: 49, cat: 'C', tag: 'With-Absolute Construction',
+        q: 'Pola "with + noun + V3/V-ing" sangat efektif untuk variasi. Manakah yang benar?',
+        opts: [
+          'The pulp is pressed through heated rollers, with excess water being expelled.',
+          'The pulp is pressed through heated rollers, with excess water expels.',
+          'With excess water is expelled, the pulp is pressed.',
+          'The pulp is pressed, with expelling excess water.'
+        ],
+        ans: 0,
+        exp: 'Konstruksi absolut: ", with + Noun (excess water) + Passive Participle (being expelled / expelled)".'
+      },
+      {
+        id: 50, cat: 'C', tag: 'Simultaneous Actions',
+        q: 'Manakah penanda urutan yang menunjukkan dua tahap terjadi PADA WAKTU YANG SAMA?',
+        opts: ['Subsequently,', 'Simultaneously,', 'Prior to this,', 'Eventually,'],
+        ans: 1,
+        exp: '"Simultaneously," (bersamaan dengan "Meanwhile," / "At the same time,") menandakan proses paralel.'
+      },
+      {
+        id: 51, cat: 'C', tag: 'Subordinator "Once"',
+        q: 'Lengkapi kalimat: "_____ the dough has risen, it is divided into uniform loaves."',
+        opts: ['Following', 'Once', 'During', 'Meanwhile'],
+        ans: 1,
+        exp: '"Once" adalah subordinating conjunction yang bisa langsung diikuti klausa lengkap (S+V). "Following" dan "During" adalah preposisi (hanya diikuti noun), sedangkan "Meanwhile" adalah adverb.'
+      },
+      {
+        id: 52, cat: 'C', tag: 'Reduced Relative Clause',
+        q: 'Ringkaslah klausa ini ke gaya Band 7+: "The clean water, which is stored in a large tank, is pumped into the house."',
+        opts: [
+          'The clean water, storing in a large tank, is pumped into the house.',
+          'The clean water, stored in a large tank, is pumped into the house.',
+          'The clean water, which stored in a large tank, is pumped into the house.',
+          'Stored in a large tank, the house pumps clean water.'
+        ],
+        ans: 1,
+        exp: 'Passive relative clause "which is stored..." diringkas menjadi Past Participle Phrase ", stored in a large tank,".'
+      },
+      {
+        id: 53, cat: 'C', tag: 'Participle Phrase "To + Infinitive" Purpose',
+        q: 'Lengkapi kalimat untuk menyatakan tujuan tahap: "The flakes are thoroughly washed _____ any remaining dirt and labels."',
+        opts: ['for remove', 'in order to removing', 'to remove', 'so that removing'],
+        ans: 2,
+        exp: 'Gunakan "to + V1" atau "in order to + V1" ("to remove") untuk menyatakan tujuan suatu tahap.'
+      },
+      {
+        id: 54, cat: 'C', tag: 'Preposition "Prior to"',
+        q: 'Lengkapi kalimat formal: "_____ packaging, the chocolate bars are cooled to solidify."',
+        opts: ['Prior to', 'Before to', 'Previous', 'Until'],
+        ans: 0,
+        exp: '"Prior to + Noun/Gerund" adalah padanan formal tingkat tinggi untuk "Before".'
+      },
+      {
+        id: 55, cat: 'C', tag: 'Time Prepositions (Natural Cycle)',
+        q: 'Lengkapi deskripsi siklus hidup kupu-kupu: "The pupa stage _____ approximately two weeks, _____ the adult butterfly emerges."',
+        opts: [
+          'lasts for / after which',
+          'is lasted / after that',
+          'takes about / which',
+          'lasts during / following'
+        ],
+        ans: 0,
+        exp: '"lasts for + duration" (selalu aktif) + ", after which + S + V".'
+      },
+      {
+        id: 56, cat: 'C', tag: 'Avoiding Repetition of "Then"',
+        q: 'Mengapa memulai 4 kalimat berturut-turut dengan "Then, ..." berbahaya bagi skor Coherence & Cohesion?',
+        opts: [
+          'Karena "Then" tidak boleh dipakai di IELTS',
+          'Karena penggunaan mekanis dan repetitif menandakan keterbatasan variasi kohesi (Band 5–6)',
+          'Karena "Then" harus selalu diikuti koma',
+          'Karena "Then" hanya untuk past tense'
+        ],
+        ans: 1,
+        exp: 'Penguji IELTS menilai variasi kohesi: gabungkan dengan "Subsequently,", "Following this,", "Once this is complete,", dan klausa subordinat ("where", "after which", "before being...").'
+      },
+      {
+        id: 57, cat: 'C', tag: 'Formal Clause "whereby"',
+        q: 'Manakah kalimat Band 8 yang menggunakan "whereby" (di mana / melalui proses mana) secara tepat?',
+        opts: [
+          'The juice undergoes evaporation, whereby water is removed to create a thick syrup.',
+          'The juice undergoes evaporation, whereby is removed water.',
+          'Whereby evaporation, the juice becomes syrup.',
+          'The juice is evaporated, whereby to create syrup.'
+        ],
+        ans: 0,
+        exp: '", whereby + Subject + Verb" menjelaskan mekanisme/cara kerja suatu tahap secara sangat akademis.'
+      },
+      {
+        id: 58, cat: 'C', tag: 'Clause "until"',
+        q: 'Lengkapi kalimat: "The yogurt and cold milk are whisked together _____ the mixture reaches a smooth consistency."',
+        opts: ['until', 'by', 'during', 'meanwhile'],
+        ans: 0,
+        exp: '"until + S + V" menunjukkan batas kondisi/waktu suatu tindakan berlangsung.'
+      },
+      {
+        id: 59, cat: 'C', tag: 'So as to / In order to',
+        q: 'Lengkapi kalimat: "The mixture is wrapped in towels _____ maintain a warm temperature."',
+        opts: ['so as to', 'so that to', 'in order for', 'for to'],
+        ans: 0,
+        exp: '"so as to + V1" atau "in order to + V1" adalah frasa tujuan yang formal dan akurat.'
+      },
+      {
+        id: 60, cat: 'C', tag: 'Participle Purpose/Result',
+        q: 'Lengkapi kalimat: "Leaves and debris are filtered out, _____ that the water is sufficiently clean for storage."',
+        opts: ['ensure', 'ensured', 'ensuring', 'to ensuring'],
+        ans: 2,
+        exp: '", ensuring that + clause" adalah Present Participle Phrase yang sangat umum untuk menjelaskan fungsi/hasil sebuah tahap.'
+      },
+
+      // ==========================================
+      // BAGIAN D: VOCAB FLEKSIBILITAS & NOMINALISASI (61-80)
+      // ==========================================
+      {
+        id: 61, cat: 'D', tag: 'Nominalisasi (Undergo)',
+        q: 'Ubah kalimat dasar "The sugar cane is crushed" menjadi pola nominalisasi Band 7+ dengan "undergo":',
+        opts: [
+          'The sugar cane undergoes a crushing process.',
+          'The sugar cane is undergone crushing.',
+          'The sugar cane undergoes to crush.',
+          'Crushing undergoes the sugar cane.'
+        ],
+        ans: 0,
+        exp: 'Pola: "Subject + undergoes + a/an [Noun/V-ing] process/stage" (selalu aktif, karena "undergo" = mengalami).'
+      },
+      {
+        id: 62, cat: 'D', tag: 'Verb-to-Noun Transformation',
+        q: 'Pasangan Verb → Noun manakah yang SALAH?',
+        opts: [
+          'filter → filtration',
+          'store → storage',
+          'deliver → delivery',
+          'press → pressurement'
+        ],
+        ans: 3,
+        exp: 'Bentuk noun proses dari "press" adalah "pressing" (pengepresan), bukan "pressurement".'
+      },
+      {
+        id: 63, cat: 'D', tag: 'Nominalisasi dalam Kalimat',
+        q: 'Setelah kalimat "The pulp is filtered in a tank," bagaimana cara melanjutkan kalimat berikutnya dengan nominalisasi yang mulus?',
+        opts: [
+          'Following filtration, the clean pulp is washed with soap.',
+          'Following filter, the clean pulp is washed with soap.',
+          'After filtration is happened, the pulp is washed.',
+          'Following filtered, the pulp is washed.'
+        ],
+        ans: 0,
+        exp: '"Following + Noun" ("Following filtration," / "Following the drying stage,") langsung menghubungkan tahap sebelumnya tanpa mengulang verb yang sama.'
+      },
+      {
+        id: 64, cat: 'D', tag: 'Upgrade Basic Verbs',
+        q: 'Alih-alih menulis "The beans are put into a machine", pilihan kata kerja Band 7+ yang paling presisi adalah:',
+        opts: [
+          'The beans are fed into / transferred to a grinder.',
+          'The beans are gotten into a machine.',
+          'The beans are gone into a machine.',
+          'The beans are stayed in a machine.'
+        ],
+        ans: 0,
+        exp: '"fed into", "transferred to", "channeled into", "introduced into" jauh lebih presisi daripada "put into".'
+      },
+      {
+        id: 65, cat: 'D', tag: 'Language of Composition',
+        q: 'Dalam Concrete Production (50% gravel, 25% sand, 15% cement, 10% water), manakah kalimat komposisi yang SALAH?',
+        opts: [
+          'Half of concrete is composed of gravel.',
+          'Sand constitutes a quarter of the mixture.',
+          'Water is consisted of 10% of concrete.',
+          'The formula is made up of four components.'
+        ],
+        ans: 2,
+        exp: 'Salah dua kali: "consist of" tidak bisa pasif, dan bagian (water) tidak "consist of" keseluruhan—keseluruhanlah yang "consists of" bagian, atau bagian "constitutes" keseluruhan!'
+      },
+      {
+        id: 66, cat: 'D', tag: 'Language of Composition',
+        q: 'Lengkapi kalimat komposisi ini: "Cement _____ 15% of the concrete mixture."',
+        opts: ['is composed of', 'constitutes', 'is made up of', 'consists of'],
+        ans: 1,
+        exp: 'Subjeknya adalah bagian kecil ("Cement"), maka gunakan "constitutes / accounts for / makes up" 15%.'
+      },
+      {
+        id: 67, cat: 'D', tag: 'Bread Process Vocab',
+        q: 'Dalam pembuatan roti, bedakan istilah: "Raw wheat is milled into _____, which is then mixed with water and yeast to form _____."',
+        opts: ['dough / flour', 'flour / dough', 'loaves / flour', 'flour / loaves'],
+        ans: 1,
+        exp: 'Gandum digiling menjadi tepung ("flour"), lalu dicampur air & ragi menjadi adonan ("dough"), baru dibentuk menjadi "loaves" (roti utuh).'
+      },
+      {
+        id: 68, cat: 'D', tag: 'Cement Process Vocab',
+        q: 'Sinonim Band 8 untuk "crushed into very fine powder" dalam proses pembuatan semen adalah:',
+        opts: ['pulverized into powder', 'melted into powder', 'fermented into powder', 'evaporated into powder'],
+        ans: 0,
+        exp: '"pulverize" berarti menghancurkan bahan padat (seperti batu kapur) menjadi bubuk halus.'
+      },
+      {
+        id: 69, cat: 'D', tag: 'Natural Cycle Vocab',
+        q: 'Dalam siklus hidup ikan salmon, kata kerja yang tepat untuk "telur diletakkan di atas batu" dan "telur menetas" adalah:',
+        opts: [
+          'are deposited / hatch',
+          'are grown / sprout',
+          'are evaporated / condense',
+          'are harvested / germinate'
+        ],
+        ans: 0,
+        exp: 'Telur "are deposited" (atau "are laid") dan menetas "hatch". "germinate/sprout" adalah untuk biji tumbuhan.'
+      },
+      {
+        id: 70, cat: 'D', tag: 'Plant Cycle Vocab',
+        q: 'Pilih urutan kata kerja yang paling tepat untuk siklus hidup tumbuhan:',
+        opts: [
+          'germinate → sprout → flower → scatter seeds',
+          'hatch → shed skin → form a pupa → mate',
+          'condense → precipitate → evaporate → run off',
+          'ferment → roast → grind → conche'
+        ],
+        ans: 0,
+        exp: 'Tumbuhan: germinate (berkecambah) -> sprout (bertunas) -> flower (berbunga) -> scatter seeds (menyebarkan biji).'
+      },
+      {
+        id: 71, cat: 'D', tag: 'Water Cycle Vocab',
+        q: 'Dalam Water Cycle, istilah untuk air hujan yang mengalir di permukaan tanah menuju sungai/laut dan yang meresap ke tanah adalah:',
+        opts: [
+          'surface runoff / groundwater infiltration',
+          'condensation / evaporation',
+          'precipitation / sublimation',
+          'salt water intrusion / irrigation'
+        ],
+        ans: 0,
+        exp: 'Air mengalir di permukaan = "surface runoff" (runs off); meresap ke tanah = "filters/seeps into groundwater".'
+      },
+      {
+        id: 72, cat: 'D', tag: 'Recycled Paper Vocab',
+        q: 'Dalam proses daur ulang kertas, apa arti frasa "ink-free pulp" dan kata kerja "expel excess water"?',
+        opts: [
+          'Bubur kertas bebas tinta; mengeluarkan/memeras sisa air',
+          'Bubur kertas bertinta; menyerap air',
+          'Kertas baru; membekukan air',
+          'Limbah tinta; menguapkan kertas'
+        ],
+        ans: 0,
+        exp: '"ink-free" = bebas tinta; "expel excess water" = mengeluarkan/membuang kelebihan air (sangat presisi untuk tahap roller panas).'
+      },
+      {
+        id: 73, cat: 'D', tag: 'Stage Verbs Variety',
+        q: 'Lengkapi kalimat pembuka dan penutup proses dengan vocab Band 7+: "The process _____ with harvesting and _____ in packaging."',
+        opts: [
+          'commences / culminates',
+          'starts / finishes to',
+          'begins from / ends to',
+          'initiates / completes by'
+        ],
+        ans: 0,
+        exp: '"commences with ... and culminates in ..." adalah pasangan formal tingkat tinggi untuk "begins with ... and ends with ...".'
+      },
+      {
+        id: 74, cat: 'D', tag: 'Liquid & Separation Vocab',
+        q: 'Dalam proses pembuatan gula, alat "centrifuge" berfungsi memisahkan kristal gula dari sirup dengan cara:',
+        opts: ['spinning at high speed', 'freezing', 'fermenting', 'conching'],
+        ans: 0,
+        exp: 'Centrifuge memisahkan kristal gula dari sirup melalui putaran cepat ("spinning").'
+      },
+      {
+        id: 75, cat: 'D', tag: 'Preposition with Temperature',
+        q: 'Pilih preposisi yang benar untuk suhu dan durasi: "The milk is heated _____ 100 degrees Celsius and left to set _____ four hours."',
+        opts: ['to / for', 'at / during', 'until / since', 'in / to'],
+        ans: 0,
+        exp: '"heated to + suhu" (mencapai suhu tertentu) atau "baked at + suhu" (dipanggang pada suhu konstan), dan "for + durasi waktu".'
+      },
+      {
+        id: 76, cat: 'D', tag: 'Take Place Pattern',
+        q: 'Manakah variasi kalimat nominalisasi yang benar untuk menggantikan "Then, the mixture is cooled"?',
+        opts: [
+          'Subsequently, the cooling stage takes place.',
+          'Subsequently, the cooling stage is taken place.',
+          'Subsequently, cooling is happened.',
+          'Subsequently, the stage takes place cooling.'
+        ],
+        ans: 0,
+        exp: '"take place" selalu aktif (tidak boleh "is taken place"): "the cooling stage takes place".'
+      },
+      {
+        id: 77, cat: 'D', tag: 'Adjective Precision',
+        q: 'Dalam proses pembuatan cokelat/yogurt, kata sifat yang tepat untuk menggambarkan cairan kental yang halus tanpa gumpalan adalah:',
+        opts: [
+          'a smooth consistency free of lumps',
+          'a rough liquid with many pieces',
+          'a solid block of powder',
+          'a transparent gas'
+        ],
+        ans: 0,
+        exp: '"a smooth consistency with no lumps / free of lumps" diambil langsung dari deskripsi proses pencampuran yogurt/pasta.'
+      },
+      {
+        id: 78, cat: 'D', tag: 'Plural Nouns Accuracy',
+        q: 'Perhatikan ejaan jamak dalam proses pembuatan roti: "The dough is shaped into uniform _____ before being placed on trays."',
+        opts: ['loafs', 'loaves', 'loaf', 'loaveses'],
+        ans: 1,
+        exp: 'Bentuk jamak dari "loaf" (roti utuh) adalah "loaves".'
+      },
+      {
+        id: 79, cat: 'D', tag: 'Distribution Vocab',
+        q: 'Sinonim yang lebih akademis untuk "sent to shops" pada tahap akhir proses manufaktur adalah:',
+        opts: [
+          'distributed to retail outlets',
+          'given to stores',
+          'brought to markets by people',
+          'walked to supermarkets'
+        ],
+        ans: 0,
+        exp: '"distributed to retail outlets / commercial retailers" menaikkan skor Lexical Resource secara instan.'
+      },
+      {
+        id: 80, cat: 'D', tag: 'Time Duration Phrases',
+        q: 'Pada siklus salmon, frasa mana yang tepat untuk menggantikan "5 years" agar tidak mengulang kata "years"?',
+        opts: ['half a decade', 'five decades', 'half a century', 'a fortnight'],
+        ans: 0,
+        exp: '"half a decade" = 5 tahun (sedangkan "a fortnight" = 2 minggu). Variasi ini sangat diapresiasi di Lexical Resource.'
+      },
+
+      // ==========================================
+      // BAGIAN E: ERROR SPOTTING, LABEL & BAND 8 UPGRADE (81-100)
+      // ==========================================
+      {
+        id: 81, cat: 'E', tag: 'Label to Full Sentence',
+        q: 'Diagram hanya menulis label singkat: "Liquid pollution pumped into rivers". Bagaimana mengubahnya menjadi kalimat lengkap yang akurat?',
+        opts: [
+          'Liquid pollution pumped into rivers.',
+          'Liquid pollution is pumped into rivers.',
+          'Liquid pollution pumps into rivers.',
+          'The rivers are pumped liquid pollution.'
+        ],
+        ans: 1,
+        exp: 'Label diagram sering menghilangkan auxiliary verb ("is/are") dan artikel. Tambahkan "is" agar menjadi kalimat pasif utuh: "Liquid pollution is pumped into rivers."'
+      },
+      {
+        id: 82, cat: 'E', tag: 'Label to Full Sentence',
+        q: 'Diagram menulis label: "Pollution to sea". Kalimat lengkap mana yang paling tepat?',
+        opts: [
+          'Pollution is carried to the sea.',
+          'Pollution to the sea.',
+          'Sea is polluted to.',
+          'Pollution is gone to sea.'
+        ],
+        ans: 0,
+        exp: 'Label sering menghilangkan kata kerja dan artikel. Lengkapi dengan verb yang sesuai konteks panah (sungai membawa polusi) dan artikel "the": "Pollution is carried to the sea."'
+      },
+      {
+        id: 83, cat: 'E', tag: 'Error Spotting (Comma Splice)',
+        q: 'Perbaiki comma splice berikut: "The beans are roasted, then they are cracked open."',
+        opts: [
+          'The beans are roasted, after that they are cracked open.',
+          'Once the beans have been roasted, they are cracked open.',
+          'The beans are roasted, they are cracked open.',
+          'Roasted the beans, they are cracked open.'
+        ],
+        ans: 1,
+        exp: '"then" dan "after that" bukan conjunction; memakainya setelah koma saja menciptakan comma splice. Gunakan "Once...", "; then...", atau ", and then...".'
+      },
+      {
+        id: 84, cat: 'E', tag: 'Error Spotting (Dangling)',
+        q: 'Temukan dan perbaiki kesalahan pada: "When cooled, workers pack the loaves into bags."',
+        opts: [
+          'Kalimat sudah benar.',
+          'Dangling modifier: "When cooled" menerangkan "workers", padahal yang didinginkan adalah roti. Perbaikan: "Once cooled, the loaves are packed into bags."',
+          'Seharusnya "When cooling, workers pack..."',
+          'Seharusnya "pack" menjadi "are packed" tanpa mengubah subjek.'
+        ],
+        ans: 1,
+        exp: 'Pastikan subjek setelah koma adalah benda yang mengalami participle ("Once cooled, the loaves...").'
+      },
+      {
+        id: 85, cat: 'E', tag: 'Error Spotting (Tense)',
+        q: 'Temukan kesalahan pada kalimat proses hujan air hujan: "When required, a pump transferred the stored water through pipes."',
+        opts: [
+          'Tidak ada kesalahan.',
+          '"transferred" (past tense) salah karena proses umum harus memakai Present Simple: "transfers".',
+          '"stored" seharusnya "storing".',
+          '"a pump" harus dihilangkan.'
+        ],
+        ans: 1,
+        exp: 'Proses umum tanpa tahun lampau wajib konsisten menggunakan Present Simple ("transfers"), jangan tiba-tiba melompat ke Past Simple ("transferred").'
+      },
+      {
+        id: 86, cat: 'E', tag: 'Error Spotting (Spelling/Grammar)',
+        q: 'Pilih kalimat yang 100% bebas dari kesalahan tata bahasa dan ejaan:',
+        opts: [
+          'After the dough has been formed, it is shaped into uniform portions using specialised machinery.',
+          'After the dough has formed, it is staped into uniform protions using machinenary.',
+          'After the dough is been formed, it shaped into uniform portions.',
+          'Having formed, the dough is shaped into uniform portions.'
+        ],
+        ans: 0,
+        exp: 'Opsi A menggunakan Present Perfect Passive ("has been formed"), Passive ("is shaped"), ejaan benar ("portions", "specialised machinery"), dan alat ("using...").'
+      },
+      {
+        id: 87, cat: 'E', tag: 'Band 8 Upgrade (Synthesis)',
+        q: 'Upgrade kalimat Band 5.5 ini: "First, workers collect the milk. Then they heat it to 72 degrees. Then they cool it."',
+        opts: [
+          'First, the milk is collected by workers, and then it is heated to 72 degrees, and then it is cooled.',
+          'Initially, the milk is collected, heated to 72 degrees, and subsequently cooled.',
+          'Collecting the milk, it is heated to 72 degrees and cooling.',
+          'The milk collects, heats to 72 degrees, and cools.'
+        ],
+        ans: 1,
+        exp: 'Menggabungkan tiga aksi pasif pada satu subjek ("the milk is collected, heated..., and subsequently cooled") jauh lebih ringkas dan bergaya Band 8.'
+      },
+      {
+        id: 88, cat: 'E', tag: 'Band 8 Upgrade (Complex Clause)',
+        q: 'Upgrade kalimat ini ke Band 8: "The beans are dried in the sun. After that, they are transported to a factory. There, they are cleaned and roasted."',
+        opts: [
+          'After being sun-dried, the beans are transported to a factory, where they undergo cleaning and roasting.',
+          'Sun-dried, the factory receives the beans and cleans them.',
+          'The beans are dried in the sun, after that transported to a factory where cleaned.',
+          'Having dried in the sun, the beans are transported to a factory, which they are cleaned.'
+        ],
+        ans: 0,
+        exp: 'Menggabungkan Gerund Passive ("After being sun-dried"), Passive ("are transported"), Relative Adverb ("where"), dan Nominalization ("undergo cleaning and roasting")!'
+      },
+      {
+        id: 89, cat: 'E', tag: 'Error Spotting (Preposition)',
+        q: 'Kalimat: "The loaves are removed form the oven and packed." Apa kesalahannya?',
+        opts: [
+          'Salah ketik "form" seharusnya "from".',
+          '"removed" seharusnya "removing".',
+          '"are" seharusnya "is".',
+          'Tidak ada kesalahan.'
+        ],
+        ans: 0,
+        exp: 'Typo umum yang sering luput saat proofreading: "form" (membentuk) vs "from" (dari). Selalu sisihkan 3 menit di akhir untuk cek ejaan!'
+      },
+      {
+        id: 90, cat: 'E', tag: 'Band 8 Upgrade (Map/Process)',
+        q: 'Upgrade: "They demolished the old factory and built a new park in its place."',
+        opts: [
+          'The old factory was demolished, making way for the construction of a new park.',
+          'Demolished the old factory, a new park was built.',
+          'The old factory was demolished and a new park built.',
+          'They had the old factory demolished and built a park.'
+        ],
+        ans: 0,
+        exp: 'Menghilangkan "They", memakai Passive ("was demolished"), dan menambahkan Participle Phrase hasil (", making way for...").'
+      },
+      {
+        id: 91, cat: 'E', tag: 'Article Accuracy',
+        q: 'Kapan kita memakai artikel "the" di tengah paragraf Process Task 1?',
+        opts: [
+          'Hanya di kalimat pertama.',
+          'Saat merujuk kembali benda/bahan yang sudah disebutkan sebelumnya (misal: "a filter" -> "the filter"; "sugar cane" -> "the crushed cane").',
+          'Tidak pernah memakai "the" sebelum kata benda.',
+          'Selalu memakai "a" untuk semua kata benda di setiap kalimat.'
+        ],
+        ans: 1,
+        exp: 'Penggunaan artikel "a/an" (penyebutan pertama) dan "the" (penyebutan berikutnya) yang tepat sangat memengaruhi akurasi grammar dan kohesi.'
+      },
+      {
+        id: 92, cat: 'E', tag: 'Complex Noun Clause',
+        q: 'Dalam kalimat "The diagram indicates that the water is sufficiently clean for storage," klausa "that the water is sufficiently clean..." berfungsi sebagai:',
+        opts: ['Adjective Clause', 'Noun Clause (Object of "indicates")', 'Participle Phrase', 'Gerund Phrase'],
+        ans: 1,
+        exp: '"that + S + V" setelah verb pelaporan seperti "indicates / shows / illustrates" adalah Noun Clause.'
+      },
+      {
+        id: 93, cat: 'E', tag: 'In which / Of which',
+        q: 'Manakah penggunaan "of which" yang akurat untuk variasi struktur Band 8?',
+        opts: [
+          'On top of the unit is a filter, the two chambers of which separate dirt and leaves.',
+          'On top of the unit is a filter, of which the two chambers of it separate dirt.',
+          'A filter has two chambers, of which separate dirt.',
+          'The filter, which of two chambers, separates dirt.'
+        ],
+        ans: 0,
+        exp: '", the two chambers of which + Verb" adalah struktur non-defining relative clause tingkat lanjut untuk mendeskripsikan bagian dari suatu alat.'
+      },
+      {
+        id: 94, cat: 'E', tag: 'Error Spotting (Active vs Passive)',
+        q: 'Temukan kalimat yang SALAH dalam esai proses pembuatan yogurt:',
+        opts: [
+          'First, the milk is heated to 100°C on the stove.',
+          'Following this, it is taken off the heat to cool to a lukewarm temperature.',
+          'Next, a little cold milk is added to old yogurt so as to thin it.',
+          'Finally, the yogurt is refrigerating for several hours before consumption.'
+        ],
+        ans: 3,
+        exp: 'Yogurt didinginkan di kulkas (pasif), sehingga seharusnya "is refrigerated", bukan "is refrigerating".'
+      },
+      {
+        id: 95, cat: 'E', tag: 'Band 8 Upgrade (Overview)',
+        q: 'Upgrade Overview Band 5.5 ini: "Overall, there are 6 steps in making chocolate. It starts with trees and ends with chocolate bars."',
+        opts: [
+          'Overall, the linear manufacturing process comprises six main stages, commencing with the harvesting of ripe cocoa pods and culminating in the packaging of finished chocolate bars.',
+          'Overall, 6 steps are in making chocolate, starting with trees and ending with bars.',
+          'In general, chocolate is made in 6 steps and workers harvest the beans.',
+          'Overall, the process has 6 stages, where the beans are roasted at 150 degrees.'
+        ],
+        ans: 0,
+        exp: 'Menggunakan istilah "linear manufacturing process", "comprises", serta pasangan "commencing with ... and culminating in ..." tanpa detail angka suhu.'
+      },
+      {
+        id: 96, cat: 'E', tag: 'Avoiding Fragment',
+        q: 'Manakah yang merupakan SENTENCE FRAGMENT (kalimat tidak lengkap karena tidak punya kata kerja utama)?',
+        opts: [
+          'The purified juice is heated, causing it to evaporate.',
+          'Once harvested, the cane is crushed.',
+          'The water passing through intake screens to remove large debris.',
+          'Filtered water flows into a storage tank.'
+        ],
+        ans: 2,
+        exp: 'Opsi C hanya berisi Subject ("The water") + Participle Phrase ("passing through..."), tidak ada main verb ("passes" atau "is passed").'
+      },
+      {
+        id: 97, cat: 'E', tag: 'Parallelism in Process',
+        q: 'Pilih kalimat dengan struktur paralel yang sempurna:',
+        opts: [
+          'The process involves collecting rainwater, removing impurities, and to store clean water.',
+          'The process involves collecting rainwater, removing impurities, and storing clean water.',
+          'The process involves to collect rainwater, removing impurities, and storing clean water.',
+          'The process involves collection rainwater, remove impurities, and store clean water.'
+        ],
+        ans: 1,
+        exp: 'Setelah "involves", ketiga unsur harus paralel menggunakan Gerund: "collecting..., removing..., and storing...".'
+      },
+      {
+        id: 98, cat: 'E', tag: 'Hedging & Precision in Process',
+        q: 'Dalam Water Cycle, diagram menunjukkan "Ocean contributes about 80% of total water vapour". Bagaimana menulisnya dengan akurat?',
+        opts: [
+          'Oceans contribute exactly 80% of all water.',
+          'Approximately 80% of atmospheric water vapour originates from the oceans.',
+          '80% of water is contributed by ocean.',
+          'Oceans are contributed about 80% of water vapour.'
+        ],
+        ans: 1,
+        exp: 'Pertahankan hedging "Approximately / roughly" (karena diagram menyebut "about 80%") dan gunakan verb aktif yang tepat ("originates from").'
+      },
+      {
+        id: 99, cat: 'E', tag: 'Mixed Clauses Check',
+        q: 'Pilih kalimat Band 8 terbaik untuk proses pembuatan keju/yogurt:',
+        opts: [
+          'Once the mixture has been whisked until smooth, it is poured into warmed milk and left to set for four hours.',
+          'Once the mixture whisked until smooth, it pours into warmed milk and leaves to set.',
+          'Having whisked until smooth, the mixture is pouring into warmed milk.',
+          'After whisking until smooth, it is poured into warmed milk, then left to set.'
+        ],
+        ans: 0,
+        exp: 'Memadukan "Once + Present Perfect Passive (has been whisked)", "until smooth", dan dua pasif paralel ("is poured ... and (is) left to set for four hours").'
+      },
+      {
+        id: 100, cat: 'E', tag: 'Final Band 8 Checklist',
+        q: 'Sebelum mengumpulkan jawaban IELTS Writing Task 1 Process (dalam 3 menit terakhir), hal apa saja yang wajib Anda periksa?',
+        opts: [
+          'Minimal 150 kata, ada Overview tanpa angka detail, semua tahap berurutan tidak ada yang terlewat, voice (pasif/aktif) tepat, dan bebas comma splice/typo.',
+          'Memastikan ada paragraf kesimpulan opini pribadi.',
+          'Menghitung agar setiap kalimat memakai kata "Then".',
+          'Menambahkan judul "Introduction" dan "Body 1" di lembar jawaban.'
+        ],
+        ans: 0,
+        exp: 'Checklist final: >=150 kata, Overview jelas tanpa angka detail, seluruh tahap tercover berurutan, akurasi Passive vs Active + SVA + artikel, dan bebas typo!'
+      }
+    ];
+
+    const state = {
+      activeTab: 'quiz',
+      filterCat: 'all',
+      showOnlyWrong: false,
+      answers: {}
+    };
+
+    try {
+      const saved = localStorage.getItem('ielts_process_100_v1');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === 'object') state.answers = parsed;
+      }
+    } catch (e) {}
+
+    function saveAnswers() {
+      try {
+        localStorage.setItem('ielts_process_100_v1', JSON.stringify(state.answers));
+      } catch (e) {}
+    }
+
+    const btnTabQuiz = document.getElementById('btn-tab-quiz');
+    const btnTabGuide = document.getElementById('btn-tab-guide');
+    const btnBackToQuiz = document.getElementById('btn-back-to-quiz');
+    const sectionQuiz = document.getElementById('section-quiz');
+    const sectionGuide = document.getElementById('section-guide');
+    const filterCategory = document.getElementById('filter-category');
+    const btnToggleWrong = document.getElementById('btn-toggle-wrong');
+    const btnResetQuiz = document.getElementById('btn-reset-quiz');
+    const quizContainer = document.getElementById('quiz-container');
+    const quizEmptyState = document.getElementById('quiz-empty-state');
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      if (tab === 'quiz') {
+        sectionQuiz.classList.remove('hidden');
+        sectionGuide.classList.add('hidden');
+        btnTabQuiz.className = 'tab-active px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer';
+        btnTabGuide.className = 'tab-inactive px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer';
+      } else {
+        sectionQuiz.classList.add('hidden');
+        sectionGuide.classList.remove('hidden');
+        btnTabGuide.className = 'tab-active px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer';
+        btnTabQuiz.className = 'tab-inactive px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getEstimatedBand(acc, answeredCount) {
+      if (answeredCount < 5) return '-';
+      if (acc >= 90) return '8.0–8.5+';
+      if (acc >= 80) return '7.5';
+      if (acc >= 70) return '7.0';
+      if (acc >= 55) return '6.0–6.5';
+      return '5.5';
+    }
+
+    function updateStats() {
+      const total = QUESTIONS.length;
+      const answeredIds = Object.keys(state.answers).map(Number);
+      const answeredCount = answeredIds.length;
+      let correctCount = 0;
+      let wrongCount = 0;
+
+      for (const id of answeredIds) {
+        const q = QUESTIONS.find(item => item.id === id);
+        if (q) {
+          if (state.answers[id] === q.ans) correctCount++;
+          else wrongCount++;
+        }
+      }
+
+      const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+      const progressPct = Math.round((answeredCount / total) * 100);
+
+      document.getElementById('stat-answered').textContent = `${answeredCount} / ${total}`;
+      document.getElementById('stat-correct').textContent = String(correctCount);
+      document.getElementById('stat-accuracy').textContent = `${accuracy}%`;
+      document.getElementById('stat-band').textContent = getEstimatedBand(accuracy, answeredCount);
+      document.getElementById('quiz-progress-bar').style.width = `${progressPct}%`;
+      btnToggleWrong.textContent = `Hanya Salah (${wrongCount})`;
+
+      if (state.showOnlyWrong) {
+        btnToggleWrong.className = 'px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-rose-500 bg-rose-600 text-white cursor-pointer';
+      } else {
+        btnToggleWrong.className = 'px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer';
+      }
+    }
+
+    function renderQuiz() {
+      updateStats();
+      const filtered = QUESTIONS.filter(q => {
+        if (state.filterCat !== 'all' && q.cat !== state.filterCat) return false;
+        if (state.showOnlyWrong) {
+          const picked = state.answers[q.id];
+          if (picked === undefined || picked === q.ans) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        quizContainer.innerHTML = '';
+        quizEmptyState.classList.remove('hidden');
+        return;
+      }
+      quizEmptyState.classList.add('hidden');
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const badgeMap = {
+        A: 'bg-indigo-100 text-indigo-800',
+        B: 'bg-amber-100 text-amber-800',
+        C: 'bg-emerald-100 text-emerald-800',
+        D: 'bg-sky-100 text-sky-800',
+        E: 'bg-purple-100 text-purple-800'
+      };
+
+      quizContainer.innerHTML = filtered.map(q => {
+        const picked = state.answers[q.id];
+        const isAnswered = picked !== undefined;
+        const isCorrect = isAnswered && picked === q.ans;
+
+        const optionsHtml = q.opts.map((optText, idx) => {
+          let btnClass = 'border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800';
+          if (isAnswered) {
+            if (idx === q.ans) {
+              btnClass = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold';
+            } else if (idx === picked) {
+              btnClass = 'border-rose-400 bg-rose-50 text-rose-900';
+            } else {
+              btnClass = 'border-slate-200 bg-white text-slate-400 opacity-80';
+            }
+          }
+          return `
+            <button type="button" data-qid="${q.id}" data-oidx="${idx}"
+              class="option-btn w-full text-left px-4 py-3 rounded-xl border text-sm flex items-start gap-3 cursor-pointer ${btnClass}">
+              <span class="font-bold shrink-0">${letters[idx]}.</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join('');
+
+        const feedbackHtml = isAnswered ? `
+          <div class="mt-4 p-3.5 rounded-xl text-xs sm:text-sm border ${isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'}">
+            <p class="font-bold">${isCorrect ? 'Tepat!' : `Kurang tepat — Jawaban benar: ${letters[q.ans]}`}</p>
+            <p class="mt-1 leading-relaxed">${q.exp}</p>
+          </div>
+        ` : '';
+
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-bold text-slate-500">SOAL #${q.id}</span>
+                <span class="px-2 py-0.5 rounded-md text-xs font-semibold ${badgeMap[q.cat]}">Bagian ${q.cat}: ${q.tag}</span>
+              </div>
+              ${isAnswered ? `<span class="text-xs font-bold ${isCorrect ? 'text-emerald-600' : 'text-rose-600'}">${isCorrect ? 'Benar' : 'Salah'}</span>` : ''}
+            </div>
+            <h3 class="text-sm sm:text-base font-semibold text-slate-900 leading-snug mb-3.5">${q.q}</h3>
+            <div class="space-y-2">
+              ${optionsHtml}
+            </div>
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join('');
+    }
+
+    quizContainer.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-qid]');
+      if (!btn) return;
+      const qid = Number(btn.getAttribute('data-qid'));
+      const oidx = Number(btn.getAttribute('data-oidx'));
+      state.answers[qid] = oidx;
+      saveAnswers();
+      renderQuiz();
+    });
+
+    btnTabQuiz.addEventListener('click', () => switchTab('quiz'));
+    btnTabGuide.addEventListener('click', () => switchTab('guide'));
+    btnBackToQuiz.addEventListener('click', () => switchTab('quiz'));
+
+    filterCategory.addEventListener('change', (e) => {
+      state.filterCat = e.target.value;
+      renderQuiz();
+    });
+
+    btnToggleWrong.addEventListener('click', () => {
+      state.showOnlyWrong = !state.showOnlyWrong;
+      renderQuiz();
+    });
+
+    btnResetQuiz.addEventListener('click', () => {
+      state.answers = {};
+      state.showOnlyWrong = false;
+      saveAnswers();
+      renderQuiz();
+    });
+
+    renderQuiz();
+  </script>
+</body>
+</html>

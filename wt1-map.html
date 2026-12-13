@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Task 1 Map Mastery Quiz — 50 Soal Interaktif</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .option-btn {
+      transition: all 0.16s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg shrink-0 shadow-sm">
+          M
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">IELTS Task 1 Map Mastery Quiz</h1>
+          <p class="text-xs text-slate-500 truncate">50 Soal Terpetakan: Vocab • Planning • Organizing • Grammar • Pola Band 7+</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="btn-open-map" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          Peta 50 Soal
+        </button>
+        <button id="btn-open-ref" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-violet-50 hover:bg-violet-100 text-violet-700 border border-violet-200 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          Pola Band 7+
+        </button>
+        <button id="btn-open-results" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-indigo-600 hover:bg-indigo-700 text-white transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          Hasil
+        </button>
+      </div>
+    </div>
+
+    <!-- Section Filter Bar -->
+    <div class="border-t border-slate-100 bg-slate-50/70">
+      <div class="max-w-5xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar" id="section-filters">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-5 sm:py-7">
+    <!-- Progress Summary -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-4 mb-5 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-600">
+          <span id="progress-label">Terjawab: 0 / 50</span>
+          <span class="text-slate-300">•</span>
+          <span id="score-label" class="text-emerald-600 font-semibold">Benar: 0</span>
+          <span class="text-slate-300">•</span>
+          <span id="accuracy-label" class="text-slate-500">Akurasi: 0%</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-reset-prompt" type="button" class="text-xs font-medium text-rose-600 hover:text-rose-700 px-2 py-1 rounded hover:bg-rose-50 transition">
+            Reset Progres
+          </button>
+        </div>
+      </div>
+      <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+        <div id="progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+      <!-- In-page reset confirmation -->
+      <div id="reset-confirm-bar" class="hidden mt-3 p-2.5 rounded-xl bg-rose-50 border border-rose-200 flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs sm:text-sm text-rose-800 font-medium">Hapus semua jawaban dan mulai ulang dari awal?</span>
+        <div class="flex items-center gap-2">
+          <button id="btn-reset-cancel" type="button" class="px-3 py-1 text-xs font-medium rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">Batal</button>
+          <button id="btn-reset-confirm" type="button" class="px-3 py-1 text-xs font-medium rounded-lg bg-rose-600 text-white hover:bg-rose-700">Ya, Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz Card View -->
+    <section id="quiz-view" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <!-- Question Mapping Banner -->
+      <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="q-number-badge" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">Soal 1 / 50</span>
+          <span id="q-section-badge" class="px-2.5 py-1 rounded-lg text-xs font-semibold">Bagian 1: Vocabulary</span>
+          <span id="q-subtopic-badge" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs font-medium">Sub-topik</span>
+        </div>
+        <span id="q-band-tag" class="text-xs font-semibold text-indigo-600">Target: Band 7+</span>
+      </div>
+
+      <!-- Kegunaan / Fungsi Strip -->
+      <div class="px-5 py-2.5 bg-indigo-50/60 border-b border-indigo-100 flex items-start gap-2">
+        <svg class="w-4 h-4 text-indigo-600 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <p class="text-xs text-indigo-900"><span class="font-semibold">Kegunaan:</span> <span id="q-usage-text"></span></p>
+      </div>
+
+      <!-- Question Body -->
+      <div class="p-5 sm:p-6">
+        <h2 id="q-text" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed mb-5"></h2>
+
+        <!-- Options -->
+        <div id="options-container" class="space-y-3"></div>
+
+        <!-- Feedback Box -->
+        <div id="feedback-box" class="hidden mt-5 rounded-xl p-4 border">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span id="feedback-icon"></span>
+            <h3 id="feedback-title" class="text-sm font-bold"></h3>
+          </div>
+          <p id="feedback-text" class="text-sm leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- Card Footer -->
+      <div class="px-5 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3">
+        <button id="btn-prev" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          Sebelumnya
+        </button>
+
+        <span id="nav-position-text" class="text-xs text-slate-500 font-medium hidden sm:inline">1 dari 50</span>
+
+        <button id="btn-next" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">
+          <span id="btn-next-label">Selanjutnya</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Results View -->
+    <section id="results-view" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Laporan Evaluasi</span>
+            <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Hasil Quiz IELTS Map (50 Soal)</h2>
+            <p id="result-summary-subtitle" class="text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="text-center px-5 py-3 rounded-2xl bg-indigo-50 border border-indigo-100">
+            <div id="result-total-score" class="text-3xl font-extrabold text-indigo-700">0/50</div>
+            <div id="result-band-est" class="text-xs font-semibold text-indigo-600 mt-0.5">Kesiapan: -</div>
+          </div>
+        </div>
+
+        <h3 class="text-sm font-bold text-slate-800 mb-3">Pemetaan Skor per Bagian:</h3>
+        <div id="results-breakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-6"></div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-200">
+          <button id="btn-back-to-quiz" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">
+            Kembali ke Soal
+          </button>
+          <button id="btn-retry-wrong" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition hidden">
+            Ulangi Soal yang Salah
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Peta 50 Soal -->
+  <div id="modal-map" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Peta 50 Soal Berdasarkan Bagian</h2>
+          <p class="text-xs text-slate-500">Klik nomor soal untuk langsung melompat ke soal tersebut.</p>
+        </div>
+        <button id="btn-close-map" type="button" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="modal-map-body" class="p-5 overflow-y-auto space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Referensi Pola Band 7+ & Kegunaan -->
+  <div id="modal-ref" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Pola Kalimat Band 7+ &amp; Kegunaannya</h2>
+          <p class="text-xs text-slate-500">Ringkasan 7 Pola Utama + Pola Upgrade untuk IELTS Academic Writing Task 1 Map.</p>
+        </div>
+        <button id="btn-close-ref" type="button" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4 text-sm">
+        <div class="grid grid-cols-1 gap-3" id="ref-patterns-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SECTIONS = [
+      { id: 'vocab', name: '1. Vocabulary', short: 'Vocab', range: '1–10', color: 'indigo', badgeClass: 'bg-indigo-100 text-indigo-800', desc: 'Arah mata angin, lokasi, konektivitas jalan, change verbs, dan parafrase.' },
+      { id: 'planning', name: '2. Planning', short: 'Planning', range: '11–20', color: 'emerald', badgeClass: 'bg-emerald-100 text-emerald-800', desc: 'Membaca peta, memilih tense, menulis Introduction & Overview, hindari 7 kesalahan.' },
+      { id: 'organizing', name: '3. Organizing', short: 'Organizing', range: '21–30', color: 'amber', badgeClass: 'bg-amber-100 text-amber-800', desc: 'Strategi grouping (By Year, By Position, By Feature/Stage) dan linking connectors.' },
+      { id: 'grammar', name: '4. Grammar & Structure', short: 'Grammar', range: '31–40', color: 'rose', badgeClass: 'bg-rose-100 text-rose-800', desc: 'Tenses pasif/aktif, Past Perfect Passive, kata kerja non-pasif, relative clause, articles.' },
+      { id: 'pattern7', name: '5. Pola Band 7+', short: 'Pola Band 7+', range: '41–50', color: 'violet', badgeClass: 'bg-violet-100 text-violet-800', desc: '7 Pola Kalimat Utama + Pola Upgrade Band 7+ beserta kegunaan spesifiknya.' }
+    ];
+
+    const BAND7_PATTERNS = [
+      {
+        title: 'Pattern 1 — Location Description',
+        formula: 'S + be + V3 + Directional Phrase (located / situated / lies)',
+        example: 'The medical centre is situated in the southeastern corner.',
+        usage: 'Mengidentifikasi posisi awal atau posisi tetap suatu fasilitas pada peta menggunakan arah kompas.'
+      },
+      {
+        title: 'Pattern 2 — Spatial Relationship',
+        formula: 'S + V + Spatial Relationship + Location (runs through / connects / adjacent to)',
+        example: 'A road connects the airport to the city centre. / The railway runs through Dartford from north to south.',
+        usage: 'Menjelaskan jalur penghubung atau relasi ruang antara dua atau lebih elemen peta.'
+      },
+      {
+        title: 'Pattern 3 — Existence & Quantity',
+        formula: 'There + was/were/is/are + NP + Number + Location',
+        example: 'There were six bus stops on both sides of Hospital Road.',
+        usage: 'Mendeskripsikan keberadaan dan jumlah fasilitas secara akurat (perhatikan singular vs plural).'
+      },
+      {
+        title: 'Pattern 4 — Transformation (Passive Voice)',
+        formula: 'S + has/have/was/were + been/V3 + by/into + Replacement',
+        example: 'The information desk has been replaced by a café. / The pond was converted into a playground.',
+        usage: 'Sangat efisien karena satu kalimat langsung menjelaskan kondisi lama dan fasilitas penggantinya sekaligus.'
+      },
+      {
+        title: 'Pattern 5 — Transformation (Active Verbs)',
+        formula: 'S (Pelaku/Area) + V + Object + Location/Purpose',
+        example: 'The eastern side of the road now featured a large parking area. / The redevelopment will introduce several new facilities.',
+        usage: 'Menjadikan area atau proyek pembangunan sebagai subjek aktif agar tulisan tidak monoton memakai passive terus.'
+      },
+      {
+        title: 'Pattern 6 — Transformation (Noun Phrases)',
+        formula: 'S_NP + Linking Verb + Complement_NP',
+        example: 'One notable change has been the expansion of the parking area. / Another significant development is the construction of a new road.',
+        usage: 'Menghindari pengulangan "was built / was demolished / was replaced" dan menaikkan skor Lexical Resource & Grammar.'
+      },
+      {
+        title: 'Pattern 7 — Time Expression Framing',
+        formula: 'Time Phrase + S + V + Object',
+        example: 'Over a 20-year period, the central library has undergone significant changes.',
+        usage: 'Membingkai transformasi besar dalam rentang waktu tertentu, sangat efektif untuk kalimat pembuka Overview atau Body.'
+      },
+      {
+        title: 'Band 7+ Upgrade — Past vs Present Comparison',
+        formula: '[Past Location] + but/while + [Present Location]',
+        example: 'Previously, adult fiction books were housed on the left-hand side, but now reference books occupy the same location.',
+        usage: 'Menggabungkan kondisi lama, kondisi baru, dan kesamaan posisi ruang dalam satu kalimat kompleks yang padat.'
+      },
+      {
+        title: 'Band 7+ Upgrade — Relative Clause + Passive',
+        formula: 'NP + which used to / previously V + has been + V3',
+        example: 'The back left-hand corner, which used to accommodate computer games, CDs, and videos, has been expanded.',
+        usage: 'Menghubungkan fungsi historis suatu area dengan perubahannya saat ini dalam satu complex sentence.'
+      },
+      {
+        title: 'Band 7+ Upgrade — "Give way to" vs "Repurposed into"',
+        formula: 'Old facility + will give way to / has been repurposed into + New facility',
+        example: 'The factories east of the roundabout will give way to housing blocks. / The former location has been repurposed into a lecture room.',
+        usage: 'Membedakan secara presisi antara pembongkaran total untuk diganti baru (give way to) vs alih fungsi bangunan/ruang (repurposed into).'
+      }
+    ];
+
+    const QUESTIONS = [
+      // ================= BAGIAN 1: VOCABULARY (1 - 10) =================
+      {
+        id: 1,
+        section: 'vocab',
+        subtopic: 'Directional Words',
+        usage: 'Menunjukkan posisi geografis secara formal sesuai standar IELTS Map (menghindari kata informal).',
+        question: 'Jika sebuah peta memiliki ikon kompas (N/E/S/W), frasa posisi manakah yang PALING TEPAT dan formal untuk menjelaskan lokasi fasilitas di pojok kiri atas?',
+        options: [
+          'On the top left corner',
+          'To the left of the map',
+          'In the north-western corner',
+          'At the upper left-hand side'
+        ],
+        correct: 2,
+        explanation: 'Jika peta memiliki kompas, selalu gunakan arah mata angin ("in the north-western corner") daripada "left/right" yang dianggap kurang formal dan membingungkan.'
+      },
+      {
+        id: 2,
+        section: 'vocab',
+        subtopic: 'Movement & Connection',
+        usage: 'Menjelaskan jalur jalan raya, rel kereta, atau sungai yang melintasi suatu area.',
+        question: 'Pilih kata kerja yang paling tepat untuk melengkapi kalimat: "The railway ______ Dartford from north to south."',
+        options: [
+          'repairs',
+          'runs through',
+          'replaces',
+          'shrinks'
+        ],
+        correct: 1,
+        explanation: '"Runs through" (serta passes through / crosses / goes through) digunakan untuk menjelaskan jalur seperti jalan raya, sungai, atau rel kereta yang membentang melewati suatu area.'
+      },
+      {
+        id: 3,
+        section: 'vocab',
+        subtopic: 'Change Verbs: Demolition',
+        usage: 'Mendeskripsikan bangunan lama atau pepohonan yang dihancurkan/dihilangkan.',
+        question: 'Manakah kelompok kata kerja yang SEMUANYA bermakna menghilangkan atau merobohkan bangunan/fitur lama?',
+        options: [
+          'Demolish, knock down, pull down, clear',
+          'Erect, construct, extend, enlarge',
+          'Renovate, modernise, convert, relocate',
+          'Dwindle, narrow, remain, expand'
+        ],
+        correct: 0,
+        explanation: 'Demolish, knock down, pull down, dan clear bermakna merobohkan/membersihkan. Erect/construct berarti membangun; extend/enlarge berarti memperluas.'
+      },
+      {
+        id: 4,
+        section: 'vocab',
+        subtopic: 'Preposition Collocation',
+        usage: 'Menghindari kesalahan preposisi yang sering menurunkan skor Lexical Resource (contoh revisi Band 5 -> 8).',
+        question: 'Dalam laporan Felixstone, kalimat "shops were converted by apartments" dikoreksi menjadi Band 8. Perbaikan preposisi yang benar adalah:',
+        options: [
+          'converted for apartments',
+          'converted into apartments',
+          'converted with apartments',
+          'converted from apartments'
+        ],
+        correct: 1,
+        explanation: 'Pola kolokasi yang benar adalah "convert X into Y" (diubah menjadi) dan "replace X with/by Y" (digantikan oleh). Jangan tertukar menggunakan "converted by".'
+      },
+      {
+        id: 5,
+        section: 'vocab',
+        subtopic: 'Give way to vs Repurpose into',
+        usage: 'Membedakan nuansa makna perubahan fasilitas untuk akurasi kosakata Band 7+.',
+        question: 'Apa perbedaan mekanisme makna antara "give way to" dan "repurpose into"?',
+        options: [
+          'Keduanya hanya boleh dipakai untuk jalan raya',
+          '"Give way to" berarti tetap sama; "repurpose into" berarti dihancurkan',
+          '"Give way to" berarti fasilitas lama digantikan fasilitas baru; "repurpose into" berarti fungsi ruang/tempat diubah',
+          '"Give way to" hanya untuk masa lalu; "repurpose into" hanya untuk masa depan'
+        ],
+        correct: 2,
+        explanation: 'Dalam materi CAM 17 & CAM 18: "give way to" berarti fasilitas lama dihilangkan/digantikan fasilitas baru, sedangkan "repurpose into" berarti fungsi atau kegunaan tempat/ruangan tersebut diubah.'
+      },
+      {
+        id: 6,
+        section: 'vocab',
+        subtopic: 'Paraphrasing Nouns',
+        usage: 'Memparafrase kata benda umum di soal agar tidak mengulang kata yang sama terus-menerus.',
+        question: 'Dalam Paraphrase Bank, padanan kata yang TEPAT untuk menggantikan kata "village" dan "housing estate" tanpa mengubah makna adalah:',
+        options: [
+          'metropolis & industrial building',
+          'small settlement & residential area',
+          'park & woodland',
+          'green belt & retail outlet'
+        ],
+        correct: 1,
+        explanation: '"Village" dapat diparafrase menjadi "small settlement / rural community", dan "housing estate" menjadi "residential area / group of houses". Ingat: jangan menukar "wood" dengan "park" karena maknanya berbeda.'
+      },
+      {
+        id: 7,
+        section: 'vocab',
+        subtopic: 'Spatial Prepositions',
+        usage: 'Menjelaskan posisi dua bangunan yang bersebelahan atau berhadapan secara akurat.',
+        question: 'Jika "Car Park" berada tepat di sebelah "Main Entrance", frasa mana yang paling akurat dan akademis?',
+        options: [
+          'adjacent to the main entrance',
+          'across from the main entrance',
+          'at right angles to the main entrance',
+          'a long distance away from the main entrance'
+        ],
+        correct: 0,
+        explanation: '"Adjacent to" (atau next to / beside) berarti bersebelahan langsung. "Across from" / "opposite" berarti di seberang/berhadapan.'
+      },
+      {
+        id: 8,
+        section: 'vocab',
+        subtopic: 'Expansion & Reduction',
+        usage: 'Mendeskripsikan fitur yang ukurannya membesar atau mengecil.',
+        question: 'Jika hutan (wood) berkurang luasnya karena sebagian ditebang, kata kerja mana yang PALING TEPAT?',
+        options: [
+          'was enlarged / was widened',
+          'was reduced in size / shrank',
+          'was erected / was established',
+          'remained unchanged'
+        ],
+        correct: 1,
+        explanation: 'Untuk pengecilan ukuran gunakan "reduce in size", "shrink", "dwindle", atau "cut back". Enlarge/widen berarti memperbesar.'
+      },
+      {
+        id: 9,
+        section: 'vocab',
+        subtopic: 'Relocation Vocabulary',
+        usage: 'Menjelaskan fasilitas yang tidak hilang, tetapi berpindah posisi di peta.',
+        question: 'Pada peta Porth Harbour, "Fishing boats" dan "Marina" bertukar posisi. Kata kerja paling tepat untuk perpindahan posisi adalah:',
+        options: [
+          'were vanished',
+          'were relocated / were moved',
+          'were demolished',
+          'were enlarged'
+        ],
+        correct: 1,
+        explanation: 'Jika fasilitas tetap ada tetapi berpindah lokasi, gunakan "relocate", "move", atau "transfer" (misalnya: "were relocated").'
+      },
+      {
+        id: 10,
+        section: 'vocab',
+        subtopic: 'Paraphrasing Map Prompt',
+        usage: 'Membuat kalimat Introduction yang natural tanpa kata-kata yang tidak cocok untuk peta.',
+        question: 'Mengapa ungkapan "The graphical data from two maps illustrates..." dikoreksi pada contoh Felixstone?',
+        options: [
+          'Karena "graphical data" lebih cocok untuk grafik/chart daripada peta',
+          'Karena kata "maps" tidak boleh dipakai di Introduction',
+          'Karena "illustrates" adalah kata informal',
+          'Karena peta harus selalu disebut "pie chart"'
+        ],
+        correct: 0,
+        explanation: '"Graphical data" kurang natural untuk peta. Lebih baik gunakan "The maps illustrate...", "The plans present...", atau "The two layouts depict...".'
+      },
+
+      // ================= BAGIAN 2: PLANNING & TASK ACHIEVEMENT (11 - 20) =================
+      {
+        id: 11,
+        section: 'planning',
+        subtopic: 'Understanding Map Task',
+        usage: 'Memastikan jawaban tetap fokus pada Task Achievement tanpa keluar dari instruksi soal.',
+        question: 'Manakah hal yang DILARANG dilakukan dalam IELTS Academic Writing Task 1 Map?',
+        options: [
+          'Menjelaskan perubahan yang terjadi antara dua waktu',
+          'Menyebutkan fitur yang tidak berubah sama sekali',
+          'Memberikan opini pribadi atau alasan mengapa perubahan itu terjadi',
+          'Membandingkan kondisi peta lama dan peta baru'
+        ],
+        correct: 2,
+        explanation: 'Task 1 Map hanya meminta laporan objektif tentang apa yang berubah dan tidak berubah. Memberi opini ("I think the changes are good") atau berspekulasi tentang alasan akan mengurangi skor Task Achievement.'
+      },
+      {
+        id: 12,
+        section: 'planning',
+        subtopic: 'Time Management & Word Count',
+        usage: 'Mengatur waktu ujian 20 menit dan memenuhi syarat panjang tulisan minimum.',
+        question: 'Berapa batas kata minimum dan pembagian waktu yang disarankan dalam metode 4 langkah untuk Task 1 Map?',
+        options: [
+          'Minimal 250 kata; 5 menit planning, 15 menit menulis',
+          'Minimal 150 kata; 3 menit planning, 14 menit menulis, 3 menit cek ulang',
+          'Minimal 100 kata; 10 menit planning, 10 menit menulis',
+          'Minimal 200 kata; langsung menulis tanpa planning'
+        ],
+        correct: 1,
+        explanation: 'Syarat minimum Task 1 adalah 150 kata. Strategi waktu yang efektif adalah 3 menit membaca & merencanakan peta, 14 menit menulis, dan 3 menit mengecek grammar/ejaan.'
+      },
+      {
+        id: 13,
+        section: 'planning',
+        subtopic: 'Tense Selection Strategy',
+        usage: 'Menentukan tense utama sebelum mulai menulis agar tidak terjadi inkonsistensi waktu.',
+        question: 'Jika soal menampilkan peta "Town Centre at present" dan "Planned future development", kombinasi tense utama yang harus direncanakan adalah:',
+        options: [
+          'Past Simple & Past Perfect',
+          'Present Simple (kondisi sekarang) & Future forms seperti will + passive (rencana)',
+          'Hanya Present Continuous',
+          'Hanya Past Simple Passive'
+        ],
+        correct: 1,
+        explanation: 'Untuk peta Present + Future Plan, gunakan Present Simple untuk mendeskripsikan tata letak saat ini dan Future forms (will be + V3, is planned, is set to) untuk perubahan yang direncanakan.'
+      },
+      {
+        id: 14,
+        section: 'planning',
+        subtopic: 'Writing the Introduction',
+        usage: 'Menulis paragraf 1 (Introduction) yang efektif dengan memparafrase soal.',
+        question: 'Apa aturan utama saat menulis paragraf Introduction pada IELTS Map?',
+        options: [
+          'Menyalin kata-kata soal persis agar tidak salah arti',
+          'Memasukkan semua detail perubahan kecil di Introduction',
+          'Memparafrase pertanyaan dalam 1 kalimat dan tetap mempertahankan nama tempat spesifik',
+          'Menulis judul "Introduction:" di atas paragraf pertama'
+        ],
+        correct: 2,
+        explanation: 'Introduction cukup 1 kalimat hasil parafrase soal (mis. "show" -> "illustrate", "today" -> "the present day"), tanpa detail kecil, dan nama kota/tempat spesifik (mis. Greenfield, Norbiton) tetap dipertahankan.'
+      },
+      {
+        id: 15,
+        section: 'planning',
+        subtopic: 'Writing the Overview',
+        usage: 'Menulis paragraf paling krusial untuk meraih Band 7+ di kriteria Task Achievement.',
+        question: 'Apa yang WAJIB ada di dalam paragraf Overview pada Task 1 Map?',
+        options: [
+          'Gambaran besar perubahan paling menonjol + fitur yang tetap sama, tanpa detail kecil/mikro',
+          'Daftar seluruh bangunan satu per satu beserta ukurannya',
+          'Penilaian pribadi apakah tata kota menjadi lebih baik',
+          'Kesimpulan penutup di paragraf paling akhir'
+        ],
+        correct: 0,
+        explanation: 'Overview (biasanya 2 kalimat di paragraf 2) merangkum perubahan paling besar (big picture) dan menyebutkan bagian yang tidak berubah, tanpa memasukkan detail kecil yang seharusnya ada di Body Paragraphs.'
+      },
+      {
+        id: 16,
+        section: 'planning',
+        subtopic: 'Selecting Main Features',
+        usage: 'Menghindari tulisan bertele-tele dengan memilih fitur utama (Changed vs Not Changed).',
+        question: 'Saat tahap planning (Step 1: Read the maps), teknik tercepat untuk memetakan isi peta sebelum menulis adalah:',
+        options: [
+          'Langsung menerjemahkan semua kata benda ke kamus',
+          'Menandai bagian mana yang berubah (Changed ✓) dan mana yang tetap sama (Not changed ✗)',
+          'Menghitung jumlah huruf pada setiap label peta',
+          'Mendeskripsikan peta pertama saja secara penuh lalu berhenti'
+        ],
+        correct: 1,
+        explanation: 'Menandai fitur yang berubah (✓) dan tidak berubah (✗) membantu Anda langsung melihat pola perubahan terbesar untuk Overview dan mengelompokkan Body Paragraphs secara logis.'
+      },
+      {
+        id: 17,
+        section: 'planning',
+        subtopic: 'Common Mistakes: Headings',
+        usage: 'Menghindari kesalahan format penulisan esai akademik IELTS.',
+        question: 'Apakah kita boleh menuliskan label seperti "Introduction:", "Overview:", dan "Body Paragraph 1:" di lembar jawaban ujian IELTS?',
+        options: [
+          'Boleh, agar penguji lebih mudah membaca',
+          'Wajib, karena bagian dari penilaian Coherence',
+          'Tidak boleh; label hanya untuk belajar, di ujian tulis 4 paragraf polos tanpa heading',
+          'Boleh hanya untuk bagian Overview'
+        ],
+        correct: 2,
+        explanation: 'Dalam ujian IELTS Writing Task 1, Anda harus menulis paragraf esai biasa tanpa sub-judul atau heading.'
+      },
+      {
+        id: 18,
+        section: 'planning',
+        subtopic: 'Common Mistakes: Missing Features',
+        usage: 'Memastikan cakupan seluruh elemen penting peta untuk Task Achievement.',
+        question: 'Mengapa melewatkan bagian yang tidak berubah (unchanged features) dapat menurunkan skor Task Achievement?',
+        options: [
+          'Karena dianggap gagal meliput keseluruhan informasi penting yang ditampilkan peta',
+          'Karena jumlah kata pasti kurang dari 50 kata',
+          'Karena passive voice tidak bisa dipakai untuk hal yang tetap',
+          'Karena penguji hanya menilai fitur yang tidak berubah'
+        ],
+        correct: 0,
+        explanation: 'Menyebutkan hal yang tetap sama (di Overview dan di akhir Body Paragraph) membuktikan kepada penguji bahwa Anda mengamati seluruh peta secara utuh.'
+      },
+      {
+        id: 19,
+        section: 'planning',
+        subtopic: 'Paraphrasing Future Maps',
+        usage: 'Memparafrase soal peta masa depan dengan akurat.',
+        question: 'Soal: "The maps below show a town centre at present and a plan for its future." Manakah parafrase Introduction terbaik?',
+        options: [
+          'The maps show a town centre now and in the future.',
+          'The plans illustrate the current layout of a town centre and the changes proposed for the future.',
+          'The charts explain why the town centre needs to be rebuilt in the future.',
+          'Overall, the town centre will change a lot with a new shopping centre.'
+        ],
+        correct: 1,
+        explanation: 'Opsi B memparafrase "show" -> "illustrate", "at present" -> "the current layout", dan "a plan for its future" -> "the changes proposed for the future" dalam 1 kalimat tanpa opini atau detail.'
+      },
+      {
+        id: 20,
+        section: 'planning',
+        subtopic: 'Time-Invariant Map',
+        usage: 'Mengenali tipe peta khusus yang tidak memiliki perubahan waktu (single map comparison).',
+        question: 'Jika soal hanya memberikan SATU peta tanpa tahun berbeda (Time-invariant map) dengan dua titik kandidat S1 dan S2, apa tugas utama Anda?',
+        options: [
+          'Mengarang perubahan yang mungkin terjadi di tahun 2050',
+          'Membandingkan dua lokasi (S1 dan S2) berdasarkan aspek geografi, populasi, dan infrastruktur',
+          'Menggunakan Future Perfect Passive untuk seluruh esai',
+          'Menjelaskan sejarah kota sebelum tahun 1900'
+        ],
+        correct: 1,
+        explanation: 'Time-invariant map berisi satu peta untuk membandingkan dua lokasi kandidat (S1 dan S2) dari sisi akses jalan, fasilitas, atau area sekitar guna menentukan lokasi terbaik suatu fasilitas.'
+      },
+
+      // ================= BAGIAN 3: ORGANIZING & COHERENCE (21 - 30) =================
+      {
+        id: 21,
+        section: 'organizing',
+        subtopic: '3 Grouping Methods',
+        usage: 'Memilih kerangka paragraf isi (Body Paragraphs) agar alur tulisan logis dan mudah diikuti.',
+        question: 'Berdasarkan materi Organizing Map, tiga cara utama mengelompokkan Body Paragraphs pada Task 1 Map adalah:',
+        options: [
+          'By Opinion, By Reason, By Conclusion',
+          'By Year, By Position, By Feature/Stage',
+          'By Alphabet, By Word Count, By Font Size',
+          'By Past Only, By Future Only, By Title'
+        ],
+        correct: 1,
+        explanation: 'Tiga strategi pengorganisasian yang efektif adalah: (1) By Year (tahun 1 vs tahun 2), (2) By Position (mis. barat vs timur, atau depan/tengah/belakang), dan (3) By Feature/Stage (mis. transportasi, perumahan, fasilitas).'
+      },
+      {
+        id: 22,
+        section: 'organizing',
+        subtopic: 'Organizing by Position',
+        usage: 'Menerapkan grouping berbasis zona ruang pada peta lantai/ruangan (floor plan) seperti CAM 18 Library.',
+        question: 'Pada peta CAM 18 (Central Library: 20 years ago vs today), strategi grouping yang digunakan pada model jawaban Band 8 adalah:',
+        options: [
+          'By Position: Front (pintu masuk), Middle (koleksi buku), dan Back (pojok belakang)',
+          'By Year: semua tentang 20 tahun lalu di BP1, semua tentang hari ini di BP2',
+          'Hanya membahas area sebelah kanan saja',
+          'Mengelompokkan berdasarkan urutan abjad nama ruangan'
+        ],
+        correct: 0,
+        explanation: 'CAM 18 Library dikelompokkan berdasarkan posisi ruang: BP1 (Front — reading room & enquiry desk), BP2 (Middle — book collections), dan BP3 (Back — back corners), sambil langsung membandingkan dulu vs sekarang di tiap zona.'
+      },
+      {
+        id: 23,
+        section: 'organizing',
+        subtopic: 'Organizing by Stage/Section',
+        usage: 'Mengelompokkan peta fasilitas publik yang memiliki alur jelas seperti bandara (CAM 16 Airport).',
+        question: 'Untuk peta CAM 16 (Southwest Airport: Now vs After Development), pengorganisasian paling logis adalah berdasarkan:',
+        options: [
+          'Departures dan Arrivals (serta kondisi sekarang vs setelah pengembangan)',
+          'Jumlah kursi pesawat dan harga tiket',
+          'Warna garis pada peta',
+          'Urutan nomor gerbang dari 18 ke 1 secara acak'
+        ],
+        correct: 0,
+        explanation: 'Membagi pembahasan menjadi area Departures dan Arrivals (atau kondisi saat ini diikuti perubahan masa depan di Departures lalu Arrivals) jauh lebih logis daripada menyebut fasilitas secara acak.'
+      },
+      {
+        id: 24,
+        section: 'organizing',
+        subtopic: 'Organizing by Year',
+        usage: 'Mengatur peta dengan dua periode waktu lampau yang jelas seperti CAM 13 (City Hospital 2007 & 2010).',
+        question: 'Pada model jawaban CAM 13 (City Hospital 2007 vs 2010), bagaimana penulis menyusun Body Paragraph 1 dan 2?',
+        options: [
+          'BP1 menjelaskan kondisi tahun 2007; BP2 menjelaskan perubahan pada tahun 2010',
+          'BP1 membahas semua bus stop; BP2 membahas semua mobil staf',
+          'BP1 berisi opini; BP2 berisi kesimpulan',
+          'BP1 dan BP2 hanya menyalin label peta secara acak'
+        ],
+        correct: 0,
+        explanation: 'Pada CAM 13 Hospital, organisasi "By Year" sangat rapi: BP1 memetakan kondisi awal tahun 2007 (ring road, Hospital Rd, car park, bus stops), lalu BP2 melaporkan modifikasi yang terjadi di tahun 2010.'
+      },
+      {
+        id: 25,
+        section: 'organizing',
+        subtopic: 'Connector Function: Contrast',
+        usage: 'Menghubungkan dua fakta yang kontras atau berlawanan antar bagian peta.',
+        question: 'Manakah pasangan connector yang tepat untuk menunjukkan KONTRAS atau PERBEDAAN antar dua area peta?',
+        options: [
+          'Additionally / Furthermore',
+          'Moreover / Also',
+          'Whereas / In contrast / By contrast',
+          'As a result / Consequently'
+        ],
+        correct: 2,
+        explanation: '"Whereas", "While", "However", "In contrast", dan "By contrast" berfungsi membandingkan perbedaan atau menunjukkan kontras (mis. bagian barat berubah, sedangkan bagian timur tetap sama).'
+      },
+      {
+        id: 26,
+        section: 'organizing',
+        subtopic: 'Connector Function: Topic Shift',
+        usage: 'Berpindah dari satu zona/aspek peta ke zona/aspek berikutnya dengan transisi yang halus.',
+        question: 'Connector mana yang paling tepat untuk BERALIH membahas aspek atau zona lain pada peta (seperti pada CAM 16 & CAM 18)?',
+        options: [
+          'Turning to... / As for...',
+          'Because of this...',
+          'Even though...',
+          'In conclusion...'
+        ],
+        correct: 0,
+        explanation: '"Turning to the arrivals..." dan "As for book collections..." adalah transisi natural untuk berpindah ke bagian atau aspek baru pada peta.'
+      },
+      {
+        id: 27,
+        section: 'organizing',
+        subtopic: 'Connector Function: Addition',
+        usage: 'Menambahkan informasi perubahan baru di area yang masih berkaitan.',
+        question: 'Fungsi utama dari "Additionally", "Furthermore", dan "Moreover" dalam paragraf peta adalah:',
+        options: [
+          'Menunjukkan pertentangan antara peta lama dan baru',
+          'Menambahkan informasi lanjutan atau perubahan lain yang sejajar',
+          'Mengakhiri seluruh esai dengan kesimpulan',
+          'Menjelaskan sebab-akibat ekonomi suatu pembangunan'
+        ],
+        correct: 1,
+        explanation: 'Additionally, Furthermore, dan Moreover digunakan untuk menambahkan informasi atau poin perubahan lanjutan secara terstruktur.'
+      },
+      {
+        id: 28,
+        section: 'organizing',
+        subtopic: 'Avoiding Listing Style',
+        usage: 'Meningkatkan Coherence & Cohesion dari Band 5 (daftar terpisah) ke Band 7+ (terhubung logis).',
+        question: 'Mengapa menuliskan perubahan peta hanya seperti daftar poin terpisah (list) menurunkan nilai Coherence & Cohesion?',
+        options: [
+          'Karena tidak terlihat hubungan ruang (spatial grouping) dan perbandingan antar kondisi lama dan baru',
+          'Karena penguji melarang penggunaan titik dan koma',
+          'Karena setiap kalimat harus terdiri dari 50 kata',
+          'Karena daftar hanya boleh ditulis dengan bullet points'
+        ],
+        correct: 0,
+        explanation: 'Pada analisis revisi Felixstone (Band 5 -> 8), salah satu masalah utama adalah informasi hanya dideskripsikan sebagai daftar terpisah tanpa pengelompokan spasial dan perbandingan yang jelas.'
+      },
+      {
+        id: 29,
+        section: 'organizing',
+        subtopic: 'Closing Detail with Stability',
+        usage: 'Menutup Body Paragraph dengan rapi menggunakan fitur yang tidak berubah.',
+        question: 'Tip penulisan yang disarankan di akhir detail paragraph saat menyebutkan bagian yang tidak berubah adalah:',
+        options: [
+          'Gunakan "By contrast, ..." lalu sebutkan fitur yang tetap sama',
+          'Gunakan "In conclusion, ..." untuk merangkum esai',
+          'Tambahkan opini bahwa fitur itu sebaiknya diubah juga',
+          'Hapus saja bagian yang tidak berubah agar hemat kata'
+        ],
+        correct: 0,
+        explanation: 'Mengakhiri detail paragraph dengan "By contrast, the post office in the south-east did not change" memberi kontras yang jelas antara area yang berubah dan area yang stabil.'
+      },
+      {
+        id: 30,
+        section: 'organizing',
+        subtopic: 'While vs Whereas Usage',
+        usage: 'Membandingkan dua kondisi berbeda dalam satu kalimat majemuk bertingkat.',
+        question: 'Pilih kalimat yang menggunakan "while" atau "whereas" secara tepat untuk membandingkan dua sisi peta:',
+        options: [
+          'The north housed factories, whereas the south contained residential buildings.',
+          'The north housed factories. Whereas, the south contained residential buildings.',
+          'Whereas the north housed factories. The south contained residential buildings.',
+          'The north housed factories, additionally the south contained residential buildings.'
+        ],
+        correct: 0,
+        explanation: '"Whereas" dan "while" adalah subordinating conjunction yang menghubungkan dua klausa dalam SATU kalimat (tidak berdiri sendiri seperti "However," diikuti titik).'
+      },
+
+      // ================= BAGIAN 4: GRAMMAR & STRUCTURE (31 - 40) =================
+      {
+        id: 31,
+        section: 'grammar',
+        subtopic: 'Present Perfect vs Past Simple',
+        usage: 'Memilih tense yang tepat untuk peta Past + Present (seperti Grange Park 1920 & today).',
+        question: 'Apa perbedaan fungsi antara "The park underwent changes" (Past Simple) dan "The park has undergone changes" (Present Perfect)?',
+        options: [
+          'Tidak ada perbedaan, keduanya hanya untuk masa depan',
+          'Past Simple menempatkan perubahan pada periode lampau yang selesai; Present Perfect menghubungkan perubahan lampau dengan kondisi sekarang',
+          'Present Perfect hanya boleh dipakai jika tidak ada perubahan sama sekali',
+          'Past Simple wajib memakai "has been"'
+        ],
+        correct: 1,
+        explanation: 'Untuk peta Past + Today, Present Perfect (has/have + V3 atau has/have been + V3) menunjukkan perubahan terjadi hingga saat ini dan hasilnya masih terlihat pada peta "today".'
+      },
+      {
+        id: 32,
+        section: 'grammar',
+        subtopic: 'By + Date + Past Perfect Passive',
+        usage: 'Menonjolkan penyelesaian pembangunan sebelum titik waktu lampau tertentu.',
+        question: 'Pilih kalimat yang menggunakan struktur Past Perfect Passive dengan tepat untuk batas waktu lampau:',
+        options: [
+          'By 2010, a new station has been built in its place.',
+          'By 2010, a new station had been built in its place.',
+          'By 2010, a new station was been built in its place.',
+          'By 2010, a new station will have built in its place.'
+        ],
+        correct: 1,
+        explanation: 'Struktur "By + [tahun lampau] + S + had + been + V3" menekankan bahwa pembangunan sudah selesai sebelum atau paling lambat pada tahun acuan tersebut.'
+      },
+      {
+        id: 33,
+        section: 'grammar',
+        subtopic: 'Non-Passive Verbs',
+        usage: 'Menghindari kesalahan fatal memasifkan kata kerja intransitif.',
+        question: 'Manakah kalimat yang SALAH secara tata bahasa karena mencoba memasifkan kata kerja yang TIDAK bisa dipasifkan?',
+        options: [
+          'A number of important changes have taken place.',
+          'The city has become much more modern.',
+          'Important changes were taken place in the last decade.',
+          'The cinema was knocked down to make way for a shopping centre.'
+        ],
+        correct: 2,
+        explanation: 'Kata kerja "take place", "become", "change" (intransitif), dan "make way for" TIDAK boleh dipasifkan ("were taken place" adalah salah; seharusnya "took place" atau "have taken place").'
+      },
+      {
+        id: 34,
+        section: 'grammar',
+        subtopic: 'Future Passive',
+        usage: 'Mendeskripsikan fasilitas yang akan dibangun pada peta rencana masa depan (CAM 16 & CAM 17).',
+        question: 'Lengkapi kalimat Future Passive berikut: "The previously vacant space ______ for an ATM, a café, and a car hire facility."',
+        options: [
+          'will utilized',
+          'will be utilize',
+          'will be utilized',
+          'has been utilized'
+        ],
+        correct: 2,
+        explanation: 'Rumus Future Passive adalah "will + be + V3 (past participle)", sehingga menjadi "will be utilized".'
+      },
+      {
+        id: 35,
+        section: 'grammar',
+        subtopic: 'Subject-Verb Agreement',
+        usage: 'Menjaga akurasi tata bahasa pada kalimat eksistensi (There is/are/was/were) dan bentuk jamak.',
+        question: 'Perhatikan kalimat error: "On the other hand, there is a new wind turbines placed on the dunes." Perbaikan yang benar adalah:',
+        options: [
+          'there are new wind turbines placed on the dunes',
+          'there was new wind turbines placed on the dunes',
+          'there is new wind turbines placed on the dunes',
+          'there has new wind turbines placed on the dunes'
+        ],
+        correct: 0,
+        explanation: '"Wind turbines" berbentuk jamak (plural), sehingga harus menggunakan "there are" (untuk present) atau "there were" (untuk past), tanpa artikel "a".'
+      },
+      {
+        id: 36,
+        section: 'grammar',
+        subtopic: 'Relative Clauses',
+        usage: 'Menggabungkan informasi lokasi atau fungsi lama dengan perubahan sekarang dalam satu kalimat kompleks.',
+        question: 'Manakah kalimat dengan Relative Clause yang benar secara gramatikal?',
+        options: [
+          'The fish market, which situated by the marina, was transformed.',
+          'The fish market, which was situated by the marina, was transformed.',
+          'The fish market, that situated by the marina, was transformed.',
+          'The fish market, which situating by the marina, were transformed.'
+        ],
+        correct: 1,
+        explanation: 'Pada non-defining relative clause untuk benda/lokasi yang pasif, gunakan "which + was/were + V3" ("which was situated..."). Jika ingin meringkasnya (reduced relative clause), hilangkan "which was" menjadi "situated by the marina".'
+      },
+      {
+        id: 37,
+        section: 'grammar',
+        subtopic: 'Incomplete Clauses',
+        usage: 'Menghindari sentence fragment (kalimat menggantung) saat memakai kata hubung While/Although.',
+        question: 'Mengapa kalimat "While café still exists." dianggap salah dalam analisis Band 5 -> 8?',
+        options: [
+          'Karena menggunakan "While" tanpa klausa utama (incomplete clause) dan kurang artikel "the"',
+          'Karena "exists" tidak ada di kamus bahasa Inggris',
+          'Karena "While" harus selalu berada di akhir kalimat',
+          'Karena kata "café" harus selalu jamak'
+        ],
+        correct: 0,
+        explanation: '"While..." membentuk anak kalimat (dependent clause) yang tidak boleh berdiri sendiri sebagai kalimat utuh. Harus digabung dengan klausa utama: "While the café still exists, other facilities changed."'
+      },
+      {
+        id: 38,
+        section: 'grammar',
+        subtopic: 'Articles (a/an/the)',
+        usage: 'Memperbaiki akurasi artikel yang sering terlewat pada countable nouns.',
+        question: 'Pilih perbaikan artikel yang tepat untuk kalimat: "In 1967, farmland was replaced by swimming pool and hotel."',
+        options: [
+          'by a swimming pool and a hotel',
+          'by an swimming pool and an hotel',
+          'by swimming pools and hotel',
+          'Tidak perlu artikel sama sekali'
+        ],
+        correct: 0,
+        explanation: 'Kata benda tunggal yang dapat dihitung (singular countable noun) seperti "swimming pool" dan "hotel" wajib didahului artikel ("a swimming pool and a hotel").'
+      },
+      {
+        id: 39,
+        section: 'grammar',
+        subtopic: 'Nominalization (Noun Phrases)',
+        usage: 'Mengubah klausa verba sederhana menjadi frasa nomina (Noun Phrase) untuk variasi grammar Band 7+.',
+        question: 'Ubah kalimat sederhana "A new road will be built in the northern part of the town" menjadi versi Noun Phrase yang lebih akademis:',
+        options: [
+          'The northern part will building a new road.',
+          'The construction of a new northern access road is planned.',
+          'Building a new road is happen in the north.',
+          'There is a build of road in northern.'
+        ],
+        correct: 1,
+        explanation: 'Nominalisasi mengubah kata kerja "will be built" menjadi frasa nomina subjek "The construction of a new northern access road" + "is planned".'
+      },
+      {
+        id: 40,
+        section: 'grammar',
+        subtopic: 'Active vs Passive Balance',
+        usage: 'Membuat tulisan terdengar natural dengan memadukan kalimat aktif dan pasif secara tepat.',
+        question: 'Kapan kita sebaiknya menggunakan kalimat AKTIF daripada pasif dalam deskripsi peta?',
+        options: [
+          'Ketika ingin menyebutkan bahwa suatu fasilitas tetap sama ("remained unchanged") atau mengalami perluasan sendiri ("expanded")',
+          'Hanya saat menulis Introduction',
+          'Ketika pelaku pembangunan (misalnya pekerja konstruksi) digambar di peta',
+          'Tidak pernah; seluruh esai Map wajib 100% pasif'
+        ],
+        correct: 0,
+        explanation: 'Materi mengingatkan: campuran aktif dan pasif terdengar paling natural. Gunakan aktif saat tempat itu sendiri berubah ("The school expanded") atau tetap sama ("The post office remained in the same place").'
+      },
+
+      // ================= BAGIAN 5: POLA STRUCTURE BAND 7+ & KEGUNAAN (41 - 50) =================
+      {
+        id: 41,
+        section: 'pattern7',
+        subtopic: 'Pattern 1: Location Description',
+        usage: 'Kegunaan: Mengidentifikasi posisi awal atau posisi tetap suatu fasilitas di peta.',
+        question: 'Manakah kalimat yang mengikuti Pattern 1 (S + be + V3 + Directional Phrase) dengan benar?',
+        options: [
+          'The playground lies to the north of the school.',
+          'The medical centre is situated in the southeastern corner.',
+          'A road connects the airport to the city centre.',
+          'There were six bus stops along the road.'
+        ],
+        correct: 1,
+        explanation: 'Pattern 1 berpola "S + be + V3 (located/situated) + Directional Phrase", contohnya "The medical centre is situated in the southeastern corner." Opsi A memakai active verb (lies), Opsi C adalah Pattern 2, Opsi D adalah Pattern 3.'
+      },
+      {
+        id: 42,
+        section: 'pattern7',
+        subtopic: 'Pattern 2: Spatial Relationship',
+        usage: 'Kegunaan: Menjelaskan hubungan ruang atau konektivitas antara dua atau lebih elemen peta.',
+        question: 'Apa kegunaan utama Pattern 2 ("S + V + Spatial Relationship + Location", mis. "The river passes through the residential area")?',
+        options: [
+          'Menjelaskan hubungan jalur/posisi antara dua atau lebih elemen peta',
+          'Menggambarkan pembongkaran bangunan di masa depan',
+          'Menghitung jumlah total penduduk di kota',
+          'Menyatakan opini penulis tentang tata ruang'
+        ],
+        correct: 0,
+        explanation: 'Pattern 2 (runs through, passes through, connects A to B, is adjacent to) berfungsi menjelaskan hubungan koneksi atau kedekatan antara dua atau lebih elemen di peta.'
+      },
+      {
+        id: 43,
+        section: 'pattern7',
+        subtopic: 'Pattern 3: Existence & Quantity',
+        usage: 'Kegunaan: Mendeskripsikan keberadaan serta jumlah spesifik suatu fasilitas di lokasi tertentu.',
+        question: 'Kalimat manakah yang menerapkan Pattern 3 (There + be + NP + Location) untuk mendeskripsikan fasilitas di masa lalu?',
+        options: [
+          'There was a large parking area on the eastern side.',
+          'The eastern side now featured a large parking area.',
+          'One notable change has been the addition of a café.',
+          'The factory was replaced by a residential building.'
+        ],
+        correct: 0,
+        explanation: 'Pattern 3 menggunakan konstruksi eksistensial "There + was/were/is/are + Noun Phrase + Location". Pastikan kesesuaian singular (was) dan plural (were).'
+      },
+      {
+        id: 44,
+        section: 'pattern7',
+        subtopic: 'Pattern 4: Passive Transformation',
+        usage: 'Kegunaan: Sangat efisien karena 1 kalimat langsung menjelaskan kondisi lama dan penggantinya sekaligus.',
+        question: 'Mengapa Pattern 4 ("S + has/have/was/were + been/V3 + by/into + Replacement", mis. "The information desk has been replaced by a café") sangat dianjurkan?',
+        options: [
+          'Karena memisahkan kondisi lama dan baru ke dua paragraf berbeda',
+          'Karena efisien: satu kalimat langsung merangkum fasilitas lama sekaligus penggantinya',
+          'Karena menghindari penggunaan kata kerja bentuk ketiga (V3)',
+          'Karena hanya bisa dipakai di kalimat Overview'
+        ],
+        correct: 1,
+        explanation: 'Pattern 4 sangat efisien untuk map comparison karena langsung menyatukan subjek lama ("The information desk") dan penggantinya ("a café") dalam satu struktur pasif yang padat.'
+      },
+      {
+        id: 45,
+        section: 'pattern7',
+        subtopic: 'Pattern 5: Active Transformation',
+        usage: 'Kegunaan: Menjadikan area atau proyek pembangunan sebagai subjek aktif untuk variasi struktur.',
+        question: 'Apa perbedaan utama Pattern 5 ("The redevelopment will create additional parking spaces") dibandingkan Pattern 4 (Passive)?',
+        options: [
+          'Pattern 5 tidak boleh menyebutkan lokasi sama sekali',
+          'Subjek pada Pattern 5 adalah pelaku/area/proyek penyebab perubahan, bukan fasilitas yang mengalami perubahan',
+          'Pattern 5 selalu menggunakan Past Perfect',
+          'Pattern 5 hanya digunakan untuk fitur yang tidak berubah'
+        ],
+        correct: 1,
+        explanation: 'Pada Pattern 5 (S + V + Object + Location/Purpose), subjeknya adalah area atau proyek ("The eastern side...", "The redevelopment...") yang menjadi penyebab/wadah perubahan secara aktif.'
+      },
+      {
+        id: 46,
+        section: 'pattern7',
+        subtopic: 'Pattern 6: Noun Phrase Pattern',
+        usage: 'Kegunaan: Menghindari pengulangan "was built / was demolished / was replaced" secara berulang-ulang.',
+        question: 'Manakah contoh kalimat yang menerapkan Pattern 6 (S_NP + Linking Verb + Complement_NP)?',
+        options: [
+          'A new road will be built in the north.',
+          'One notable change has been the expansion of the parking area.',
+          'The park has undergone changes over 20 years.',
+          'There were two residential blocks in the north.'
+        ],
+        correct: 1,
+        explanation: 'Pattern 6 menggunakan Noun Phrase sebagai subjek ("One notable change") + linking verb ("has been") + Noun Phrase sebagai pelengkap ("the expansion of the parking area"), sangat ampuh mencegah repetisi verba pasif.'
+      },
+      {
+        id: 47,
+        section: 'pattern7',
+        subtopic: 'Pattern 7: Time Expression Framing',
+        usage: 'Kegunaan: Membingkai keseluruhan transformasi dalam rentang waktu tertentu (ideal untuk Overview/pembuka).',
+        question: 'Pilih kalimat yang mengikuti Pattern 7 (Time Phrase + S + V + Object) secara tepat:',
+        options: [
+          'Over a 20-year period, the central library has undergone significant changes.',
+          'The central library is located in the town centre.',
+          'A café was built opposite the main entrance.',
+          'The river runs through the village.'
+        ],
+        correct: 0,
+        explanation: 'Pattern 7 menempatkan Time Phrase di awal ("Over a 20-year period," / "Between 2007 and 2010,") diikuti subjek + kata kerja perubahan + objek.'
+      },
+      {
+        id: 48,
+        section: 'pattern7',
+        subtopic: 'Band 7+ Past vs Present Pattern',
+        usage: 'Kegunaan: Menunjukkan perubahan fungsi pada lokasi yang persis sama dalam satu kalimat majemuk.',
+        question: 'Perhatikan kalimat CAM 18: "Previously, adult fiction books were housed on the left-hand side, but now reference books occupy the same location." Pola apa yang ditunjukkan kalimat ini?',
+        options: [
+          'Simple Present Existence',
+          '[Past Location + But + Present Location] — menunjukkan fungsi baru di posisi ruang yang sama',
+          'Future Perfect Passive',
+          'Pattern 1 Location Description saja'
+        ],
+        correct: 1,
+        explanation: 'Pola "[Past Location + But + Present Location]" memuat 3 informasi sekaligus: kondisi lama, kondisi baru, dan relasi lokasi yang tetap sama meskipun fungsinya berubah.'
+      },
+      {
+        id: 49,
+        section: 'pattern7',
+        subtopic: 'Band 7+ Complex Sentence',
+        usage: 'Kegunaan: Menggabungkan Spatial Noun Phrase + Relative Clause + Present Perfect Passive untuk skor Grammar tinggi.',
+        question: 'Analisis kalimat CAM 18: "The back left-hand corner, which used to accommodate computer games, CDs, and videos, has been expanded." Mengapa kalimat ini bernilai Band 7+?',
+        options: [
+          'Karena hanya terdiri dari 1 klausa sederhana',
+          'Karena menggabungkan spatial noun phrase, non-defining relative clause (kondisi lama), dan present perfect passive (kondisi baru)',
+          'Karena menggunakan kata ganti orang pertama "I"',
+          'Karena mengulang kata "was built" sebanyak tiga kali'
+        ],
+        correct: 1,
+        explanation: 'Kalimat ini memadukan 3 elemen tingkat lanjut sekaligus: (1) Spatial noun phrase ("The back left-hand corner"), (2) Relative clause kondisi historis ("which used to accommodate..."), dan (3) Present perfect passive ("has been expanded").'
+      },
+      {
+        id: 50,
+        section: 'pattern7',
+        subtopic: 'Band 7+ Multi-Replacement',
+        usage: 'Kegunaan: Merangkum 1 fasilitas lama yang diganti oleh beberapa fasilitas baru sekaligus secara ringkas.',
+        question: 'Pada CAM 17: "The factories east of the roundabout will give way to housing blocks, a school, and a playground." Apa keunggulan struktural kalimat ini?',
+        options: [
+          'Satu kalimat ringkas langsung menjelaskan 1 fasilitas lama yang hilang beserta beberapa fasilitas penggantinya sekaligus',
+          'Menggunakan kalimat tanya retoris untuk menarik perhatian penguji',
+          'Menjelaskan alasan mengapa pabrik harus ditutup',
+          'Menghilangkan subjek kalimat agar lebih pendek'
+        ],
+        correct: 0,
+        explanation: 'Dengan subjek spesifik ("The factories east of the roundabout"), frasa kerja "will give way to", dan daftar objek pengganti, satu kalimat mampu merangkum banyak perubahan secara padat dan kohesif.'
+      }
+    ];
+
+    // State
+    const STORAGE_KEY = 'ielts_map_quiz_50_v1';
+    let state = {
+      currentFilter: 'all',
+      currentIndex: 0, // index within filteredQuestions
+      answers: {}, // { [questionId]: selectedOptionIndex }
+      retryWrongIds: null // array of ids if retrying wrong only
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object' && parsed.answers) {
+            state.answers = parsed.answers;
+            if (parsed.currentFilter) state.currentFilter = parsed.currentFilter;
+            if (typeof parsed.currentIndex === 'number') state.currentIndex = parsed.currentIndex;
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          currentFilter: state.currentFilter,
+          currentIndex: state.currentIndex,
+          answers: state.answers
+        }));
+      } catch (e) {}
+    }
+
+    function getFilteredQuestions() {
+      if (state.retryWrongIds && state.retryWrongIds.length > 0) {
+        return QUESTIONS.filter(q => state.retryWrongIds.includes(q.id));
+      }
+      if (state.currentFilter === 'all') return QUESTIONS;
+      return QUESTIONS.filter(q => q.section === state.currentFilter);
+    }
+
+    function getSectionMeta(sectionId) {
+      return SECTIONS.find(s => s.id === sectionId) || SECTIONS[0];
+    }
+
+    function computeStats() {
+      let answered = 0;
+      let correct = 0;
+      const bySection = {};
+      SECTIONS.forEach(s => {
+        bySection[s.id] = { total: 0, answered: 0, correct: 0 };
+      });
+      QUESTIONS.forEach(q => {
+        bySection[q.section].total += 1;
+        if (state.answers[q.id] !== undefined) {
+          answered += 1;
+          bySection[q.section].answered += 1;
+          if (state.answers[q.id] === q.correct) {
+            correct += 1;
+            bySection[q.section].correct += 1;
+          }
+        }
+      });
+      return { answered, correct, total: QUESTIONS.length, bySection };
+    }
+
+    function renderFilters() {
+      const container = document.getElementById('section-filters');
+      const stats = computeStats();
+      const pills = [
+        { id: 'all', label: `Semua (${QUESTIONS.length})` },
+        ...SECTIONS.map(s => ({
+          id: s.id,
+          label: `${s.name} (${stats.bySection[s.id].correct}/${stats.bySection[s.id].total})`
+        }))
+      ];
+
+      container.innerHTML = '';
+      if (state.retryWrongIds) {
+        const badge = document.createElement('button');
+        badge.type = 'button';
+        badge.className = 'shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-600 text-white';
+        badge.textContent = `Mode Ulangi Salah (${state.retryWrongIds.length}) — Klik untuk Semua`;
+        badge.addEventListener('click', () => {
+          state.retryWrongIds = null;
+          state.currentFilter = 'all';
+          state.currentIndex = 0;
+          renderAll();
+        });
+        container.appendChild(badge);
+        return;
+      }
+
+      pills.forEach(p => {
+        const active = state.currentFilter === p.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = active
+          ? 'shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-indigo-600 text-white shadow-xs transition'
+          : 'shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition';
+        btn.textContent = p.label;
+        btn.addEventListener('click', () => {
+          state.currentFilter = p.id;
+          state.currentIndex = 0;
+          document.getElementById('results-view').classList.add('hidden');
+          document.getElementById('quiz-view').classList.remove('hidden');
+          saveState();
+          renderAll();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderProgress() {
+      const stats = computeStats();
+      const pct = Math.round((stats.answered / stats.total) * 100);
+      const acc = stats.answered > 0 ? Math.round((stats.correct / stats.answered) * 100) : 0;
+
+      document.getElementById('progress-label').textContent = `Terjawab: ${stats.answered} / ${stats.total}`;
+      document.getElementById('score-label').textContent = `Benar: ${stats.correct}`;
+      document.getElementById('accuracy-label').textContent = `Akurasi: ${acc}%`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    function renderQuestion() {
+      const list = getFilteredQuestions();
+      if (state.currentIndex >= list.length) state.currentIndex = Math.max(0, list.length - 1);
+      const q = list[state.currentIndex];
+      if (!q) return;
+
+      const sec = getSectionMeta(q.section);
+      const userAns = state.answers[q.id];
+      const isAnswered = userAns !== undefined;
+
+      document.getElementById('q-number-badge').textContent = `Soal ${q.id} / 50`;
+      const secBadge = document.getElementById('q-section-badge');
+      secBadge.textContent = `Bagian ${sec.name}`;
+      secBadge.className = `px-2.5 py-1 rounded-lg text-xs font-semibold ${sec.badgeClass}`;
+      document.getElementById('q-subtopic-badge').textContent = q.subtopic;
+      document.getElementById('q-usage-text').textContent = q.usage;
+      document.getElementById('q-text').textContent = q.question;
+
+      const optsEl = document.getElementById('options-container');
+      optsEl.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+
+        let cls = 'option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 ';
+        let letterCls = 'w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ';
+
+        if (!isAnswered) {
+          cls += 'bg-white border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 cursor-pointer';
+          letterCls += 'bg-slate-100 text-slate-700';
+        } else if (idx === q.correct) {
+          cls += 'bg-emerald-50 border-emerald-500 text-emerald-950';
+          letterCls += 'bg-emerald-600 text-white';
+        } else if (idx === userAns && idx !== q.correct) {
+          cls += 'bg-rose-50 border-rose-400 text-rose-950';
+          letterCls += 'bg-rose-600 text-white';
+        } else {
+          cls += 'bg-slate-50 border-slate-200 text-slate-500 opacity-75';
+          letterCls += 'bg-slate-200 text-slate-500';
+        }
+
+        btn.className = cls;
+
+        const badge = document.createElement('span');
+        badge.className = letterCls;
+        badge.textContent = letters[idx];
+
+        const txt = document.createElement('span');
+        txt.className = 'text-sm sm:text-base leading-snug';
+        txt.textContent = optText;
+
+        btn.appendChild(badge);
+        btn.appendChild(txt);
+
+        btn.addEventListener('click', () => {
+          state.answers[q.id] = idx;
+          saveState();
+          renderAll();
+        });
+
+        optsEl.appendChild(btn);
+      });
+
+      // Feedback box
+      const fb = document.getElementById('feedback-box');
+      if (isAnswered) {
+        const isCorrect = userAns === q.correct;
+        fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-rose-50', 'border-rose-200', 'text-rose-900');
+        if (isCorrect) {
+          fb.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+          document.getElementById('feedback-title').textContent = 'Jawaban Benar!';
+          document.getElementById('feedback-icon').innerHTML = '<svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>';
+        } else {
+          fb.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-900');
+          document.getElementById('feedback-title').textContent = `Kurang Tepat — Jawaban yang benar: ${letters[q.correct]}`;
+          document.getElementById('feedback-icon').innerHTML = '<svg class="w-5 h-5 text-rose-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>';
+        }
+        document.getElementById('feedback-text').textContent = q.explanation;
+      } else {
+        fb.classList.add('hidden');
+      }
+
+      // Navigation buttons
+      document.getElementById('btn-prev').disabled = state.currentIndex === 0;
+      const isLast = state.currentIndex === list.length - 1;
+      document.getElementById('btn-next-label').textContent = isLast ? 'Lihat Hasil Akhir' : 'Selanjutnya';
+      document.getElementById('nav-position-text').textContent = `${state.currentIndex + 1} dari ${list.length} (${state.currentFilter === 'all' ? 'Semua' : sec.short})`;
+    }
+
+    function showResults() {
+      document.getElementById('quiz-view').classList.add('hidden');
+      document.getElementById('results-view').classList.remove('hidden');
+
+      const stats = computeStats();
+      document.getElementById('result-total-score').textContent = `${stats.correct}/${stats.total}`;
+
+      const pct = Math.round((stats.correct / stats.total) * 100);
+      let bandEst = 'Perlu Latihan Dasar';
+      if (pct >= 88) bandEst = 'Siap Band 7.5–8.0+';
+      else if (pct >= 74) bandEst = 'Siap Band 7.0';
+      else if (pct >= 58) bandEst = 'Level Band 6.0–6.5';
+      else if (stats.answered === 0) bandEst = 'Belum Ada Jawaban';
+
+      document.getElementById('result-band-est').textContent = bandEst;
+      document.getElementById('result-summary-subtitle').textContent =
+        `Anda telah menjawab ${stats.answered} dari 50 soal dengan akurasi keseluruhan ${pct}%.`;
+
+      const breakdown = document.getElementById('results-breakdown');
+      breakdown.innerHTML = '';
+
+      SECTIONS.forEach(sec => {
+        const s = stats.bySection[sec.id];
+        const spct = Math.round((s.correct / s.total) * 100);
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-xl border border-slate-200 bg-slate-50/60 flex flex-col justify-between gap-2';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="px-2 py-0.5 rounded-md text-xs font-semibold ${sec.badgeClass}">${sec.name}</span>
+              <span class="text-xs font-bold text-slate-700">${s.correct}/${s.total}</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">Soal ${sec.range}</p>
+          </div>
+          <div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mt-2">
+              <div class="h-full bg-indigo-600 rounded-full" style="width:${spct}%"></div>
+            </div>
+            <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+              <span>Terjawab: ${s.answered}/${s.total}</span>
+              <span>${spct}%</span>
+            </div>
+          </div>
+        `;
+        breakdown.appendChild(card);
+      });
+
+      const wrongIds = QUESTIONS.filter(q => state.answers[q.id] !== undefined && state.answers[q.id] !== q.correct).map(q => q.id);
+      const retryBtn = document.getElementById('btn-retry-wrong');
+      if (wrongIds.length > 0) {
+        retryBtn.classList.remove('hidden');
+        retryBtn.textContent = `Ulangi ${wrongIds.length} Soal yang Salah`;
+      } else {
+        retryBtn.classList.add('hidden');
+      }
+    }
+
+    function renderQuestionMapModal() {
+      const body = document.getElementById('modal-map-body');
+      body.innerHTML = '';
+
+      SECTIONS.forEach(sec => {
+        const qs = QUESTIONS.filter(q => q.section === sec.id);
+        const wrapper = document.createElement('div');
+        wrapper.className = 'border border-slate-200 rounded-xl p-4';
+
+        const header = document.createElement('div');
+        header.className = 'flex flex-wrap items-center justify-between gap-2 mb-3';
+        header.innerHTML = `
+          <div>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${sec.badgeClass}">${sec.name} (Soal ${sec.range})</span>
+            <p class="text-xs text-slate-500 mt-1">${sec.desc}</p>
+          </div>
+        `;
+        wrapper.appendChild(header);
+
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-2 sm:grid-cols-5 gap-2';
+
+        qs.forEach(q => {
+          const ans = state.answers[q.id];
+          let btnCls = 'p-2 rounded-lg border text-left transition flex flex-col gap-0.5 ';
+          if (ans === undefined) {
+            btnCls += 'bg-white border-slate-200 hover:border-indigo-400 text-slate-700';
+          } else if (ans === q.correct) {
+            btnCls += 'bg-emerald-50 border-emerald-400 text-emerald-900';
+          } else {
+            btnCls += 'bg-rose-50 border-rose-400 text-rose-900';
+          }
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = btnCls;
+          btn.innerHTML = `
+            <span class="text-xs font-bold">No. ${q.id}</span>
+            <span class="text-[11px] truncate opacity-80">${q.subtopic}</span>
+          `;
+          btn.addEventListener('click', () => {
+            state.retryWrongIds = null;
+            state.currentFilter = 'all';
+            state.currentIndex = q.id - 1;
+            document.getElementById('modal-map').classList.add('hidden');
+            document.getElementById('results-view').classList.add('hidden');
+            document.getElementById('quiz-view').classList.remove('hidden');
+            saveState();
+            renderAll();
+          });
+          grid.appendChild(btn);
+        });
+
+        wrapper.appendChild(grid);
+        body.appendChild(wrapper);
+      });
+    }
+
+    function renderReferenceModal() {
+      const container = document.getElementById('ref-patterns-list');
+      container.innerHTML = '';
+      BAND7_PATTERNS.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-xl border border-slate-200 bg-slate-50/70';
+        card.innerHTML = `
+          <h3 class="font-bold text-slate-900 text-sm mb-1">${p.title}</h3>
+          <div class="text-xs font-mono bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-indigo-700 mb-2">${p.formula}</div>
+          <p class="text-xs text-slate-700 mb-1"><span class="font-semibold">Contoh:</span> <em>${p.example}</em></p>
+          <p class="text-xs text-violet-800 bg-violet-50 rounded-lg px-2.5 py-1.5 border border-violet-100"><span class="font-semibold">Kegunaan:</span> ${p.usage}</p>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderAll() {
+      renderFilters();
+      renderProgress();
+      renderQuestion();
+    }
+
+    // Event Listeners
+    document.getElementById('btn-prev').addEventListener('click', () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        saveState();
+        renderAll();
+      }
+    });
+
+    document.getElementById('btn-next').addEventListener('click', () => {
+      const list = getFilteredQuestions();
+      if (state.currentIndex < list.length - 1) {
+        state.currentIndex += 1;
+        saveState();
+        renderAll();
+      } else {
+        showResults();
+      }
+    });
+
+    document.getElementById('btn-open-map').addEventListener('click', () => {
+      renderQuestionMapModal();
+      document.getElementById('modal-map').classList.remove('hidden');
+    });
+    document.getElementById('btn-close-map').addEventListener('click', () => {
+      document.getElementById('modal-map').classList.add('hidden');
+    });
+
+    document.getElementById('btn-open-ref').addEventListener('click', () => {
+      renderReferenceModal();
+      document.getElementById('modal-ref').classList.remove('hidden');
+    });
+    document.getElementById('btn-close-ref').addEventListener('click', () => {
+      document.getElementById('modal-ref').classList.add('hidden');
+    });
+
+    document.getElementById('btn-open-results').addEventListener('click', showResults);
+    document.getElementById('btn-back-to-quiz').addEventListener('click', () => {
+      document.getElementById('results-view').classList.add('hidden');
+      document.getElementById('quiz-view').classList.remove('hidden');
+      renderAll();
+    });
+
+    document.getElementById('btn-retry-wrong').addEventListener('click', () => {
+      const wrongIds = QUESTIONS.filter(q => state.answers[q.id] !== undefined && state.answers[q.id] !== q.correct).map(q => q.id);
+      if (wrongIds.length === 0) return;
+      wrongIds.forEach(id => { delete state.answers[id]; });
+      state.retryWrongIds = wrongIds;
+      state.currentIndex = 0;
+      document.getElementById('results-view').classList.add('hidden');
+      document.getElementById('quiz-view').classList.remove('hidden');
+      saveState();
+      renderAll();
+    });
+
+    // Reset flow without confirm()
+    document.getElementById('btn-reset-prompt').addEventListener('click', () => {
+      document.getElementById('reset-confirm-bar').classList.remove('hidden');
+    });
+    document.getElementById('btn-reset-cancel').addEventListener('click', () => {
+      document.getElementById('reset-confirm-bar').classList.add('hidden');
+    });
+    document.getElementById('btn-reset-confirm').addEventListener('click', () => {
+      state.answers = {};
+      state.currentFilter = 'all';
+      state.currentIndex = 0;
+      state.retryWrongIds = null;
+      document.getElementById('reset-confirm-bar').classList.add('hidden');
+      document.getElementById('results-view').classList.add('hidden');
+      document.getElementById('quiz-view').classList.remove('hidden');
+      saveState();
+      renderAll();
+    });
+
+    // Close modals on backdrop click
+    ['modal-map', 'modal-ref'].forEach(id => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) document.getElementById(id).classList.add('hidden');
+      });
+    });
+
+    // Init
+    loadState();
+    renderAll();
+  </script>
+</body>
+</html>

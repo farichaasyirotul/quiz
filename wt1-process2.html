@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Bottleneck Drill: 40 Soal Khusus Kelemahan Anda</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .option-btn { transition: all 0.15s ease; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen antialiased">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">Targeted Bottleneck Drill</span>
+          <span class="text-xs text-slate-500 font-medium">40 Soal Perbaikan Akurasi Band 7+</span>
+        </div>
+        <h1 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">Latihan Khusus 5 Titik Kelemahan Anda</h1>
+      </div>
+      <div class="text-xs sm:text-sm text-slate-600 font-medium">
+        Target Mastery: <span class="font-bold text-emerald-700">&ge; 85% di tiap kategori</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-5">
+    <!-- Mastery Tracker -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm sticky top-[74px] z-20">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="bg-slate-100 rounded-xl px-3.5 py-2">
+            <span class="text-xs text-slate-500 block">Terjawab</span>
+            <span id="stat-answered" class="text-base font-bold text-slate-900">0 / 40</span>
+          </div>
+          <div class="bg-emerald-50 rounded-xl px-3.5 py-2">
+            <span class="text-xs text-emerald-700 block">Benar</span>
+            <span id="stat-correct" class="text-base font-bold text-emerald-800">0</span>
+          </div>
+          <div class="bg-indigo-50 rounded-xl px-3.5 py-2">
+            <span class="text-xs text-indigo-700 block">Akurasi</span>
+            <span id="stat-accuracy" class="text-base font-bold text-indigo-800">0%</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="filter-category" class="bg-slate-50 border border-slate-300 text-slate-800 text-xs sm:text-sm rounded-lg px-3 py-2 font-medium">
+            <option value="all">Semua Bottleneck (40 Soal)</option>
+            <option value="1">1. Pelaku vs Penerima &amp; Dangling (1–12)</option>
+            <option value="2">2. SVA Frasa Panjang &amp; Konektor (13–20)</option>
+            <option value="3">3. Preposisi, Worth &amp; Possessive Gerund (21–28)</option>
+            <option value="4">4. Irregular V3, Plural &amp; Nominalisasi (29–34)</option>
+            <option value="5">5. Komposisi &amp; Parafrase Intro (35–40)</option>
+          </select>
+          <button id="btn-toggle-wrong" type="button" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer">
+            Hanya Salah (0)
+          </button>
+          <button id="btn-reset-quiz" type="button" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 cursor-pointer">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Mini Bars -->
+      <div id="category-bars" class="grid grid-cols-2 sm:grid-cols-5 gap-2 mt-3.5 pt-3 border-t border-slate-100 text-xs"></div>
+    </div>
+
+    <div id="quiz-container" class="space-y-4"></div>
+
+    <div id="quiz-empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center">
+      <p class="text-slate-700 font-semibold">Tidak ada soal yang cocok dengan filter saat ini.</p>
+    </div>
+  </main>
+
+  <script>
+    const QUESTIONS = [
+      // 1. PELAKU VS PENERIMA AKSI & DANGLING (1-12)
+      {
+        id: 1, cat: '1', tag: 'Gerund Passive vs Active',
+        q: 'Pilih bentuk yang tepat: "Before _____ into bags, the roasted coffee beans are cooled on metal trays."',
+        opts: ['packing', 'being packed', 'packed', 'being packing'],
+        ans: 1,
+        exp: 'Subjek setelah koma adalah "the roasted coffee beans" (menerima aksi dikemas -> pasif). Wajib memakai "Before being packed".'
+      },
+      {
+        id: 2, cat: '1', tag: 'Gerund Passive vs Active',
+        q: 'Bandingkan: "After _____ the plastic flakes thoroughly, workers transfer them to a melting unit."',
+        opts: ['being washed', 'washing', 'washed', 'been washing'],
+        ans: 1,
+        exp: 'Subjek setelah koma adalah "workers" (pelaku aktif yang mencuci). Jadi gunakan Gerund aktif: "After washing".'
+      },
+      {
+        id: 3, cat: '1', tag: 'Perfect Participle Passive',
+        q: 'Lengkapi kalimat: "_____ in a rotating kiln for two hours, the limestone mixture is then ground into cement."',
+        opts: ['Having heated', 'Having been heated', 'Heating', 'To have heated'],
+        ans: 1,
+        exp: 'Campuran batu kapur dipanaskan (pasif) SEBELUM digiling -> "Having been heated".'
+      },
+      {
+        id: 4, cat: '1', tag: 'Dangling Modifier',
+        q: 'Perbaiki kalimat salah ini: "Examining the two bar charts, a noticeable gap appears."',
+        opts: [
+          'Examining the two bar charts, it appears a noticeable gap.',
+          'Examining the two bar charts, we can see a noticeable gap.',
+          'Examined the two bar charts, a noticeable gap appears.',
+          'When examining the two bar charts, a noticeable gap is appeared.'
+        ],
+        ans: 1,
+        exp: '"a noticeable gap" tidak bisa memeriksa grafik. Subjek setelah koma harus pelaku ("we" atau "researchers").'
+      },
+      {
+        id: 5, cat: '1', tag: 'Dangling Modifier',
+        q: 'Manakah kalimat yang BEBAS dari kesalahan Dangling Modifier?',
+        opts: [
+          'Once fermented, workers spread the cocoa beans out to dry.',
+          'Once fermented, the cocoa beans are spread out to dry.',
+          'Equipped with solar panels, residents save electricity.',
+          'Encouraging young people to cycle, traffic congestion will drop.'
+        ],
+        ans: 1,
+        exp: 'Pada B, yang difermentasi ("Once fermented") adalah "the cocoa beans" — subjeknya cocok! Pada A, C, D subjek setelah koma tidak cocok dengan modifier-nya.'
+      },
+      {
+        id: 6, cat: '1', tag: 'Reduced Relative Clause',
+        q: 'Lengkapi agar tidak menjadi fragment: "The volume of recycled paper _____ in 2024 exceeded 5 million tonnes."',
+        opts: ['producing', 'produced', 'was produced', 'which produced'],
+        ans: 1,
+        exp: 'Verb utama kalimat adalah "exceeded". Jadi "produced" adalah reduced passive relative clause (= which was produced).'
+      },
+      {
+        id: 7, cat: '1', tag: 'Clause Reduction',
+        q: 'Ringkas kalimat ini: "Because they are deprived of sleep, teenagers often struggle to focus in class."',
+        opts: [
+          'Depriving of sleep, teenagers often struggle to focus in class.',
+          'Deprived of sleep, teenagers often struggle to focus in class.',
+          'Being deprive of sleep, teenagers often struggle to focus in class.',
+          'Having deprive of sleep, teenagers often struggle to focus.'
+        ],
+        ans: 1,
+        exp: 'Hilangkan "Because they are", sisakan Past Participle: "Deprived of sleep,".'
+      },
+      {
+        id: 8, cat: '1', tag: '-ed vs -ing (Experiencer)',
+        q: 'Pilih kata sifat yang tepat: "Many tourists felt _____ by the sudden cancellation of flights."',
+        opts: ['frustrating', 'frustrated', 'frustrate', 'frustration'],
+        ans: 1,
+        exp: '"Many tourists" adalah pihak yang merasakan kekecewaan -> pakai -ed ("frustrated").'
+      },
+      {
+        id: 9, cat: '1', tag: '-ed vs -ing (Overview)',
+        q: 'Lengkapi Overview: "Overall, the region experienced a _____ decline in air quality, _____ by industrial emissions."',
+        opts: ['worried / causing', 'worrying / caused', 'worried / caused', 'worrying / causing'],
+        ans: 1,
+        exp: '"a worrying decline" (penurunan yang mengkhawatirkan -> -ing); ", caused by..." (disebabkan oleh -> pasif V3).'
+      },
+      {
+        id: 10, cat: '1', tag: 'Speaking -ed vs -ing',
+        q: 'Temukan kalimat Speaking yang paling akurat:',
+        opts: [
+          'Having never visited a desert before, I was completely amazed by the dunes.',
+          'Never visited a desert before, I was completely amazing by the dunes.',
+          'Having never visit a desert before, I felt amazing.',
+          'I was shocking when I saw the massive sand dunes.'
+        ],
+        ans: 0,
+        exp: '"Having never visited..." (Negative Perfect Participle aktif karena "I" mengunjungi) + "amazed" (-ed untuk perasaan pembicara).'
+      },
+      {
+        id: 11, cat: '1', tag: 'Participle Adjective',
+        q: 'Dalam "The long-term impacts of urban greening are far-reaching," kata "far-reaching" adalah:',
+        opts: ['Gerund Phrase', 'Compound Participle Adjective', 'Past Participle Phrase', 'Main Verb'],
+        ans: 1,
+        exp: '"far-reaching" adalah Compound Participle Adjective (bermakna "berdampak luas").'
+      },
+      {
+        id: 12, cat: '1', tag: 'Active vs Passive Participle',
+        q: 'Pilih bentuk yang benar: "_____ by the bright light, the nocturnal animals retreated into their burrows."',
+        opts: ['Frightening', 'Frightened', 'Having frightening', 'To frighten'],
+        ans: 1,
+        exp: 'Hewan-hewan itu merasa ketakutan (dikenai efek cahaya -> pasif), maka pakai "Frightened".'
+      },
+
+      // 2. SVA FRASA PANJANG & KONEKTOR KLAUSA (13-20)
+      {
+        id: 13, cat: '2', tag: 'SVA (2 Gerunds + and)',
+        q: 'Pilih verb yang tepat: "Investing in solar power and modernizing the electrical grid _____ crucial for decarbonization."',
+        opts: ['is', 'are', 'was', 'has'],
+        ans: 1,
+        exp: 'Ada DUA Gerund Phrase yang dihubungkan oleh "and" -> subjek majemuk (plural) -> "are".'
+      },
+      {
+        id: 14, cat: '2', tag: 'SVA (A mixture of...)',
+        q: 'Pilih verb yang tepat: "A combination of crushed limestone, clay, and sand _____ fed into the rotating kiln."',
+        opts: ['are', 'is', 'were', 'have been'],
+        ans: 1,
+        exp: 'Kata inti subjeknya tunggal ("A combination"), bukan benda-benda setelah "of". Jadi gunakan "is".'
+      },
+      {
+        id: 15, cat: '2', tag: 'Relative Clause (after which)',
+        q: 'Lengkapi tanpa membuat comma splice: "The dough is left to ferment for two hours, _____ it is baked at 220°C."',
+        opts: ['after that', 'after which', 'then', 'following that'],
+        ans: 1,
+        exp: 'Setelah koma, gunakan ", after which + Subject + Verb" (bukan "after that" atau "then" yang menyebabkan comma splice).'
+      },
+      {
+        id: 16, cat: '2', tag: 'Relative Clause (at which point)',
+        q: 'Pilih kalimat yang benar menggunakan "at which point":',
+        opts: [
+          'The syrup is cooled to room temperature, at which point sugar crystals begin to form.',
+          'The syrup is cooled, at which point, so crystals form.',
+          'At which point the syrup is cooled, crystals form.',
+          'The syrup is cooled, which point crystals form.'
+        ],
+        ans: 0,
+        exp: '", at which point + S + V" adalah konektor klausa yang tepat untuk menandai titik perubahan tahap.'
+      },
+      {
+        id: 17, cat: '2', tag: 'Time Prepositions (Natural Cycle)',
+        q: 'Lengkapi kalimat siklus hidup katak: "The tadpole stage _____ roughly six weeks, _____ limbs begin to appear."',
+        opts: ['lasts for / after which', 'is lasted / after that', 'lasts during / which', 'is lasted for / then'],
+        ans: 0,
+        exp: '"lasts for + duration" (selalu aktif) + ", after which + S + V".'
+      },
+      {
+        id: 18, cat: '2', tag: 'Purpose Clause (so as to)',
+        q: 'Lengkapi kalimat: "The bottles are washed with hot water _____ remove any remaining adhesive."',
+        opts: ['so as to', 'so that to', 'in order for', 'for to'],
+        ans: 0,
+        exp: '"so as to + V1" atau "in order to + V1" adalah frasa tujuan yang formal dan tepat.'
+      },
+      {
+        id: 19, cat: '2', tag: 'Band 8 Synthesis',
+        q: 'Gabungkan secara ringkas: "First, the logs are debarked. Then they are chipped. Then they are boiled."',
+        opts: [
+          'Initially, the logs are debarked, chipped, and subsequently boiled.',
+          'First, the logs are debarked, then they are chipped, then they are boiled.',
+          'Debarking the logs, they are chipped and boiling.',
+          'The logs debark, chip, and boil.'
+        ],
+        ans: 0,
+        exp: 'Gunakan satu subjek dengan tiga Past Participle paralel: "are debarked, chipped, and subsequently boiled".'
+      },
+      {
+        id: 20, cat: '2', tag: 'Mixed Clauses Check',
+        q: 'Pilih kalimat Band 8 terbaik:',
+        opts: [
+          'Once the paste has been refined until smooth, it is poured into moulds and left to harden.',
+          'Once the paste refined until smooth, it pours into moulds and leaves to harden.',
+          'Having refined until smooth, the paste is pouring into moulds.',
+          'After refining until smooth, it is poured into moulds, then left to harden.'
+        ],
+        ans: 0,
+        exp: '"Once + has been V3" + dua pasif paralel ("is poured ... and left to harden").'
+      },
+
+      // 3. PREPOSISI, WORTH & POSSESSIVE GERUND (21-28)
+      {
+        id: 21, cat: '3', tag: 'Agent Prepositions',
+        q: 'Lengkapi: "The glass sheets are shaped _____ a steel press, and the bottle caps are made _____ recycled aluminium."',
+        opts: ['by / of', 'with / from', 'from / with', 'with / by'],
+        ans: 1,
+        exp: '"with + alat" (with a steel press) dan "made from + bahan yang telah diolah/berubah" (atau jika masih logam asli bisa "of", namun untuk aluminium daur ulang yang dilebur -> "from").'
+      },
+      {
+        id: 22, cat: '3', tag: 'Made of vs Made from',
+        q: 'Lengkapi: "Traditional barrels are made _____ oak wood, whereas bioethanol is made _____ fermented corn."',
+        opts: ['from / of', 'of / from', 'by / from', 'of / with'],
+        ans: 1,
+        exp: '"made of" (bahan kayu masih terlihat sebagai kayu); "made from" (jagung berubah wujud total menjadi etanol cair).'
+      },
+      {
+        id: 23, cat: '3', tag: 'Equipment Preposition',
+        q: 'Lengkapi: "The dried leaves are shredded into small fragments _____ an industrial cutter."',
+        opts: ['using', 'with using', 'by use', 'from'],
+        ans: 0,
+        exp: '"using + equipment" adalah bentuk yang ringkas dan akurat.'
+      },
+      {
+        id: 24, cat: '3', tag: 'Possessive + Gerund',
+        q: 'Pilih kalimat formal paling akurat untuk IELTS Writing Task 2:',
+        opts: [
+          'Them ignoring safety rules led to the accident.',
+          'Their ignoring safety rules led to the accident.',
+          'They ignoring safety rules led to the accident.',
+          'Their ignored safety rules led to the accident.'
+        ],
+        ans: 1,
+        exp: 'Dalam gaya formal, subjek sebelum Gerund memakai possessive ("Their ignoring...").'
+      },
+      {
+        id: 25, cat: '3', tag: 'Worth + Gerund',
+        q: 'Lengkapi kalimat rekomendasi Task 2: "Given the rising cost of fossil fuels, it is worth _____ in geothermal energy."',
+        opts: ['to invest', 'investing', 'invest', 'to investing'],
+        ans: 1,
+        exp: 'Pola idiomatis tetap: "it is worth + Gerund (V-ing)".'
+      },
+      {
+        id: 26, cat: '3', tag: 'Preposition "to" + Gerund',
+        q: 'Pilih kalimat yang benar:',
+        opts: [
+          'Local authorities are committed to improve waste management.',
+          'Local authorities are committed to improving waste management.',
+          'Local authorities are committed to improved waste management.',
+          'Local authorities commit to improving waste management.'
+        ],
+        ans: 1,
+        exp: '"committed to" di sini memakai preposisi "to", sehingga wajib diikuti Gerund ("improving").'
+      },
+      {
+        id: 27, cat: '3', tag: 'Filled with / Covered with',
+        q: 'Lengkapi kalimat proses: "The chamber is filled _____ pressurized steam to sterilize the jars."',
+        opts: ['by', 'with', 'of', 'from'],
+        ans: 1,
+        exp: 'Kolokasi tetap: "filled with" / "covered with" (bukan "filled by" atau "filled of").'
+      },
+      {
+        id: 28, cat: '3', tag: 'Heated to vs Baked at',
+        q: 'Lengkapi: "The mixture is heated _____ 150°C and maintained at that temperature _____ 30 minutes."',
+        opts: ['to / for', 'at / during', 'until / for', 'to / during'],
+        ans: 0,
+        exp: '"heated to + suhu target" dan "for + durasi waktu".'
+      },
+
+      // 4. IRREGULAR V3, PLURAL & NOMINALISASI (29-34)
+      {
+        id: 29, cat: '4', tag: 'Irregular Past Participle',
+        q: 'Lengkapi: "The raw cotton is cleaned, _____ into fine thread, and _____ into durable cloth."',
+        opts: ['spinned / weaved', 'spun / woven', 'spun / weaved', 'spin / woven'],
+        ans: 1,
+        exp: 'Irregular V3: spin -> spun, weave -> woven.'
+      },
+      {
+        id: 30, cat: '4', tag: 'Irregular Past Participle',
+        q: 'Lengkapi: "The metal sheets are _____ into uniform strips and _____ to the assembly line."',
+        opts: ['cutted / sended', 'cut / sent', 'cut / sended', 'cutted / sent'],
+        ans: 1,
+        exp: 'cut -> cut (tetap), send -> sent.'
+      },
+      {
+        id: 31, cat: '4', tag: 'Irregular Plural',
+        q: 'Lengkapi kalimat proses roti: "Once baked, the _____ are removed from the oven to cool."',
+        opts: ['loafs', 'loaves', 'loaf', 'loafes'],
+        ans: 1,
+        exp: 'Jamak dari "loaf" adalah "loaves".'
+      },
+      {
+        id: 32, cat: '4', tag: 'Nominalisasi (Following + Noun)',
+        q: 'Setelah kalimat "The liquid is filtered to remove impurities," kalimat lanjutan yang paling mulus adalah:',
+        opts: [
+          'Following filtration, the purified liquid is bottled.',
+          'Following filter, the purified liquid is bottled.',
+          'Following filtered, the purified liquid is bottled.',
+          'After filtration is occurred, the liquid is bottled.'
+        ],
+        ans: 0,
+        exp: '"Following + Noun" -> "Following filtration,".'
+      },
+      {
+        id: 33, cat: '4', tag: 'Plant Cycle Verbs',
+        q: 'Pilih urutan kata kerja siklus hidup tumbuhan yang paling tepat:',
+        opts: [
+          'germinate → sprout → flower → scatter seeds',
+          'hatch → form a pupa → emerge → mate',
+          'evaporate → condense → precipitate → run off',
+          'ferment → roast → grind → mould'
+        ],
+        ans: 0,
+        exp: 'Tumbuhan: germinate (berkecambah) -> sprout (bertunas) -> flower (berbunga) -> scatter seeds (menyebar biji).'
+      },
+      {
+        id: 34, cat: '4', tag: 'Irregular V3 (Grind)',
+        q: 'Lengkapi: "The dried spices are _____ into a fine powder before packaging."',
+        opts: ['grinded', 'ground', 'grounded', 'grind'],
+        ans: 1,
+        exp: 'V3 dari "grind" (menggiling) adalah "ground".'
+      },
+
+      // 5. KOMPOSISI & PARAFRASE INTRO (35-40)
+      {
+        id: 35, cat: '5', tag: 'Language of Composition',
+        q: 'Manakah kalimat komposisi yang SALAH?',
+        opts: [
+          'Bronze is composed of copper and tin.',
+          'Copper constitutes roughly 88% of bronze.',
+          'Tin is consisted of 12% of bronze.',
+          'The alloy is made up of two primary metals.'
+        ],
+        ans: 2,
+        exp: '"consist of" tidak pernah pasif, dan bagian kecil (Tin) tidak "consists of" keseluruhan!'
+      },
+      {
+        id: 36, cat: '5', tag: 'Language of Composition',
+        q: 'Lengkapi: "Gravel _____ half of the concrete mixture, while water accounts for only 10%."',
+        opts: ['is composed of', 'constitutes', 'consists of', 'is made up of'],
+        ans: 1,
+        exp: 'Subjeknya bagian ("Gravel"), maka gunakan "constitutes" (= membentuk/merupakan).'
+      },
+      {
+        id: 37, cat: '5', tag: 'Language of Composition',
+        q: 'Lengkapi: "The concrete mixture _____ four distinct components in fixed ratios."',
+        opts: ['consists of', 'is consisted of', 'constitutes', 'is consisting of'],
+        ans: 0,
+        exp: 'Subjeknya keseluruhan ("The concrete mixture"), maka gunakan bentuk aktif "consists of" (atau "is composed of" / "is made up of").'
+      },
+      {
+        id: 38, cat: '5', tag: 'Paraphrasing Intro',
+        q: 'Soal: "The diagram below shows how solar panels generate electricity for domestic use." Parafrase terbaik:',
+        opts: [
+          'The illustration depicts the process by which solar panels produce power for household consumption.',
+          'The diagram shows solar panels generating electricity at home.',
+          'The chart is showing how do solar panels generate electricity.',
+          'The picture argues why solar panels are good for homes.'
+        ],
+        ans: 0,
+        exp: '"shows" -> "depicts", "how" -> "the process by which", "generate electricity" -> "produce power", "for domestic use" -> "for household consumption".'
+      },
+      {
+        id: 39, cat: '5', tag: 'Paraphrasing Intro',
+        q: 'Soal: "The flow chart shows the stages in the recycling of glass bottles." Parafrase terbaik:',
+        opts: [
+          'The diagram outlines the steps involved in how used glass containers are processed for reuse.',
+          'The flow chart is showing the stages in recycling glass bottles.',
+          'The diagram shows how are glass bottles recycled.',
+          'The illustration tells people to recycle glass bottles.'
+        ],
+        ans: 0,
+        exp: 'Mengganti kosakata tanpa mengubah makna, memakai Present Simple, dan susunan indirect question yang tepat.'
+      },
+      {
+        id: 40, cat: '5', tag: 'Paraphrasing Intro (Indirect Question)',
+        q: 'Pilih kalimat pembuka yang bebas dari kesalahan grammar:',
+        opts: [
+          'The diagram illustrates how is geothermal energy harnessed to produce electricity.',
+          'The diagram illustrates how geothermal energy is harnessed to produce electricity.',
+          'The diagram illustrates that how geothermal energy is harnessed.',
+          'The diagram is illustrated how geothermal energy is harnessed.'
+        ],
+        ans: 1,
+        exp: 'Susunan indirect question setelah "how": Subject ("geothermal energy") + Verb ("is harnessed").'
+      }
+    ];
+
+    const CAT_NAMES = {
+      '1': '1. Pelaku vs Penerima',
+      '2': '2. SVA & Konektor',
+      '3': '3. Preposisi & Worth',
+      '4': '4. V3 & Nominalisasi',
+      '5': '5. Komposisi & Intro'
+    };
+
+    const state = {
+      filterCat: 'all',
+      showOnlyWrong: false,
+      answers: {}
+    };
+
+    try {
+      const saved = localStorage.getItem('ielts_bottleneck_drill_v1');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === 'object') state.answers = parsed;
+      }
+    } catch (e) {}
+
+    function saveAnswers() {
+      try {
+        localStorage.setItem('ielts_bottleneck_drill_v1', JSON.stringify(state.answers));
+      } catch (e) {}
+    }
+
+    const filterCategory = document.getElementById('filter-category');
+    const btnToggleWrong = document.getElementById('btn-toggle-wrong');
+    const btnResetQuiz = document.getElementById('btn-reset-quiz');
+    const quizContainer = document.getElementById('quiz-container');
+    const quizEmptyState = document.getElementById('quiz-empty-state');
+    const categoryBars = document.getElementById('category-bars');
+
+    function updateStats() {
+      const total = QUESTIONS.length;
+      const answeredIds = Object.keys(state.answers).map(Number);
+      const answeredCount = answeredIds.length;
+      let correctCount = 0;
+      let wrongCount = 0;
+
+      for (const id of answeredIds) {
+        const q = QUESTIONS.find(item => item.id === id);
+        if (q) {
+          if (state.answers[id] === q.ans) correctCount++;
+          else wrongCount++;
+        }
+      }
+
+      const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+      document.getElementById('stat-answered').textContent = `${answeredCount} / ${total}`;
+      document.getElementById('stat-correct').textContent = String(correctCount);
+      document.getElementById('stat-accuracy').textContent = `${accuracy}%`;
+      btnToggleWrong.textContent = `Hanya Salah (${wrongCount})`;
+
+      if (state.showOnlyWrong) {
+        btnToggleWrong.className = 'px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-rose-500 bg-rose-600 text-white cursor-pointer';
+      } else {
+        btnToggleWrong.className = 'px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer';
+      }
+
+      categoryBars.innerHTML = Object.keys(CAT_NAMES).map(catKey => {
+        const catQs = QUESTIONS.filter(q => q.cat === catKey);
+        const catAnswered = catQs.filter(q => state.answers[q.id] !== undefined);
+        const catCorrect = catAnswered.filter(q => state.answers[q.id] === q.ans);
+        const pct = catAnswered.length > 0 ? Math.round((catCorrect.length / catAnswered.length) * 100) : 0;
+        const barColor = catAnswered.length === 0 ? 'bg-slate-200' : pct >= 85 ? 'bg-emerald-500' : pct >= 65 ? 'bg-amber-500' : 'bg-rose-500';
+        return `
+          <div class="bg-slate-50 rounded-lg p-2 border border-slate-100">
+            <div class="flex justify-between items-center font-semibold text-slate-700">
+              <span class="truncate">${CAT_NAMES[catKey]}</span>
+              <span>${catAnswered.length > 0 ? pct + '%' : '-'}</span>
+            </div>
+            <div class="w-full bg-slate-200 h-1.5 rounded-full mt-1 overflow-hidden">
+              <div class="${barColor} h-1.5 rounded-full" style="width: ${catAnswered.length > 0 ? pct : 0}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderQuiz() {
+      updateStats();
+      const filtered = QUESTIONS.filter(q => {
+        if (state.filterCat !== 'all' && q.cat !== state.filterCat) return false;
+        if (state.showOnlyWrong) {
+          const picked = state.answers[q.id];
+          if (picked === undefined || picked === q.ans) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        quizContainer.innerHTML = '';
+        quizEmptyState.classList.remove('hidden');
+        return;
+      }
+      quizEmptyState.classList.add('hidden');
+
+      const letters = ['A', 'B', 'C', 'D'];
+      quizContainer.innerHTML = filtered.map(q => {
+        const picked = state.answers[q.id];
+        const isAnswered = picked !== undefined;
+        const isCorrect = isAnswered && picked === q.ans;
+
+        const optionsHtml = q.opts.map((optText, idx) => {
+          let btnClass = 'border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800';
+          if (isAnswered) {
+            if (idx === q.ans) {
+              btnClass = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold';
+            } else if (idx === picked) {
+              btnClass = 'border-rose-400 bg-rose-50 text-rose-900';
+            } else {
+              btnClass = 'border-slate-200 bg-white text-slate-400 opacity-80';
+            }
+          }
+          return `
+            <button type="button" data-qid="${q.id}" data-oidx="${idx}"
+              class="option-btn w-full text-left px-4 py-3 rounded-xl border text-sm flex items-start gap-3 cursor-pointer ${btnClass}">
+              <span class="font-bold shrink-0">${letters[idx]}.</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join('');
+
+        const feedbackHtml = isAnswered ? `
+          <div class="mt-4 p-3.5 rounded-xl text-xs sm:text-sm border ${isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'}">
+            <p class="font-bold">${isCorrect ? 'Tepat!' : `Kurang tepat — Jawaban benar: ${letters[q.ans]}`}</p>
+            <p class="mt-1 leading-relaxed">${q.exp}</p>
+          </div>
+        ` : '';
+
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-bold text-slate-500">DRILL #${q.id}</span>
+                <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-indigo-100 text-indigo-800">${CAT_NAMES[q.cat]} &bull; ${q.tag}</span>
+              </div>
+              ${isAnswered ? `<span class="text-xs font-bold ${isCorrect ? 'text-emerald-600' : 'text-rose-600'}">${isCorrect ? 'Benar' : 'Salah'}</span>` : ''}
+            </div>
+            <h3 class="text-sm sm:text-base font-semibold text-slate-900 leading-snug mb-3.5">${q.q}</h3>
+            <div class="space-y-2">${optionsHtml}</div>
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join('');
+    }
+
+    quizContainer.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-qid]');
+      if (!btn) return;
+      const qid = Number(btn.getAttribute('data-qid'));
+      const oidx = Number(btn.getAttribute('data-oidx'));
+      state.answers[qid] = oidx;
+      saveAnswers();
+      renderQuiz();
+    });
+
+    filterCategory.addEventListener('change', (e) => {
+      state.filterCat = e.target.value;
+      renderQuiz();
+    });
+
+    btnToggleWrong.addEventListener('click', () => {
+      state.showOnlyWrong = !state.showOnlyWrong;
+      renderQuiz();
+    });
+
+    btnResetQuiz.addEventListener('click', () => {
+      state.answers = {};
+      state.showOnlyWrong = false;
+      saveAnswers();
+      renderQuiz();
+    });
+
+    renderQuiz();
+  </script>
+</body>
+</html>
