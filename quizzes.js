@@ -49,4 +49,40 @@ window.QUIZZES = [
     file: "conditional.html",
     total: 300
   },
+  {
+    id: "causative",
+    skill: "Grammar",
+    type: "Kuis",
+    title: "Causative Structures",
+    desc: "Have, get, make, let, dan help dalam kalimat kausatif.",
+    file: "causative.html",
+    total: 50
+  },
+  {
+    id: "gerund",
+    skill: "Grammar",
+    type: "Kuis",
+    title: "Gerund & To-Infinitive",
+    desc: "Akurasi memilih -ing atau to-infinitive, plus analisis titik lemah.",
+    file: "gerund-to-infinitive.html",
+    total: 100
+  },
+  {
+    id: "complex",
+    skill: "Grammar",
+    type: "Kuis",
+    title: "Complex Sentences: Reducing & Omitting",
+    desc: "Meringkas dan menghilangkan unsur klausa dengan tepat.",
+    file: "complex_sentences_reducing_omitting.html",
+    total: 120
+  },
+  {
+    id: "productive",
+    skill: "Grammar",
+    type: "Kuis",
+    title: "Complex Sentences for Productive Skills",
+    desc: "Diagnostik akurasi kalimat kompleks untuk Writing dan Speaking.",
+    file: "productive-skill-complex-sentences.html",
+    total: 120
+  },
 ];
