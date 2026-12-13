@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Grammar Accuracy Quiz (100 Soal) &amp; Bottleneck Analyzer</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+
+  <!-- Top Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-700">IELTS Band 6 &rarr; 8 Accuracy Trainer</div>
+        <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">100-Question Quiz &amp; Bottleneck Analyzer</h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="tab-quiz" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-sky-900 text-white transition">Quiz</button>
+        <button id="tab-analysis" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Analisis Bottleneck</button>
+        <button id="tab-review" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Review Salah</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-6">
+    <!-- Summary Bar -->
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+      <div class="bg-white border border-slate-200 rounded-xl p-3.5">
+        <div class="text-xs text-slate-500 font-medium">Terjawab</div>
+        <div id="stat-answered" class="text-2xl font-extrabold text-slate-900 mt-0.5">0 / 100</div>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-xl p-3.5">
+        <div class="text-xs text-slate-500 font-medium">Akurasi</div>
+        <div id="stat-accuracy" class="text-2xl font-extrabold text-sky-900 mt-0.5">0%</div>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-xl p-3.5">
+        <div class="text-xs text-slate-500 font-medium">Salah (Bottleneck)</div>
+        <div id="stat-wrong" class="text-2xl font-extrabold text-rose-600 mt-0.5">0</div>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-xl p-3.5">
+        <div class="text-xs text-slate-500 font-medium">Estimasi Level</div>
+        <div id="stat-band" class="text-base sm:text-lg font-extrabold text-amber-700 mt-1">Belum Dinilai</div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: QUIZ -->
+    <section id="view-quiz" class="space-y-4">
+      <!-- Controls Bar -->
+      <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="part-select" class="text-sm font-semibold text-slate-700">Pilih Part:</label>
+          <select id="part-select" class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-700">
+            <option value="all">Semua Part (1–100)</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="inline-flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+            <input id="instant-mode" type="checkbox" checked class="rounded border-slate-300 text-sky-900 focus:ring-sky-700" />
+            <span>Feedback Langsung</span>
+          </label>
+          <button id="btn-reset-modal" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-rose-200 text-rose-700 bg-rose-50 hover:bg-rose-100 transition">Reset Progress</button>
+        </div>
+      </div>
+
+      <!-- Question Navigator Pills -->
+      <div class="bg-white border border-slate-200 rounded-xl p-3.5">
+        <div class="flex items-center justify-between mb-2">
+          <span id="nav-title" class="text-xs font-bold uppercase tracking-wider text-slate-500">Navigasi Soal</span>
+          <span id="nav-progress" class="text-xs font-semibold text-slate-600">0/100 selesai</span>
+        </div>
+        <div id="question-pills" class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto"></div>
+      </div>
+
+      <!-- Active Question Card -->
+      <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span id="q-part-badge" class="inline-block px-2.5 py-1 rounded-md text-xs font-bold bg-sky-50 text-sky-900 border border-sky-200">Part 1</span>
+          <span id="q-number-label" class="text-xs font-semibold text-slate-500">Soal 1 dari 100</span>
+        </div>
+        <h2 id="q-stem" class="text-base sm:text-lg font-bold text-slate-900 mb-4 leading-relaxed"></h2>
+        <div id="q-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <!-- Feedback Box -->
+        <div id="q-feedback" class="hidden mt-4 p-4 rounded-xl border text-sm"></div>
+
+        <!-- Prev / Next -->
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+          <button id="btn-prev" class="px-4 py-2 rounded-lg text-sm font-semibold border border-slate-300 text-slate-700 hover:bg-slate-100 disabled:opacity-40 transition">Sebelumnya</button>
+          <button id="btn-next" class="px-4 py-2 rounded-lg text-sm font-semibold bg-sky-900 text-white hover:bg-sky-800 disabled:opacity-40 transition">Berikutnya</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: BOTTLENECK ANALYSIS -->
+    <section id="view-analysis" class="hidden space-y-5">
+      <div class="bg-white border border-slate-200 rounded-xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">Peta Akurasi per Part (Deteksi Bottleneck)</h2>
+            <p class="text-sm text-slate-500">Part dengan akurasi di bawah 70% ditandai merah sebagai prioritas perbaikan utama.</p>
+          </div>
+        </div>
+        <div class="relative h-72">
+          <canvas id="bottleneck-chart"></canvas>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-white border border-slate-200 rounded-xl p-5">
+          <h3 class="text-base font-extrabold text-slate-900 mb-3">Top Bottleneck Anda</h3>
+          <div id="top-bottlenecks" class="space-y-3 text-sm text-slate-600"></div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-5">
+          <h3 class="text-base font-extrabold text-slate-900 mb-3">Rincian Semua Part (1–10)</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-xs uppercase text-slate-500">
+                  <th class="py-2 pr-2">Part</th>
+                  <th class="py-2 pr-2">Dijawab</th>
+                  <th class="py-2 pr-2">Benar</th>
+                  <th class="py-2 pr-2">Akurasi</th>
+                  <th class="py-2 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="part-table-body" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: REVIEW WRONG ANSWERS -->
+    <section id="view-review" class="hidden space-y-4">
+      <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">Review Kesalahan &amp; Pembahasan Pola</h2>
+          <p class="text-sm text-slate-500">Fokus pelajari soal yang salah agar kesalahan yang sama tidak terulang di tes IELTS.</p>
+        </div>
+        <select id="review-filter" class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm bg-white">
+          <option value="wrong">Hanya yang Salah</option>
+          <option value="all">Semua yang Sudah Dijawab</option>
+        </select>
+      </div>
+      <div id="review-list" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <!-- In-page Reset Confirmation Modal -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
+      <h3 class="text-base font-extrabold text-slate-900 mb-2">Reset Semua Jawaban?</h3>
+      <p class="text-sm text-slate-600 mb-4">Semua progres jawaban dan analisis bottleneck Anda akan dihapus dan dimulai ulang dari awal.</p>
+      <div class="flex justify-end gap-2">
+        <button id="btn-cancel-reset" class="px-4 py-2 rounded-lg text-sm font-semibold border border-slate-300 text-slate-700 hover:bg-slate-100">Batal</button>
+        <button id="btn-confirm-reset" class="px-4 py-2 rounded-lg text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700">Ya, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PARTS = [
+      { id: 1, name: "Part 1: Verbs + -ing vs. to-Infinitive", short: "P1: V + -ing/to" },
+      { id: 2, name: "Part 2: Verb + Obj + to, Bare Inf & Causatives", short: "P2: Obj + to/Causative" },
+      { id: 3, name: "Part 3: Meaning-Change & Perception Verbs", short: "P3: Meaning & Sense" },
+      { id: 4, name: "Part 4: Prepositions + -ing & Jebakan 'to'", short: "P4: Prep + -ing" },
+      { id: 5, name: "Part 5: Adj, Nouns, Fixed -ing & Too/Enough", short: "P5: Fixed & Too/Enough" },
+      { id: 6, name: "Part 6: Passive/Perfect & Dangling Participles", short: "P6: Passive/Perfect" },
+      { id: 7, name: "Part 7: Modals (Form, Obligation, Certainty)", short: "P7: Modal Verbs" },
+      { id: 8, name: "Part 8: Academic Hedging (Band 6 -> 8)", short: "P8: Hedging" },
+      { id: 9, name: "Part 9: Reporting Verbs, That-Clauses & Subjunctive", short: "P9: Reporting/Subj" },
+      { id: 10, name: "Part 10: Stative/Linking & Task 2 Accuracy", short: "P10: Task 2 Check" }
+    ];
+
+    const QUESTIONS = [
+      { id: 1, part: 1, stem: "Governments should consider ___ higher taxes on sugary drinks to curb obesity.", opts: ["to introduce", "introducing", "introduce", "introduced"], ans: 1, exp: "consider selalu diikuti gerund (-ing), bukan to-infinitive." },
+      { id: 2, part: 1, stem: "Many young families cannot afford ___ a home in major cities nowadays.", opts: ["buying", "buy", "to buy", "to buying"], ans: 2, exp: "afford diikuti to + V1 (action ahead)." },
+      { id: 3, part: 1, stem: "The company risks ___ its most experienced staff if wages remain stagnant.", opts: ["to lose", "lose", "losing", "lost"], ans: 2, exp: "risk termasuk kelompok avoid/delay/risk + -ing." },
+      { id: 4, part: 1, stem: "Although the deadline was tight, the research team managed ___ the report on time.", opts: ["finishing", "to finish", "finish", "finished"], ans: 1, exp: "manage selalu diikuti to + V1." },
+      { id: 5, part: 1, stem: "The suspect strongly denied ___ any confidential documents from the office.", opts: ["to take", "take", "taking", "to taking"], ans: 2, exp: "deny dan admit selalu diikuti gerund (-ing)." },
+      { id: 6, part: 1, stem: "Urban housing prices tend ___ rapidly when public transport expands.", opts: ["rising", "to rise", "rise", "risen"], ans: 1, exp: "tend menyatakan kecenderungan dan diikuti to + V1." },
+      { id: 7, part: 1, stem: "Working as a senior consultant involves ___ to different regional branches every month.", opts: ["to travel", "travel", "travelling", "travelled"], ans: 2, exp: "involve diikuti gerund (-ing)." },
+      { id: 8, part: 1, stem: "The committee refused ___ the proposal without clear environmental data.", opts: ["to approve", "approving", "approve", "approved"], ans: 0, exp: "refuse diikuti to + V1." },
+      { id: 9, part: 1, stem: "I really appreciate ___ the opportunity to discuss this policy with you.", opts: ["to have", "having", "have", "had"], ans: 1, exp: "appreciate selalu diikuti gerund (-ing)." },
+      { id: 10, part: 1, stem: "When it started raining heavily, it was already beginning ___ dark.", opts: ["getting", "get", "to get", "got"], ans: 2, exp: "Setelah bentuk progressive (beginning), gunakan to-infinitive agar tidak dobel -ing." },
+
+      { id: 11, part: 2, stem: "Low-interest loans enable young couples ___ their first apartment.", opts: ["buying", "buy", "to buy", "bought"], ans: 2, exp: "enable wajib diikuti objek + to + V1." },
+      { id: 12, part: 2, stem: "The strict supervisor made the interns ___ the entire dataset again.", opts: ["to check", "check", "checking", "checked"], ans: 1, exp: "make aktif diikuti objek + bare infinitive (V1 tanpa to)." },
+      { id: 13, part: 2, stem: "During the audit, employees were made ___ all financial records from 2024.", opts: ["submit", "submitting", "to submit", "submitted"], ans: 2, exp: "Dalam bentuk pasif (be made), to kembali digunakan: be made to + V1." },
+      { id: 14, part: 2, stem: "Parents should not let young children ___ unsupervised on social media.", opts: ["to stay", "staying", "stay", "stayed"], ans: 2, exp: "let diikuti objek + bare infinitive (V1 tanpa to)." },
+      { id: 15, part: 2, stem: "The new municipal law does not allow ___ in front of hospital entrances.", opts: ["to park", "parking", "park", "parked"], ans: 1, exp: "allow/permit/advise tanpa objek orang diikuti -ing." },
+      { id: 16, part: 2, stem: "Because the laptop kept crashing, Sarah had a technician ___ the hard drive.", opts: ["replace", "to replace", "replacing", "replaced"], ans: 0, exp: "Causative have + orang (pelaku) + V1 tanpa to." },
+      { id: 17, part: 2, stem: "After three days of negotiation, we finally got the landlord ___ the heating system.", opts: ["repair", "repairing", "to repair", "repaired"], ans: 2, exp: "Causative get + orang (pelaku) + to + V1." },
+      { id: 18, part: 2, stem: "Before the conference, the director had all the presentation slides ___.", opts: ["translate", "translating", "to translate", "translated"], ans: 3, exp: "Passive causative: have/get + benda + V3." },
+      { id: 19, part: 2, stem: "It is getting late; I think we had better ___ the meeting until tomorrow morning.", opts: ["to postpone", "postpone", "postponing", "postponed"], ans: 1, exp: "had better / would rather selalu diikuti V1 tanpa to." },
+      { id: 20, part: 2, stem: "Clearer public transport maps help tourists ___ around the city more easily.", opts: ["navigating", "navigated", "navigate", "for navigating"], ans: 2, exp: "help + objek + V1 (atau to V1); tidak memakai -ing atau for." },
+
+      { id: 21, part: 3, stem: "After three hours of driving on the motorway, we stopped ___ some coffee.", opts: ["drinking", "to drink", "drink", "drank"], ans: 1, exp: "stop + to V1 berarti berhenti sejenak untuk melakukan hal lain (tujuan)." },
+      { id: 22, part: 3, stem: "Many commuters stopped ___ private cars after the congestion charge was introduced.", opts: ["to use", "use", "using", "used"], ans: 2, exp: "stop + -ing berarti berhenti total dari suatu kebiasaan/aktivitas." },
+      { id: 23, part: 3, stem: "I clearly remember ___ the front door before we left for the airport.", opts: ["to lock", "lock", "locking", "locked"], ans: 2, exp: "remember + -ing merujuk pada ingatan kejadian masa lalu." },
+      { id: 24, part: 3, stem: "Please remember ___ your identification card to the IELTS examination room.", opts: ["bringing", "to bring", "bring", "brought"], ans: 1, exp: "remember + to V1 merujuk pada tugas/kewajiban yang harus dilakukan." },
+      { id: 25, part: 3, stem: "If your computer freezes again, try ___ the system before calling IT support.", opts: ["to restart", "restart", "restarting", "restarted"], ans: 2, exp: "try + -ing berarti mencoba sebagai eksperimen untuk melihat hasilnya." },
+      { id: 26, part: 3, stem: "We regret ___ you that your application for the research grant was unsuccessful.", opts: ["informing", "to inform", "inform", "informed"], ans: 1, exp: "regret + to inform/tell dipakai untuk menyampaikan berita buruk resmi." },
+      { id: 27, part: 3, stem: "She deeply regrets ___ more time on grammar accuracy before taking the test.", opts: ["not to spend", "not spending", "to not spend", "not spend"], ans: 1, exp: "regret + (not) -ing untuk menyesali kejadian masa lalu." },
+      { id: 28, part: 3, stem: "The roof of the old community library urgently needs ___.", opts: ["to repair", "repairing", "repair", "to repairing"], ans: 1, exp: "need + -ing membawa makna pasif (perlu diperbaiki) untuk subjek benda." },
+      { id: 29, part: 3, stem: "When I walked past the studio, I heard the orchestra ___ a Beethoven symphony.", opts: ["to rehearse", "rehearsing", "rehearsed", "to rehearsing"], ans: 1, exp: "Verb of perception + objek + V-ing menekankan aksi sedang berlangsung saat didengar." },
+      { id: 30, part: 3, stem: "The security guard watched the suspect ___ the building and get into a taxi.", opts: ["to leave", "leave", "left", "to leaving"], ans: 1, exp: "watch + objek + V1 (bare inf) menekankan aksi lengkap dari awal sampai akhir." },
+
+      { id: 31, part: 4, stem: "I look forward to ___ your feedback on the revised essay draft.", opts: ["receive", "receiving", "received", "to receive"], ans: 1, exp: "to pada 'look forward to' adalah preposisi, jadi wajib diikuti -ing." },
+      { id: 32, part: 4, stem: "The local council is committed to ___ carbon emissions by 30 per cent.", opts: ["reduce", "reducing", "reduced", "to reducing"], ans: 1, exp: "committed to + -ing (to adalah preposisi)." },
+      { id: 33, part: 4, stem: "Several residents objected to ___ a new shopping mall near the nature reserve.", opts: ["build", "to build", "building", "built"], ans: 2, exp: "object to + -ing (to adalah preposisi)." },
+      { id: 34, part: 4, stem: "Students who live abroad quickly get used to ___ in a multicultural environment.", opts: ["study", "studied", "studying", "to study"], ans: 2, exp: "be/get used to berarti terbiasa dan diikuti -ing." },
+      { id: 35, part: 4, stem: "Ten years ago, people in this town used to ___ everywhere on bicycles.", opts: ["commuting", "commute", "commuted", "to commute"], ans: 1, exp: "used to + V1 menyatakan kebiasaan masa lalu yang sudah berhenti." },
+      { id: 36, part: 4, stem: "Strict regulations can prevent factories from ___ toxic waste into rivers.", opts: ["dump", "to dump", "dumping", "dumped"], ans: 2, exp: "prevent + objek + from + -ing (selalu -ing setelah preposisi from)." },
+      { id: 37, part: 4, stem: "In addition to ___ money, cycling to work improves cardiovascular health.", opts: ["save", "saving", "saved", "to save"], ans: 1, exp: "in addition to + -ing (to adalah preposisi)." },
+      { id: 38, part: 4, stem: "She took a morning train to London in order ___ the opening keynote speech.", opts: ["not to miss", "to not miss", "for not missing", "not missing"], ans: 0, exp: "Tujuan negatif menggunakan in order not to / so as not to + V1." },
+      { id: 39, part: 4, stem: "___ the high cost of living, many graduates still prefer working in the capital.", opts: ["Despite of", "Despite", "Besides of", "In spite"], ans: 1, exp: "Despite dan besides tidak pernah memakai 'of'." },
+      { id: 40, part: 4, stem: "This specialized software is used for ___ statistical trends in climate data.", opts: ["analyse", "analysing", "analysed", "to analysing"], ans: 1, exp: "be used for + -ing menjelaskan fungsi umum suatu benda/alat." },
+
+      { id: 41, part: 5, stem: "It is definitely worth ___ long-term maintenance costs before buying an old house.", opts: ["to consider", "consider", "considering", "considered"], ans: 2, exp: "Frasa tetap: be worth + -ing." },
+      { id: 42, part: 5, stem: "There is no point in ___ about traffic congestion without improving bus services.", opts: ["complain", "to complain", "complaining", "complained"], ans: 2, exp: "Frasa tetap: there is no point in + -ing." },
+      { id: 43, part: 5, stem: "Many first-year students have difficulty ___ their time effectively at university.", opts: ["to manage", "managing", "manage", "managed"], ans: 1, exp: "Frasa tetap: have difficulty (in) + -ing." },
+      { id: 44, part: 5, stem: "Governments spend billions of dollars every year ___ with preventable illnesses.", opts: ["dealing", "to deal", "deal", "dealt"], ans: 0, exp: "spend + waktu/uang + -ing." },
+      { id: 45, part: 5, stem: "The ability ___ complex ideas clearly is vital for academic success.", opts: ["communicating", "communicate", "to communicate", "communicated"], ans: 2, exp: "Noun + to-infinitive: ability to, decision to, effort to." },
+      { id: 46, part: 5, stem: "Many elderly citizens find ___ difficult to adapt to rapidly changing digital banking.", opts: ["that", "it", "this", "(kosong)"], ans: 1, exp: "Wajib ada 'it': find it difficult/hard/easy + to V1." },
+      { id: 47, part: 5, stem: "The city centre has become ___ expensive for young professionals to live in.", opts: ["too", "enough", "very", "so"], ans: 0, exp: "too + adjective + (for someone) + to V1 bermakna negatif (tidak bisa)." },
+      { id: 48, part: 5, stem: "Under the new law, citizens must be ___ to vote in national elections.", opts: ["enough old", "old enough", "too old", "older enough"], ans: 1, exp: "enough diletakkan SETELAH adjective: old enough to." },
+      { id: 49, part: 5, stem: "Most passengers prefer ___ by high-speed train to flying on short domestic routes.", opts: ["travel", "to travel", "travelling", "travelled"], ans: 2, exp: "Pola prefer: prefer V-ing to V-ing." },
+      { id: 50, part: 5, stem: "In formal academic style, we greatly appreciate ___ the time to review our manuscript.", opts: ["you to take", "your taking", "you take", "yours taking"], ans: 1, exp: "Dalam tulisan formal, possessive adjective (your) memodifikasi gerund." },
+
+      { id: 51, part: 6, stem: "Most employees want ___ constructive feedback rather than vague criticism.", opts: ["to give", "to be given", "giving", "being give"], ans: 1, exp: "Passive infinitive (to be + V3) karena subjek menerima aksi." },
+      { id: 52, part: 6, stem: "Public figures often dislike ___ personal questions during live interviews.", opts: ["asking", "to ask", "being asked", "to be ask"], ans: 2, exp: "dislike + -ing; karena pasif, gunakan being + V3 (being asked)." },
+      { id: 53, part: 6, stem: "The historic stone bridge is believed ___ in the early nineteenth century.", opts: ["to build", "to be built", "to have been built", "having been built"], ans: 2, exp: "Reporting passive untuk kejadian lampau memakai to have been + V3." },
+      { id: 54, part: 6, stem: "The firm appears ___ substantial market share during last year's recession.", opts: ["to lose", "to have lost", "having lost", "to be lost"], ans: 1, exp: "appear + to have + V3 untuk aksi yang terjadi sebelum waktu sekarang." },
+      { id: 55, part: 6, stem: "Several patients complained about ___ waiting for over two hours in the clinic.", opts: ["keeping", "to be kept", "being kept", "having keep"], ans: 2, exp: "Setelah preposisi about dan bermakna pasif: being + V3." },
+      { id: 56, part: 6, stem: "___ both sides of the debate carefully, I believe university tuition should be subsidised.", opts: ["Having weighed", "Having weigh", "Weighing been", "To have weighed"], ans: 0, exp: "Perfect participle (Having + V3) menunjukkan aksi selesai sebelum klausa utama." },
+      { id: 57, part: 6, stem: "Pilih kalimat yang bebas dari kesalahan dangling participle:", opts: ["Having finished the report, the email was sent.", "Having finished the report, she sent the email.", "Being tired, the bed was very inviting.", "After finishing the exam, the room became quiet."], ans: 1, exp: "Subjek klausa utama (she) harus sama dengan pelaku pada participle clause." },
+      { id: 58, part: 6, stem: "The witness admitted ___ the suspect near the bank earlier that evening.", opts: ["to see", "have seen", "having seen", "to have seen"], ans: 2, exp: "admit + -ing; untuk menekankan aksi lebih dulu, pakai having + V3." },
+      { id: 59, part: 6, stem: "She is fortunate ___ a full scholarship to study engineering abroad last year.", opts: ["to be given", "to have been given", "being given", "having given"], ans: 1, exp: "Adjective + perfect passive infinitive (to have been + V3) untuk kejadian lampau." },
+      { id: 60, part: 6, stem: "___ car dependency in major cities requires sustained investment in public rail.", opts: ["Reduce", "To reducing", "Reducing", "Reduced"], ans: 2, exp: "Gerund (-ing) sebagai subjek kalimat akademik." },
+
+      { id: 61, part: 7, stem: "Entrance to the national museum is free, so visitors ___ pay for a ticket.", opts: ["mustn't", "don't have to", "can't", "shouldn't to"], ans: 1, exp: "don't have to = tidak wajib / gratis. mustn't = dilarang." },
+      { id: 62, part: 7, stem: "Candidates ___ bring mobile phones into the examination hall; it is strictly forbidden.", opts: ["don't have to", "needn't", "mustn't", "wouldn't"], ans: 2, exp: "Larangan keras (forbidden) menggunakan mustn't." },
+      { id: 63, part: 7, stem: "Despite the heavy snowstorm, the rescue team ___ reach the village before midnight.", opts: ["could", "was able to", "can", "might to"], ans: 1, exp: "Berhasil melakukan sesuatu pada 1 kejadian spesifik di masa lalu: was/were able to." },
+      { id: 64, part: 7, stem: "Next year, citizens aged 18 and over ___ apply for the new digital driving licence.", opts: ["will can", "will be able to", "can able to", "will must"], ans: 1, exp: "Tidak boleh dua modal berurutan; gunakan will be able to untuk masa depan." },
+      { id: 65, part: 7, stem: "All the office lights are off and the door is locked; they ___ be inside.", opts: ["mustn't", "can't", "shouldn't", "needn't"], ans: 1, exp: "Lawan dari must (yakin benar) adalah can't (yakin tidak mungkin), bukan mustn't." },
+      { id: 66, part: 7, stem: "We bought far too much food for the seminar; we ___ so many sandwiches.", opts: ["didn't need to buy", "mustn't have bought", "needn't have bought", "couldn't buy"], ans: 2, exp: "needn't have + V3 = sebenarnya tidak perlu, tetapi terlanjur dilakukan." },
+      { id: 67, part: 7, stem: "I failed the mock test because I didn't revise enough. I ___ more carefully.", opts: ["should have prepared", "should prepared", "must have prepare", "ought prepare"], ans: 0, exp: "Modal perfect untuk penyesalan/kritik: should have + V3." },
+      { id: 68, part: 7, stem: "The driver was lucky; he ___ seriously injured in the collision.", opts: ["could died", "could have been", "would have be", "must have"], ans: 1, exp: "Peluang di masa lalu yang tidak terjadi (pasif): could have been + V3." },
+      { id: 69, part: 7, stem: "If the local council had invested earlier, the flood damage ___ far less severe.", opts: ["would be", "will have been", "would have been", "had been"], ans: 2, exp: "Unreal past result (Conditional 3): would have + V3." },
+      { id: 70, part: 7, stem: "Governments ___ invest more in preventive healthcare to reduce hospital overcrowding.", opts: ["ought to", "ought", "should to", "must to"], ans: 0, exp: "ought selalu mempertahankan 'to' (ought to + V1); should/must tanpa to." },
+
+      { id: 71, part: 8, stem: "Pilih kalimat Task 2 yang paling akurat dan berimbang (tidak terlalu absolut):", opts: ["Technology destroys all face-to-face communication.", "Technology can weaken face-to-face communication.", "Technology will always ruin human relationships.", "Everyone prefers texting to speaking in person."], ans: 1, exp: "Band 8 menghindari kata absolut (all, always, everyone) dan memakai modal hedge (can)." },
+      { id: 72, part: 8, stem: "Many teenagers ___ spend excessive hours on short-video platforms.", opts: ["are tending to", "tend to", "tend", "tending to"], ans: 1, exp: "Hedging verb 'tend to + V1' dipakai dalam simple present, bukan continuous." },
+      { id: 73, part: 8, stem: "Housing prices in coastal cities are ___ rise further over the next decade.", opts: ["possible to", "probably to", "likely to", "likely"], ans: 2, exp: "Pola probabilitas yang benar: be likely to + V1 (bukan possible to / probably to)." },
+      { id: 74, part: 8, stem: "___ that regular physical activity improves sleep quality and mental focus.", opts: ["Researches suggest", "Research suggests", "The evidences prove", "Research are showing"], ans: 1, exp: "research dan evidence adalah uncountable noun (tunggal), dan suggest lebih akurat dari prove." },
+      { id: 75, part: 8, stem: "___, the economic benefits of remote work outweigh the drawbacks for most firms.", opts: ["In the whole", "On the whole", "At the whole", "By and larger"], ans: 1, exp: "Frasa hedging baku: On the whole / By and large." },
+      { id: 76, part: 8, stem: "This argument is valid ___, although it overlooks regional income differences.", opts: ["in some extent", "at some extent", "to some extent", "until a point"], ans: 2, exp: "Preposisi baku adalah 'to some extent' atau 'up to a point'." },
+      { id: 77, part: 8, stem: "___ that standardised examinations measure memorisation rather than creativity.", opts: ["It could argue", "It could be argued", "It is argued about", "There could argued"], ans: 1, exp: "Impersonal hedging pasif yang tepat: It could be argued that..." },
+      { id: 78, part: 8, stem: "One possible explanation for youth unemployment ___ graduates lack practical skills.", opts: ["is because", "is that", "is reason", "are that"], ans: 1, exp: "Hindari 'explanation is because'; gunakan 'explanation is that'." },
+      { id: 79, part: 8, stem: "A ___ of university students now rely on online lectures for exam revision.", opts: ["significant amount", "great deal", "significant number", "vast majority"], ans: 2, exp: "students (countable plural) memakai 'a significant number of', bukan amount of." },
+      { id: 80, part: 8, stem: "There ___ a correlation between prolonged screen exposure and poor sleep quality.", opts: ["appears to be", "appears to have", "appear to be", "is appearing to be"], ans: 0, exp: "There + appears (tunggal karena a correlation) + to be." },
+
+      { id: 81, part: 9, stem: "The committee ___ the applicants that the scholarship results would be delayed.", opts: ["said", "informed", "explained", "mentioned"], ans: 1, exp: "inform/tell/remind wajib diikuti objek orang (the applicants) + that." },
+      { id: 82, part: 9, stem: "During the seminar, the delegates ___ the impact of artificial intelligence on jobs.", opts: ["discussed about", "mentioned about", "discussed", "talked"], ans: 2, exp: "discuss dan mention tidak memakai preposisi 'about'." },
+      { id: 83, part: 9, stem: "The examiner asked the candidate where ___ from and why she chose that major.", opts: ["did she come", "she came", "does she come", "came she"], ans: 1, exp: "Reported question memakai urutan kalimat pernyataan (S + V) tanpa do/did." },
+      { id: 84, part: 9, stem: "The environmental panel recommended that the government ___ single-use plastics.", opts: ["bans", "banned", "ban", "to ban"], ans: 2, exp: "Present Subjunctive: recommend that + S + V1 murni (ban) tanpa -s." },
+      { id: 85, part: 9, stem: "It is imperative that every applicant ___ all supporting documents before Friday.", opts: ["submits", "submit", "submitted", "will submit"], ans: 1, exp: "It is imperative/essential that + S + V1 murni (submit)." },
+      { id: 86, part: 9, stem: "The doctor insisted that the patient ___ any strenuous exercise for two weeks.", opts: ["does not do", "not do", "did not do", "not to do"], ans: 1, exp: "Subjunctive negatif: not + V1 murni (tanpa do/does/did)." },
+      { id: 87, part: 9, stem: "She speaks about climate policy as if she ___ the minister in charge.", opts: ["is", "was been", "were", "would be"], ans: 2, exp: "Unreal subjunctive (as if / wish) untuk semua subjek memakai 'were'." },
+      { id: 88, part: 9, stem: "Many students wish they ___ more time to practise academic writing last semester.", opts: ["had", "have had", "had had", "would have"], ans: 2, exp: "Penyesalan masa lalu (last semester) setelah wish memakai Past Perfect (had + V3)." },
+      { id: 89, part: 9, stem: "___ the latest census report, urban populations have grown by 12 per cent.", opts: ["According to", "According to my opinion", "In accordance to", "Based from"], ans: 0, exp: "According to + sumber eksternal (tidak dipakai untuk 'my opinion')." },
+      { id: 90, part: 9, stem: "Several economists question ___ the proposed tax cut will stimulate consumer spending.", opts: ["that", "about", "whether", "what"], ans: 2, exp: "Kata kerja keraguan (question/wonder/doubt) diikuti whether/if." },
+
+      { id: 91, part: 10, stem: "At first glance, the proposed transport reform seemed ___ to implement.", opts: ["easily", "easy", "easiness", "more easily"], ans: 1, exp: "Linking verb (seem, look, sound, appear) wajib diikuti adjective, bukan adverb." },
+      { id: 92, part: 10, stem: "Pilih kalimat yang menggunakan stative/dynamic verb secara tepat:", opts: ["I am knowing the answer to this question.", "She is owning two apartments in Jakarta.", "The chef is tasting the soup to check the salt.", "This box is containing twenty textbooks."], ans: 2, exp: "taste dalam arti mencicipi secara aktif adalah dynamic verb (boleh -ing); know/own/contain adalah stative." },
+      { id: 93, part: 10, stem: "Pilih kalimat Band 8 yang paling akurat untuk IELTS Writing Task 2:", opts: ["Failing to act will make the housing crisis worse.", "Failing acting will make the housing crisis worse.", "If failing to act will make the housing crisis worse.", "Fail to act will make the housing crisis worse."], ans: 0, exp: "Failing to + V1 adalah frasa subjek Band 8 untuk menggantikan klausa 'If governments do nothing...'." },
+      { id: 94, part: 10, stem: "Cities should expand metro networks, ___ commuters to leave their cars at home.", opts: ["enable", "enabled", "enabling", "to enabling"], ans: 2, exp: "Participle clause hasil: ', enabling + objek + to V1'." },
+      { id: 95, part: 10, stem: "Fuel taxes rose sharply, thereby ___ unnecessary private vehicle journeys.", opts: ["reduce", "reduced", "reducing", "to reduce"], ans: 2, exp: "Konsekuensi akademik Band 8: ', thereby + -ing'." },
+      { id: 96, part: 10, stem: "Pilih kalimat yang sepenuhnya benar secara tata bahasa:", opts: ["He suggested me to take a short break.", "He suggested that I take a short break.", "He suggested to take a short break by me.", "He suggested that I to take a short break."], ans: 1, exp: "suggest + -ing atau suggest that + S + V1; tidak boleh suggest someone to do." },
+      { id: 97, part: 10, stem: "Pilih kalimat yang sepenuhnya benar secara tata bahasa:", opts: ["She is used to wake up early on weekdays.", "She used to waking up early on weekdays.", "She is used to waking up early on weekdays.", "She is use to waking up early on weekdays."], ans: 2, exp: "be used to + -ing (terbiasa)." },
+      { id: 98, part: 10, stem: "Pilih kalimat yang sepenuhnya benar secara tata bahasa:", opts: ["The new policy aims reducing traffic congestion.", "The new policy aims to reduce traffic congestion.", "The new policy aims at reduce traffic congestion.", "The new policy is aiming reducing traffic congestion."], ans: 1, exp: "aim diikuti to + V1." },
+      { id: 99, part: 10, stem: "Pilih kalimat yang sepenuhnya benar secara tata bahasa:", opts: ["Parents should not let children to stay up late.", "Parents should not let children staying up late.", "Parents should not let children stay up late.", "Parents should not allow children stay up late."], ans: 2, exp: "let + objek + V1 tanpa to (sedangkan allow + objek + to V1)." },
+      { id: 100, part: 10, stem: "Pilih kalimat yang sepenuhnya benar secara tata bahasa:", opts: ["It is no use to complain about the exam format.", "It is no use complaining about the exam format.", "It is no use of complaining about the exam format.", "There is no point to complain about the exam format."], ans: 1, exp: "Frasa tetap: It is no use + -ing / There is no point in + -ing." }
+    ];
+
+    const STORAGE_KEY = "ielts_100_quiz_answers_v1";
+    let state = {
+      answers: {}, // { [questionId]: selectedIndex }
+      partFilter: "all",
+      currentIdx: 0, // index inside filtered list
+      instantMode: true,
+      activeTab: "quiz"
+    };
+    let chartInstance = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") state.answers = parsed;
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.answers));
+      } catch (e) {}
+    }
+
+    function getFilteredQuestions() {
+      if (state.partFilter === "all") return QUESTIONS;
+      const p = Number(state.partFilter);
+      return QUESTIONS.filter(q => q.part === p);
+    }
+
+    function computeStats() {
+      let answered = 0, correct = 0, wrong = 0;
+      const byPart = PARTS.map(p => ({ ...p, total: 10, answered: 0, correct: 0, wrong: 0, pct: 0 }));
+
+      QUESTIONS.forEach(q => {
+        const chosen = state.answers[q.id];
+        const partObj = byPart[q.part - 1];
+        if (chosen !== undefined) {
+          answered++;
+          partObj.answered++;
+          if (chosen === q.ans) {
+            correct++;
+            partObj.correct++;
+          } else {
+            wrong++;
+            partObj.wrong++;
+          }
+        }
+      });
+
+      byPart.forEach(p => {
+        p.pct = p.answered > 0 ? Math.round((p.correct / p.answered) * 100) : 0;
+      });
+
+      const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+      let band = "Belum Dinilai";
+      if (answered >= 10) {
+        if (accuracy >= 85) band = "Band 7.5 – 8.5";
+        else if (accuracy >= 65) band = "Band 6.5 – 7.0";
+        else band = "Perlu Penguatan (<6.5)";
+      }
+      return { answered, correct, wrong, accuracy, band, byPart };
+    }
+
+    function updateSummaryBar() {
+      const stats = computeStats();
+      document.getElementById("stat-answered").textContent = `${stats.answered} / 100`;
+      document.getElementById("stat-accuracy").textContent = `${stats.accuracy}%`;
+      document.getElementById("stat-wrong").textContent = `${stats.wrong}`;
+      document.getElementById("stat-band").textContent = stats.band;
+    }
+
+    function renderPills() {
+      const list = getFilteredQuestions();
+      const container = document.getElementById("question-pills");
+      container.innerHTML = "";
+      let doneInList = 0;
+
+      list.forEach((q, idx) => {
+        const chosen = state.answers[q.id];
+        if (chosen !== undefined) doneInList++;
+        const btn = document.createElement("button");
+        btn.textContent = q.id;
+        btn.type = "button";
+
+        let cls = "w-8 h-8 rounded-lg text-xs font-bold border transition ";
+        if (idx === state.currentIdx) {
+          cls += "ring-2 ring-sky-700 ring-offset-1 ";
+        }
+        if (chosen === undefined) {
+          cls += "bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100";
+        } else if (state.instantMode) {
+          cls += chosen === q.ans
+            ? "bg-emerald-50 border-emerald-400 text-emerald-800"
+            : "bg-rose-50 border-rose-400 text-rose-800";
+        } else {
+          cls += "bg-sky-50 border-sky-400 text-sky-900";
+        }
+        btn.className = cls;
+        btn.addEventListener("click", () => {
+          state.currentIdx = idx;
+          renderQuiz();
+        });
+        container.appendChild(btn);
+      });
+
+      document.getElementById("nav-progress").textContent = `${doneInList}/${list.length} dijawab`;
+    }
+
+    function renderQuiz() {
+      const list = getFilteredQuestions();
+      if (state.currentIdx >= list.length) state.currentIdx = 0;
+      if (state.currentIdx < 0) state.currentIdx = 0;
+
+      renderPills();
+      updateSummaryBar();
+
+      const q = list[state.currentIdx];
+      const partObj = PARTS[q.part - 1];
+      document.getElementById("q-part-badge").textContent = partObj.name;
+      document.getElementById("q-number-label").textContent = `Soal ${q.id} (${state.currentIdx + 1} dari ${list.length})`;
+      document.getElementById("q-stem").textContent = `${q.id}. ${q.stem}`;
+
+      const optsContainer = document.getElementById("q-options");
+      optsContainer.innerHTML = "";
+      const chosen = state.answers[q.id];
+      const letters = ["A", "B", "C", "D"];
+
+      q.opts.forEach((optText, optIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        let cls = "text-left p-3.5 rounded-xl border text-sm font-medium transition flex items-start gap-2.5 ";
+
+        if (chosen === undefined) {
+          cls += "border-slate-200 bg-white hover:border-sky-500 hover:bg-sky-50/40 text-slate-800";
+        } else if (state.instantMode) {
+          if (optIdx === q.ans) {
+            cls += "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold";
+          } else if (optIdx === chosen && chosen !== q.ans) {
+            cls += "border-rose-500 bg-rose-50 text-rose-900";
+          } else {
+            cls += "border-slate-200 bg-slate-50 text-slate-400";
+          }
+        } else {
+          if (optIdx === chosen) {
+            cls += "border-sky-700 bg-sky-50 text-sky-950 font-semibold";
+          } else {
+            cls += "border-slate-200 bg-white hover:bg-slate-50 text-slate-700";
+          }
+        }
+
+        btn.className = cls;
+        btn.innerHTML = `<span class="inline-flex items-center justify-center w-6 h-6 rounded-md text-xs font-bold border border-current shrink-0">${letters[optIdx]}</span><span>${optText}</span>`;
+        btn.addEventListener("click", () => {
+          state.answers[q.id] = optIdx;
+          saveState();
+          renderQuiz();
+        });
+        optsContainer.appendChild(btn);
+      });
+
+      const fb = document.getElementById("q-feedback");
+      if (chosen !== undefined && state.instantMode) {
+        const isRight = chosen === q.ans;
+        fb.classList.remove("hidden", "bg-emerald-50", "border-emerald-300", "text-emerald-900", "bg-rose-50", "border-rose-300", "text-rose-900");
+        if (isRight) {
+          fb.classList.add("bg-emerald-50", "border-emerald-300", "text-emerald-900");
+          fb.innerHTML = `<strong>Benar!</strong> ${q.exp}`;
+        } else {
+          fb.classList.add("bg-rose-50", "border-rose-300", "text-rose-900");
+          fb.innerHTML = `<strong>Kurang tepat.</strong> Jawaban benar: <strong>${letters[q.ans]}) ${q.opts[q.ans]}</strong>. ${q.exp}`;
+        }
+      } else {
+        fb.classList.add("hidden");
+      }
+
+      document.getElementById("btn-prev").disabled = state.currentIdx === 0;
+      document.getElementById("btn-next").disabled = state.currentIdx === list.length - 1;
+    }
+
+    function renderAnalysis() {
+      const stats = computeStats();
+      updateSummaryBar();
+
+      // Chart
+      const ctx = document.getElementById("bottleneck-chart").getContext("2d");
+      const labels = stats.byPart.map(p => p.short);
+      const data = stats.byPart.map(p => p.answered > 0 ? p.pct : 0);
+      const bgColors = stats.byPart.map(p => {
+        if (p.answered === 0) return "#cbd5e1";
+        if (p.pct < 70) return "#e11d48";
+        if (p.pct < 85) return "#d97706";
+        return "#059669";
+      });
+
+      if (chartInstance) chartInstance.destroy();
+      chartInstance = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [{
+            label: "Akurasi (%)",
+            data,
+            backgroundColor: bgColors,
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { min: 0, max: 100, ticks: { callback: v => v + "%" } }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const p = stats.byPart[ctx.dataIndex];
+                  return p.answered === 0 ? "Belum dikerjakan" : `Akurasi: ${p.pct}% (${p.correct}/${p.answered})`;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      // Top Bottlenecks
+      const attempted = stats.byPart.filter(p => p.answered > 0).sort((a, b) => a.pct - b.pct || b.wrong - a.wrong);
+      const topDiv = document.getElementById("top-bottlenecks");
+      if (attempted.length === 0) {
+        topDiv.innerHTML = `<p class="text-slate-500">Anda belum menjawab soal. Kerjakan minimal beberapa soal di tab <strong>Quiz</strong> untuk melihat deteksi bottleneck otomatis.</p>`;
+      } else {
+        const weak = attempted.slice(0, 3);
+        topDiv.innerHTML = weak.map((p, i) => {
+          const badge = p.pct < 70 ? "bg-rose-100 text-rose-800" : (p.pct < 85 ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800");
+          return `
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold text-slate-500">Prioritas #${i + 1}</div>
+                <div class="font-bold text-slate-900">${p.name}</div>
+                <div class="text-xs text-slate-600 mt-0.5">${p.wrong} salah dari ${p.answered} soal dijawab</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-md text-xs font-bold ${badge}">${p.pct}%</span>
+                <button data-jump-part="${p.id}" class="jump-part-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-900 text-white hover:bg-sky-800">Latih Part ${p.id}</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        topDiv.querySelectorAll(".jump-part-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.partFilter = btn.getAttribute("data-jump-part");
+            document.getElementById("part-select").value = state.partFilter;
+            state.currentIdx = 0;
+            switchTab("quiz");
+          });
+        });
+      }
+
+      // All Parts Table
+      const tbody = document.getElementById("part-table-body");
+      tbody.innerHTML = stats.byPart.map(p => {
+        const accText = p.answered > 0 ? `${p.pct}%` : "—";
+        const accCls = p.answered === 0 ? "text-slate-400" : (p.pct < 70 ? "text-rose-600 font-bold" : (p.pct < 85 ? "text-amber-700 font-bold" : "text-emerald-700 font-bold"));
+        return `
+          <tr>
+            <td class="py-2 pr-2 font-semibold text-slate-800">${p.short}</td>
+            <td class="py-2 pr-2 text-slate-600">${p.answered}/10</td>
+            <td class="py-2 pr-2 text-slate-600">${p.correct}</td>
+            <td class="py-2 pr-2 ${accCls}">${accText}</td>
+            <td class="py-2 text-right">
+              <button data-jump-part="${p.id}" class="table-jump-btn text-xs font-semibold text-sky-900 hover:underline">Buka</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll(".table-jump-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.partFilter = btn.getAttribute("data-jump-part");
+          document.getElementById("part-select").value = state.partFilter;
+          state.currentIdx = 0;
+          switchTab("quiz");
+        });
+      });
+    }
+
+    function renderReview() {
+      updateSummaryBar();
+      const filter = document.getElementById("review-filter").value;
+      const letters = ["A", "B", "C", "D"];
+      const list = QUESTIONS.filter(q => {
+        const chosen = state.answers[q.id];
+        if (chosen === undefined) return false;
+        return filter === "wrong" ? chosen !== q.ans : true;
+      });
+
+      const container = document.getElementById("review-list");
+      if (list.length === 0) {
+        container.innerHTML = `<div class="bg-white border border-slate-200 rounded-xl p-6 text-center text-sm text-slate-500">Belum ada data yang sesuai filter ini.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(q => {
+        const chosen = state.answers[q.id];
+        const isRight = chosen === q.ans;
+        const partObj = PARTS[q.part - 1];
+        return `
+          <div class="bg-white border ${isRight ? "border-emerald-200" : "border-rose-200"} rounded-xl p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <span class="text-xs font-bold text-slate-500">${partObj.name}</span>
+              <span class="px-2 py-0.5 rounded text-xs font-bold ${isRight ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}">${isRight ? "Benar" : "Salah"}</span>
+            </div>
+            <div class="font-bold text-slate-900 text-sm mb-2">${q.id}. ${q.stem}</div>
+            <div class="text-xs space-y-1 text-slate-700">
+              <div>Jawaban Anda: <strong class="${isRight ? "text-emerald-700" : "text-rose-700"}">${letters[chosen]}) ${q.opts[chosen]}</strong></div>
+              ${!isRight ? `<div>Jawaban Benar: <strong class="text-emerald-700">${letters[q.ans]}) ${q.opts[q.ans]}</strong></div>` : ""}
+              <div class="pt-1 text-slate-600"><strong>Aturan:</strong> ${q.exp}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ["quiz", "analysis", "review"].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tab);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          btn.className = "px-3 py-1.5 rounded-lg text-sm font-semibold bg-sky-900 text-white transition";
+        } else {
+          btn.className = "px-3 py-1.5 rounded-lg text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+        }
+      });
+
+      if (tab === "quiz") renderQuiz();
+      else if (tab === "analysis") renderAnalysis();
+      else renderReview();
+    }
+
+    function init() {
+      loadState();
+
+      const partSelect = document.getElementById("part-select");
+      PARTS.forEach(p => {
+        const opt = document.createElement("option");
+        opt.value = String(p.id);
+        opt.textContent = p.name;
+        partSelect.appendChild(opt);
+      });
+
+      partSelect.addEventListener("change", (e) => {
+        state.partFilter = e.target.value;
+        state.currentIdx = 0;
+        renderQuiz();
+      });
+
+      document.getElementById("instant-mode").addEventListener("change", (e) => {
+        state.instantMode = e.target.checked;
+        renderQuiz();
+      });
+
+      document.getElementById("btn-prev").addEventListener("click", () => {
+        if (state.currentIdx > 0) { state.currentIdx--; renderQuiz(); }
+      });
+
+      document.getElementById("btn-next").addEventListener("click", () => {
+        const list = getFilteredQuestions();
+        if (state.currentIdx < list.length - 1) { state.currentIdx++; renderQuiz(); }
+      });
+
+      document.getElementById("tab-quiz").addEventListener("click", () => switchTab("quiz"));
+      document.getElementById("tab-analysis").addEventListener("click", () => switchTab("analysis"));
+      document.getElementById("tab-review").addEventListener("click", () => switchTab("review"));
+      document.getElementById("review-filter").addEventListener("change", renderReview);
+
+      document.getElementById("btn-reset-modal").addEventListener("click", () => {
+        document.getElementById("reset-modal").classList.remove("hidden");
+      });
+      document.getElementById("btn-cancel-reset").addEventListener("click", () => {
+        document.getElementById("reset-modal").classList.add("hidden");
+      });
+      document.getElementById("btn-confirm-reset").addEventListener("click", () => {
+        state.answers = {};
+        state.currentIdx = 0;
+        saveState();
+        document.getElementById("reset-modal").classList.add("hidden");
+        switchTab("quiz");
+      });
+
+      renderQuiz();
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>

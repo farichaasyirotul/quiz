@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Grammar Mastery — Causative Structures (50 Interactive Questions)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-700">IELTS Grammar Mastery • 8 Modules • 4 Levels</div>
+        <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">Causative Structures (50 Questions)</h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="tab-quiz" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-sky-900 text-white transition">Quiz</button>
+        <button id="tab-diagnostic" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Diagnostic &amp; Bottleneck</button>
+        <button id="tab-review" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Review Salah</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-6">
+    <!-- Top Stats -->
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+      <div class="bg-white border border-slate-200 rounded-xl p-3.5">
+        <div class="text-xs text-slate-500 font-medium">Terjawab</div>
+        <div id="stat-answered" class="text-2xl font-extrabold text-slate-900 mt-0.5">0 / 50</div>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-xl p-3.5">
+        <div class="text-xs text-slate-500 font-medium">Skor &amp; Akurasi</div>
+        <div id="stat-accuracy" class="text-2xl font-extrabold text-sky-900 mt-0.5">0%</div>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-xl p-3.5">
+        <div class="text-xs text-slate-500 font-medium">Kesalahan</div>
+        <div id="stat-wrong" class="text-2xl font-extrabold text-rose-600 mt-0.5">0</div>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-xl p-3.5">
+        <div class="text-xs text-slate-500 font-medium">Status Penguasaan</div>
+        <div id="stat-mastery" class="text-base sm:text-lg font-extrabold text-amber-700 mt-1">Mulai Quiz</div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: QUIZ -->
+    <section id="view-quiz" class="space-y-4">
+      <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="module-select" class="text-sm font-semibold text-slate-700">Module:</label>
+          <select id="module-select" class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-700">
+            <option value="all">Semua Module (1–50)</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-reset-modal" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-rose-200 text-rose-700 bg-rose-50 hover:bg-rose-100 transition">Reset Progress</button>
+        </div>
+      </div>
+
+      <!-- Navigator Pills -->
+      <div class="bg-white border border-slate-200 rounded-xl p-3.5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Navigasi Soal</span>
+          <span id="nav-progress" class="text-xs font-semibold text-slate-600">0/50 selesai</span>
+        </div>
+        <div id="question-pills" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="q-module-badge" class="inline-block px-2.5 py-1 rounded-md text-xs font-bold bg-sky-50 text-sky-900 border border-sky-200">Module 1</span>
+            <span id="q-level-badge" class="inline-block px-2.5 py-1 rounded-md text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">Level 1</span>
+            <span id="q-format-badge" class="inline-block px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 text-slate-700">Format</span>
+          </div>
+          <span id="q-number-label" class="text-xs font-semibold text-slate-500">Soal 1 dari 50</span>
+        </div>
+
+        <h2 id="q-stem" class="text-base sm:text-lg font-bold text-slate-900 mb-4 leading-relaxed"></h2>
+        <div id="q-options" class="grid grid-cols-1 gap-2.5"></div>
+
+        <!-- 8-Point Rich Feedback (only shown AFTER user answers) -->
+        <div id="q-feedback" class="hidden mt-5 rounded-xl border p-4 sm:p-5 space-y-3 text-sm"></div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+          <button id="btn-prev" class="px-4 py-2 rounded-lg text-sm font-semibold border border-slate-300 text-slate-700 hover:bg-slate-100 disabled:opacity-40 transition">Sebelumnya</button>
+          <button id="btn-next" class="px-4 py-2 rounded-lg text-sm font-semibold bg-sky-900 text-white hover:bg-sky-800 disabled:opacity-40 transition">Berikutnya</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: DIAGNOSTIC & BOTTLENECK -->
+    <section id="view-diagnostic" class="hidden space-y-5">
+      <div class="bg-white border border-slate-200 rounded-xl p-5">
+        <h2 class="text-lg font-extrabold text-slate-900">Akurasi per Module (1–8)</h2>
+        <p class="text-sm text-slate-500 mb-3">Module dengan akurasi di bawah 70% ditandai merah sebagai bottleneck prioritas.</p>
+        <div class="relative h-72">
+          <canvas id="module-chart"></canvas>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-white border border-slate-200 rounded-xl p-5">
+          <h3 class="text-base font-extrabold text-slate-900 mb-3">Ringkasan Diagnostik &amp; Prioritas Revisi</h3>
+          <div id="diagnostic-summary" class="space-y-3 text-sm"></div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-5">
+          <h3 class="text-base font-extrabold text-slate-900 mb-3">Akurasi per Dimensi Keterampilan (9 Area)</h3>
+          <div id="skill-breakdown" class="space-y-2.5 text-sm"></div>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-xl p-5">
+        <h3 class="text-base font-extrabold text-slate-900 mb-3">Tabel Skor per Module</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-xs uppercase text-slate-500">
+                <th class="py-2 pr-2">Module</th>
+                <th class="py-2 pr-2">Dijawab</th>
+                <th class="py-2 pr-2">Benar</th>
+                <th class="py-2 pr-2">Akurasi</th>
+                <th class="py-2 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="module-table-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: REVIEW MISTAKES -->
+    <section id="view-review" class="hidden space-y-4">
+      <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">Review Jawaban &amp; Analisis Kesalahan</h2>
+          <p class="text-sm text-slate-500">Setiap soal yang sudah dijawab dilengkapi analisis pelaku aksi, penyebab, dan contoh IELTS.</p>
+        </div>
+        <select id="review-filter" class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm bg-white">
+          <option value="wrong">Hanya yang Salah</option>
+          <option value="all">Semua yang Sudah Dijawab</option>
+        </select>
+      </div>
+      <div id="review-list" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <!-- In-page Reset Modal -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
+      <h3 class="text-base font-extrabold text-slate-900 mb-2">Reset Semua Jawaban?</h3>
+      <p class="text-sm text-slate-600 mb-4">Seluruh 50 jawaban dan riwayat diagnostik causative Anda akan dihapus.</p>
+      <div class="flex justify-end gap-2">
+        <button id="btn-cancel-reset" class="px-4 py-2 rounded-lg text-sm font-semibold border border-slate-300 text-slate-700 hover:bg-slate-100">Batal</button>
+        <button id="btn-confirm-reset" class="px-4 py-2 rounded-lg text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700">Ya, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MODULES = [
+      { id: 1, name: "Module 1: Core Causative Recognition", short: "M1: Core Recognition" },
+      { id: 2, name: "Module 2: Have & Get (Active Causatives)", short: "M2: Have/Get Active" },
+      { id: 3, name: "Module 3: Have & Get (Passive Causatives)", short: "M3: Have/Get Passive" },
+      { id: 4, name: "Module 4: Make, Let & Help", short: "M4: Make/Let/Help" },
+      { id: 5, name: "Module 5: Verb Form & Tense Flexibility", short: "M5: Tense & Modal" },
+      { id: 6, name: "Module 6: Meaning Discrimination & Errors", short: "M6: Meaning & Errors" },
+      { id: 7, name: "Module 7: Sentence Transformation", short: "M7: Transformation" },
+      { id: 8, name: "Module 8: IELTS Contextual Application", short: "M8: IELTS Context" }
+    ];
+
+    const SKILL_LABELS = {
+      active: "Active Causatives",
+      passive: "Passive Causatives",
+      have_get: "Have vs. Get",
+      make_let_help: "Make vs. Let vs. Help",
+      tense_modal: "Tense & Modal Flexibility",
+      verb_form: "Infinitive & Past Participle Accuracy",
+      meaning: "Meaning Discrimination",
+      transform: "Sentence Transformation",
+      context: "Contextual Application (IELTS)"
+    };
+
+    // 50 Questions strictly distributed: M1(5), M2(7), M3(8), M4(7), M5(6), M6(6), M7(6), M8(5) = 50
+    const QUESTIONS = [
+      // MODULE 1 (1-5) — Level 1 Recognition
+      {
+        id: 1, mod: 1, level: "Level 1 — Recognition", format: "Meaning Identification",
+        skills: ["active", "have_get"],
+        stem: "In the sentence 'The research director had her assistant compile the survey data', what is the exact role of the research director?",
+        opts: [
+          "She compiled the survey data personally.",
+          "She arranged or instructed her assistant to compile the data.",
+          "She prevented her assistant from compiling the data.",
+          "She helped her assistant compile the data together."
+        ],
+        ans: 1,
+        complete: "The research director had her assistant compile the survey data.",
+        pattern: "Pola 'have + person + base verb (V1)' menyatakan bahwa subjek meminta atau menugaskan orang lain dalam hubungan kerja/otoritas untuk melakukan suatu pekerjaan.",
+        performer: "Her assistant (asistennya) yang benar-benar mengumpulkan dan menyusun data survei.",
+        causer: "The research director (direktur riset) yang mengatur/menugaskan pekerjaan tersebut.",
+        whyOthers: "Opsi A salah karena direktur bukan pelaku langsung; Opsi C salah karena bukan larangan; Opsi D salah karena itu makna 'help', bukan 'have'.",
+        ielts: "In large-scale studies, lead researchers often have junior analysts verify raw data before publication."
+      },
+      {
+        id: 2, mod: 1, level: "Level 1 — Recognition", format: "Meaning Identification",
+        skills: ["passive", "have_get"],
+        stem: "Read: 'The university got its outdated laboratory equipment replaced last semester.' Who actually replaced the equipment?",
+        opts: [
+          "The university students.",
+          "The university itself without external help.",
+          "External technicians or a service provider arranged by the university.",
+          "The government forced the university to do it."
+        ],
+        ans: 2,
+        complete: "The university got its outdated laboratory equipment replaced last semester.",
+        pattern: "Pola passive causative 'get + object (benda) + past participle (V3)' fokus pada benda yang menerima tindakan layanan/perbaikan, sementara pelakunya tidak ditonjolkan (biasanya teknisi/pihak luar).",
+        performer: "Teknisi atau penyedia jasa eksternal (tidak disebutkan secara eksplisit).",
+        causer: "The university (pihak universitas) yang mengurus/mengatur penggantian alat tersebut.",
+        whyOthers: "Opsi A dan B keliru karena struktur passive causative menunjukkan pekerjaan dilakukan oleh pihak lain; Opsi D keliru karena tidak ada unsur paksaan.",
+        ielts: "Many public schools need to get their science facilities upgraded to support modern curricula."
+      },
+      {
+        id: 3, mod: 1, level: "Level 1 — Recognition", format: "Meaning Identification",
+        skills: ["make_let_help", "meaning"],
+        stem: "Which sentence expresses that someone had NO choice because they were compelled by authority?",
+        opts: [
+          "The company let employees work remotely on Fridays.",
+          "The company helped employees set up home offices.",
+          "The company made employees attend a mandatory safety briefing.",
+          "The company got employees to volunteer for the charity event."
+        ],
+        ans: 2,
+        complete: "The company made employees attend a mandatory safety briefing.",
+        pattern: "'Make + person + base verb (V1)' menyatakan paksaan atau keharusan dari pihak yang memiliki otoritas sehingga pelaku tidak punya pilihan lain.",
+        performer: "Employees (para karyawan) yang menghadiri pengarahan keselamatan.",
+        causer: "The company (perusahaan) yang mewajibkan/memaksa mereka hadir.",
+        whyOthers: "Opsi A ('let') bermakna memberi izin; Opsi B ('help') bermakna membantu; Opsi D ('get... to') bermakna membujuk/meyakinkan, bukan memaksa.",
+        ielts: "Strict workplace regulations often make employers provide regular safety training for all staff."
+      },
+      {
+        id: 4, mod: 1, level: "Level 1 — Recognition", format: "Meaning Identification",
+        skills: ["make_let_help", "meaning"],
+        stem: "In 'New digital platforms let independent artists distribute music globally', what does 'let' communicate?",
+        opts: [
+          "Platforms force artists to release music online.",
+          "Platforms allow or make it possible for artists to distribute music without restriction.",
+          "Platforms pay external agents to distribute the music.",
+          "Platforms distribute the music on behalf of artists."
+        ],
+        ans: 1,
+        complete: "New digital platforms let independent artists distribute music globally.",
+        pattern: "'Let + object + base verb (V1)' berarti memberi izin atau memungkinkan seseorang melakukan sesuatu tanpa hambatan.",
+        performer: "Independent artists (musisi independen) yang mendistribusikan musik mereka.",
+        causer: "New digital platforms (platform digital) yang memungkinkan/memberi akses tersebut.",
+        whyOthers: "Opsi A bermakna paksaan ('make'); Opsi C dan D salah mengartikan pelaku aksi.",
+        ielts: "Online learning portals let working adults complete degree courses at their own pace."
+      },
+      {
+        id: 5, mod: 1, level: "Level 1 — Recognition", format: "Multiple-Choice Grammar Selection",
+        skills: ["make_let_help", "verb_form"],
+        stem: "Identify the sentence where 'help' is used grammatically and naturally to express assistance.",
+        opts: [
+          "Public subsidies help low-income families affording childcare.",
+          "Public subsidies help low-income families afford childcare.",
+          "Public subsidies help to low-income families afford childcare.",
+          "Public subsidies help low-income families afforded childcare."
+        ],
+        ans: 1,
+        complete: "Public subsidies help low-income families afford childcare.",
+        pattern: "'Help + object + base verb (V1)' atau 'help + object + to + V1' sama-sama benar. Bentuk -ing ('affording') atau V2/V3 ('afforded') setelah objek tidak tepat.",
+        performer: "Low-income families (keluarga berpenghasilan rendah) yang membayar/mengakses pengasuhan anak.",
+        causer: "Public subsidies (subsidi pemerintah) yang membantu mereka.",
+        whyOthers: "Opsi A salah karena memakai -ing; Opsi C salah meletakkan 'to' sebelum objek; Opsi D salah memakai V2/V3.",
+        ielts: "Targeted scholarships help disadvantaged students to cover living expenses during university."
+      },
+
+      // MODULE 2 (6-12) — Have & Get Active Causatives (Level 1-2)
+      {
+        id: 6, mod: 2, level: "Level 2 — Controlled Retrieval", format: "Contextual Gap Filling",
+        skills: ["active", "have_get", "verb_form"],
+        stem: "Before submitting the annual audit, the finance manager had an external accountant ___ every tax calculation.",
+        opts: ["verified", "to verify", "verify", "verifying"],
+        ans: 2,
+        complete: "Before submitting the annual audit, the finance manager had an external accountant verify every tax calculation.",
+        pattern: "Active causative dengan 'have' diikuti orang/pelaku wajib menggunakan bare infinitive (V1 tanpa 'to').",
+        performer: "An external accountant (akuntan eksternal) yang memeriksa hitungan pajak.",
+        causer: "The finance manager yang menugaskannya.",
+        whyOthers: "Opsi A (V3) dipakai jika objeknya benda (passive causative); Opsi B salah karena 'have' aktif tidak memakai 'to'; Opsi D (-ing) mengubah nuansa menjadi konsekuensi/berkelanjutan.",
+        ielts: "Responsible corporations regularly have independent auditors review their financial statements."
+      },
+      {
+        id: 7, mod: 2, level: "Level 2 — Controlled Retrieval", format: "Contextual Gap Filling",
+        skills: ["active", "have_get", "verb_form"],
+        stem: "After a long discussion, the HR team finally got the reluctant supplier ___ the delivery terms.",
+        opts: ["revise", "revising", "revised", "to revise"],
+        ans: 3,
+        complete: "After a long discussion, the HR team finally got the reluctant supplier to revise the delivery terms.",
+        pattern: "Active causative dengan 'get' + pelaku (orang/pihak) wajib menggunakan to-infinitive (to + V1), terutama saat ada unsur membujuk atau meyakinkan.",
+        performer: "The reluctant supplier (pemasok) yang merevisi syarat pengiriman.",
+        causer: "The HR team yang berhasil membujuk pemasok tersebut.",
+        whyOthers: "Opsi A salah karena 'get' aktif tidak memakai bare infinitive; Opsi B dan C tidak sesuai struktur 'get + person'.",
+        ielts: "Community leaders eventually got local businesses to adopt reusable packaging."
+      },
+      {
+        id: 8, mod: 2, level: "Level 2 — Controlled Retrieval", format: "Contextual Sentence Completion",
+        skills: ["active", "have_get", "tense_modal"],
+        stem: "Why ___ the IT department check all staff laptops before the software migration?",
+        opts: [
+          "didn't you have",
+          "didn't you had",
+          "you didn't have",
+          "hadn't you"
+        ],
+        ans: 0,
+        complete: "Why didn't you have the IT department check all staff laptops before the software migration?",
+        pattern: "Dalam kalimat tanya negatif Past Simple, kata kerja causative 'have' adalah kata kerja biasa sehingga membutuhkan auxiliary 'did' dan kembali ke bentuk dasar 'have'.",
+        performer: "The IT department yang memeriksa laptop staf.",
+        causer: "'You' yang seharusnya mengatur pemeriksaan tersebut.",
+        whyOthers: "Opsi B salah karena setelah 'didn't' harus V1 ('have'); Opsi C salah urutan kata tanya; Opsi D salah karena causative 'have' tidak diinversi seperti auxiliary perfect.",
+        ielts: "Why did the municipality not have engineers inspect the bridge before reopening it?"
+      },
+      {
+        id: 9, mod: 2, level: "Level 2 — Controlled Retrieval", format: "Best-Expression Selection",
+        skills: ["active", "have_get", "meaning"],
+        stem: "Which option best fits: 'The professor is very persuasive; she always ___ her students ___ extra field research voluntarily.'",
+        opts: [
+          "has / to conduct",
+          "gets / to conduct",
+          "gets / conduct",
+          "makes / to conduct"
+        ],
+        ans: 1,
+        complete: "The professor is very persuasive; she always gets her students to conduct extra field research voluntarily.",
+        pattern: "Konteks 'persuasive' dan 'voluntarily' cocok dengan 'get + person + to V1' (membujuk/meyakinkan tanpa paksaan).",
+        performer: "Her students yang melakukan riset lapangan.",
+        causer: "The professor yang membujuk mereka.",
+        whyOthers: "Opsi A salah karena 'have + person' tanpa 'to'; Opsi C salah karena 'get + person' wajib pakai 'to'; Opsi D salah karena 'make' aktif tanpa 'to' dan bermakna paksaan.",
+        ielts: "Effective mentors get young researchers to question their own assumptions."
+      },
+      {
+        id: 10, mod: 2, level: "Level 2 — Controlled Retrieval", format: "Contextual Gap Filling",
+        skills: ["active", "have_get", "tense_modal"],
+        stem: "Next Monday, the hospital ___ a specialist nurse ___ the new vaccination protocol to all interns.",
+        opts: [
+          "will have / explain",
+          "will have / to explain",
+          "will get / explain",
+          "is having / to explain"
+        ],
+        ans: 0,
+        complete: "Next Monday, the hospital will have a specialist nurse explain the new vaccination protocol to all interns.",
+        pattern: "Future causative dengan 'will have' + orang (pelaku) + bare infinitive (explain).",
+        performer: "A specialist nurse yang menjelaskan protokol vaksinasi.",
+        causer: "The hospital yang menjadwalkan dan menugaskan perawat tersebut.",
+        whyOthers: "Opsi B dan D salah karena 'have + person' tidak memakai 'to'; Opsi C salah karena 'get + person' wajib memakai 'to'.",
+        ielts: "Next semester, the faculty will have industry experts evaluate student business plans."
+      },
+      {
+        id: 11, mod: 2, level: "Level 2 — Controlled Retrieval", format: "Negative Construction",
+        skills: ["active", "have_get", "tense_modal"],
+        stem: "We ___ the contractor start the renovation until the city council approves the safety permit.",
+        opts: [
+          "won't have",
+          "won't have to",
+          "haven't got",
+          "won't get"
+        ],
+        ans: 0,
+        complete: "We won't have the contractor start the renovation until the city council approves the safety permit.",
+        pattern: "Karena kata kerja setelah 'contractor' adalah bare infinitive 'start' (tanpa 'to'), causative yang tepat adalah 'won't have'.",
+        performer: "The contractor yang akan memulai renovasi.",
+        causer: "'We' yang menunda/belum menugaskan kontraktor.",
+        whyOthers: "Opsi B mengubah makna menjadi 'tidak wajib'; Opsi C salah tense dan bentuk ('got... start'); Opsi D salah karena 'get + person' butuh 'to start'.",
+        ielts: "Regulators will not have telecom firms launch the network until privacy standards are met."
+      },
+      {
+        id: 12, mod: 2, level: "Level 2 — Controlled Retrieval", format: "Contextual Distinction",
+        skills: ["active", "have_get"],
+        stem: "Choose the most natural sentence when a manager simply assigns a routine task to a subordinate:",
+        opts: [
+          "The manager had her assistant send the quarterly memo.",
+          "The manager got her assistant send the quarterly memo.",
+          "The manager had her assistant to send the quarterly memo.",
+          "The manager made her assistant to send the quarterly memo."
+        ],
+        ans: 0,
+        complete: "The manager had her assistant send the quarterly memo.",
+        pattern: "'Have + person + V1' adalah pilihan paling alami untuk pendelegasian tugas rutin atau instruksi profesional dalam konteks kerja.",
+        performer: "Her assistant yang mengirim memo.",
+        causer: "The manager yang memberi instruksi rutin tersebut.",
+        whyOthers: "Opsi B kurang 'to' setelah 'get + person'; Opsi C salah menambah 'to' setelah 'have + person'; Opsi D salah menambah 'to' setelah 'make' aktif.",
+        ielts: "Executives often have their administrative teams coordinate international travel schedules."
+      },
+
+      // MODULE 3 (13-20) — Have & Get Passive Causatives (Level 2)
+      {
+        id: 13, mod: 3, level: "Level 2 — Controlled Retrieval", format: "Contextual Gap Filling",
+        skills: ["passive", "verb_form"],
+        stem: "Before submitting her visa application, Maya had all her academic transcripts ___ into English.",
+        opts: ["translate", "translating", "translated", "to translate"],
+        ans: 2,
+        complete: "Before submitting her visa application, Maya had all her academic transcripts translated into English.",
+        pattern: "Passive causative 'have + object (transkrip) + past participle (translated)' karena transkrip dikenai tindakan penerjemahan oleh pihak lain.",
+        performer: "Penerjemah tersumpah / pihak luar (implisit).",
+        causer: "Maya yang mengurus penerjemahan dokumennya.",
+        whyOthers: "Opsi A, B, dan D salah karena objeknya benda mati yang menerima aksi, sehingga wajib V3.",
+        ielts: "International applicants must have their degree certificates officially translated before enrolment."
+      },
+      {
+        id: 14, mod: 3, level: "Level 2 — Controlled Retrieval", format: "Contextual Gap Filling",
+        skills: ["passive", "tense_modal", "verb_form"],
+        stem: "Publicly listed companies are legally required to ___ their financial reports audited every year.",
+        opts: ["getting", "get", "got", "gotten"],
+        ans: 1,
+        complete: "Publicly listed companies are legally required to get their financial reports audited every year.",
+        pattern: "Setelah 'required to', kata kerja causative 'get' berbentuk dasar (V1), diikuti objek (financial reports) + V3 (audited).",
+        performer: "Auditor independen (implisit).",
+        causer: "Publicly listed companies yang mengatur proses audit.",
+        whyOthers: "Opsi A, C, dan D salah bentuk setelah infinitive 'to'.",
+        ielts: "Charities should have their annual accounts audited to maintain public trust."
+      },
+      {
+        id: 15, mod: 3, level: "Level 2 — Controlled Retrieval", format: "Contextual Gap Filling",
+        skills: ["passive", "verb_form"],
+        stem: "The research team got their methodology ___ by two senior professors prior to data collection.",
+        opts: ["review", "reviewing", "reviewed", "to review"],
+        ans: 2,
+        complete: "The research team got their methodology reviewed by two senior professors prior to data collection.",
+        pattern: "Passive causative 'get + object + V3 (+ by agent)' menekankan hasil peninjauan metodologi oleh profesor senior.",
+        performer: "Two senior professors yang meninjau metodologi.",
+        causer: "The research team yang meminta/mengatur peninjauan tersebut.",
+        whyOthers: "Opsi A, B, dan D tidak membentuk konstruksi pasif setelah objek benda 'methodology'.",
+        ielts: "Academics usually have their manuscripts peer-reviewed before journals accept them."
+      },
+      {
+        id: 16, mod: 3, level: "Level 2 — Controlled Retrieval", format: "Contextual Distinction",
+        skills: ["passive", "meaning"],
+        stem: "Which sentence clearly shows that the homeowner hired a professional rather than doing the work himself?",
+        opts: [
+          "Mr. Tan painted his living room over the weekend.",
+          "Mr. Tan had his living room painted over the weekend.",
+          "Mr. Tan was painting his living room over the weekend.",
+          "Mr. Tan got to paint his living room over the weekend."
+        ],
+        ans: 1,
+        complete: "Mr. Tan had his living room painted over the weekend.",
+        pattern: "'Had his living room painted' (have + object + V3) secara khusus menunjukkan layanan yang dikerjakan oleh orang lain atas permintaan pemilik.",
+        performer: "Tukang cat profesional (implisit).",
+        causer: "Mr. Tan yang membayar/mengatur pengecatan.",
+        whyOthers: "Opsi A dan C berarti Mr. Tan mengecat sendiri; Opsi D berarti Mr. Tan akhirnya berkesempatan mengecat sendiri.",
+        ielts: "Many busy urban residents prefer to have their homes cleaned by professional services."
+      },
+      {
+        id: 17, mod: 3, level: "Level 2 — Controlled Retrieval", format: "Negative & Interrogative",
+        skills: ["passive", "tense_modal"],
+        stem: "How often ___ your office air-conditioning system serviced?",
+        opts: [
+          "do you have",
+          "have you",
+          "are you having",
+          "you have"
+        ],
+        ans: 0,
+        complete: "How often do you have your office air-conditioning system serviced?",
+        pattern: "Untuk kebiasaan rutin (How often), causative 'have' dalam bentuk tanya Present Simple memakai auxiliary 'do': 'do you have + object + V3'.",
+        performer: "Teknisi AC (implisit).",
+        causer: "'You' yang menjadwalkan servis rutin.",
+        whyOthers: "Opsi B terdengar seperti kepemilikan biasa/kaku; Opsi C (continuous) tidak cocok dengan frekuensi rutin 'How often'; Opsi D tidak memakai inversi pertanyaan.",
+        ielts: "How frequently should local councils have public bridges inspected for structural safety?"
+      },
+      {
+        id: 18, mod: 3, level: "Level 2 — Controlled Retrieval", format: "Contextual Gap Filling",
+        skills: ["passive", "verb_form"],
+        stem: "After the storm damaged the roof, the school ___ it repaired immediately so classes could resume.",
+        opts: ["had", "made", "let", "helped"],
+        ans: 0,
+        complete: "After the storm damaged the roof, the school had it repaired immediately so classes could resume.",
+        pattern: "Hanya 'have' dan 'get' yang dapat dipakai dalam pola passive causative (+ object + V3) untuk layanan perbaikan.",
+        performer: "Tukang bangunan / kontraktor (implisit).",
+        causer: "The school yang segera memanggil jasa perbaikan.",
+        whyOthers: "Opsi B, C, dan D ('make, let, help') tidak membentuk pola 'verb + benda + V3' untuk layanan.",
+        ielts: "Following the cyberattack, the bank had its security protocols upgraded within 24 hours."
+      },
+      {
+        id: 19, mod: 3, level: "Level 2 — Controlled Retrieval", format: "Contextual Gap Filling",
+        skills: ["passive", "tense_modal", "verb_form"],
+        stem: "Residents ___ their water meters checked next week as part of the city's conservation programme.",
+        opts: [
+          "will have",
+          "will have to",
+          "are had",
+          "will got"
+        ],
+        ans: 0,
+        complete: "Residents will have their water meters checked next week as part of the city's conservation programme.",
+        pattern: "Future passive causative: 'will have + object + V3' untuk jadwal layanan/pemeriksaan di masa depan.",
+        performer: "Petugas air kota (implisit).",
+        causer: "Residents (atau program kota yang membuat meteran mereka diperiksa).",
+        whyOthers: "Opsi B ('will have to') bermakna keharusan dan butuh V1; Opsi C pasif yang salah; Opsi D salah bentuk setelah 'will'.",
+        ielts: "Homeowners will have smart meters installed across the district by the end of the year."
+      },
+      {
+        id: 20, mod: 3, level: "Level 2 — Controlled Retrieval", format: "Passive Causative Error Check",
+        skills: ["passive", "verb_form"],
+        stem: "Which sentence uses a passive causative structure with 100% grammatical accuracy?",
+        opts: [
+          "My laptop crashed, so I got it repair at the campus IT desk.",
+          "My laptop crashed, so I got it repairing at the campus IT desk.",
+          "My laptop crashed, so I got it repaired at the campus IT desk.",
+          "My laptop crashed, so I got it to repaired at the campus IT desk."
+        ],
+        ans: 2,
+        complete: "My laptop crashed, so I got it repaired at the campus IT desk.",
+        pattern: "Passive causative wajib memakai bentuk V3 ('repaired') langsung setelah objek ('it').",
+        performer: "Staf meja IT kampus.",
+        causer: "'I' yang membawa laptop untuk diperbaiki.",
+        whyOthers: "Opsi A memakai V1; Opsi B memakai V-ing; Opsi D menambah 'to' sebelum V3.",
+        ielts: "Employees can get work-related equipment repaired through the company's support portal."
+      },
+
+      // MODULE 4 (21-27) — Make, Let, and Help (Level 2)
+      {
+        id: 21, mod: 4, level: "Level 2 — Controlled Retrieval", format: "Contextual Gap Filling",
+        skills: ["make_let_help", "verb_form"],
+        stem: "During the orientation week, new recruits were made ___ a series of team-building workshops.",
+        opts: ["attend", "attending", "to attend", "attended"],
+        ans: 2,
+        complete: "During the orientation week, new recruits were made to attend a series of team-building workshops.",
+        pattern: "Saat 'make' diubah ke bentuk pasif ('were made'), kata kerja berikutnya WAJIB memakai to-infinitive ('to attend').",
+        performer: "New recruits yang menghadiri lokakarya.",
+        causer: "Pihak penyelenggara/perusahaan yang mewajibkan mereka.",
+        whyOthers: "Opsi A (bare infinitive) hanya berlaku untuk 'make' aktif; Opsi B dan D tidak gramatikal setelah 'were made'.",
+        ielts: "In some countries, citizens are made to pay steep fines for littering in public parks."
+      },
+      {
+        id: 22, mod: 4, level: "Level 2 — Controlled Retrieval", format: "Contextual Distinction",
+        skills: ["make_let_help", "meaning"],
+        stem: "Which verb best completes this sentence about workplace flexibility? 'Progressive companies ___ staff choose their own working hours.'",
+        opts: ["make", "let", "force", "require"],
+        ans: 1,
+        complete: "Progressive companies let staff choose their own working hours.",
+        pattern: "Konteks fleksibilitas dan kebebasan memilih membutuhkan 'let + object + V1' (memberi izin), bukan paksaan.",
+        performer: "Staff yang memilih jam kerja mereka sendiri.",
+        causer: "Progressive companies yang mengizinkan fleksibilitas tersebut.",
+        whyOthers: "Opsi A, C, dan D semuanya bermakna paksaan/keharusan (dan 'force/require' juga butuh 'to choose').",
+        ielts: "Flexible policies let parents balance full-time careers with family responsibilities."
+      },
+      {
+        id: 23, mod: 4, level: "Level 2 — Controlled Retrieval", format: "Passive Alternative for Let",
+        skills: ["make_let_help", "verb_form"],
+        stem: "Because 'let' is rarely used in the passive, choose the most accurate passive equivalent of: 'The university let students use the library until midnight.'",
+        opts: [
+          "Students were let use the library until midnight.",
+          "Students were let to use the library until midnight.",
+          "Students were allowed to use the library until midnight.",
+          "Students were made to use the library until midnight."
+        ],
+        ans: 2,
+        complete: "Students were allowed to use the library until midnight.",
+        pattern: "Bentuk pasif alami dari izin ('let') adalah 'be allowed to + V1' (atau 'be permitted to + V1').",
+        performer: "Students yang menggunakan perpustakaan.",
+        causer: "The university (implisit) yang memberi izin.",
+        whyOthers: "Opsi A dan B tidak alami/tidak baku dalam bahasa Inggris akademik; Opsi D ('made to') mengubah makna izin menjadi paksaan.",
+        ielts: "Candidates are not allowed to bring electronic devices into the testing centre."
+      },
+      {
+        id: 24, mod: 4, level: "Level 2 — Controlled Retrieval", format: "Multiple-Choice Grammar Selection",
+        skills: ["make_let_help", "verb_form"],
+        stem: "Which option is NOT grammatically acceptable?",
+        opts: [
+          "Clear diagrams help readers understand complex economic trends.",
+          "Clear diagrams help readers to understand complex economic trends.",
+          "Clear diagrams help readers understanding complex economic trends.",
+          "Clear diagrams help to clarify complex economic trends."
+        ],
+        ans: 2,
+        complete: "Clear diagrams help readers (to) understand complex economic trends.",
+        pattern: "'Help' fleksibel menerima 'V1' atau 'to V1' setelah objek, tetapi TIDAK menerima bentuk '-ing' setelah objek.",
+        performer: "Readers yang memahami tren ekonomi.",
+        causer: "Clear diagrams yang membantu pemahaman mereka.",
+        whyOthers: "Opsi A, B, dan D semuanya gramatikal dan natural dalam bahasa Inggris akademik.",
+        ielts: "Visual aids help policymakers communicate statistical findings to the general public."
+      },
+      {
+        id: 25, mod: 4, level: "Level 2 — Controlled Retrieval", format: "Contextual Distinction",
+        skills: ["make_let_help", "meaning"],
+        stem: "In 'Strict environmental fines make corporations reduce industrial emissions', what is the relationship between fines and corporations?",
+        opts: [
+          "Fines assist corporations voluntarily.",
+          "Fines permit corporations to pollute less.",
+          "Fines compel corporations to cut emissions through pressure/obligation.",
+          "Fines hire external agencies to cut emissions."
+        ],
+        ans: 2,
+        complete: "Strict environmental fines make corporations reduce industrial emissions.",
+        pattern: "'Make + object + V1' menunjukkan sebab-akibat berupa tekanan atau keharusan yang memaksa subjek objek bertindak.",
+        performer: "Corporations yang mengurangi emisi.",
+        causer: "Strict environmental fines yang memaksa mereka melakukannya.",
+        whyOthers: "Opsi A menggambarkan 'help'; Opsi B menggambarkan 'let'; Opsi D menggambarkan 'have/get' passive.",
+        ielts: "Higher fuel duties make commuters consider cleaner public transport options."
+      },
+      {
+        id: 26, mod: 4, level: "Level 2 — Controlled Retrieval", format: "Contextual Gap Filling",
+        skills: ["make_let_help", "verb_form"],
+        stem: "The mentor offered to help the doctoral candidate ___ the statistical model.",
+        opts: ["refining", "refined", "refine", "for refine"],
+        ans: 2,
+        complete: "The mentor offered to help the doctoral candidate refine the statistical model.",
+        pattern: "Setelah 'help + object', gunakan bare infinitive ('refine') atau to-infinitive ('to refine').",
+        performer: "The doctoral candidate (bersama mentor) yang menyempurnakan model.",
+        causer: "The mentor yang memberi bantuan.",
+        whyOthers: "Opsi A, B, dan D tidak sesuai dengan pola komplementasi 'help + object'.",
+        ielts: "Peer tutoring programmes help struggling pupils improve their reading comprehension."
+      },
+      {
+        id: 27, mod: 4, level: "Level 2 — Controlled Retrieval", format: "Contrastive Choice",
+        skills: ["make_let_help", "meaning"],
+        stem: "Choose the sentence that accurately expresses PERMISSION rather than compulsion or assistance:",
+        opts: [
+          "The new visa policy lets skilled graduates stay for two extra years.",
+          "The new visa policy makes skilled graduates stay for two extra years.",
+          "The new visa policy has skilled graduates stay for two extra years.",
+          "The new visa policy gets skilled graduates to stay for two extra years."
+        ],
+        ans: 0,
+        complete: "The new visa policy lets skilled graduates stay for two extra years.",
+        pattern: "'Let + object + V1' menyatakan izin resmi atau kesempatan yang diberikan kebijakan.",
+        performer: "Skilled graduates yang tinggal lebih lama.",
+        causer: "The new visa policy yang mengizinkannya.",
+        whyOthers: "Opsi B berarti memaksa mereka tinggal; Opsi C berarti menugaskan mereka; Opsi D berarti membujuk mereka.",
+        ielts: "Post-study work visas let international graduates gain valuable industry experience."
+      },
+
+      // MODULE 5 (28-33) — Verb Form & Tense Flexibility (Level 2)
+      {
+        id: 28, mod: 5, level: "Level 2 — Controlled Retrieval", format: "Tense Flexibility",
+        skills: ["tense_modal", "passive"],
+        stem: "For the past decade, the municipality ___ its public parks inspected every spring.",
+        opts: [
+          "has had",
+          "has have",
+          "had having",
+          "is having"
+        ],
+        ans: 0,
+        complete: "For the past decade, the municipality has had its public parks inspected every spring.",
+        pattern: "Penanda waktu 'For the past decade' menuntut Present Perfect pada causative verb ('has had'), sedangkan kata kerja kedua tetap V3 ('inspected').",
+        performer: "Petugas inspeksi taman (implisit).",
+        causer: "The municipality yang secara rutin mengatur inspeksi selama 10 tahun terakhir.",
+        whyOthers: "Opsi B salah bentuk participle ('have'); Opsi C tidak gramatikal; Opsi D (continuous) tidak cocok dengan durasi kebiasaan 10 tahun.",
+        ielts: "Since 2015, the ministry has had national literacy rates assessed independently."
+      },
+      {
+        id: 29, mod: 5, level: "Level 2 — Controlled Retrieval", format: "Modal Flexibility",
+        skills: ["tense_modal", "passive"],
+        stem: "To ensure fairness, the government should ___ the proposed education policy reviewed by independent experts.",
+        opts: ["has", "had", "have", "having"],
+        ans: 2,
+        complete: "To ensure fairness, the government should have the proposed education policy reviewed by independent experts.",
+        pattern: "Modal verb ('should') selalu memaksa causative verb kembali ke bentuk dasar ('have'), sementara aksi yang diterima kebijakan tetap V3 ('reviewed').",
+        performer: "Independent experts yang meninjau kebijakan.",
+        causer: "The government yang disarankan mengatur peninjauan tersebut.",
+        whyOthers: "Opsi A, B, dan D salah karena modal tidak boleh diikuti -s, V2/V3, atau -ing.",
+        ielts: "Local authorities ought to have air quality monitored around major industrial zones."
+      },
+      {
+        id: 30, mod: 5, level: "Level 2 — Controlled Retrieval", format: "Modal Flexibility",
+        skills: ["tense_modal", "active"],
+        stem: "With clearer online channels, consumers can ___ customer service agents resolve complaints within hours.",
+        opts: [
+          "get / to",
+          "have / (tanpa to)",
+          "make / to",
+          "got / to"
+        ],
+        ans: 1,
+        complete: "With clearer online channels, consumers can have customer service agents resolve complaints within hours.",
+        pattern: "Setelah modal 'can', causative 'have' berbentuk dasar dan diikuti pelaku + bare infinitive ('resolve'). Perhatikan pada soal sudah ada 'resolve' tanpa 'to'.",
+        performer: "Customer service agents yang menyelesaikan keluhan.",
+        causer: "Consumers yang meminta/membuat keluhan mereka ditangani.",
+        whyOthers: "Opsi A dan C salah jika dimasukkan sebelum 'resolve' karena soal tidak menyediakan slot kedua; selain itu 'get' perlu 'to' dan 'make' aktif tidak memakai 'to'. Opsi D salah tense setelah 'can'.",
+        ielts: "Digital banking apps allow customers to get routine disputes resolved without visiting a branch."
+      },
+      {
+        id: 31, mod: 5, level: "Level 2 — Controlled Retrieval", format: "Past Perfect Flexibility",
+        skills: ["tense_modal", "passive"],
+        stem: "By the time the new CEO arrived, the board ___ the failing branch audited twice.",
+        opts: [
+          "has got",
+          "had got",
+          "was got",
+          "got had"
+        ],
+        ans: 1,
+        complete: "By the time the new CEO arrived, the board had got the failing branch audited twice.",
+        pattern: "'By the time + Past Simple' menuntut Past Perfect ('had got' atau 'had had') pada causative verb, diikuti object + V3 ('audited').",
+        performer: "Auditor (implisit).",
+        causer: "The board yang mengatur audit sebelum CEO baru tiba.",
+        whyOthers: "Opsi A adalah Present Perfect; Opsi C bermakna pasif pada subjek; Opsi D urutan kata salah.",
+        ielts: "By the time the treaty took effect, several nations had already had their emissions verified."
+      },
+      {
+        id: 32, mod: 5, level: "Level 2 — Controlled Retrieval", format: "Present Simple Habit",
+        skills: ["tense_modal", "passive"],
+        stem: "The corporation ___ its cybersecurity systems tested every quarter without fail.",
+        opts: ["have", "has", "is had", "having"],
+        ans: 1,
+        complete: "The corporation has its cybersecurity systems tested every quarter without fail.",
+        pattern: "Subjek tunggal ('The corporation') dalam Present Simple kebiasaan ('every quarter') memakai 'has', diikuti object + V3 ('tested').",
+        performer: "Tim/spesialis keamanan siber (implisit).",
+        causer: "The corporation yang menjadwalkan pengujian rutin.",
+        whyOthers: "Opsi A untuk subjek jamak; Opsi C salah bentuk pasif; Opsi D bukan kata kerja utama.",
+        ielts: "Every major airline has its aircraft engines inspected at strict intervals."
+      },
+      {
+        id: 33, mod: 5, level: "Level 2 — Controlled Retrieval", format: "Verb Form Identification",
+        skills: ["tense_modal", "verb_form"],
+        stem: "In 'Will the department be able to get the questionnaire translated before Friday?', which word carries the future tense?",
+        opts: [
+          "get",
+          "translated",
+          "will",
+          "questionnaire"
+        ],
+        ans: 2,
+        complete: "Will the department be able to get the questionnaire translated before Friday?",
+        pattern: "Kata bantu 'will' membawa makna masa depan, 'get' tetap dalam bentuk dasar setelah 'be able to', dan 'translated' tetap V3 sebagai penanda pasif.",
+        performer: "Penerjemah (implisit).",
+        causer: "The department yang berupaya menerjemahkan kuesioner.",
+        whyOthers: "Opsi A adalah bare infinitive setelah 'to'; Opsi B adalah past participle pasif; Opsi D adalah noun object.",
+        ielts: "Researchers will be able to have large datasets processed within minutes using cloud tools."
+      },
+
+      // MODULE 6 (34-39) — Meaning Discrimination & Error Identification (Level 3)
+      {
+        id: 34, mod: 6, level: "Level 3 — Contrastive Application", format: "Error Identification",
+        skills: ["meaning", "verb_form", "make_let_help"],
+        stem: "Which of the following sentences contains a GRAMMATICAL ERROR?",
+        opts: [
+          "The dean had the committee review the grading criteria.",
+          "The dean got the committee to review the grading criteria.",
+          "The dean made the committee to review the grading criteria.",
+          "The dean let the committee review the grading criteria."
+        ],
+        ans: 2,
+        complete: "The dean made the committee review the grading criteria.",
+        pattern: "Dalam kalimat aktif, 'make + object' tidak boleh memakai 'to' sebelum kata kerja dasar.",
+        performer: "The committee yang meninjau kriteria penilaian.",
+        causer: "The dean yang memaksa/mewajibkannya.",
+        whyOthers: "Opsi A, B, dan D semuanya benar sesuai pola masing-masing ('have + obj + V1', 'get + obj + to V1', 'let + obj + V1').",
+        ielts: "Strict deadlines often make students prioritise core arguments over minor details."
+      },
+      {
+        id: 35, mod: 6, level: "Level 3 — Contrastive Application", format: "Meaning Discrimination",
+        skills: ["meaning", "have_get", "active", "passive"],
+        stem: "Compare (1) 'I had a mechanic check my brakes' and (2) 'I had my brakes checked.' What is the key difference?",
+        opts: [
+          "Sentence 1 is passive causative; Sentence 2 is active causative.",
+          "Sentence 1 highlights who performed the action (active); Sentence 2 focuses on the object/service received (passive).",
+          "Sentence 1 means I checked the brakes myself; Sentence 2 means a mechanic did it.",
+          "Sentence 1 is about forcing someone; Sentence 2 is about permitting someone."
+        ],
+        ans: 1,
+        complete: "I had a mechanic check my brakes. / I had my brakes checked.",
+        pattern: "Active causative ('have + person + V1') menempatkan pelaku sebagai objek langsung; passive causative ('have + thing + V3') menempatkan benda yang dikenai aksi sebagai objek.",
+        performer: "A mechanic pada kedua kalimat (implisit pada kalimat 2).",
+        causer: "'I' pada kedua kalimat yang meminta layanan pengecekan.",
+        whyOthers: "Opsi A terbalik; Opsi C salah karena kedua kalimat berarti mekanik yang memeriksa; Opsi D keliru mencampur dengan make/let.",
+        ielts: "Households either have certified technicians service their boilers or get their heating systems checked annually."
+      },
+      {
+        id: 36, mod: 6, level: "Level 3 — Contrastive Application", format: "Meaning Discrimination",
+        skills: ["meaning", "have_get"],
+        stem: "In which sentence is 'have' an ORDINARY verb (possession/experience), NOT a causative verb?",
+        opts: [
+          "We had our house insulated before winter.",
+          "The editor had two journalists fact-check the article.",
+          "The company had three offices in central London.",
+          "She had her assistant schedule the press briefing."
+        ],
+        ans: 2,
+        complete: "The company had three offices in central London.",
+        pattern: "Causative 'have' selalu diikuti pola 'person + V1' atau 'object + V3'. Pada Opsi C, 'had' hanya diikuti noun phrase ('three offices') yang berarti memiliki.",
+        performer: "Tidak ada aksi yang didelegasikan pada Opsi C.",
+        causer: "Tidak berlaku karena bukan struktur causative.",
+        whyOthers: "Opsi A adalah passive causative ('object + V3'); Opsi B dan D adalah active causative ('person + V1').",
+        ielts: "The firm had several regional branches before deciding to have its headquarters renovated."
+      },
+      {
+        id: 37, mod: 6, level: "Level 3 — Contrastive Application", format: "Meaning Discrimination",
+        skills: ["meaning", "have_get"],
+        stem: "In which sentence is 'get' an ORDINARY verb (meaning 'obtain' or 'become'), NOT a causative verb?",
+        opts: [
+          "The manager got the team to agree on a realistic timeline.",
+          "The university got a grant to expand its science library.",
+          "We should get the air filters replaced before summer.",
+          "She got her brother to proofread her IELTS essay."
+        ],
+        ans: 1,
+        complete: "The university got a grant to expand its science library.",
+        pattern: "Pada Opsi B, 'got a grant' berarti memperoleh dana hibah, sedangkan 'to expand' adalah infinitive of purpose (tujuan). Bukan 'get + person + to V1' atau 'get + thing + V3'.",
+        performer: "The university yang menggunakan dana hibah tersebut.",
+        causer: "Bukan kalimat causative.",
+        whyOthers: "Opsi A dan D adalah active causative ('get + person + to V1'); Opsi C adalah passive causative ('get + thing + V3').",
+        ielts: "The institute got funding to upgrade its labs, and then had new microscopes installed."
+      },
+      {
+        id: 38, mod: 6, level: "Level 3 — Contrastive Application", format: "Error Identification",
+        skills: ["passive", "verb_form", "meaning"],
+        stem: "Spot the sentence with an INCORRECT passive causative form:",
+        opts: [
+          "He got his passport renewed two months before travelling.",
+          "They had the broken streetlights fixed within a week.",
+          "She had her thesis proofread by a native-speaking editor.",
+          "We got the office carpets clean before the inspectors arrived."
+        ],
+        ans: 3,
+        complete: "We got the office carpets cleaned before the inspectors arrived.",
+        pattern: "Setelah 'get + object (office carpets)', kata kerja harus berbentuk past participle ('cleaned'), bukan kata sifat/base form ('clean') bila bermakna layanan selesai dikerjakan.",
+        performer: "Petugas kebersihan (implisit).",
+        causer: "'We' yang mengatur pembersihan karpet.",
+        whyOthers: "Opsi A ('renewed'), B ('fixed'), dan C ('proofread' — V3 dari proofread) semuanya benar.",
+        ielts: "Schools should have their ventilation systems cleaned regularly during flu season."
+      },
+      {
+        id: 39, mod: 6, level: "Level 3 — Contrastive Application", format: "Meaning Discrimination",
+        skills: ["meaning", "make_let_help"],
+        stem: "Read: (1) 'The school made students wear uniforms.' vs (2) 'The school let students wear casual clothes on Fridays.' Which statement is true?",
+        opts: [
+          "Both sentences express permission.",
+          "Sentence 1 expresses compulsion; Sentence 2 expresses permission.",
+          "Sentence 1 is passive; Sentence 2 is active.",
+          "Both verbs can be replaced by 'helped' without changing meaning."
+        ],
+        ans: 1,
+        complete: "The school made students wear uniforms. / The school let students wear casual clothes on Fridays.",
+        pattern: "'Make' menunjukkan aturan wajib/paksaan; 'let' menunjukkan kelonggaran/izin. Keduanya aktif dengan pola 'verb + person + V1'.",
+        performer: "Students yang mengenakan seragam atau pakaian kasual.",
+        causer: "The school yang mewajibkan (1) atau mengizinkan (2).",
+        whyOthers: "Opsi A, C, dan D salah secara makna maupun struktur.",
+        ielts: "While strict dress codes make pupils wear uniforms, some schools let older students choose casual attire."
+      },
+
+      // MODULE 7 (40-45) — Sentence Transformation & Structural Flexibility (Level 3)
+      {
+        id: 40, mod: 7, level: "Level 3 — Contrastive Application", format: "Sentence Transformation",
+        skills: ["transform", "passive", "have_get"],
+        stem: "Original: 'The company arranged for an external auditor to examine its accounts.' Choose the most accurate passive causative transformation:",
+        opts: [
+          "The company had an external auditor examine its accounts.",
+          "The company had its accounts examined by an external auditor.",
+          "The company made an external auditor examine its accounts.",
+          "The company got its accounts to be examined by an external auditor."
+        ],
+        ans: 1,
+        complete: "The company had its accounts examined by an external auditor.",
+        pattern: "Transformasi ke passive causative memindahkan benda yang dikenai aksi ('its accounts') setelah 'had', diikuti V3 ('examined') dan pelaku opsional ('by an external auditor').",
+        performer: "An external auditor yang memeriksa pembukuan.",
+        causer: "The company yang mengatur pemeriksaan tersebut.",
+        whyOthers: "Opsi A benar secara tata bahasa, tetapi itu active causative, bukan passive causative yang diminta; Opsi C mengubah makna menjadi paksaan; Opsi D salah menambah 'to be'.",
+        ielts: "Multinational firms routinely have their tax filings examined by independent auditors."
+      },
+      {
+        id: 41, mod: 7, level: "Level 3 — Contrastive Application", format: "Sentence Transformation",
+        skills: ["transform", "active", "have_get"],
+        stem: "Original: 'The manager persuaded the senior engineer to redesign the workflow.' Which causative transformation preserves the exact nuance?",
+        opts: [
+          "The manager made the senior engineer redesign the workflow.",
+          "The manager got the senior engineer to redesign the workflow.",
+          "The manager let the senior engineer redesign the workflow.",
+          "The manager had the workflow redesigned."
+        ],
+        ans: 1,
+        complete: "The manager got the senior engineer to redesign the workflow.",
+        pattern: "Kata 'persuaded' (membujuk/meyakinkan) paling akurat dipadankan dengan active causative 'get + person + to V1'.",
+        performer: "The senior engineer yang mendesain ulang alur kerja.",
+        causer: "The manager yang membujuknya.",
+        whyOthers: "Opsi A ('made') bermakna memaksa, bukan membujuk; Opsi C ('let') bermakna mengizinkan; Opsi D menghilangkan pelaku dan nuansa persuasi.",
+        ielts: "Urban planners got local shopkeepers to support the pedestrian-only zone."
+      },
+      {
+        id: 42, mod: 7, level: "Level 3 — Contrastive Application", format: "Sentence Transformation",
+        skills: ["transform", "make_let_help"],
+        stem: "Original: 'The municipal government allowed citizens to access public health records online.' Choose the closest natural causative transformation:",
+        opts: [
+          "The municipal government made citizens access public health records online.",
+          "The municipal government let citizens access public health records online.",
+          "The municipal government had citizens access public health records online.",
+          "The municipal government got public health records accessed."
+        ],
+        ans: 1,
+        complete: "The municipal government let citizens access public health records online.",
+        pattern: "'Allowed X to V1' sepadan maknanya dengan 'let X V1' (memberi izin/akses).",
+        performer: "Citizens yang mengakses catatan kesehatan.",
+        causer: "The municipal government yang memberi izin.",
+        whyOthers: "Opsi A berarti memaksa; Opsi C berarti menyuruh; Opsi D mengubah fokus dan menghilangkan peran warga sebagai pengakses.",
+        ielts: "Digital portals let citizens track municipal budgets transparently."
+      },
+      {
+        id: 43, mod: 7, level: "Level 3 — Contrastive Application", format: "Active-to-Passive Recognition",
+        skills: ["transform", "make_let_help", "verb_form"],
+        stem: "Original: 'The strict supervisor made the interns rewrite the entire proposal.' Choose the accurate passive transformation:",
+        opts: [
+          "The interns were made rewrite the entire proposal by the strict supervisor.",
+          "The interns were made rewriting the entire proposal by the strict supervisor.",
+          "The interns were made to rewrite the entire proposal by the strict supervisor.",
+          "The interns had the entire proposal rewritten by the strict supervisor."
+        ],
+        ans: 2,
+        complete: "The interns were made to rewrite the entire proposal by the strict supervisor.",
+        pattern: "Mengubah 'make + obj + V1' ke bentuk pasif wajib memunculkan 'to': 'be made to + V1'.",
+        performer: "The interns yang menulis ulang proposal.",
+        causer: "The strict supervisor yang memaksa mereka.",
+        whyOthers: "Opsi A lupa 'to'; Opsi B memakai -ing; Opsi D membalik makna seolah-olah anak magang yang menyuruh supervisor.",
+        ielts: "Factory workers were made to work overtime without adequate compensation."
+      },
+      {
+        id: 44, mod: 7, level: "Level 3 — Contrastive Application", format: "Sentence Transformation",
+        skills: ["transform", "active", "make_let_help"],
+        stem: "Original: 'With the help of automated software, analysts can process survey data twice as fast.' Which causative/semi-causative phrasing is most accurate?",
+        opts: [
+          "Automated software helps analysts process survey data twice as fast.",
+          "Automated software makes analysts to process survey data twice as fast.",
+          "Automated software has analysts processing survey data twice as fast.",
+          "Automated software lets analysts to process survey data twice as fast."
+        ],
+        ans: 0,
+        complete: "Automated software helps analysts process survey data twice as fast.",
+        pattern: "'With the help of X' paling tepat diubah menjadi 'X helps + object + (to) V1'.",
+        performer: "Analysts yang memproses data survei.",
+        causer: "Automated software yang membantu mempercepat proses.",
+        whyOthers: "Opsi B salah memakai 'to' setelah 'make'; Opsi C mengubah nuansa menjadi 'membuat terus-menerus sibuk'; Opsi D salah memakai 'to' setelah 'let'.",
+        ielts: "Translation tools help international researchers review foreign-language studies efficiently."
+      },
+      {
+        id: 45, mod: 7, level: "Level 3 — Contrastive Application", format: "Sentence Transformation",
+        skills: ["transform", "passive", "have_get"],
+        stem: "Original: 'Someone stole Dr. Patel's research laptop at the conference.' (Unfortunate experience using passive causative structure): Which transformation expresses this idiomatic 'experience have' pattern?",
+        opts: [
+          "Dr. Patel had his research laptop stolen at the conference.",
+          "Dr. Patel made his research laptop stolen at the conference.",
+          "Dr. Patel got someone steal his research laptop at the conference.",
+          "Dr. Patel let someone to steal his research laptop at the conference."
+        ],
+        ans: 0,
+        complete: "Dr. Patel had his research laptop stolen at the conference.",
+        pattern: "Selain mengatur layanan, 'have + object + V3' juga dipakai secara alami untuk kejadian tidak menyenangkan yang menimpa seseorang (di luar kehendak).",
+        performer: "Pencuri (tidak diketahui).",
+        causer: "Bukan diatur oleh Dr. Patel—ia pihak yang mengalami musibah tersebut.",
+        whyOthers: "Opsi B, C, dan D salah secara tata bahasa maupun makna.",
+        ielts: "Several commuters had their bicycles stolen outside the station due to poor lighting."
+      },
+
+      // MODULE 8 (46-50) — IELTS Contextual Application (Level 4)
+      {
+        id: 46, mod: 8, level: "Level 4 — IELTS Application", format: "Best-Expression Selection",
+        skills: ["context", "active"],
+        stem: "IELTS Writing Task 2 (Finance & Policy): 'To prevent banking crises, governments should ___ independent agencies monitor financial institutions.'",
+        opts: ["make", "have", "get", "let"],
+        ans: 1,
+        complete: "To prevent banking crises, governments should have independent agencies monitor financial institutions.",
+        pattern: "Dalam kebijakan publik, pemerintah menugaskan/mendelegasikan lembaga independen secara resmi: 'have + agency + V1'.",
+        performer: "Independent agencies yang mengawasi lembaga keuangan.",
+        causer: "Governments yang menugaskan pengawasan tersebut.",
+        whyOthers: "Opsi A ('make') terkesan paksaan kasar antar-lembaga; Opsi C ('get') membutuhkan 'to monitor'; Opsi D ('let') bermakna izin pasif, bukan penugasan.",
+        ielts: "Governments should have independent watchdogs audit public infrastructure contracts."
+      },
+      {
+        id: 47, mod: 8, level: "Level 4 — IELTS Application", format: "Contextual Sentence Completion",
+        skills: ["context", "passive", "tense_modal"],
+        stem: "IELTS Writing Task 2 (Consumer Behaviour): 'Before purchasing high-value electronics online, consumers should ___ their warranties verified by official retailers.'",
+        opts: ["get", "make", "let", "be got"],
+        ans: 0,
+        complete: "Before purchasing high-value electronics online, consumers should get their warranties verified by official retailers.",
+        pattern: "Passive causative 'should get + object (warranties) + V3 (verified)' sangat natural untuk menyarankan konsumen memastikan layanan/verifikasi.",
+        performer: "Official retailers yang memverifikasi garansi.",
+        causer: "Consumers yang memastikan garansi tersebut diverifikasi.",
+        whyOthers: "Opsi B dan C tidak bisa diikuti object + V3; Opsi D salah bentuk pasif.",
+        ielts: "Homebuyers should always get a property's structural condition assessed before signing a contract."
+      },
+      {
+        id: 48, mod: 8, level: "Level 4 — IELTS Application", format: "Naturalness Check (Avoid Forcing Causatives)",
+        skills: ["context", "meaning"],
+        stem: "IELTS Speaking Part 3 (Education): Which sentence sounds MOST natural and accurate when describing how universities support students?",
+        opts: [
+          "Universities make students have access to digital journals.",
+          "Universities let students to access digital journals from home.",
+          "Universities allow students to access digital journals from home.",
+          "Universities get students accessed digital journals from home."
+        ],
+        ans: 2,
+        complete: "Universities allow students to access digital journals from home.",
+        pattern: "Untuk menyatakan pemberian fasilitas/akses secara formal di IELTS Writing/Speaking, 'allow + object + to V1' sering jauh lebih natural daripada memaksakan causative 'make/get'.",
+        performer: "Students yang mengakses jurnal digital.",
+        causer: "Universities yang menyediakan izin/akses tersebut.",
+        whyOthers: "Opsi A janggal; Opsi B salah menambah 'to' setelah 'let'; Opsi D salah struktur.",
+        ielts: "Modern university libraries allow students to download academic databases remotely."
+      },
+      {
+        id: 49, mod: 8, level: "Level 4 — IELTS Application", format: "Contextual Gap Filling",
+        skills: ["context", "make_let_help", "verb_form"],
+        stem: "IELTS Writing Task 2 (Employment): 'Forward-thinking employers ___ staff attend regular upskilling workshops during paid working hours.'",
+        opts: [
+          "make / to",
+          "have / (tanpa to)",
+          "get / (tanpa to)",
+          "let / to"
+        ],
+        ans: 1,
+        complete: "Forward-thinking employers have staff attend regular upskilling workshops during paid working hours.",
+        pattern: "Karena setelah 'staff' terdapat bare infinitive 'attend' (tanpa 'to'), 'have' adalah pilihan yang tepat dan profesional untuk penugasan pelatihan kerja.",
+        performer: "Staff yang mengikuti pelatihan peningkatan keterampilan.",
+        causer: "Forward-thinking employers yang menjadwalkan pelatihan di jam kerja.",
+        whyOthers: "Opsi A dan D salah jika menyisipkan 'to' sebelum 'attend'; Opsi C salah karena 'get + person' wajib pakai 'to'.",
+        ielts: "Many tech firms have new engineers complete a three-month mentorship programme."
+      },
+      {
+        id: 50, mod: 8, level: "Level 4 — IELTS Application", format: "Best-Expression Selection",
+        skills: ["context", "make_let_help", "transform"],
+        stem: "IELTS Writing Task 2 (Technology & Society): Choose the most accurate Band 8 sentence:",
+        opts: [
+          "Remote-work tools help employees balance family life and career demands.",
+          "Remote-work tools make employees to balance family life and career demands.",
+          "Remote-work tools let employees balancing family life and career demands.",
+          "Remote-work tools get employees balanced family life and career demands."
+        ],
+        ans: 0,
+        complete: "Remote-work tools help employees balance family life and career demands.",
+        pattern: "'Help + object + V1' secara natural menyatakan bahwa teknologi membantu karyawan menyeimbangkan pekerjaan dan keluarga tanpa paksaan.",
+        performer: "Employees yang menyeimbangkan kehidupan keluarga dan karier.",
+        causer: "Remote-work tools yang memfasilitasi/membantu keseimbangan tersebut.",
+        whyOthers: "Opsi B salah memakai 'to' setelah 'make'; Opsi C salah memakai -ing setelah 'let'; Opsi D salah struktur.",
+        ielts: "Flexible scheduling helps working parents remain productive without sacrificing family time."
+      }
+    ];
+
+    const STORAGE_KEY = "ielts_causative_50_v1";
+    let state = {
+      answers: {},
+      moduleFilter: "all",
+      currentIdx: 0,
+      activeTab: "quiz"
+    };
+    let chartInstance = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") state.answers = parsed;
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.answers));
+      } catch (e) {}
+    }
+
+    function getFilteredQuestions() {
+      if (state.moduleFilter === "all") return QUESTIONS;
+      const m = Number(state.moduleFilter);
+      return QUESTIONS.filter(q => q.mod === m);
+    }
+
+    function computeDiagnostics() {
+      let answered = 0, correct = 0, wrong = 0;
+      const byMod = MODULES.map(m => ({ ...m, total: 0, answered: 0, correct: 0, wrong: 0, pct: 0 }));
+      const bySkill = {};
+      Object.keys(SKILL_LABELS).forEach(k => {
+        bySkill[k] = { key: k, label: SKILL_LABELS[k], total: 0, answered: 0, correct: 0, wrong: 0, pct: 0 };
+      });
+
+      QUESTIONS.forEach(q => {
+        const mObj = byMod[q.mod - 1];
+        mObj.total++;
+        q.skills.forEach(s => { if (bySkill[s]) bySkill[s].total++; });
+
+        const chosen = state.answers[q.id];
+        if (chosen !== undefined) {
+          answered++;
+          mObj.answered++;
+          const isRight = chosen === q.ans;
+          if (isRight) {
+            correct++;
+            mObj.correct++;
+          } else {
+            wrong++;
+            mObj.wrong++;
+          }
+          q.skills.forEach(s => {
+            if (bySkill[s]) {
+              bySkill[s].answered++;
+              if (isRight) bySkill[s].correct++;
+              else bySkill[s].wrong++;
+            }
+          });
+        }
+      });
+
+      byMod.forEach(m => { m.pct = m.answered > 0 ? Math.round((m.correct / m.answered) * 100) : 0; });
+      Object.values(bySkill).forEach(sk => { sk.pct = sk.answered > 0 ? Math.round((sk.correct / sk.answered) * 100) : 0; });
+
+      const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+      let mastery = "Mulai Quiz";
+      if (answered > 0 && answered < 15) mastery = "Pengumpulan Data";
+      else if (answered >= 15) {
+        if (accuracy >= 85) mastery = "Otomatis (Band 8+)";
+        else if (accuracy >= 70) mastery = "Cukup Baik (Band 7)";
+        else mastery = "Perlu Latihan Terarah";
+      }
+      return { answered, correct, wrong, accuracy, mastery, byMod, bySkill };
+    }
+
+    function updateTopStats() {
+      const d = computeDiagnostics();
+      document.getElementById("stat-answered").textContent = `${d.answered} / 50`;
+      document.getElementById("stat-accuracy").textContent = `${d.correct}/50 (${d.accuracy}%)`;
+      document.getElementById("stat-wrong").textContent = `${d.wrong}`;
+      document.getElementById("stat-mastery").textContent = d.mastery;
+    }
+
+    function renderPills() {
+      const list = getFilteredQuestions();
+      const container = document.getElementById("question-pills");
+      container.innerHTML = "";
+      let done = 0;
+
+      list.forEach((q, idx) => {
+        const chosen = state.answers[q.id];
+        if (chosen !== undefined) done++;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = q.id;
+        let cls = "w-8 h-8 rounded-lg text-xs font-bold border transition ";
+        if (idx === state.currentIdx) cls += "ring-2 ring-sky-700 ring-offset-1 ";
+        if (chosen === undefined) cls += "bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100";
+        else if (chosen === q.ans) cls += "bg-emerald-50 border-emerald-400 text-emerald-800";
+        else cls += "bg-rose-50 border-rose-400 text-rose-800";
+        btn.className = cls;
+        btn.addEventListener("click", () => {
+          state.currentIdx = idx;
+          renderQuiz();
+        });
+        container.appendChild(btn);
+      });
+
+      document.getElementById("nav-progress").textContent = `${done}/${list.length} dijawab`;
+    }
+
+    function buildFeedbackHTML(q, chosen) {
+      const letters = ["A", "B", "C", "D"];
+      const isRight = chosen === q.ans;
+      const statusBadge = isRight
+        ? `<span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-200 text-emerald-900">BENAR</span>`
+        : `<span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-rose-200 text-rose-900">KURANG TEPAT</span>`;
+
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          ${statusBadge}
+          <span class="text-xs font-semibold text-slate-600">Jawaban Benar: <strong>${letters[q.ans]}) ${q.opts[q.ans]}</strong></span>
+        </div>
+        <div class="p-2.5 rounded-lg bg-white/80 border border-slate-200/80 text-slate-900">
+          <div class="text-xs font-bold uppercase text-slate-500 mb-0.5">Kalimat Lengkap</div>
+          <div class="font-semibold">${q.complete}</div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+          <div class="p-2.5 rounded-lg bg-white/70 border border-slate-200/70">
+            <div class="font-bold text-slate-800 mb-0.5">Pelaku Aksi (Performer)</div>
+            <div class="text-slate-700">${q.performer}</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-white/70 border border-slate-200/70">
+            <div class="font-bold text-slate-800 mb-0.5">Penyebab / Pengatur (Causer)</div>
+            <div class="text-slate-700">${q.causer}</div>
+          </div>
+        </div>
+        <div>
+          <div class="font-bold text-slate-900">Penjelasan Pola &amp; Makna:</div>
+          <p class="text-slate-800 mt-0.5">${q.pattern}</p>
+        </div>
+        <div>
+          <div class="font-bold text-slate-900">Mengapa Opsi Lain Salah / Kurang Tepat:</div>
+          <p class="text-slate-700 mt-0.5">${q.whyOthers}</p>
+        </div>
+        <div class="p-2.5 rounded-lg bg-sky-50 border border-sky-200 text-sky-950">
+          <div class="text-xs font-bold uppercase text-sky-800 mb-0.5">Contoh Natural Gaya IELTS</div>
+          <div class="italic">"${q.ielts}"</div>
+        </div>
+      `;
+    }
+
+    function renderQuiz() {
+      const list = getFilteredQuestions();
+      if (state.currentIdx >= list.length) state.currentIdx = 0;
+      if (state.currentIdx < 0) state.currentIdx = 0;
+
+      renderPills();
+      updateTopStats();
+
+      const q = list[state.currentIdx];
+      const modObj = MODULES[q.mod - 1];
+      document.getElementById("q-module-badge").textContent = modObj.name;
+      document.getElementById("q-level-badge").textContent = q.level;
+      document.getElementById("q-format-badge").textContent = q.format;
+      document.getElementById("q-number-label").textContent = `Soal ${q.id} (${state.currentIdx + 1} dari ${list.length})`;
+      document.getElementById("q-stem").textContent = `${q.id}. ${q.stem}`;
+
+      const optsContainer = document.getElementById("q-options");
+      optsContainer.innerHTML = "";
+      const chosen = state.answers[q.id];
+      const letters = ["A", "B", "C", "D"];
+
+      q.opts.forEach((optText, optIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        let cls = "text-left p-3.5 rounded-xl border text-sm font-medium transition flex items-start gap-2.5 ";
+        if (chosen === undefined) {
+          cls += "border-slate-200 bg-white hover:border-sky-500 hover:bg-sky-50/40 text-slate-800";
+        } else if (optIdx === q.ans) {
+          cls += "border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold";
+        } else if (optIdx === chosen && chosen !== q.ans) {
+          cls += "border-rose-500 bg-rose-50 text-rose-900";
+        } else {
+          cls += "border-slate-200 bg-slate-50 text-slate-400";
+        }
+
+        btn.className = cls;
+        btn.innerHTML = `<span class="inline-flex items-center justify-center w-6 h-6 rounded-md text-xs font-bold border border-current shrink-0">${letters[optIdx]}</span><span>${optText}</span>`;
+        btn.addEventListener("click", () => {
+          state.answers[q.id] = optIdx;
+          saveState();
+          renderQuiz();
+        });
+        optsContainer.appendChild(btn);
+      });
+
+      const fb = document.getElementById("q-feedback");
+      if (chosen !== undefined) {
+        const isRight = chosen === q.ans;
+        fb.classList.remove("hidden", "bg-emerald-50", "border-emerald-300", "bg-rose-50", "border-rose-300");
+        fb.classList.add(isRight ? "bg-emerald-50" : "bg-rose-50", isRight ? "border-emerald-300" : "border-rose-300");
+        fb.innerHTML = buildFeedbackHTML(q, chosen);
+      } else {
+        fb.classList.add("hidden");
+      }
+
+      document.getElementById("btn-prev").disabled = state.currentIdx === 0;
+      document.getElementById("btn-next").disabled = state.currentIdx === list.length - 1;
+    }
+
+    function renderDiagnostic() {
+      const d = computeDiagnostics();
+      updateTopStats();
+
+      // Chart
+      const ctx = document.getElementById("module-chart").getContext("2d");
+      const labels = d.byMod.map(m => m.short);
+      const data = d.byMod.map(m => m.answered > 0 ? m.pct : 0);
+      const colors = d.byMod.map(m => {
+        if (m.answered === 0) return "#cbd5e1";
+        if (m.pct < 70) return "#e11d48";
+        if (m.pct < 85) return "#d97706";
+        return "#059669";
+      });
+
+      if (chartInstance) chartInstance.destroy();
+      chartInstance = new Chart(ctx, {
+        type: "bar",
+        data: { labels, datasets: [{ label: "Akurasi (%)", data, backgroundColor: colors, borderRadius: 6 }] },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { x: { min: 0, max: 100, ticks: { callback: v => v + "%" } } },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (c) => {
+                  const m = d.byMod[c.dataIndex];
+                  return m.answered === 0 ? "Belum dikerjakan" : `Akurasi: ${m.pct}% (${m.correct}/${m.answered})`;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      // Summary & Revision Priorities
+      const summaryDiv = document.getElementById("diagnostic-summary");
+      const attemptedMods = d.byMod.filter(m => m.answered > 0);
+      if (attemptedMods.length === 0) {
+        summaryDiv.innerHTML = `<p class="text-slate-500">Belum ada soal yang dijawab. Kerjakan soal di tab <strong>Quiz</strong> untuk melihat diagnosis kekuatan dan bottleneck Anda.</p>`;
+      } else {
+        const skillsArr = Object.values(d.bySkill).filter(s => s.answered > 0);
+        const strong = skillsArr.filter(s => s.answered >= 2 && s.pct >= 80);
+        const weak = skillsArr.filter(s => s.pct < 70 || s.wrong >= 2).sort((a, b) => a.pct - b.pct || b.wrong - a.wrong);
+        const topModWeak = attemptedMods.slice().sort((a, b) => a.pct - b.pct || b.wrong - a.wrong).slice(0, 2);
+
+        summaryDiv.innerHTML = `
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold uppercase text-slate-500">Total Skor</div>
+            <div class="text-lg font-extrabold text-slate-900">${d.correct} / 50 (${d.accuracy}% dari ${d.answered} soal terjawab)</div>
+          </div>
+          <div>
+            <div class="font-bold text-emerald-800 mb-1">Pola yang Sudah Dipahami dengan Baik:</div>
+            <p class="text-slate-700">${strong.length ? strong.map(s => `${s.label} (${s.pct}%)`).join(", ") : "Terus kerjakan minimal 2 soal per area untuk memvalidasi penguasaan."}</p>
+          </div>
+          <div>
+            <div class="font-bold text-rose-700 mb-1">Pola yang Masih Sering Keliru / Bottleneck:</div>
+            <p class="text-slate-700">${weak.length ? weak.map(s => `${s.label} (${s.wrong} salah, ${s.pct}%)`).join(", ") : "Belum ada pola dengan kesalahan berulang yang menonjol."}</p>
+          </div>
+          <div>
+            <div class="font-bold text-sky-900 mb-1.5">Prioritas Revisi Disarankan:</div>
+            <div class="space-y-2">
+              ${topModWeak.map(m => `
+                <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-sky-50 border border-sky-200">
+                  <div>
+                    <div class="font-bold text-slate-900 text-xs sm:text-sm">${m.name}</div>
+                    <div class="text-xs text-slate-600">${m.wrong} salah dari ${m.answered} dijawab (${m.pct}%)</div>
+                  </div>
+                  <button data-jump-mod="${m.id}" class="jump-mod-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-900 text-white hover:bg-sky-800 shrink-0">Latih Ulang</button>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+        summaryDiv.querySelectorAll(".jump-mod-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.moduleFilter = btn.getAttribute("data-jump-mod");
+            document.getElementById("module-select").value = state.moduleFilter;
+            state.currentIdx = 0;
+            switchTab("quiz");
+          });
+        });
+      }
+
+      // Skill Breakdown
+      const skillDiv = document.getElementById("skill-breakdown");
+      skillDiv.innerHTML = Object.values(d.bySkill).map(sk => {
+        const barColor = sk.answered === 0 ? "bg-slate-200" : (sk.pct < 70 ? "bg-rose-500" : (sk.pct < 85 ? "bg-amber-500" : "bg-emerald-500"));
+        const width = sk.answered > 0 ? sk.pct : 0;
+        const labelRight = sk.answered > 0 ? `${sk.correct}/${sk.answered} (${sk.pct}%)` : "0 dijawab";
+        return `
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <span class="text-slate-700">${sk.label}</span>
+              <span class="text-slate-600">${labelRight}</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="${barColor} h-full rounded-full" style="width:${width}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Module Table
+      const tbody = document.getElementById("module-table-body");
+      tbody.innerHTML = d.byMod.map(m => {
+        const accText = m.answered > 0 ? `${m.pct}%` : "—";
+        const accCls = m.answered === 0 ? "text-slate-400" : (m.pct < 70 ? "text-rose-600 font-bold" : (m.pct < 85 ? "text-amber-700 font-bold" : "text-emerald-700 font-bold"));
+        return `
+          <tr>
+            <td class="py-2 pr-2 font-semibold text-slate-800">${m.name}</td>
+            <td class="py-2 pr-2 text-slate-600">${m.answered}/${m.total}</td>
+            <td class="py-2 pr-2 text-slate-600">${m.correct}</td>
+            <td class="py-2 pr-2 ${accCls}">${accText}</td>
+            <td class="py-2 text-right">
+              <button data-jump-mod="${m.id}" class="table-mod-btn text-xs font-semibold text-sky-900 hover:underline">Buka</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll(".table-mod-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.moduleFilter = btn.getAttribute("data-jump-mod");
+          document.getElementById("module-select").value = state.moduleFilter;
+          state.currentIdx = 0;
+          switchTab("quiz");
+        });
+      });
+    }
+
+    function renderReview() {
+      updateTopStats();
+      const filter = document.getElementById("review-filter").value;
+      const letters = ["A", "B", "C", "D"];
+      const list = QUESTIONS.filter(q => {
+        const chosen = state.answers[q.id];
+        if (chosen === undefined) return false;
+        return filter === "wrong" ? chosen !== q.ans : true;
+      });
+
+      const container = document.getElementById("review-list");
+      if (list.length === 0) {
+        container.innerHTML = `<div class="bg-white border border-slate-200 rounded-xl p-6 text-center text-sm text-slate-500">Belum ada jawaban yang sesuai filter ini.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(q => {
+        const chosen = state.answers[q.id];
+        const isRight = chosen === q.ans;
+        const modObj = MODULES[q.mod - 1];
+        return `
+          <div class="bg-white border ${isRight ? "border-emerald-200" : "border-rose-200"} rounded-xl p-4 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-500">${modObj.name} • ${q.level}</span>
+              <span class="px-2 py-0.5 rounded text-xs font-bold ${isRight ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}">${isRight ? "Benar" : "Salah"}</span>
+            </div>
+            <div class="font-bold text-slate-900 text-sm">${q.id}. ${q.stem}</div>
+            <div class="text-xs space-y-1 text-slate-700">
+              <div>Jawaban Anda: <strong class="${isRight ? "text-emerald-700" : "text-rose-700"}">${letters[chosen]}) ${q.opts[chosen]}</strong></div>
+              ${!isRight ? `<div>Jawaban Benar: <strong class="text-emerald-700">${letters[q.ans]}) ${q.opts[q.ans]}</strong></div>` : ""}
+              <div class="pt-1"><strong>Kalimat Lengkap:</strong> ${q.complete}</div>
+              <div><strong>Pola:</strong> ${q.pattern}</div>
+              <div><strong>Pelaku:</strong> ${q.performer} | <strong>Penyebab:</strong> ${q.causer}</div>
+              <div class="italic text-sky-900"><strong>Contoh IELTS:</strong> "${q.ielts}"</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ["quiz", "diagnostic", "review"].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tab);
+        const btn = document.getElementById(`tab-${t}`);
+        btn.className = t === tab
+          ? "px-3 py-1.5 rounded-lg text-sm font-semibold bg-sky-900 text-white transition"
+          : "px-3 py-1.5 rounded-lg text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+      });
+      if (tab === "quiz") renderQuiz();
+      else if (tab === "diagnostic") renderDiagnostic();
+      else renderReview();
+    }
+
+    function init() {
+      loadState();
+      const modSelect = document.getElementById("module-select");
+      MODULES.forEach(m => {
+        const opt = document.createElement("option");
+        opt.value = String(m.id);
+        opt.textContent = m.name;
+        modSelect.appendChild(opt);
+      });
+
+      modSelect.addEventListener("change", (e) => {
+        state.moduleFilter = e.target.value;
+        state.currentIdx = 0;
+        renderQuiz();
+      });
+
+      document.getElementById("btn-prev").addEventListener("click", () => {
+        if (state.currentIdx > 0) { state.currentIdx--; renderQuiz(); }
+      });
+
+      document.getElementById("btn-next").addEventListener("click", () => {
+        const list = getFilteredQuestions();
+        if (state.currentIdx < list.length - 1) { state.currentIdx++; renderQuiz(); }
+      });
+
+      document.getElementById("tab-quiz").addEventListener("click", () => switchTab("quiz"));
+      document.getElementById("tab-diagnostic").addEventListener("click", () => switchTab("diagnostic"));
+      document.getElementById("tab-review").addEventListener("click", () => switchTab("review"));
+      document.getElementById("review-filter").addEventListener("change", renderReview);
+
+      document.getElementById("btn-reset-modal").addEventListener("click", () => {
+        document.getElementById("reset-modal").classList.remove("hidden");
+      });
+      document.getElementById("btn-cancel-reset").addEventListener("click", () => {
+        document.getElementById("reset-modal").classList.add("hidden");
+      });
+      document.getElementById("btn-confirm-reset").addEventListener("click", () => {
+        state.answers = {};
+        state.currentIdx = 0;
+        saveState();
+        document.getElementById("reset-modal").classList.add("hidden");
+        switchTab("quiz");
+      });
+
+      renderQuiz();
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
