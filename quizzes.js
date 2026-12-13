@@ -4,7 +4,7 @@
    Salin satu blok { ... }, tempel sebelum tanda ], lalu ubah isinya.
 
    id     : nama unik, tanpa spasi (contoh: "vocab-environment")
-   skill  : Grammar | Vocabulary | Writing | Reading | Listening | Speaking
+   skill  : Grammar | Vocabulary | Writing 1 | Writing 2 | Reading | Listening | Speaking
    type   : Kuis | Drill | Materi
    title  : judul yang tampil
    desc   : satu kalimat penjelasan
@@ -96,7 +96,7 @@ window.QUIZZES = [
   },
   {
     id: "linegraph",
-    skill: "Writing",
+    skill: "Writing 1",
     type: "Kuis",
     title: "WT1: Line Graph",
     desc: "Kosakata tren, kolokasi, grammar, dan penulisan data line graph.",
@@ -105,7 +105,7 @@ window.QUIZZES = [
   },
   {
     id: "map",
-    skill: "Writing",
+    skill: "Writing 1",
     type: "Kuis",
     title: "WT1: Map",
     desc: "Kosakata dan struktur untuk mendeskripsikan perubahan peta.",
@@ -114,7 +114,7 @@ window.QUIZZES = [
   },
   {
     id: "process",
-    skill: "Writing",
+    skill: "Writing 1",
     type: "Kuis",
     title: "WT1: Process Diagram",
     desc: "Struktur, overview, dan pola kalimat untuk diagram proses.",
@@ -123,11 +123,29 @@ window.QUIZZES = [
   },
   {
     id: "process2",
-    skill: "Writing",
+    skill: "Writing 1",
     type: "Drill",
     title: "WT1: Process, Titik Lemah",
     desc: "Latihan khusus lima titik kelemahan pada diagram proses.",
     file: "wt1-process2.html",
     total: 40
+  },
+  {
+    id: "wt2",
+    skill: "Writing 2",
+    type: "Kuis",
+    title: "WT2: Essay Lab",
+    desc: "Analisis soal, pengembangan argumen, kolokasi, dan koherensi untuk Task 2.",
+    file: "wt2.html",
+    total: 300
+  },
+  {
+    id: "speaking",
+    skill: "Speaking",
+    type: "Kuis",
+    title: "Speaking Retrieval Lab",
+    desc: "Latihan berpikir cepat, chunking, dan jawaban Part 1 sampai 3.",
+    file: "speaking.html",
+    total: 300
   },
 ];
