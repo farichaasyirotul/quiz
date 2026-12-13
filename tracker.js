@@ -180,4 +180,10 @@
     back.style.cssText = "display:block;padding:10px 16px;background:#F0EBE0;color:#9A452B;font:600 14px system-ui,sans-serif;text-decoration:none;border-bottom:1px solid #E3DCCD";
     document.body.insertBefore(back, document.body.firstChild);
   }
+
+  /* Sinkron antar perangkat */
+  var sync_ = document.createElement("script");
+  sync_.type = "module";
+  sync_.src = "sync.js";
+  document.head.appendChild(sync_);
 })();
