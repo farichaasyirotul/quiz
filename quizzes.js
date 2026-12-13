@@ -85,4 +85,49 @@ window.QUIZZES = [
     file: "productive-skill-complex-sentences.html",
     total: 120
   },
+  {
+    id: "participle",
+    skill: "Grammar",
+    type: "Kuis",
+    title: "Gerund & Participle",
+    desc: "Gerund phrase, participle phrase, dan participle adjective.",
+    file: "participle.html",
+    total: 55
+  },
+  {
+    id: "linegraph",
+    skill: "Writing",
+    type: "Kuis",
+    title: "WT1: Line Graph",
+    desc: "Kosakata tren, kolokasi, grammar, dan penulisan data line graph.",
+    file: "wt1-line-graph.html",
+    total: 300
+  },
+  {
+    id: "map",
+    skill: "Writing",
+    type: "Kuis",
+    title: "WT1: Map",
+    desc: "Kosakata dan struktur untuk mendeskripsikan perubahan peta.",
+    file: "wt1-map.html",
+    total: 50
+  },
+  {
+    id: "process",
+    skill: "Writing",
+    type: "Kuis",
+    title: "WT1: Process Diagram",
+    desc: "Struktur, overview, dan pola kalimat untuk diagram proses.",
+    file: "wt1-process.html",
+    total: 100
+  },
+  {
+    id: "process2",
+    skill: "Writing",
+    type: "Drill",
+    title: "WT1: Process, Titik Lemah",
+    desc: "Latihan khusus lima titik kelemahan pada diagram proses.",
+    file: "wt1-process2.html",
+    total: 40
+  },
 ];
