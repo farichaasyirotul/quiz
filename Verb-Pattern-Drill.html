@@ -1,0 +1,765 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Verb Pattern Drill</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: satu kolom, panel latihan di atas kanvas abu-biru; sorotan kuning hanya untuk bagian kosong kalimat. */
+:root{
+  --bg:#EDF0F3; --surface:#FFFFFF; --surface2:#F4F6F8; --ink:#14202B; --muted:#586979; --line:#D3DAE1;
+  --accent:#14202B; --on-accent:#FFFFFF; --hl:#FFE169; --on-hl:#2B2300;
+  --ok:#14783A; --ok-bg:#E3F4E9; --bad:#B42318; --bad-bg:#FCE9E7;
+  --c-to:#1D4ED8; --c-ing:#C2410C; --c-cls:#0F766E; --c-obj:#6D28D9; --c-chg:#BE185D; --c-prep:#4D7C0F;
+  --font-d:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --font-b:'Figtree','Segoe UI',system-ui,sans-serif;
+  --font-m:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D141B; --surface:#151F29; --surface2:#1B2733; --ink:#E7EDF2; --muted:#94A6B6; --line:#2A3947;
+    --accent:#E7EDF2; --on-accent:#0D141B; --hl:#5E4B00; --on-hl:#FFE169;
+    --ok:#4ADE80; --ok-bg:#12301F; --bad:#F87171; --bad-bg:#3A1816;
+    --c-to:#7AA2FF; --c-ing:#FB923C; --c-cls:#2DD4BF; --c-obj:#B69CFF; --c-chg:#F472B6; --c-prep:#A3E635;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D141B; --surface:#151F29; --surface2:#1B2733; --ink:#E7EDF2; --muted:#94A6B6; --line:#2A3947;
+  --accent:#E7EDF2; --on-accent:#0D141B; --hl:#5E4B00; --on-hl:#FFE169;
+  --ok:#4ADE80; --ok-bg:#12301F; --bad:#F87171; --bad-bg:#3A1816;
+  --c-to:#7AA2FF; --c-ing:#FB923C; --c-cls:#2DD4BF; --c-obj:#B69CFF; --c-chg:#F472B6; --c-prep:#A3E635;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--font-b);margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+button,input{font:inherit;color:inherit}
+.app{max-width:760px;margin:0 auto;padding-block:20px 56px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--c-to);outline-offset:2px}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;margin-bottom:14px}
+.eyebrow{font:600 .75rem/1 var(--font-m);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font:700 clamp(1.9rem,6vw,2.7rem)/1.05 var(--font-d);letter-spacing:-.02em;margin:10px 0 10px;text-wrap:balance}
+h1 em{font-style:normal;background:var(--hl);color:var(--on-hl);padding:0 .15em;border-radius:4px}
+.lead{color:var(--muted);margin:0 0 22px;max-width:60ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.label{font:600 .72rem/1 var(--font-m);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.label button{background:none;border:0;padding:4px 0;color:var(--muted);text-decoration:underline;cursor:pointer;font:600 .72rem/1 var(--font-m);letter-spacing:.04em;text-transform:none}
+
+/* filter chips */
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.chip{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:11px 12px;border:1.5px solid var(--line);background:var(--surface);border-radius:10px;cursor:pointer;min-width:0}
+.chip .dot{flex:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--c);background:transparent}
+.chip.on{border-color:var(--c);background:var(--surface2)}
+.chip.on .dot{background:var(--c)}
+.chip-t{display:flex;flex-direction:column;min-width:0;flex:1}
+.chip-t b{font-weight:700;font-size:.95rem;line-height:1.25}
+.chip-t small{color:var(--muted);font:500 .74rem/1.3 var(--font-m);overflow-wrap:anywhere}
+.chip-n{font:700 1.05rem/1 var(--font-m);font-variant-numeric:tabular-nums}
+
+/* segmented */
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 0;min-width:72px;padding:11px 10px;border:1.5px solid var(--line);background:var(--surface);border-radius:10px;cursor:pointer;font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.row{grid-template-columns:1fr}}
+.checks{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.check{display:flex;align-items:center;gap:10px;font-size:.95rem;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--accent);flex:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-radius:12px;border:1.5px solid var(--accent);background:var(--accent);color:var(--on-accent);font-weight:700;font-size:1rem;cursor:pointer}
+.btn.block{width:100%}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.link{background:none;border:0;padding:6px 0;color:var(--muted);cursor:pointer;font-weight:600}
+.stats{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font:500 .8rem/1.5 var(--font-m);margin-top:14px;align-items:center}
+.stats b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* progress */
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.prog .count{font:700 .9rem/1 var(--font-m);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .25s}
+
+/* question card */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 20px;margin-bottom:14px}
+.verb{display:inline-block;font:700 .82rem/1 var(--font-m);padding:6px 9px;border-radius:6px;background:var(--surface2);border:1px solid var(--line);margin-bottom:14px}
+.stem{margin:0 0 8px;color:var(--muted);font-weight:600}
+.sent{font:600 clamp(1.3rem,4.6vw,1.7rem)/1.4 var(--font-d);margin:0 0 6px;text-wrap:pretty;overflow-wrap:anywhere}
+.blank{display:inline-block;width:3.4em;height:1.1em;vertical-align:-.15em;border-bottom:3px solid var(--ink);background:var(--hl);border-radius:3px 3px 0 0}
+mark{background:var(--hl);color:var(--on-hl);padding:0 .22em;border-radius:4px;font-weight:700}
+.hint{margin:10px 0 0;color:var(--muted);font-size:.92rem}
+.hint b{font:600 .72rem/1 var(--font-m);letter-spacing:.06em;text-transform:uppercase;margin-right:6px}
+.opts{display:grid;gap:10px;margin:18px 0 0}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:13px 14px;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;cursor:pointer;min-width:0}
+.opt .k{flex:none;width:24px;height:24px;border-radius:6px;background:var(--surface2);border:1px solid var(--line);font:700 .75rem/22px var(--font-m);text-align:center}
+.opt .t{font:600 1.05rem/1.4 var(--font-m);overflow-wrap:anywhere;min-width:0}
+.opt.long .t{font-family:var(--font-b);font-size:1rem}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt.dim{opacity:.55}
+.fb{margin-top:16px;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface2)}
+.fb.ok{border-color:var(--ok);background:var(--ok-bg)}
+.fb.bad{border-color:var(--bad);background:var(--bad-bg)}
+.fb h3{margin:0 0 6px;font:700 1rem/1.3 var(--font-d)}
+.fb.ok h3{color:var(--ok)} .fb.bad h3{color:var(--bad)}
+.fb p{margin:6px 0 0}
+.tag{display:inline-flex;align-items:center;gap:7px;font:600 .72rem/1 var(--font-m);color:var(--muted);margin-top:10px}
+.tag .dot{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.actions .btn{flex:1 1 160px}
+
+/* flashcard */
+.fc{min-height:300px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;user-select:none}
+.fc .tap{margin-top:18px;color:var(--muted);font:500 .8rem/1 var(--font-m)}
+.fc .ans{font:700 clamp(1.3rem,4.6vw,1.75rem)/1.35 var(--font-d);margin:0 0 10px;overflow-wrap:anywhere}
+.fc ul{margin:12px 0 0;padding-left:20px;color:var(--ink)}
+.fc li{margin:4px 0}
+.fc .exp{margin:12px 0 0;color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){
+  .flip{animation:flip .22s ease-out}
+  @keyframes flip{from{transform:rotateX(-70deg);opacity:.2}to{transform:none;opacity:1}}
+}
+
+/* hasil */
+.score{font:700 clamp(3rem,14vw,4.6rem)/1 var(--font-d);letter-spacing:-.03em;margin:4px 0 4px;font-variant-numeric:tabular-nums}
+.score small{font-size:.4em;color:var(--muted);font-weight:600;margin-left:6px}
+.msg{margin:0 0 6px;color:var(--muted)}
+.brk{display:grid;gap:10px;margin-top:6px}
+.brk .r{display:grid;grid-template-columns:minmax(0,150px) 1fr auto;gap:12px;align-items:center;font-size:.9rem}
+.brk .r .n{font-weight:600;overflow-wrap:anywhere}
+.brk .r .b{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.brk .r .b i{display:block;height:100%;background:var(--c);border-radius:99px}
+.brk .r .v{font:700 .85rem/1 var(--font-m);font-variant-numeric:tabular-nums}
+@media (max-width:480px){.brk .r{grid-template-columns:1fr auto}.brk .r .b{grid-column:1/-1;order:3}}
+details.wr{margin-bottom:14px}
+details.wr summary{cursor:pointer;font-weight:700;padding:4px 0}
+.wl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:12px}
+.wl li{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface2)}
+.wl .s{font:600 1.02rem/1.45 var(--font-d);margin:0 0 4px;overflow-wrap:anywhere}
+.wl .e{margin:0;color:var(--muted);font-size:.9rem}
+
+</style>
+<div class="app" id="app"><noscript>Halaman ini memerlukan JavaScript.</noscript></div>
+<script>
+/* 300 soal: verb + to-infinitive / gerund / keduanya (makna berubah). Jawaban benar selalu opsi pertama kecuali ada a / fixed. */
+(function(){
+var D=[];
+function T(v,q,b,g,n){D.push({p:'to',v:v,q:q,o:['to '+b,g,b],a:0,e:'“'+v+'” diikuti to-infinitive ('+v+' + to V).'+(n?' '+n:'')});}
+function I(v,q,b,g,n){D.push({p:'ing',v:v,q:q,o:[g,'to '+b,b],a:0,e:'“'+v+'” diikuti gerund ('+v+' + V-ing), bukan to-infinitive.'+(n?' '+n:'')});}
+function C(p,v,q,o,e,h){D.push({p:p,v:v,q:q,o:o,a:0,e:e,h:h||''});}
+var CL=['hanya to-infinitive','hanya gerund (-ing)','keduanya, makna hampir sama','keduanya, tetapi makna berubah'];
+function K(v,q,a,e,f){D.push({p:'cls',v:v,q:q,o:CL,a:a,fixed:true,e:e,f:f||''});}
+
+/* ===== PART 1A: verb + to-infinitive saja (52) ===== */
+T('want','She wants ___ a new laptop before term starts.','buy','buying');
+T('decide','We decided ___ abroad after graduation.','study','studying');
+T('hope','I hope ___ you at the conference next week.','see','seeing');
+T('plan','The company plans ___ a new branch in Surabaya.','open','opening');
+T('manage','He managed ___ the exam despite being ill.','pass','passing','“manage to” berarti berhasil melakukan sesuatu yang sulit.');
+T('afford','I can’t afford ___ a new car this year.','buy','buying');
+T('refuse','The manager refused ___ the contract.','sign','signing');
+T('promise','She promised ___ me back tomorrow.','call','calling');
+T('agree','Both sides agreed ___ the deadline.','extend','extending');
+T('offer','He offered ___ us a lift to the station.','give','giving');
+T('expect','I expect ___ the results by Friday.','receive','receiving');
+T('fail','The company failed ___ its sales target.','meet','meeting');
+T('learn','Children learn ___ by imitating adults.','speak','speaking');
+T('pretend','He pretended ___ asleep when she came in.','be','being');
+T('seem','The task seems ___ harder than it looks.','be','being');
+T('appear','She appears ___ the topic very well.','understand','understanding');
+T('tend','Students tend ___ more when they work in groups.','learn','learning');
+T('threaten','The workers threatened ___ unless wages rose.','strike','striking');
+T('arrange','I’ve arranged ___ the client at noon.','meet','meeting');
+T('choose','She chose ___ from home rather than commute.','work','working');
+T('deserve','Your team deserves ___ the prize.','win','winning');
+T('happen','I happened ___ my old teacher at the mall.','see','seeing','“happen to” berarti kebetulan.');
+T('hesitate','Don’t hesitate ___ me if you need help.','call','calling');
+T('prepare','We are preparing ___ a presentation to the board.','give','giving');
+T('struggle','She struggled ___ the heavy door.','open','opening');
+T('volunteer','Nobody volunteered ___ the report.','write','writing');
+T('wish','I wish ___ to the manager, please.','speak','speaking','“wish to” bersifat formal dan berarti want to.');
+T('claim','He claims ___ the fastest runner in the school.','be','being');
+T('demand','The customer demanded ___ the manager.','see','seeing');
+T('swear','She swore ___ the truth in court.','tell','telling');
+T('aim','We aim ___ waiting times by 20%.','reduce','reducing');
+T('long','After months abroad, he longed ___ home.','return','returning');
+T('resolve','He resolved ___ harder next semester.','study','studying');
+T('vow','They vowed ___ the fight.','continue','continuing');
+T('strive','Good teachers strive ___ every student.','inspire','inspiring');
+T('undertake','The firm undertook ___ the bridge within a year.','complete','completing');
+T('ask','She asked ___ the manager.','see','seeing');
+T('dare','Nobody dared ___ the silence.','break','breaking');
+T('need','You need ___ more water in hot weather.','drink','drinking');
+T('would like','I’d like ___ a table for two, please.','reserve','reserving');
+T('would love','We’d love ___ you to dinner.','invite','inviting');
+T('would prefer','I’d prefer ___ at home tonight.','stay','staying');
+T('can’t wait','I can’t wait ___ you again!','see','seeing');
+T('turn out','The rumour turned out ___ false.','be','being');
+T('prove','The new method proved ___ very effective.','be','being');
+T('hurry','They hurried ___ the last train.','catch','catching');
+T('consent','She finally consented ___ an interview.','give','giving');
+T('pledge','The government pledged ___ funding for schools.','increase','increasing');
+T('endeavour','We endeavour ___ every customer fairly.','treat','treating');
+T('seek','Many graduates seek ___ overseas.','work','working');
+T('come','Over time, he came ___ classical music.','appreciate','appreciating','“come to” berarti akhirnya/lama-lama (mulai).');
+T('be determined','He is determined ___ the marathon.','finish','finishing');
+
+/* ===== PART 1B: verb + gerund saja (60) ===== */
+I('enjoy','She enjoys ___ podcasts on the train.','listen to','listening to');
+I('avoid','You should avoid ___ the same mistake twice.','make','making');
+I('finish','I’ll call you when I finish ___ this report.','write','writing');
+I('suggest','He suggested ___ the meeting until Monday.','postpone','postponing','Alternatif: suggest that + klausa. Tidak ada “suggest someone to do”.');
+I('mind','Do you mind ___ the window?','open','opening');
+I('consider','We are considering ___ our office to Bandung.','move','moving');
+I('deny','The driver denied ___ the red light.','run','running');
+I('admit','She admitted ___ the answers from a friend.','copy','copying');
+I('risk','Don’t risk ___ your job for a small bonus.','lose','losing');
+I('practise','You need to practise ___ in front of a mirror.','speak','speaking');
+I('postpone','They postponed ___ the wedding because of the flood.','hold','holding');
+I('delay','Don’t delay ___ the doctor if the pain continues.','see','seeing');
+I('keep','If you keep ___ every day, your speaking will improve.','practise','practising');
+I('imagine','Can you imagine ___ on Mars?','live','living');
+I('miss','I really miss ___ out with my old friends.','hang','hanging');
+I('recommend','I recommend ___ the museum early to avoid queues.','visit','visiting');
+I('resent','He resented ___ treated like a child.','be','being');
+I('appreciate','I appreciate ___ invited to the event.','be','being');
+I('involve','The job involves ___ to many countries.','travel','travelling');
+I('tolerate','I can’t tolerate ___ treated unfairly.','be','being');
+I('dread','She dreads ___ in public.','speak','speaking');
+I('fancy','Do you fancy ___ to the cinema tonight?','go','going');
+I('give up','He gave up ___ after ten years.','smoke','smoking');
+I('put off','Stop putting off ___ your homework.','do','doing');
+I('carry on','The band carried on ___ despite the rain.','play','playing');
+I('discuss','We discussed ___ a joint venture.','start','starting');
+I('escape','The prisoners escaped ___ caught by hiding in a truck.','be','being');
+I('mention','She didn’t mention ___ the committee about the error.','tell','telling');
+I('quit','He quit ___ in the city and moved to a village.','live','living');
+I('resist','I couldn’t resist ___ the last piece of cake.','eat','eating');
+I('report','The witness reported ___ a loud noise at midnight.','hear','hearing');
+I('anticipate','We anticipate ___ a large crowd on Saturday.','have','having');
+I('recall','I don’t recall ___ that email.','send','sending');
+I('detest','She detests ___ in cold weather.','run','running');
+I('loathe','He loathes ___ up early on Mondays.','get','getting');
+I('endure','They endured ___ for hours in the heat.','wait','waiting');
+I('justify','How can you justify ___ so much on one dress?','spend','spending');
+I('entail','The role entails ___ with clients daily.','meet','meeting');
+I('contemplate','He is contemplating ___ for a master’s degree.','apply','applying');
+I('face','She couldn’t face ___ him again.','see','seeing');
+I('complete','I completed ___ the form in ten minutes.','fill in','filling in');
+I('dislike','She dislikes ___ in crowded places.','work','working');
+I('can’t help','I couldn’t help ___ when he tripped.','laugh','laughing','“can’t help + V-ing” berarti tidak bisa menahan diri.');
+I('defer','He deferred ___ the decision until May.','make','making');
+I('evade','The minister evaded ___ the question.','answer','answering');
+I('acknowledge','He acknowledged ___ wrong.','be','being');
+I('advocate','Many doctors advocate ___ more vegetables.','eat','eating');
+I('envisage','I can’t envisage ___ without her.','live','living');
+I('end up','He ended up ___ the job he hated.','take','taking');
+I('keep on','She kept on ___ me for help.','ask','asking');
+I('go','On Sundays we go ___ in the lake.','swim','swimming','Pola “go + V-ing” dipakai untuk aktivitas (go shopping, go running).');
+I('resume','The team resumed ___ after the break.','work','working');
+I('enjoy','My grandparents enjoy ___ in their garden.','work','working');
+I('avoid','Try to avoid ___ the same word too often in Task 2.','repeat','repeating');
+I('consider','Have you considered ___ a gap year?','take','taking');
+I('suggest','I suggest ___ a different approach.','try','trying');
+I('finish','Have you finished ___ your essay yet?','write','writing');
+I('mind','I don’t mind ___ if it’s raining.','walk','walking');
+I('keep','He keeps ___ the same question.','ask','asking');
+I('practise','She practises ___ the piano for an hour every day.','play','playing');
+
+/* ===== PART 1C: klasifikasi pola (25) ===== */
+K('begin','It began ___ heavily just after lunch.',2,'began to rain = began raining; maknanya hampir sama. Kalau begin sendiri berbentuk -ing, pakai to-infinitive: “It was beginning to rain.”','to rain / raining');
+K('begin','The orchestra began ___ at eight o’clock.',2,'began to play = began playing. Tidak ada beda makna yang berarti.','to play / playing');
+K('start','She started ___ the guitar when she was ten.',2,'start + to V atau V-ing, maknanya hampir sama. Hindari dua -ing berurutan: “She was starting to learn.”','to learn / learning');
+K('continue','He continued ___ despite the pain.',2,'continue + to V atau V-ing, maknanya sama.','to work / working');
+K('continue','The company continues ___ new staff every year.',2,'continues to hire = continues hiring.','to hire / hiring');
+K('love','I love ___ new languages.',2,'love + to V atau V-ing. V-ing sedikit lebih menekankan rasa senang, tetapi maknanya hampir sama.','to learn / learning');
+K('attempt','She attempted ___ the mountain in winter.',2,'attempt + to V (lebih umum) atau V-ing; keduanya diterima.','to climb / climbing');
+K('can’t bear','I can’t bear ___ him suffer.',2,'can’t bear + to V atau V-ing, hampir sama. Bila bear berbentuk -ing, pakai to V: “I’m not bearing to see this.”','to see / seeing');
+K('cease','The factory ceased ___ in 2020.',2,'cease (formal) + to V atau V-ing, hampir sama.','to operate / operating');
+K('bother','She didn’t bother ___ the instructions.',2,'bother + to V atau V-ing; to V lebih umum. Maknanya hampir sama.','to read / reading');
+K('prefer','I prefer ___ early in the morning.',2,'prefer + to V atau V-ing, hampir sama. Pola: prefer V-ing to V-ing; would prefer to V rather than V.','to travel / travelling');
+K('can’t stand','I can’t stand ___ in traffic.',2,'can’t stand + to V atau V-ing; hampir sama.','to sit / sitting');
+K('manage','',0,'manage + to V saja: “She managed to finish.” Bukan managed finishing.');
+K('enjoy','',1,'enjoy + V-ing saja: “I enjoy reading.” Bukan enjoy to read.');
+K('stop','',3,'stop smoking = berhenti merokok; stop to smoke = berhenti (sejenak) untuk merokok. Maknanya berubah.');
+K('remember','',3,'remember to lock = ingat untuk mengunci; remember locking = ingat pernah mengunci.');
+K('refuse','',0,'refuse + to V saja: “He refused to answer.”');
+K('suggest','',1,'suggest + V-ing (atau that-clause): “She suggested leaving early.” Bukan suggest to leave.');
+K('try','',3,'try to open = berusaha membuka; try opening = mencoba membuka sebagai percobaan.');
+K('decide','',0,'decide + to V saja: “We decided to go.”');
+K('avoid','',1,'avoid + V-ing saja: “Avoid making noise.”');
+K('forget','',3,'forget to call = lupa menelepon (belum dilakukan); forget calling = lupa pernah menelepon.');
+K('regret','',3,'regret to say = menyesal harus mengatakan; regret saying = menyesal sudah mengatakan.');
+K('finish','',1,'finish + V-ing saja: “I finished writing.”');
+K('hope','',0,'hope + to V saja: “I hope to see you.”');
+
+/* ===== PART 2: verb + objek, bare infinitive, causatives (40) ===== */
+C('obj','advise','The doctor advised me ___ more fruit.',['to eat','eating','eat'],'advise + objek + to V. Tanpa objek: advise + V-ing (“He advised waiting”).');
+C('obj','allow','The school doesn’t allow students ___ phones in class.',['to use','using','use'],'allow + objek + to V.');
+C('obj','permit','They don’t permit visitors ___ photos.',['to take','taking','take'],'permit + objek + to V.');
+C('obj','encourage','My teacher encouraged me ___ for the scholarship.',['to apply','applying','apply'],'encourage + objek + to V.');
+C('obj','force','The storm forced us ___ the match.',['to cancel','cancelling','cancel'],'force + objek + to V.');
+C('obj','persuade','She persuaded her brother ___ his degree.',['to finish','finishing','finish'],'persuade + objek + to V.');
+C('obj','remind','Remind me ___ the bank on Monday.',['to call','calling','call'],'remind + objek + to V.');
+C('obj','tell','The manager told everyone ___ the lobby.',['to leave','leaving','leave'],'tell + objek + to V.');
+C('obj','warn','I warned him ___ the old bridge.',['not to cross','not crossing','not cross'],'warn + objek + (not) to V. Bentuk negatif: not to V.');
+C('obj','invite','They invited us ___ their wedding.',['to attend','attending','attend'],'invite + objek + to V.');
+C('obj','enable','This app enables users ___ files easily.',['to share','sharing','share'],'enable + objek + to V.');
+C('obj','require','The course requires students ___ two essays.',['to write','writing','write'],'require + objek + to V.');
+C('obj','expect','We expect everyone ___ on time.',['to arrive','arriving','arrive'],'expect + objek + to V.');
+C('obj','want','I want you ___ this carefully.',['to read','reading','read'],'want + objek + to V.');
+C('obj','ask','She asked the waiter ___ the bill.',['to bring','bringing','bring'],'ask + objek + to V.');
+C('obj','teach','He taught me ___ a bicycle.',['to ride','riding','ride'],'teach + objek + to V.');
+C('obj','forbid','The law forbids drivers ___ phones.',['to use','using','use'],'forbid + objek + to V.');
+C('obj','urge','Experts urge people ___ vaccinated.',['to get','getting','get'],'urge + objek + to V.');
+C('obj','convince','I couldn’t convince her ___ the offer.',['to accept','accepting','accept'],'convince + objek + to V.');
+C('obj','get (causative)','I got my brother ___ my laptop.',['to fix','fix','fixing'],'get + orang + to V = membuat/meminta seseorang melakukan sesuatu.');
+C('obj','have (causative)','She had her assistant ___ the documents.',['print','to print','printing'],'have + orang + bare infinitive (tanpa to).');
+C('obj','make','The film made everyone ___.',['cry','to cry','crying'],'make + objek + bare infinitive (tanpa to).');
+C('obj','let','My parents let me ___ out late.',['stay','to stay','staying'],'let + objek + bare infinitive (tanpa to).');
+C('obj','help','This app helps students ___ vocabulary.',['learn','learning','learned'],'help + objek + V atau to V. Keduanya benar, tetapi bukan V-ing.');
+C('obj','make (pasif)','He was made ___ the whole room.',['to clean','clean','cleaning'],'Aktif: made him clean. Pasif: was made to clean (to muncul lagi).');
+C('obj','allow (pasif)','We weren’t allowed ___ inside.',['to go','go','going'],'be allowed + to V.');
+C('obj','have + pp','I had my hair ___ yesterday.',['cut','to cut','cutting'],'have + benda + past participle = menyuruh orang lain melakukannya.');
+C('obj','get + pp','She got her car ___ last week.',['repaired','repair','to repair'],'get + benda + past participle = menyuruh orang lain melakukannya.');
+C('obj','make (pasif)','They were made ___ extra hours.',['to work','work','working'],'be made + to V.');
+C('obj','let','He let the opportunity ___ away.',['slip','to slip','slipping'],'let + objek + bare infinitive.');
+C('obj','had better','You’d better ___ now or you’ll miss the train.',['leave','to leave','leaving'],'had better + bare infinitive (tanpa to).');
+C('obj','make','The news made her ___ much better.',['feel','to feel','feeling'],'make + objek + bare infinitive.');
+C('obj','cause','Heavy rain caused the river ___ its banks.',['to burst','burst','bursting'],'cause + objek + to V (berbeda dengan make).');
+C('obj','allow (tanpa objek)','The library doesn’t allow ___ food inside.',['eating','to eat','eat'],'allow + V-ing (tanpa objek). Dengan objek: allow people to eat.');
+C('obj','advise (tanpa objek)','I’d advise ___ a few days before you sign.',['waiting','to wait','wait'],'advise + V-ing (tanpa objek). Dengan objek: advise you to wait.');
+C('obj','recommend','He recommended ___ the early train.',['taking','to take','take'],'recommend + V-ing (atau recommend that + klausa).');
+C('obj','suggest (jebakan)','Pilih kalimat yang benar.',['She suggested that I go home.','She suggested me to go home.','She suggested me going home.'],'suggest tidak dipakai dengan objek + to V. Pakai suggest + V-ing atau suggest (that) + klausa.');
+C('obj','want (jebakan)','Pilih kalimat yang benar.',['I want you to help me.','I want that you help me.','I want you helping me.'],'want + objek + to V. Bukan want that + klausa.');
+C('obj','let (jebakan)','Pilih kalimat yang benar.',['She let me go.','She let me to go.','She let me going.'],'let + objek + bare infinitive (tanpa to).');
+C('obj','make (jebakan)','Pilih kalimat yang benar.',['The teacher made us stay.','The teacher made us to stay.','The teacher made us staying.'],'make (aktif) + objek + bare infinitive. To baru muncul di pasif: we were made to stay.');
+
+/* ===== PART 3: makna berubah + perception verbs (90) ===== */
+C('chg','remember','I remember ___ the door before I left, so it must be locked.',['locking','to lock'],'remember + V-ing = ingat telah melakukan sesuatu (kenangan masa lalu).','Kamu ingat pernah melakukannya.');
+C('chg','remember','Please remember ___ the lights when you leave the office.',['to turn off','turning off'],'remember + to V = ingat untuk melakukan sesuatu (tugas yang tidak boleh terlupa).','Tugas yang jangan sampai terlupa.');
+C('chg','remember','She remembers ___ her grandmother in Malang as a child.',['visiting','to visit'],'remember + V-ing = mengingat kejadian di masa lalu.','Kenangan masa lalu.');
+C('chg','remember','Remember ___ your passport tomorrow!',['to bring','bringing'],'remember + to V = jangan lupa melakukan.','Pengingat untuk besok.');
+C('chg','remember','I don’t remember ___ him that money. Are you sure I did?',['lending','to lend'],'don’t remember + V-ing = tidak ingat pernah melakukan.','Tidak ingat pernah melakukannya.');
+C('chg','remember','Did you remember ___ the rent this month?',['to pay','paying'],'remember + to V = ingat untuk melakukan kewajiban.','Apakah kamu ingat untuk melakukannya?');
+C('chg','remember','He will always remember ___ the Eiffel Tower for the first time.',['seeing','to see'],'remember + V-ing = kenangan yang tersimpan.','Kenangan seumur hidup.');
+C('chg','remember','I must remember ___ Mum on her birthday.',['to call','calling'],'remember + to V = ingat untuk melakukan hal yang harus dilakukan.','Hal yang harus dilakukan.');
+C('chg','forget','I forgot ___ the email, so she never got my reply.',['to send','sending'],'forget + to V = lupa melakukan sesuatu yang seharusnya dilakukan.','Lupa melakukannya, jadi tidak terkirim.');
+C('chg','forget','I’ll never forget ___ the sunrise from Mount Bromo.',['seeing','to see'],'forget + V-ing = lupa pernah melakukan. Paling sering muncul di “never forget + V-ing”.','Kenangan yang tidak terlupakan.');
+C('chg','forget','Don’t forget ___ the form before Friday.',['to submit','submitting'],'forget + to V = lupa melakukan (tugas).','Tugas yang jangan sampai terlupa.');
+C('chg','forget','He forgot ___ the oven off, and the kitchen filled with smoke.',['to turn','turning'],'forgot to turn = lupa mematikan; akibatnya oven masih menyala.','Dia lupa melakukannya.');
+C('chg','forget','I’ll never forget ___ my daughter’s first steps.',['watching','to watch'],'never forget + V-ing = tidak akan lupa pernah melihat.','Kenangan yang berharga.');
+C('chg','forget','Sorry, I forgot ___ your book. I’ll bring it tomorrow.',['to bring','bringing'],'forgot to bring = lupa membawa.','Lupa melakukan tugas.');
+C('chg','forget','Many people forget ___ water when they study, and end up tired.',['to drink','drinking'],'forget + to V = lupa melakukan.','Lupa melakukan hal yang perlu.');
+C('chg','forget','I shall never forget ___ to the sea with my father.',['going','to go'],'never forget + V-ing = kenangan yang tidak terlupakan.','Kenangan yang tidak terlupakan.');
+C('chg','regret','We regret ___ you that your application was unsuccessful.',['to inform','informing'],'regret + to V = menyesal harus menyampaikan (kabar buruk, dengan sopan, sekarang).','Kabar buruk yang disampaikan secara resmi.');
+C('chg','regret','I regret ___ so rudely to her; she didn’t deserve it.',['speaking','to speak'],'regret + V-ing = menyesal telah melakukan.','Menyesali hal yang sudah terjadi.');
+C('chg','regret','He regrets ___ his savings on a car that broke down.',['spending','to spend'],'regret + V-ing = menyesal telah melakukan.','Menyesali tindakan lampau.');
+C('chg','regret','We regret ___ that the flight is cancelled.',['to announce','announcing'],'regret to announce = dengan menyesal mengumumkan (sekarang).','Pengumuman resmi yang buruk.');
+C('chg','regret','I don’t regret ___ the job; it was the right decision.',['leaving','to leave'],'don’t regret + V-ing = tidak menyesal telah melakukan.','Tidak menyesali tindakan lampau.');
+C('chg','regret','She regretted ___ him the truth and wished she’d stayed silent.',['telling','to tell'],'regret + V-ing = menyesal sudah melakukan.','Menyesali hal yang sudah terjadi.');
+C('chg','stop','He stopped ___ because he wanted to get healthier.',['smoking','to smoke'],'stop + V-ing = berhenti melakukan kegiatan itu.','Berhenti melakukan kebiasaan itu.');
+C('chg','stop','On the way, we stopped ___ petrol.',['to buy','buying'],'stop + to V = berhenti untuk melakukan hal lain (tujuan).','Berhenti untuk melakukan hal lain.');
+C('chg','stop','She stopped ___ when the teacher walked in.',['talking','to talk'],'stop + V-ing = berhenti melakukan.','Berhenti melakukan kegiatan itu.');
+C('chg','stop','I was tired, so I stopped ___ a rest.',['to take','taking'],'stop + to V = berhenti untuk beristirahat.','Berhenti dengan tujuan tertentu.');
+C('chg','stop','It’s been raining all day. When will it stop ___?',['raining','to rain'],'stop + V-ing = berhenti terjadi.','Berhenti terjadi.');
+C('chg','stop','The bus stopped ___ passengers at the market.',['to pick up','picking up'],'stop + to V = berhenti untuk menjemput.','Berhenti untuk tujuan tertentu.');
+C('chg','stop','Please stop ___ that noise!',['making','to make'],'stop + V-ing = hentikan kegiatan itu.','Berhenti melakukan kegiatan itu.');
+C('chg','stop','The old man stopped ___ his shoelace.',['to tie','tying'],'stop + to V = berhenti untuk mengikat tali sepatu.','Berhenti untuk melakukan hal lain.');
+C('chg','stop','Before you answer, stop ___ about what it really means.',['to think','thinking'],'stop to think = berhenti sejenak untuk berpikir.','Berhenti sejenak untuk melakukan hal lain.');
+C('chg','try','I tried ___ the window, but it was stuck.',['to open','opening'],'try + to V = berusaha melakukan (belum tentu berhasil).','Berusaha, tetapi sulit.');
+C('chg','try','If you have a headache, try ___ more water.',['drinking','to drink'],'try + V-ing = mencoba suatu cara untuk melihat hasilnya.','Mencoba sebagai percobaan.');
+C('chg','try','She tried ___ the heavy box but couldn’t.',['to lift','lifting'],'try + to V = berusaha (tetapi gagal).','Berusaha, tetapi gagal.');
+C('chg','try','We tried ___ the router off and on, and that fixed the problem.',['turning','to turn'],'try + V-ing = mencoba cara tertentu sebagai solusi.','Mencoba sebagai percobaan.');
+C('chg','try','I’m trying ___ my English before the IELTS exam.',['to improve','improving'],'try + to V = berusaha melakukan.','Berusaha.');
+C('chg','try','Why don’t you try ___ a little lime to the soup?',['adding','to add'],'try + V-ing = mencoba menambahkan untuk melihat rasanya.','Mencoba sebagai percobaan.');
+C('chg','try','I tried ___ the thief, but he was too fast.',['to catch','catching'],'try + to V = berusaha menangkap (gagal).','Berusaha, tetapi gagal.');
+C('chg','try','Try ___ the key the other way. It might work.',['turning','to turn'],'try + V-ing = coba cara lain.','Mencoba cara lain.');
+C('chg','go on','After finishing his degree, he went on ___ a lawyer.',['to become','becoming'],'go on + to V = kemudian melakukan hal berikutnya (tahap baru).','Lanjut ke tahap berikutnya.');
+C('chg','go on','She went on ___ even though everybody was bored.',['talking','to talk'],'go on + V-ing = terus melakukan hal yang sama.','Terus melakukan hal yang sama.');
+C('chg','go on','The president welcomed the guests, then went on ___ the new policy.',['to explain','explaining'],'go on + to V = lalu melanjutkan dengan hal baru.','Berpindah ke hal berikutnya.');
+C('chg','go on','We can’t go on ___ like this; we need a change.',['living','to live'],'go on + V-ing = terus berlanjut.','Terus melakukan hal yang sama.');
+C('chg','go on','He went on ___ the piano after the teacher left.',['playing','to play'],'go on + V-ing = terus melakukan.','Terus melakukan hal yang sama.');
+C('chg','go on','After introducing herself, she went on ___ the schedule.',['to outline','outlining'],'go on + to V = kemudian melakukan hal berikutnya.','Berpindah ke hal berikutnya.');
+C('chg','go on','The audience went on ___ for ten minutes after the show.',['clapping','to clap'],'go on + V-ing = terus melakukan hal yang sama.','Terus berlangsung.');
+C('chg','mean','I didn’t mean ___ you; it was an accident.',['to hurt','hurting'],'mean + to V = bermaksud/berniat.','Bermaksud atau berniat.');
+C('chg','mean','Taking this job will mean ___ to Jakarta.',['moving','to move'],'mean + V-ing = berarti/mengakibatkan (konsekuensi).','Konsekuensi atau akibat.');
+C('chg','mean','She meant ___ you yesterday but forgot.',['to call','calling'],'mean + to V = bermaksud melakukan.','Niat yang tidak terlaksana.');
+C('chg','mean','Learning a language means ___ a lot of mistakes.',['making','to make'],'mean + V-ing = berarti/melibatkan.','Konsekuensi atau akibat.');
+C('chg','mean','I never meant ___ that.',['to say','saying'],'mean + to V = bermaksud/berniat.','Bermaksud atau berniat.');
+C('chg','mean','If we want to win, it will mean ___ much harder.',['working','to work'],'mean + V-ing = berarti (konsekuensi).','Konsekuensi atau akibat.');
+C('chg','mean','He meant ___ early, but the traffic was terrible.',['to arrive','arriving'],'mean + to V = berniat.','Bermaksud atau berniat.');
+C('chg','need','The car is dirty. It needs ___.',['washing','to wash'],'need + V-ing = perlu di-(V), bermakna pasif (= needs to be washed).','Mobilnya yang perlu dicuci (pasif).');
+C('chg','need','I need ___ the car before the trip.',['to wash','washing'],'need + to V = subjek yang perlu melakukan (aktif).','Kamu yang harus mencuci (aktif).');
+C('chg','need','Your essay needs ___. There are many mistakes.',['checking','to check'],'needs checking = needs to be checked (pasif).','Esainya yang perlu dicek (pasif).');
+C('chg','need','My hair needs ___. I look a mess.',['cutting','to cut'],'needs cutting = needs to be cut (pasif).','Rambutnya yang perlu dipotong (pasif).');
+C('chg','want','These plants want ___. They are very dry.',['watering','to water'],'want + V-ing (BrE informal) = perlu di-(V), bermakna pasif.','Tanamannya yang perlu disiram (pasif).');
+C('chg','like','I don’t enjoy it at all, but I like ___ to the dentist every six months.',['to go','going'],'like + to V = merasa itu hal yang baik/bijak untuk dilakukan. like + V-ing = menikmati.','Bukan karena senang, tetapi karena dianggap baik.');
+C('chg','like','I really like ___ in the sea. It’s so relaxing.',['swimming','to swim'],'like + V-ing = menikmati kegiatannya.','Menikmati kegiatannya.');
+C('chg','hate','I hate ___ you, but your car is blocking mine.',['to disturb','disturbing'],'hate + to V = (sopan) sebenarnya tidak enak melakukannya sekarang. hate + V-ing = benci melakukannya.','Ungkapan sopan, tidak enak hati.');
+C('chg','hate','I hate ___ in queues; it makes me so impatient.',['waiting','to wait'],'hate + V-ing = benci kegiatan itu secara umum.','Benci kegiatannya secara umum.');
+C('chg','prefer','I prefer ___ at home to going out.',['staying','to stay'],'Pola umum: prefer V-ing to V-ing.','Pola prefer V-ing to V-ing.');
+C('chg','would prefer','I’d prefer ___ at home rather than go out.',['to stay','staying'],'would prefer + to V (rather than + V) untuk pilihan khusus.','Pilihan khusus saat ini.');
+C('chg','hate','He hates ___ people that they’re wrong, but sometimes it has to be done.',['to tell','telling'],'hate + to V = tidak enak hati melakukannya (sopan).','Tidak enak hati.');
+C('chg','like','I like ___ my work done before the weekend, so I’m staying late.',['to get','getting'],'like + to V = lebih suka/memilih melakukannya karena dianggap baik.','Pilihan atau kebiasaan yang dianggap baik.');
+C('chg','propose','I propose ___ a break, since we’ve been working for hours.',['taking','to take'],'propose + V-ing = mengusulkan (= suggest). propose + to V = berencana/bermaksud.','Mengusulkan.');
+C('chg','propose','He proposes ___ the company next year.',['to leave','leaving'],'propose + to V = berencana/bermaksud.','Berencana atau bermaksud.');
+C('chg','propose','The committee proposed ___ the fee by 5%.',['raising','to raise'],'propose + V-ing = mengusulkan.','Mengusulkan.');
+C('chg','afraid','She was afraid ___ him the truth, so she stayed silent.',['to tell','of telling'],'afraid to V = takut/tidak berani melakukan. afraid of V-ing = takut akan kemungkinan hal itu terjadi.','Tidak berani melakukannya.');
+C('chg','afraid','She is afraid ___ lost in a big city. It’s her biggest fear.',['of getting','to get'],'afraid of V-ing = takut akan kemungkinan terjadi.','Takut akan kemungkinan terjadi.');
+C('chg','sorry','I’m sorry ___ you, but the seat is taken.',['to tell','for telling'],'sorry to V = menyesal harus melakukan sekarang. sorry for V-ing = minta maaf atas hal yang sudah dilakukan.','Menyampaikan sesuatu saat ini.');
+C('chg','sorry','I’m sorry ___ you waiting so long yesterday.',['for keeping','to keep'],'sorry for V-ing = minta maaf atas tindakan lampau.','Minta maaf atas tindakan lampau.');
+C('chg','sorry','I was sorry ___ that you failed the exam.',['to hear','for hearing'],'sorry to hear = ikut sedih mendengar (reaksi terhadap kabar).','Reaksi terhadap kabar.');
+C('chg','see','I saw him ___ the street, so I know he got across safely.',['cross','crossing'],'see + objek + V (bentuk dasar) = melihat seluruh kejadian dari awal sampai selesai.','Kejadian lengkap, dari awal sampai selesai.');
+C('chg','see','I saw him ___ the street when the car hit him.',['crossing','cross'],'see + objek + V-ing = melihat kejadian yang sedang berlangsung.','Kejadian sedang berlangsung.');
+C('chg','hear','We heard the baby ___ all night.',['crying','cry'],'hear + objek + V-ing = mendengar sesuatu yang berlangsung terus-menerus.','Berlangsung terus-menerus.');
+C('chg','hear','She heard the door ___ and knew he was home.',['slam','slamming'],'hear + objek + V (bentuk dasar) = mendengar kejadian singkat yang selesai.','Kejadian singkat yang selesai.');
+C('chg','watch','I watched the plane ___ off and disappear into the clouds.',['take','taking'],'watch + objek + V (bentuk dasar) = menyaksikan dari awal sampai selesai.','Dari awal sampai selesai.');
+C('chg','watch','He watched the children ___ in the park for an hour.',['playing','play'],'watch + objek + V-ing = menyaksikan sesuatu yang sedang berlangsung.','Sedang berlangsung.');
+C('chg','feel','I felt something ___ up my leg and screamed.',['crawling','crawl'],'feel + objek + V-ing = merasakan sesuatu yang sedang berlangsung. (feel + V = kejadian lengkap.)','Sedang berlangsung.');
+C('chg','see','Nobody saw the thief ___ into the house.',['break','breaking'],'see + objek + V = melihat kejadian singkat sampai selesai.','Kejadian singkat yang selesai.');
+C('chg','smell','I can smell something ___ in the kitchen!',['burning','burn'],'smell + objek + V-ing = mencium sesuatu yang sedang berlangsung.','Sedang berlangsung.');
+C('chg','listen to','She listened to him ___ the whole story, from start to finish.',['tell','telling'],'listen to + objek + V = mendengarkan dari awal sampai selesai.','Dari awal sampai selesai.');
+C('chg','hear','I could hear someone ___ upstairs while I was reading.',['walking','walk'],'hear + objek + V-ing = mendengar sesuatu yang sedang berlangsung.','Sedang berlangsung.');
+C('chg','see','He saw the whole building ___ down in seconds.',['collapse','collapsing'],'see + objek + V = melihat kejadian singkat dan lengkap.','Kejadian singkat dan lengkap.');
+C('chg','see','When I passed the park, I saw some boys ___ football.',['playing','play'],'see + objek + V-ing = melihat kegiatan yang sedang berlangsung.','Sedang berlangsung.');
+C('chg','hear','I’ve never heard her ___ a bad word about anyone.',['say','saying'],'hear + objek + V = mendengar kejadian yang lengkap.','Kejadian lengkap.');
+C('chg','dread','I dread ___ what will happen if we lose.',['to think','thinking'],'dread to think = ngeri membayangkan (ungkapan, biasanya dengan kata tanya). dread + V-ing = takut harus melakukan.','Ungkapan: ngeri membayangkan.');
+C('chg','dread','She dreads ___ to the dentist.',['going','to go'],'dread + V-ing = takut harus melakukan.','Takut harus melakukannya.');
+
+/* ===== PART 4: preposisi + -ing dan jebakan “to” (33) ===== */
+C('prep','look forward to','I look forward to ___ you next week.',['seeing','see','to see'],'“to” pada look forward to adalah preposisi, jadi diikuti V-ing.');
+C('prep','be used to','I’m used to ___ up at 5 a.m.',['getting','get','to get'],'be used to + V-ing = terbiasa. (used to + V = dulu biasa.)');
+C('prep','get used to','You’ll soon get used to ___ in a dormitory.',['living','live','to live'],'get used to + V-ing = menjadi terbiasa.');
+C('prep','used to','We used to ___ near the sea when I was a child.',['live','living','lived'],'used to + V (bentuk dasar) = dulu biasa. Bandingkan dengan be used to + V-ing.');
+C('prep','object to','She objects to ___ overtime without pay.',['working','work','to work'],'“to” pada object to adalah preposisi, jadi diikuti V-ing.');
+C('prep','in addition to','In addition to ___ a degree, he has two years’ experience.',['having','have','to have'],'in addition to + V-ing (to = preposisi).');
+C('prep','be committed to','He is committed to ___ the project on time.',['finishing','finish','to finish'],'be committed to + V-ing (to = preposisi).');
+C('prep','with a view to','She is saving money with a view to ___ a house.',['buying','buy','to buy'],'with a view to + V-ing (to = preposisi).');
+C('prep','be accustomed to','They are accustomed to ___ in the heat.',['working','work','to work'],'be accustomed to + V-ing (to = preposisi).');
+C('prep','admit to','He admitted to ___ the money.',['stealing','steal','to steal'],'admit to + V-ing (to = preposisi).');
+C('prep','confess to','She confessed to ___ the vase.',['breaking','break','to break'],'confess to + V-ing (to = preposisi).');
+C('prep','prior to','Prior to ___ the building, please sign in.',['entering','enter','to enter'],'prior to + V-ing (to = preposisi).');
+C('prep','contribute to','Regular exercise contributes to ___ stress.',['reducing','reduce','to reduce'],'contribute to + V-ing (to = preposisi).');
+C('prep','take to','She took to ___ every morning after moving to Bali.',['running','run','to run'],'take to + V-ing = mulai menyukai/menjadikan kebiasaan.');
+C('prep','in favour of','I’m in favour of ___ the law.',['changing','change','to change'],'Setelah preposisi (in favour of), pakai V-ing.');
+C('prep','insist on','He insisted on ___ for dinner.',['paying','pay','to pay'],'Setelah preposisi (on), pakai V-ing.');
+C('prep','succeed in','She succeeded in ___ a scholarship.',['winning','win','to win'],'Setelah preposisi (in), pakai V-ing.');
+C('prep','apologise for','I apologise for ___ late.',['being','to be','be'],'Setelah preposisi (for), pakai V-ing.');
+C('prep','thank for','Thank you for ___ me.',['helping','to help','help'],'Setelah preposisi (for), pakai V-ing.');
+C('prep','accuse of','They accused him of ___ in the test.',['cheating','to cheat','cheat'],'Setelah preposisi (of), pakai V-ing.');
+C('prep','prevent from','Heavy rain prevented us from ___ the match.',['finishing','to finish','finish'],'Setelah preposisi (from), pakai V-ing.');
+C('prep','be good at','She is good at ___ complex problems.',['solving','to solve','solve'],'Setelah preposisi (at), pakai V-ing.');
+C('prep','be interested in','I’m interested in ___ abroad.',['studying','to study','study'],'Setelah preposisi (in), pakai V-ing.');
+C('prep','be worth','This museum is worth ___.',['visiting','to visit','visit'],'be worth + V-ing.');
+C('prep','it’s no use','It’s no use ___ over spilt milk.',['crying','to cry','cry'],'It’s no use + V-ing.');
+C('prep','there’s no point','There’s no point ___ him; he never listens.',['in asking','to ask','ask'],'There’s no point (in) + V-ing.');
+C('prep','spend time','She spends hours ___ vocabulary.',['memorising','to memorise','memorise'],'spend time + V-ing.');
+C('prep','have difficulty','Many students have difficulty ___ the passive.',['using','to use','use'],'have difficulty (in) + V-ing.');
+C('prep','be busy','He’s busy ___ his thesis.',['writing','to write','write'],'be busy + V-ing.');
+C('prep','feel like','I don’t feel like ___ out tonight.',['going','to go','go'],'feel like + V-ing.');
+C('prep','look forward to (jebakan)','Pilih kalimat yang benar.',['I look forward to meeting you.','I look forward to meet you.','I look forward to meet with you.'],'to = preposisi, jadi look forward to + V-ing.');
+C('prep','be used to (jebakan)','Pilih kalimat yang benar.',['I’m used to waking up early.','I’m used to wake up early.','I’m used to be waking up early.'],'be used to + V-ing (terbiasa).');
+C('prep','object to (jebakan)','Pilih kalimat yang benar.',['He objected to being asked.','He objected to be asked.','He objected being asked.'],'object to + V-ing. Bentuk pasifnya: being + past participle.');
+
+D.forEach(function(d,i){d.id=i;});
+window.DATA=D;
+})();
+
+</script>
+<script>
+(function(){
+'use strict';
+var D=window.DATA||[];
+var PAT={
+  to:{n:'To-infinitive saja',part:'Part 1',d:'want to V, decide to V'},
+  ing:{n:'Gerund (-ing) saja',part:'Part 1',d:'enjoy V-ing, avoid V-ing'},
+  cls:{n:'Klasifikasi pola',part:'Part 1',d:'to, -ing, atau keduanya?'},
+  obj:{n:'Verb + objek',part:'Part 2',d:'advise sb to V, make sb V'},
+  chg:{n:'Makna berubah',part:'Part 3',d:'stop, try, remember, see'},
+  prep:{n:'Preposisi + -ing',part:'Part 4',d:'look forward to V-ing'}
+};
+var ORDER=['to','ing','cls','obj','chg','prep'];
+var $app=document.getElementById('app');
+
+var store={
+  get:function(k,def){try{var v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(e){return def;}},
+  set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+};
+var known=new Set(store.get('vp-known',[]));
+var wrong=new Set(store.get('vp-wrong',[]));
+var stats=store.get('vp-stats',{a:0,c:0});
+function save(){store.set('vp-known',Array.from(known));store.set('vp-wrong',Array.from(wrong));store.set('vp-stats',stats);}
+
+var S={view:'home',sel:new Set(ORDER),mode:'quiz',count:20,onlyWrong:false,skipKnown:true,quiz:null,cards:null,focus:false,cr:false,warn:''};
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function hasBlank(d){return d.q.indexOf('___')>-1;}
+function ansText(d){return d.f||d.o[d.a];}
+function sentenceHtml(d,reveal){
+  if(!hasBlank(d))return '';
+  var parts=d.q.split('___');
+  var mid=reveal?'<mark>'+esc(ansText(d))+'</mark>':'<span class="blank" role="img" aria-label="bagian kosong"></span>';
+  return esc(parts[0])+mid+esc(parts.slice(1).join('___'));
+}
+function stem(d){
+  if(d.p==='cls')return 'Setelah “'+d.v+'”, pola mana yang benar?';
+  if(hasBlank(d))return 'Pilih bentuk yang tepat.';
+  return d.q;
+}
+function tagHtml(d){return '<span class="tag" style="--c:var(--c-'+d.p+')"><i class="dot"></i>'+PAT[d.p].n+' · '+PAT[d.p].part+'</span>';}
+function prep(d){
+  var o=d.o.map(function(t,i){return {t:t,ok:i===d.a};});
+  if(!d.fixed)o=shuffle(o);
+  return {d:d,opts:o,pick:-1};
+}
+function completed(d){
+  if(hasBlank(d))return sentenceHtml(d,true);
+  return '<mark>'+esc(d.o[d.a])+'</mark>';
+}
+
+/* ---------- pool ---------- */
+function poolFor(mode){
+  return D.filter(function(d){
+    if(!S.sel.has(d.p))return false;
+    if(S.onlyWrong&&!wrong.has(d.id))return false;
+    if(mode==='cards'&&S.skipKnown&&known.has(d.id))return false;
+    return true;
+  });
+}
+
+/* ---------- home ---------- */
+function homeHtml(){
+  var counts={};ORDER.forEach(function(k){counts[k]=0;});D.forEach(function(d){counts[d.p]++;});
+  var avail=poolFor(S.mode).length;
+  var n=S.count?Math.min(S.count,avail):avail;
+  var chips=ORDER.map(function(k){
+    var on=S.sel.has(k);
+    return '<button class="chip'+(on?' on':'')+'" data-act="tog" data-k="'+k+'" aria-pressed="'+on+'" style="--c:var(--c-'+k+')">'+
+      '<span class="dot"></span><span class="chip-t"><b>'+PAT[k].n+'</b><small>'+PAT[k].part+' · '+PAT[k].d+'</small></span><span class="chip-n">'+counts[k]+'</span></button>';
+  }).join('');
+  function seg(act,items,cur){
+    return items.map(function(it){return '<button data-act="'+act+'" data-v="'+it[0]+'" aria-pressed="'+(String(cur)===String(it[0]))+'">'+it[1]+'</button>';}).join('');
+  }
+  var pct=stats.a?Math.round(stats.c/stats.a*100):0;
+  var startLabel=S.mode==='quiz'?'Mulai kuis · '+n+' soal':'Mulai flashcard · '+n+' kartu';
+  return '<div class="top"><span class="eyebrow">IELTS Grammar · Part 1–4</span></div>'+
+    '<h1>Verb + <em>to-infinitive</em> atau gerund</h1>'+
+    '<p class="lead">'+D.length+' soal untuk kuis dan flashcard. Warna titik menandai pola. Latihan mencakup verb yang hanya satu pola, verb yang bisa keduanya, dan verb yang maknanya berubah.</p>'+
+    '<div class="panel"><p class="label">Bahan latihan <span><button data-act="all">Semua</button> · <button data-act="none">Kosongkan</button></span></p><div class="chips">'+chips+'</div></div>'+
+    '<div class="panel"><div class="row">'+
+      '<div><p class="label">Mode</p><div class="seg">'+seg('mode',[['quiz','Kuis'],['cards','Flashcard']],S.mode)+'</div></div>'+
+      '<div><p class="label">Jumlah</p><div class="seg">'+seg('cnt',[[10,'10'],[20,'20'],[50,'50'],[0,'Semua']],S.count)+'</div></div>'+
+    '</div><div class="checks">'+
+      '<label class="check"><input type="checkbox" data-act="ow"'+(S.onlyWrong?' checked':'')+'> Hanya soal yang pernah salah ('+wrong.size+')</label>'+
+      (S.mode==='cards'?'<label class="check"><input type="checkbox" data-act="sk"'+(S.skipKnown?' checked':'')+'> Lewati kartu yang sudah hafal ('+known.size+')</label>':'')+
+    '</div></div>'+
+    (S.warn?'<p class="msg" role="alert">'+esc(S.warn)+'</p>':'')+
+    '<button class="btn block" data-act="start"'+(avail?'':' disabled')+'>'+(avail?startLabel:'Tidak ada soal yang cocok')+'</button>'+
+    '<div class="stats"><span><b>'+stats.a+'</b> soal dijawab</span><span><b>'+pct+'%</b> benar</span><span><b>'+known.size+'</b> kartu hafal</span>'+
+    '<button class="link" data-act="reset">'+(S.cr?'Yakin? Klik lagi untuk hapus riwayat':'Hapus riwayat')+'</button></div>';
+}
+
+/* ---------- quiz ---------- */
+function startQuiz(items){
+  var list=shuffle(items.slice());
+  if(S.count&&!S.retry)list=list.slice(0,S.count);
+  S.retry=false;
+  S.quiz={items:list.map(prep),i:0,score:0,log:[]};
+  S.focus=false;S.view='quiz';render();window.scrollTo(0,0);
+}
+function quizHtml(){
+  var Q=S.quiz,it=Q.items[Q.i],d=it.d,total=Q.items.length,done=it.pick>-1;
+  var head='<div class="top"><button class="link" data-act="home">← Keluar</button><span class="eyebrow">Skor '+Q.score+'</span></div>'+
+    '<div class="prog"><span class="count">'+(Q.i+1)+' / '+total+'</span><div class="bar"><i style="width:'+Math.round((Q.i+(done?1:0))/total*100)+'%"></i></div></div>';
+  var body='<div class="card"><span class="verb">'+esc(d.v)+'</span>';
+  if(d.p==='cls'||!hasBlank(d))body+='<p class="stem">'+esc(stem(d))+'</p>';
+  else body+='<p class="stem">'+esc(stem(d))+'</p>';
+  if(hasBlank(d))body+='<p class="sent">'+sentenceHtml(d,done)+'</p>';
+  if(d.h&&!done)body+='<p class="hint"><b>Makna</b>'+esc(d.h)+'</p>';
+  body+='<div class="opts" role="group" aria-label="Pilihan jawaban">';
+  it.opts.forEach(function(o,i){
+    var cls='opt'+(o.t.length>26?' long':'');
+    if(done){if(o.ok)cls+=' ok';else if(i===it.pick)cls+=' bad';else cls+=' dim';}
+    body+='<button class="'+cls+'" data-act="pick" data-i="'+i+'"'+(done?' disabled':'')+'><span class="k">'+(i+1)+'</span><span class="t">'+esc(o.t)+'</span></button>';
+  });
+  body+='</div>';
+  if(done){
+    var ok=it.opts[it.pick].ok;
+    body+='<div class="fb '+(ok?'ok':'bad')+'" id="fb" role="status"><h3>'+(ok?'Benar':'Belum tepat')+'</h3>'+
+      (hasBlank(d)?'<p class="sent" style="font-size:1.05rem">'+completed(d)+'</p>':'')+
+      (d.h?'<p><b>Makna:</b> '+esc(d.h)+'</p>':'')+
+      '<p>'+esc(d.e)+'</p>'+tagHtml(d)+'</div>';
+  }
+  body+='</div>';
+  if(done)body+='<button class="btn block" data-act="next" data-main="1">'+(Q.i+1>=total?'Lihat hasil':'Soal berikutnya')+'</button>';
+  return head+body;
+}
+function pick(i){
+  var Q=S.quiz,it=Q.items[Q.i];
+  if(it.pick>-1||!it.opts[i])return;
+  it.pick=i;
+  var ok=it.opts[i].ok;
+  if(ok)Q.score++;
+  Q.log.push({d:it.d,ok:ok});
+  stats.a++;
+  if(ok){stats.c++;wrong.delete(it.d.id);}else{wrong.add(it.d.id);}
+  save();S.focus=true;render();
+  var fb=document.getElementById('fb');
+  if(fb&&fb.scrollIntoView)fb.scrollIntoView({block:'nearest'});
+}
+function nextQ(){
+  var Q=S.quiz;
+  if(Q.i+1>=Q.items.length){S.view='result';S.focus=false;render();window.scrollTo(0,0);}
+  else{Q.i++;S.focus=false;render();window.scrollTo(0,0);}
+}
+function resultHtml(){
+  var Q=S.quiz,total=Q.items.length,pct=total?Math.round(Q.score/total*100):0;
+  var msg=pct>=90?'Sangat kuat. Pola-pola ini sudah melekat.':pct>=70?'Cukup baik. Ulangi soal yang salah supaya mantap.':'Masih perlu latihan. Mulai dari soal yang salah di bawah.';
+  var by={};
+  Q.log.forEach(function(l){var k=l.d.p;by[k]=by[k]||{t:0,c:0};by[k].t++;if(l.ok)by[k].c++;});
+  var rows=ORDER.filter(function(k){return by[k];}).map(function(k){
+    var b=by[k];
+    return '<div class="r" style="--c:var(--c-'+k+')"><span class="n">'+PAT[k].n+'</span><span class="b"><i style="width:'+Math.round(b.c/b.t*100)+'%"></i></span><span class="v">'+b.c+'/'+b.t+'</span></div>';
+  }).join('');
+  var bad=Q.log.filter(function(l){return !l.ok;});
+  var list=bad.map(function(l){
+    var d=l.d;
+    return '<li><p class="s">'+(hasBlank(d)?completed(d):esc(stem(d))+' '+completed(d))+'</p><p class="e">'+esc(d.v)+': '+esc(d.e)+'</p></li>';
+  }).join('');
+  return '<div class="top"><span class="eyebrow">Hasil kuis</span></div>'+
+    '<div class="panel"><div class="score">'+Q.score+'<small>/ '+total+' · '+pct+'%</small></div><p class="msg">'+msg+'</p></div>'+
+    '<div class="panel"><p class="label">Per pola</p><div class="brk">'+rows+'</div></div>'+
+    (bad.length?'<div class="panel"><details class="wr" open><summary>Soal yang salah ('+bad.length+')</summary><ul class="wl">'+list+'</ul></details></div>':'')+
+    '<div class="actions">'+(bad.length?'<button class="btn" data-act="retry">Ulangi yang salah</button>':'')+
+    '<button class="btn ghost" data-act="again">Kuis baru</button><button class="btn ghost" data-act="home">Beranda</button></div>';
+}
+
+/* ---------- flashcards ---------- */
+function startCards(items){
+  var list=shuffle(items.slice());
+  if(S.count)list=list.slice(0,S.count);
+  S.cards={deck:list.map(prep),total:list.length,flip:false,got:0,again:0};
+  S.focus=false;S.view='cards';render();window.scrollTo(0,0);
+}
+function cardHtml(){
+  var C=S.cards,c=C.deck[0],d=c.d;
+  var done=C.total-C.deck.length;
+  var head='<div class="top"><button class="link" data-act="home">← Keluar</button><span class="eyebrow">Hafal '+C.got+' · Ulang '+C.again+'</span></div>'+
+    '<div class="prog"><span class="count">Sisa '+C.deck.length+'</span><div class="bar"><i style="width:'+Math.round(C.got/C.total*100)+'%"></i></div></div>';
+  var face='';
+  if(!C.flip){
+    face='<span class="verb">'+esc(d.v)+'</span>';
+    if(d.p==='cls')face+='<p class="stem">'+esc(stem(d))+'</p>';
+    else if(hasBlank(d))face+='<p class="stem">Lengkapi kalimat.</p>';
+    else face+='<p class="stem">'+esc(stem(d))+'</p>';
+    if(hasBlank(d))face+='<p class="sent">'+sentenceHtml(d,false)+'</p>';
+    if(d.h)face+='<p class="hint"><b>Makna</b>'+esc(d.h)+'</p>';
+    if(!hasBlank(d)&&d.p!=='cls'){face+='<ul>'+c.opts.map(function(o){return '<li>'+esc(o.t)+'</li>';}).join('')+'</ul>';}
+    face+='<p class="tap">Ketuk kartu atau tekan Spasi untuk membalik</p>';
+  }else{
+    face='<span class="verb">'+esc(d.v)+'</span>';
+    if(d.p==='cls'){
+      face+='<p class="ans">'+esc(d.o[d.a])+'</p>';
+      if(hasBlank(d))face+='<p class="sent" style="font-size:1.1rem">'+sentenceHtml(d,true)+'</p>';
+    }else if(hasBlank(d))face+='<p class="ans">'+sentenceHtml(d,true)+'</p>';
+    else face+='<p class="ans">'+esc(d.o[d.a])+'</p>';
+    face+='<p class="exp">'+esc(d.e)+'</p>'+tagHtml(d);
+  }
+  var card='<div class="card fc'+(C.flip?' flip':'')+'" data-act="flip" tabindex="0" role="button" aria-label="Balik kartu">'+face+'</div>';
+  var acts=C.flip?'<div class="actions"><button class="btn ghost" data-act="again1">Belum hafal (1)</button><button class="btn" data-act="know" data-main="1">Hafal (2)</button></div>'
+    :'<button class="btn block" data-act="flip" data-main="1">Balik kartu</button>';
+  return head+card+acts;
+}
+function cdoneHtml(){
+  var C=S.cards;
+  return '<div class="top"><span class="eyebrow">Flashcard selesai</span></div>'+
+    '<div class="panel"><div class="score">'+C.got+'<small>kartu hafal</small></div><p class="msg">Kartu yang diulang: '+C.again+' kali. Kartu yang sudah hafal tidak muncul lagi saat opsi “Lewati kartu yang sudah hafal” aktif.</p></div>'+
+    '<div class="actions"><button class="btn" data-act="again">Flashcard baru</button><button class="btn ghost" data-act="home">Beranda</button></div>';
+}
+
+/* ---------- render + events ---------- */
+function render(){
+  var v=S.view;
+  $app.innerHTML=v==='home'?homeHtml():v==='quiz'?quizHtml():v==='result'?resultHtml():v==='cards'?cardHtml():cdoneHtml();
+  if(S.focus){var m=$app.querySelector('[data-main]');if(m){try{m.focus({preventScroll:true});}catch(e){}}}
+}
+function go(v){S.view=v;S.focus=false;S.warn='';S.cr=false;render();window.scrollTo(0,0);}
+function begin(){
+  var p=poolFor(S.mode);
+  if(!p.length){S.warn='Tidak ada soal yang cocok dengan pilihan ini.';render();return;}
+  S.warn='';
+  if(S.mode==='quiz')startQuiz(p);else startCards(p);
+}
+function act(a,b){
+  switch(a){
+    case 'tog':var k=b.getAttribute('data-k');if(S.sel.has(k))S.sel.delete(k);else S.sel.add(k);render();break;
+    case 'all':ORDER.forEach(function(k){S.sel.add(k);});render();break;
+    case 'none':S.sel.clear();render();break;
+    case 'mode':S.mode=b.getAttribute('data-v');render();break;
+    case 'cnt':S.count=+b.getAttribute('data-v');render();break;
+    case 'ow':S.onlyWrong=b.checked;render();break;
+    case 'sk':S.skipKnown=b.checked;render();break;
+    case 'start':begin();break;
+    case 'again':begin();break;
+    case 'pick':pick(+b.getAttribute('data-i'));break;
+    case 'next':nextQ();break;
+    case 'retry':
+      var items=S.quiz.log.filter(function(l){return !l.ok;}).map(function(l){return l.d;});
+      S.retry=true;startQuiz(items);break;
+    case 'home':go('home');break;
+    case 'flip':var C=S.cards;if(!C)break;C.flip=!C.flip;S.focus=C.flip;render();break;
+    case 'again1':cardAgain();break;
+    case 'know':cardKnow();break;
+    case 'reset':
+      if(!S.cr){S.cr=true;render();}
+      else{known.clear();wrong.clear();stats={a:0,c:0};save();S.cr=false;render();}
+      break;
+  }
+}
+function cardAgain(){var C=S.cards;if(!C||!C.flip)return;var c=C.deck.shift();C.deck.push(c);C.again++;C.flip=false;S.focus=false;render();}
+function cardKnow(){
+  var C=S.cards;if(!C||!C.flip)return;
+  var c=C.deck.shift();known.add(c.d.id);C.got++;C.flip=false;save();S.focus=false;
+  if(!C.deck.length){S.view='cdone';render();window.scrollTo(0,0);}else render();
+}
+$app.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');
+  if(!b||b.tagName==='INPUT')return;
+  act(b.getAttribute('data-act'),b);
+});
+$app.addEventListener('change',function(e){
+  var t=e.target;
+  if(t&&t.tagName==='INPUT'&&t.getAttribute('data-act'))act(t.getAttribute('data-act'),t);
+});
+$app.addEventListener('keydown',function(e){
+  var t=e.target;
+  if(t&&t.classList&&t.classList.contains('fc')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();act('flip',t);}
+});
+document.addEventListener('keydown',function(e){
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  var tag=(e.target&&e.target.tagName)||'';
+  if(S.view==='quiz'){
+    var Q=S.quiz,it=Q.items[Q.i];
+    if(/^[1-9]$/.test(e.key)&&it.pick<0){pick(+e.key-1);}
+    else if(e.key==='ArrowRight'&&it.pick>-1){nextQ();}
+  }else if(S.view==='cards'){
+    var C=S.cards;
+    if(e.key==='ArrowRight'||(e.key===' '&&tag==='BODY')){e.preventDefault();if(!C.flip)act('flip',document.body);}
+    else if(e.key==='1'&&C.flip)cardAgain();
+    else if(e.key==='2'&&C.flip)cardKnow();
+  }
+});
+render();
+})();
+
+</script>
+
+</body></html>
