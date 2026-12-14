@@ -148,4 +148,13 @@ window.QUIZZES = [
     file: "speaking.html",
     total: 300
   },
+  {
+    id: "readingerror",
+    skill: "Reading",
+    type: "Kuis",
+    title: "Reading: Grammar & Meaning Error Map",
+    desc: "Menemukan kesalahan grammar dan makna yang memengaruhi pemahaman Reading.",
+    file: "reading-error-grammar.html",
+    total: 100
+  },
 ];
