@@ -175,4 +175,21 @@ window.QUIZZES = [
     file: "listening-mc-grammar.html",
     total: 100
   },
+  {
+    id: "cleft",
+    skill: "Grammar",
+    type: "Kuis",
+    title: "Advanced Cleft Sentences",
+    desc: "Mengenali dan memakai cleft sentence untuk menekankan informasi di Writing dan Speaking.",
+    file: "cleft-sentences.html",
+    total: 100
+  },
+  {
+    id: "cleft-materi",
+    skill: "Grammar",
+    type: "Materi",
+    title: "Rangkuman Cleft Sentences",
+    desc: "Ringkasan lengkap pola cleft sentence dan grammar untuk Band 7 sampai 8.",
+    file: "rangkuman_lengkap_cleft_sentences_pola_grammar_ielts_band_7_8.html"
+  },
 ];

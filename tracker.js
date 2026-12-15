@@ -179,6 +179,18 @@
   })(["Subject, Object & Agent–Patient","Nominalisation & Word-Class","Clause Structure & Reduced Clauses","Conjunctions, Prepositions & Logic","Modifiers, Quantifiers & Scope","Verb Patterns, Tense & Aspect","Pronoun Reference & Tracking","Parallel Structures & Choose TWO","Meaning-Preserving Paraphrase","Integrated Cambridge-Style Traps"],
     {"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0,"8":0,"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"16":1,"17":1,"18":1,"19":1,"20":1,"21":1,"22":1,"23":1,"24":1,"25":1,"26":1,"27":1,"28":1,"29":1,"30":1,"31":2,"32":2,"33":2,"34":2,"35":2,"36":2,"37":2,"38":2,"39":2,"40":2,"41":3,"42":3,"43":3,"44":3,"45":3,"46":3,"47":3,"48":3,"49":3,"50":3,"51":4,"52":4,"53":4,"54":4,"55":4,"56":4,"57":4,"58":4,"59":4,"60":4,"61":5,"62":5,"63":5,"64":5,"65":5,"66":5,"67":5,"68":5,"69":5,"70":5,"71":6,"72":6,"73":6,"74":6,"75":6,"76":6,"77":6,"78":6,"79":7,"80":7,"81":7,"82":7,"83":7,"84":7,"85":7,"86":8,"87":8,"88":8,"89":8,"90":8,"91":8,"92":8,"93":8,"94":9,"95":9,"96":9,"97":9,"98":9,"99":9,"100":9});
 
+  readers.cleft = (function (topics, map) {
+    return function () {
+      var s = (read("cleft_mastery_state_v1") || {}).answers || {};
+      return summarize(Object.keys(s),
+        function (id) { return s[id].correct; },
+        function () { return 1; },
+        function (id) { return !s[id].correct; },
+        function (id) { return topics[map[id]]; });
+    };
+  })(["Clause boundary confusion","Contextual interpretation","Grammatical function confusion","Incomplete retrieval","Information structure","Structural recognition","Tense or agreement"],
+    {"1":5,"2":5,"3":5,"4":2,"5":5,"6":5,"7":5,"8":2,"9":5,"10":5,"11":0,"12":4,"13":5,"14":5,"15":5,"16":5,"17":2,"18":5,"19":5,"20":4,"21":0,"22":2,"23":6,"24":6,"25":2,"26":0,"27":2,"28":0,"29":5,"30":1,"31":2,"32":0,"33":2,"34":6,"35":2,"36":0,"37":5,"38":0,"39":2,"40":1,"41":0,"42":2,"43":6,"44":0,"45":5,"46":3,"47":3,"48":3,"49":6,"50":3,"51":3,"52":3,"53":2,"54":6,"55":4,"56":3,"57":5,"58":3,"59":0,"60":6,"61":3,"62":0,"63":2,"64":4,"65":3,"66":1,"67":4,"68":1,"69":2,"70":1,"71":0,"72":4,"73":2,"74":1,"75":0,"76":4,"77":1,"78":2,"79":4,"80":6,"81":4,"82":2,"83":0,"84":4,"85":3,"86":4,"87":3,"88":1,"89":6,"90":4,"91":0,"92":5,"93":0,"94":5,"95":2,"96":6,"97":1,"98":4,"99":2,"100":0});
+
   function stats(id) {
     if (readers[id]) return readers[id]();
     var s = read("ielts_quiz_" + id) || {};
@@ -224,7 +236,7 @@
     var original = Storage.prototype.setItem;
     Storage.prototype.setItem = function (key, value) {
       original.call(this, key, value);
-      if (/^(ielts_grammar_300_v1|conditional_mastery_v1|vp-stats|ielts_causative_50_v1|ielts_100_quiz_answers_v1|ielts_complex_v1|ielts_diag_state_v1|ielts_verbals_quiz_v1|ielts_line_graph_300_state_v1|ielts_map_quiz_50_v1|ielts_process_100_v1|ielts_bottleneck_drill_v1|ielts_speaking_300_state_v1|ielts_task2_300_state_v1|ielts_grammar_error_map_v1|ielts_v2_300_competence_state|ielts_grammar_mc_100_v1)$/.test(key)) sync();
+      if (/^(ielts_grammar_300_v1|conditional_mastery_v1|vp-stats|ielts_causative_50_v1|ielts_100_quiz_answers_v1|ielts_complex_v1|ielts_diag_state_v1|ielts_verbals_quiz_v1|ielts_line_graph_300_state_v1|ielts_map_quiz_50_v1|ielts_process_100_v1|ielts_bottleneck_drill_v1|ielts_speaking_300_state_v1|ielts_task2_300_state_v1|ielts_grammar_error_map_v1|ielts_v2_300_competence_state|ielts_grammar_mc_100_v1|cleft_mastery_state_v1)$/.test(key)) sync();
     };
     var back = document.createElement("a");
     back.href = "index.html";
