@@ -157,4 +157,22 @@ window.QUIZZES = [
     file: "reading-error-grammar.html",
     total: 100
   },
+  {
+    id: "integrated",
+    skill: "Grammar",
+    type: "Kuis",
+    title: "Grammar Integrated: Advanced Frequent Errors",
+    desc: "Kesalahan grammar yang paling sering muncul, diuji lintas Listening, Reading, Writing, dan Speaking.",
+    file: "grammar-integrated-IELTS1.html",
+    total: 300
+  },
+  {
+    id: "listeninggrammar",
+    skill: "Listening",
+    type: "Kuis",
+    title: "Listening: Grammar Trap Trainer",
+    desc: "Jebakan grammar dalam Listening: subjek-objek, passive, nominalisation, dan klausa.",
+    file: "listening-mc-grammar.html",
+    total: 100
+  },
 ];
