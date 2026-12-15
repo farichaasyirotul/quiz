@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rangkuman Lengkap Cleft Sentences &amp; Pola Grammar IELTS Band 7–8+</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* Utilitarian · IELTS Grammar Reference & Strategy Guide · Answer-first compact hero · 6 sections · Plus Jakarta Sans + IBM Plex Mono · Crisp White (#FFFFFF) + Cool Slate (#F4F6F8) + Deep Indigo (#3730A3) · 0px radius · Emphasis callout · Inline SVG syntax anatomy */
+    :root {
+      --paper: #FFFFFF;
+      --surface-band: #F4F6F8;
+      --ink: #0F172A;
+      --ink2: #334155;
+      --mute: #475569;
+      --hair: #CBD5E1;
+      --accent: #4F46E5;
+      --accent-text: #3730A3;
+      --accent-2: #0F766E;
+      --accent-2-text: #115E59;
+      --pad-x: clamp(24px, 10.4vw, 112px);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 68px var(--pad-x) 92px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: 24px;
+    }
+
+    .col-full { grid-column: 1 / -1; }
+    .col-main { grid-column: 1 / 10; }
+    .col-left { grid-column: 1 / 5; }
+    .col-right { grid-column: 5 / -1; }
+
+    .measure { max-width: 68ch; }
+    .sec { margin-top: 68px; }
+    .sec-s { margin-top: 64px; }
+
+    h1 {
+      font-size: clamp(36px, 4.4vw, 52px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin: 0 0 18px;
+      color: var(--ink);
+      text-wrap: pretty;
+    }
+
+    .deck {
+      font-size: 19px;
+      line-height: 1.55;
+      color: var(--ink2);
+      margin: 0 0 28px;
+      max-width: 64ch;
+    }
+
+    .answer-lead {
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--hair);
+      padding: 20px 0;
+      display: grid;
+      grid-template-columns: minmax(140px, 220px) 1fr;
+      gap: 24px;
+      align-items: baseline;
+    }
+
+    .emphasis-num {
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--accent-text);
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .emphasis-sub {
+      font-size: 13px;
+      color: var(--mute);
+      margin-top: 6px;
+    }
+
+    h2 {
+      font-size: clamp(24px, 2.5vw, 32px);
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.015em;
+      margin: 0 0 16px;
+      color: var(--ink);
+      text-wrap: pretty;
+    }
+
+    h3 {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 24px 0 8px;
+      color: var(--ink);
+    }
+
+    p { margin: 0 0 14px; color: var(--ink2); }
+    strong { color: var(--ink); font-weight: 700; }
+
+    code {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13.5px;
+      color: var(--accent-text);
+      background: #EEF2FF;
+      padding: 1px 5px;
+    }
+
+    .hair-top {
+      border-top: 1px solid var(--hair);
+      padding-top: 28px;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+    }
+
+    .strip-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 36px;
+      border-top: 1px solid var(--hair);
+      padding-top: 22px;
+      margin-top: 18px;
+    }
+
+    .strip-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px 28px;
+      border-top: 1px solid var(--hair);
+      padding-top: 22px;
+      margin-top: 18px;
+    }
+
+    .strip-item h3 { margin-top: 0; }
+
+    .full-band {
+      grid-column: 1 / -1;
+      margin-inline: calc(-1 * var(--pad-x));
+      padding: 48px var(--pad-x);
+      background: var(--surface-band);
+      border-top: 1px solid var(--hair);
+      border-bottom: 1px solid var(--hair);
+    }
+
+    figure {
+      margin: 28px 0 8px;
+      padding: 0;
+    }
+
+    .fig-title {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+      margin: 0 0 12px;
+    }
+
+    figcaption {
+      font-size: 13px;
+      color: var(--mute);
+      margin-top: 10px;
+      line-height: 1.45;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 18px 0 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    thead th {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--mute);
+      border-bottom: 2px solid var(--ink);
+      padding: 10px 12px 10px 0;
+      vertical-align: bottom;
+    }
+
+    tbody td {
+      padding: 12px 12px 12px 0;
+      border-bottom: 1px solid var(--hair);
+      vertical-align: top;
+      color: var(--ink2);
+    }
+
+    .num-nowrap { white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--ink); }
+
+    ul.clean-list, ol.clean-list {
+      margin: 10px 0 16px;
+      padding-left: 20px;
+      color: var(--ink2);
+    }
+
+    ul.clean-list li, ol.clean-list li {
+      margin-bottom: 10px;
+      padding-left: 4px;
+    }
+
+    blockquote.pull-quote {
+      margin: 28px 0;
+      padding: 16px 0 16px 24px;
+      border-left: 3px solid var(--accent);
+      font-size: 22px;
+      line-height: 1.45;
+      font-weight: 600;
+      color: var(--ink);
+      max-width: 52ch;
+    }
+
+    .ex-en {
+      color: var(--ink);
+      font-weight: 600;
+      display: block;
+      margin-top: 4px;
+    }
+
+    .ex-bad {
+      color: #9F1239;
+      font-weight: 600;
+    }
+
+    .ex-good {
+      color: #065F46;
+      font-weight: 600;
+    }
+
+    a {
+      color: var(--accent-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media screen and (max-width: 860px) {
+      .col-main, .col-left, .col-right { grid-column: 1 / -1; }
+      .answer-lead { grid-template-columns: 1fr; gap: 12px; }
+      .strip-2, .strip-3 { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+      :root { --pad-x: 4mm; }
+      html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+      *:not(.img-wrap) { overflow: visible !important; }
+      * { white-space: normal !important; }
+      section, .sec, .sec-s { margin-top: 32px !important; }
+      table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+      thead { display: table-header-group; }
+      tfoot { display: table-row-group; }
+      th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+      img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+      pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+      tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+      h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+      p { orphans: 3; widows: 3; }
+      main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- Answer-First Hero -->
+    <header class="col-full">
+      <h1>Cleft Sentences &amp; Pola Grammar IELTS Band 7–8+</h1>
+      <p class="deck">Panduan sintaksis dan wacana lengkap dari materi lampiran, 100 soal latihan adaptif, serta catatan NotebookLM <em>Review Grammar</em> dan <em>IELTS Speaking Mastery</em>—dirancang untuk menguasai penekanan informasi dan kompleksitas kalimat tanpa jebakan error.</p>
+
+      <div class="answer-lead">
+        <div>
+          <div class="emphasis-num">Band 7–8+</div>
+          <div class="emphasis-sub">Grammatical Range &amp; Accuracy</div>
+        </div>
+        <div class="measure">
+          <p><strong>Inti Strategi:</strong> Pada IELTS Band 6, peserta cukup mencampur kalimat sederhana dan kompleks dengan beberapa kesalahan yang tidak menghalangi pemahaman. Lompatan ke <strong>Band 7 dan 8+</strong> menuntut tiga hal sekaligus: <strong>variasi struktur kompleks</strong> (bukan mengulang satu pola favorit), <strong>kalimat bebas error secara konsisten</strong>, dan <strong>kontrol tanda baca serta struktur informasi yang alami</strong>.</p>
+          <p style="margin-bottom:0;"><strong>Cleft sentence</strong> (kalimat belah) memecah satu kalimat tunggal menjadi dua klausa agar pembaca atau pendengar langsung menangkap <em>focused constituent</em> (unsur baru/kontras yang disoroti) terpisah dari <em>presupposition</em> (informasi latar yang sudah diasumsikan). Gunakan secara selektif (1–2 kali per esai atau respons) untuk kontras tajam dan penekanan argumen inti.</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section 1: Anatomy & Taxonomy -->
+    <section class="col-full sec-s">
+      <div class="split-grid">
+        <div class="col-left">
+          <h2>Anatomi Cleft Sentence: Memecah Proposisi Menjadi Fokus dan Latar</h2>
+        </div>
+        <div class="col-right measure">
+          <p>Secara sintaksis, kalimat deklaratif biasa seperti <em>"She bought the book yesterday"</em> atau <em>"Josh taught me English"</em> bersifat netral: pendengar harus menebak bagian mana yang paling penting. Cleft sentence memecah proposisi tunggal itu menjadi dua klausa melalui kata kerja penghubung (<em>linking verb</em>) <code>be</code> agar fungsi wacana—<strong>Given vs New Information</strong> serta <strong>Contrastive Focus</strong>—menjadi eksplisit.</p>
+          <p>Pada <strong>it-cleft</strong>, fokus berada di awal setelah <code>It + be</code>, sedangkan informasi latar belakang (<em>presupposition</em>) masuk ke klausa relatif di belakang. Sebaliknya, pada <strong>wh-cleft (pseudo-cleft)</strong>, informasi latar yang sudah diketahui diletakkan di awal dalam bentuk <em>embedded wh-clause</em> sebagai subjek tunggal, lalu fokus baru muncul di akhir setelah <code>is/was</code>.</p>
+        </div>
+      </div>
+
+      <figure class="col-full">
+        <div class="fig-title">It-cleft menempatkan fokus di depan setelah "It + be", sedangkan Wh-cleft menunda fokus hingga akhir kalimat</div>
+        <svg viewBox="0 0 720 300" width="100%" role="img" aria-label="Diagram Anatomi It-Cleft vs Wh-Cleft">
+          <!-- Background grid lines -->
+          <line x1="20" y1="78" x2="700" y2="78" stroke="#CBD5E1" stroke-width="1" />
+          <line x1="20" y1="190" x2="700" y2="190" stroke="#CBD5E1" stroke-width="1" />
+
+          <!-- Row 1: Simple Sentence -->
+          <text x="20" y="28" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#475569">KALIMAT DASAR (NETRAL)</text>
+          <text x="20" y="56" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Sheila hid the book under the mattress yesterday.</text>
+
+          <!-- Row 2: It-Cleft -->
+          <text x="20" y="106" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#3730A3">IT-CLEFT (FOKUS DI DEPAN / KONTRAS)</text>
+          <rect x="20" y="118" width="96" height="36" fill="#F4F6F8" stroke="#CBD5E1" />
+          <text x="68" y="141" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#0F172A">It was</text>
+          <text x="68" y="172" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#475569">Dummy S + be</text>
+
+          <rect x="124" y="118" width="196" height="36" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5" />
+          <text x="222" y="141" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#3730A3">under the mattress</text>
+          <text x="222" y="172" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#3730A3">FOCUSED CONSTITUENT</text>
+
+          <rect x="328" y="118" width="372" height="36" fill="#F4F6F8" stroke="#CBD5E1" />
+          <text x="514" y="141" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="500" fill="#334155">that Sheila hid the book yesterday.</text>
+          <text x="514" y="172" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#475569">Presupposition (Cleft Clause)</text>
+
+          <!-- Row 3: Wh-Cleft -->
+          <text x="20" y="218" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#115E59">WH-CLEFT / PSEUDO-CLEFT (FOKUS DI AKHIR)</text>
+          <rect x="20" y="230" width="350" height="36" fill="#F4F6F8" stroke="#CBD5E1" />
+          <text x="195" y="253" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="500" fill="#334155">What Sheila hid under the mattress</text>
+          <text x="195" y="284" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#475569">Embedded Wh-Clause (Subject Tunggal)</text>
+
+          <rect x="378" y="230" width="66" height="36" fill="#F4F6F8" stroke="#CBD5E1" />
+          <text x="411" y="253" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#0F172A">was</text>
+          <text x="411" y="284" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#475569">Linking V</text>
+
+          <rect x="452" y="230" width="248" height="36" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.5" />
+          <text x="576" y="253" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#115E59">the book.</text>
+          <text x="576" y="284" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#115E59">FOCUSED COMPLEMENT</text>
+        </svg>
+        <figcaption>Sumber: Sintesis materi lampiran (Sparks-Edu / Test-English) dan dekomposisi sintaksis Stage 1–2.</figcaption>
+      </figure>
+
+      <h3>Taksonomi Lengkap Semua Jenis Cleft Sentence</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Jenis Cleft</th>
+              <th>Rumus Sintaksis</th>
+              <th>Fungsi &amp; Catatan Kritis</th>
+              <th>Contoh Akademis / IELTS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>It-Cleft</strong><br>(Subject / Object / PP / Adverbial)</td>
+              <td><code>It + be + focus + that/who/which + clause</code></td>
+              <td>Menyoroti subjek, objek, atau frasa preposisi. Gunakan <code>who</code> hanya untuk manusia, dan <code>that</code> untuk benda, keterangan waktu, tempat, atau frasa preposisi (<code>in</code>, <code>by</code>, <code>through</code>).</td>
+              <td><em>It is sustained productivity growth <strong>that</strong> raises living standards.</em><br><em>It was by grinding lapis lazuli <strong>that</strong> artisans achieved the pigment.</em></td>
+            </tr>
+            <tr>
+              <td><strong>Negative &amp; Interrogative It-Cleft</strong></td>
+              <td><code>It + be + not + X + that...</code><br><code>Is/Was + it + X + that...?</code></td>
+              <td>Menyangkal asumsi keliru dan membangun kontras langsung (<em>contrastive focus</em>), atau mempertanyakan satu unsur spesifik tanpa inversi ganda di anak kalimat.</td>
+              <td><em>It wasn't the drought <strong>that</strong> ruined the harvest; it was the frost.</em><br><em>Was it in September <strong>that</strong> the programme launched?</em></td>
+            </tr>
+            <tr>
+              <td><strong>Wh-Cleft (Pseudo-Cleft)</strong></td>
+              <td><code>Wh-clause (S) + be + focused complement</code></td>
+              <td>Klausa <code>What/Where/Why/How</code> berperan sebagai subjek tunggal (linking verb biasanya <code>is/was</code>). Efektif untuk menyoroti masalah, solusi, atau kebutuhan utama.</td>
+              <td><em><strong>What</strong> worries experts most <strong>is</strong> the speed of climate change.</em><br><em><strong>How</strong> the mediator resolved it <strong>was</strong> by inviting shared goals.</em></td>
+            </tr>
+            <tr>
+              <td><strong>Reversed Pseudo-Cleft</strong></td>
+              <td><code>Focused NP (S) + be + wh-clause</code></td>
+              <td>Membalik urutan agar konstituen fokus langsung dibuka di posisi subjek awal kalimat, diikuti latar belakang di akhir.</td>
+              <td><em>Clear communication <strong>is what</strong> remote teams need most.</em></td>
+            </tr>
+            <tr>
+              <td><strong>Action Wh-Cleft</strong></td>
+              <td><code>What + S + do/does/did + be + (to) V-base</code></td>
+              <td>Menyoroti tindakan spesifik (<em>verb phrase</em>). Setelah <code>is/was</code> gunakan <em>bare infinitive</em> atau <em>to-infinitive</em>, bukan bentuk lampau atau <code>-ing</code>.</td>
+              <td><em>What the surgical team did <strong>was sterilise</strong> the instruments twice.</em></td>
+            </tr>
+            <tr>
+              <td><strong>Whole-Event Cleft</strong></td>
+              <td><code>What happens/happened + is/was + (that) + clause</code></td>
+              <td>Memfokuskan seluruh rangkaian peristiwa atau kronologi kejadian, bukan sekadar satu kata benda.</td>
+              <td><em>What happened <strong>was that</strong> the power outage corrupted unsaved data.</em></td>
+            </tr>
+            <tr>
+              <td><strong>All-Cleft</strong></td>
+              <td><code>All (that) + S + V + be + focus</code></td>
+              <td>Menegaskan makna eksklusif ("hanya itu saja") atau membatasi skala capaian secara evaluatif. Jangan pernah menulis <code>*All what</code>.</td>
+              <td><em><strong>All</strong> the clinic requires <strong>is</strong> a signed consent form.</em><br><em><strong>All that</strong> the pilot achieved <strong>was</strong> modest stabilisation.</em></td>
+            </tr>
+            <tr>
+              <td><strong>Head-Noun Cleft</strong><br>(Person / Thing / Place / Day / Reason)</td>
+              <td><code>The person who / The thing that / The place where / The reason (why) + ... + be + focus</code></td>
+              <td>Pada <code>The reason (why)</code>, jika fokusnya berupa tujuan tindakan, wajib menyertakan <code>to + infinitive</code>. Jika memfokuskan objek langsung kata kerja transitif seperti <em>love/visit</em>, gunakan <code>The place that</code> (bukan <code>where</code>).</td>
+              <td><em>The reason they delayed the launch <strong>was to verify</strong> safety data.</em><br><em>The place <strong>that</strong> I love most is the conservatory.</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: Critical Distinctions & Pitfalls -->
+    <section class="col-full sec hair-top">
+      <div class="split-grid">
+        <div class="col-left">
+          <h2>Pembedaan Kritis &amp; 6 Jebakan Klasik</h2>
+        </div>
+        <div class="col-right measure">
+          <p>Penguasaan sintaksis tingkat lanjut tidak berhenti pada menghafal rumus. Anda harus mampu membedakan cleft sentence dari konstruksi lain yang sekilas mirip di teks Reading atau soal analisis tata bahasa.</p>
+        </div>
+      </div>
+
+      <div class="strip-2">
+        <div class="strip-item">
+          <h3>Cleft vs Konstruksi Serupa (Non-Cleft)</h3>
+          <ul class="clean-list">
+            <li><strong>It-Cleft vs Extraposition:</strong> <em>"It is obvious that social isolation affects health"</em> bukan cleft karena <em>obvious</em> mengevaluasi seluruh klausa subjek, bukan menyoroti satu unsur kalimat.</li>
+            <li><strong>Cleft vs Ordinary Relative Clause:</strong> <em>"The scholarship that Maria won covers full tuition"</em> hanya memodifikasi nomina subjek sebelum predikat <em>covers</em>.</li>
+            <li><strong>Cleft vs Fronting:</strong> <em>"That documentary I have watched twice"</em> memindahkan objek ke depan dalam satu klausa tunggal tanpa memecah kalimat dengan <code>be</code>.</li>
+            <li><strong>Cleft vs Negative Inversion:</strong> <em>"Not until the model was retrained did accuracy improve"</em> membalik auxiliary <code>did</code> sebelum subjek, bukan membentuk klausa <code>It was... that...</code>.</li>
+            <li><strong>Cleft vs Existential There:</strong> <em>"There are several markers that predispose..."</em> memperkenalkan keberadaan entitas baru, bukan membagi proposisi menjadi fokus dan presuposisi.</li>
+          </ul>
+        </div>
+        <div class="strip-item">
+          <h3>6 Kesalahan Tata Bahasa yang Wajib Dihindari</h3>
+          <ul class="clean-list">
+            <li><strong>Memakai <code>what</code> di dalam It-Cleft atau All-Cleft:</strong> <span class="ex-bad">✗ It is bias what skewed the data</span> / <span class="ex-bad">✗ All what we need</span> → <span class="ex-good">✓ It is bias that...</span> / <span class="ex-good">✓ All (that) we need</span>.</li>
+            <li><strong>Menghilangkan Preposisi Wajib:</strong> <span class="ex-bad">✗ It is robust encryption that privacy depends</span> → <span class="ex-good">✓ It is on robust encryption that privacy depends</span> (atau akhiri dengan <code>depends on</code>).</li>
+            <li><strong>Tertukar <code>where</code> dan <code>that</code> untuk Direct Object:</strong> Karena <em>love/visit</em> butuh objek langsung, gunakan <span class="ex-good">✓ The place that I love</span>, bukan <span class="ex-bad">✗ The place where I love</span>.</li>
+            <li><strong>Kesalahan Agreement pada Wh-Clause:</strong> Seluruh klausa <em>"What vehicles struggle with"</em> bernilai tunggal → gunakan <span class="ex-good">✓ is</span>, jangan terkecoh kata jamak <em>vehicles</em> di dalamnya.</li>
+            <li><strong>Agreement di dalam Klausa <code>who/that</code>:</strong> Kata kerja setelah <code>who/that</code> mengikuti antecedent fokusnya: <span class="ex-good">✓ It is the researchers who control...</span> dan <span class="ex-good">✓ It is you who are responsible</span>.</li>
+            <li><strong>Redundansi <code>The reason... is because...</code>:</strong> Dalam tulisan akademis IELTS, ganti dengan <span class="ex-good">✓ The reason... is that...</span> atau <span class="ex-good">✓ ...was to prevent...</span>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-bleed Band: Band 7-8+ Grammar Patterns -->
+    <section class="full-band sec">
+      <div class="col-full">
+        <h2>7 Pola Grammar Kunci IELTS Band 7–8+ (Sintesis NotebookLM)</h2>
+        <p class="measure">Merujuk pada <em>From Grammar to Band 7 Plus</em> dan <em>IELTS Academic: From Accurate to Natural</em>, penguji menilai kelenturan sintaksis dari keragaman pola tingkat lanjut berikut—yang bekerja paling efektif bila dipadukan secara proporsional bersama cleft sentences.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Pola Band 7–8+</th>
+                <th>Mekanisme Struktur</th>
+                <th>Contoh Siap Pakai (Akademis &amp; Natural)</th>
+                <th>Aturan Ketat / Batas Aman</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Cleft Sentences</strong></td>
+                <td>Memecah klausa dengan <code>It + be + ... + that/who</code> atau <code>What/All/The reason + ... + be</code>.</td>
+                <td><em>It is education, not wealth, that drives social mobility.</em></td>
+                <td>Maksimal 1–2 kali per esai/monolog untuk kontras atau tesis inti; jangan dipakai untuk data netral rutin.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Negative Inversion</strong></td>
+                <td><code>Neg. Adverbial + Aux + S + V</code> (<em>Not only, Rarely, Never, Under no circumstances, Only when/if</em>).</td>
+                <td><em>Not only did the policy fail, but it also increased costs.</em><br><em>Only when governments act will conditions improve.</em></td>
+                <td>Inversi terjadi pada <strong>main clause</strong>, bukan di dalam anak kalimat setelah <em>Only when/if</em>.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Inverted Conditionals</strong></td>
+                <td>Menghapus <code>if</code> dan membalik <code>Should / Were / Had</code> ke awal kalimat.</td>
+                <td><em>Should governments fail to act, emissions will rise.</em><br><em>Were the city to expand bike lanes, traffic would ease.</em><br><em>Had authorities acted sooner, the crisis could have been avoided.</em></td>
+                <td>Sangat formal dan bernilai Band 8+; gunakan maksimal satu kali dalam Writing Task 2.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Nominalisation &amp; Summary Nouns</strong></td>
+                <td>Mengubah verba/adjektiva menjadi frasa nomina padat, lalu mengaitkan antar kalimat dengan <code>This + noun</code>.</td>
+                <td><em>The growing use of private cars has led to crowded roads. This trend strains urban budgets.</em></td>
+                <td>Pembeda paling jelas antara Band 6 (klausa pendek <em>because/so</em>) dan Band 7–8+ (gaya akademis ringkas).</td>
+              </tr>
+              <tr>
+                <td><strong>5. Participle &amp; Reduced Relative Clauses</strong></td>
+                <td>Memakai <code>V-ing</code> (aktif), <code>V3</code> (pasif), atau <code>Having + V3</code> (aksi terdahulu) sebagai modifier atau klausa adverbial.</td>
+                <td><em>A policy introduced in 2015 has reduced waste.</em><br><em>Having finalised the audit, the team issued new rules.</em></td>
+                <td>Subjek frasa partisipial di awal kalimat <strong>wajib sama</strong> dengan subjek di klausa utama agar tidak terjadi <em>dangling modifier</em>.</td>
+              </tr>
+              <tr>
+                <td><strong>6. Sentential <code>which</code></strong></td>
+                <td>Klausa <code>, which + V</code> merujuk pada keseluruhan gagasan klausa sebelumnya.</td>
+                <td><em>Many staff now work remotely, which reduces peak-hour congestion.</em></td>
+                <td>Selalu gunakan koma sebelum <code>which</code> dan jangan pernah menggantinya dengan <code>that</code> pada klausa non-defining.</td>
+              </tr>
+              <tr>
+                <td><strong>7. Embedded Noun Clauses</strong></td>
+                <td>Anak kalimat pertanyaan/fakta dengan urutan pernyataan normal (tanpa inversi).</td>
+                <td><em>Why the canal system collapsed is what archaeologists are investigating.</em></td>
+                <td>Hindari urutan tanya langsung: tulis <em>what it means</em>, bukan <span class="ex-bad">✗ what does it mean</span>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: IELTS Skill Application -->
+    <section class="col-full sec">
+      <div class="split-grid">
+        <div class="col-left">
+          <h2>Aplikasi Taktis di Reading, Writing, dan Speaking</h2>
+        </div>
+        <div class="col-right measure">
+          <p>Dalam ujian IELTS nyata, nilai tinggi tidak datang dari memamerkan struktur rumit di sembarang tempat, melainkan dari ketepatan memilih pola sesuai tuntutan tiap komponen soal.</p>
+        </div>
+      </div>
+
+      <div class="strip-3">
+        <div class="strip-item">
+          <h3>IELTS Reading</h3>
+          <p>Penulis teks akademis memakai cleft untuk membantah anggapan lama atau mempersempit klaim. Tugas Anda adalah memisahkan <strong>presuposisi</strong> (yang dianggap fakta) dari <strong>fokus koreksi</strong>.</p>
+          <p><span class="ex-en"><em>"While early commentators feared automation would eliminate jobs, what has actually unfolded is a reallocation of routine tasks."</em></span>Fokus argumen utama ada setelah <code>is</code>, bukan pada ketakutan awal.</p>
+          <p>Waspadai <strong>All-cleft</strong> (<em>"All that the initiative achieved was modest stabilisation"</em>) yang bernada membatasi capaian, bukan memuji keberhasilan besar.</p>
+        </div>
+
+        <div class="strip-item">
+          <h3>IELTS Writing (Task 1 &amp; 2)</h3>
+          <p><strong>Task 1:</strong> Jangan pakai cleft untuk angka rutin. Simpan hanya untuk menonjolkan <em>turning point</em> grafik, tahap kritis diagram proses, atau perubahan paling drastis pada peta.</p>
+          <p><span class="ex-en"><em>"Although solar output grew modestly until 2018, it was between 2018 and 2020 that generation surged nearly threefold."</em></span></p>
+          <p><strong>Task 2:</strong> Padukan klausa konsesif dengan it-cleft untuk tesis tajam, atau gunakan wh-cleft guna mengarahkan solusi dan sintesis seimbang tanpa klaim absolut.</p>
+          <p><span class="ex-en"><em>"What drives sustainable innovation is neither age group in isolation, but the deliberate pairing of experience with digital fluency."</em></span></p>
+        </div>
+
+        <div class="strip-item">
+          <h3>IELTS Speaking (Part 1–3)</h3>
+          <p>Di Speaking, kunci Band 8+ adalah <strong>terdengar alami dan komunikatif</strong>—hindari frasa hafalan kaku atau pasif berlebihan. Gunakan wh-cleft ringan di Part 1, narasi emosional di Part 2, dan klarifikasi kontras di Part 3.</p>
+          <p><span class="ex-en"><strong>Part 1:</strong> <em>"What I really need when reading is complete silence."</em></span></p>
+          <p><span class="ex-en"><strong>Part 2:</strong> <em>"What struck me most wasn't the fireworks; it was watching three generations cooking together."</em></span></p>
+          <p><span class="ex-en"><strong>Part 3:</strong> <em>"Often, it's not a lack of knowledge that holds graduates back—it's that they lack teamwork practice."</em></span></p>
+        </div>
+      </div>
+
+      <h3>Transformasi Band 6 → Band 7–8+ Siap Pakai</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Konteks IELTS</th>
+              <th>Versi Band 6 (Datar / Kurang Presisi)</th>
+              <th>Upgrade Band 7–8+ (Cleft + Pola Kompleks)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num-nowrap">Writing Task 1<br>(Trend Shift)</td>
+              <td>Solar power grew slowly before 2018. After 2018, it grew very fast to 115 TWh.</td>
+              <td><em>While solar output rose modestly before 2018, <strong>it was in the final two years that</strong> generation nearly tripled to 115 TWh.</em></td>
+            </tr>
+            <tr>
+              <td class="num-nowrap">Writing Task 2<br>(Contrastive Thesis)</td>
+              <td>Long work hours cause loneliness, but bad housing design is a bigger problem.</td>
+              <td><em>Although demanding schedules limit free time, <strong>it is isolating architectural design that</strong> most persistently erodes community ties.</em></td>
+            </tr>
+            <tr>
+              <td class="num-nowrap">Writing Task 2<br>(Solution Focus)</td>
+              <td>Governments need to build better buses because banning cars does not work well.</td>
+              <td><em><strong>What governments truly need to prioritise is</strong> accessible public transit, since car bans alone rarely achieve lasting emission cuts.</em></td>
+            </tr>
+            <tr>
+              <td class="num-nowrap">Speaking Part 2<br>(Personal Highlight)</td>
+              <td>I liked the festival because the fireworks were good and the neighbours cooked food.</td>
+              <td><em><strong>What struck me most wasn't</strong> even the fireworks; <strong>it was</strong> watching neighbours across generations cooking together in the street.</em></td>
+            </tr>
+            <tr>
+              <td class="num-nowrap">Speaking Part 3<br>(Nuanced Opinion)</td>
+              <td>Smartphones changed art appreciation, or maybe they just changed daily photos.</td>
+              <td><em>Not necessarily—<strong>what smartphone cameras have changed is</strong> how casually we document daily life, rather than our appreciation for fine art.</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pull Quote & Practical Guardrails -->
+    <section class="col-full sec hair-top">
+      <blockquote class="pull-quote">
+        “Complex does not mean crowded. A single well-placed cleft sentence—used for genuine contrast or focus—raises clarity and grammatical range far more than five forced structures.”
+      </blockquote>
+
+      <div class="col-main measure">
+        <h2>Daftar Periksa Mandiri Sebelum Menulis atau Berbicara</h2>
+        <ol class="clean-list">
+          <li><strong>Cek Kebutuhan Fokus:</strong> Apakah ada unsur yang memang perlu dikontraskan, dikoreksi, atau disoroti? Jika kalimat hanya melaporkan fakta netral rutin (seperti angka kedua/ketiga di Task 1), biarkan dalam bentuk deklaratif biasa.</li>
+          <li><strong>Cek Batas Klausa &amp; Preposisi:</strong> Pastikan kata hubung pasca-fokus tepat (<code>that/who</code> untuk it-cleft) dan preposisi pasangan kata kerja (<em>depend on, invest in, appeal to</em>) tidak hilang.</li>
+          <li><strong>Cek Kesesuaian Verba &amp; Paralelisme:</strong> Wh-clause sebagai subjek mengambil verba tunggal (<code>is/was</code>), sedangkan pada korelatif <code>not only A, but also B</code> pastikan keduanya memiliki bentuk klausa atau frasa yang sejajar.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Sources -->
+    <section class="col-full sec hair-top">
+      <h2>Sources</h2>
+      <ol class="clean-list" style="font-size:14px;">
+        <li>Lampiran Pengguna: <em>cleft sentences.docx</em> (Ringkasan definisi, 5 kelompok cleft, dan catatan latihan Test-English).</li>
+        <li>Bank Soal &amp; Pembahasan: <em>100-Question Advanced Cleft Sentences Mastery Quiz</em> (Stage 1–5: Recognition, Syntactic Analysis, Retrieval, IELTS Skills, Advanced Integration).</li>
+        <li>NotebookLM <em>Review Grammar</em>: <a href="https://notebook.google.com/notebook/ada7eea2-34e0-4111-88ed-2af56fe24095" target="_blank" rel="noopener noreferrer">From Grammar to Band 7 Plus</a>, <a href="https://notebook.google.com/notebook/ada7eea2-34e0-4111-88ed-2af56fe24095" target="_blank" rel="noopener noreferrer">IELTS Academic: From Accurate to Natural</a>, dan <a href="https://notebook.google.com/notebook/ada7eea2-34e0-4111-88ed-2af56fe24095" target="_blank" rel="noopener noreferrer">IELTS Grammar Sheet 14: Nominalisation</a>.</li>
+        <li>NotebookLM <em>IELTS Speaking Mastery</em>: <a href="https://notebook.google.com/notebook/38e66fc5-36af-4285-a179-1ba0c21b6db8" target="_blank" rel="noopener noreferrer">Tips for IELTS 7+ Speaking &amp; 8.5 Master Plan</a>.</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>
