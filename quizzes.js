@@ -192,4 +192,13 @@ window.QUIZZES = [
     desc: "Ringkasan lengkap pola cleft sentence dan grammar untuk Band 7 sampai 8.",
     file: "rangkuman_lengkap_cleft_sentences_pola_grammar_ielts_band_7_8.html"
   },
+  {
+    id: "ellipsis",
+    skill: "Grammar",
+    type: "Kuis",
+    title: "Ellipsis & Substitution",
+    desc: "Menghindari pengulangan dengan ellipsis dan substitution, plus tingkat keyakinan jawaban.",
+    file: "ellipsis_substitution.html",
+    total: 100
+  },
 ];

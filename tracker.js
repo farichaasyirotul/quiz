@@ -191,6 +191,18 @@
   })(["Clause boundary confusion","Contextual interpretation","Grammatical function confusion","Incomplete retrieval","Information structure","Structural recognition","Tense or agreement"],
     {"1":5,"2":5,"3":5,"4":2,"5":5,"6":5,"7":5,"8":2,"9":5,"10":5,"11":0,"12":4,"13":5,"14":5,"15":5,"16":5,"17":2,"18":5,"19":5,"20":4,"21":0,"22":2,"23":6,"24":6,"25":2,"26":0,"27":2,"28":0,"29":5,"30":1,"31":2,"32":0,"33":2,"34":6,"35":2,"36":0,"37":5,"38":0,"39":2,"40":1,"41":0,"42":2,"43":6,"44":0,"45":5,"46":3,"47":3,"48":3,"49":6,"50":3,"51":3,"52":3,"53":2,"54":6,"55":4,"56":3,"57":5,"58":3,"59":0,"60":6,"61":3,"62":0,"63":2,"64":4,"65":3,"66":1,"67":4,"68":1,"69":2,"70":1,"71":0,"72":4,"73":2,"74":1,"75":0,"76":4,"77":1,"78":2,"79":4,"80":6,"81":4,"82":2,"83":0,"84":4,"85":3,"86":4,"87":3,"88":1,"89":6,"90":4,"91":0,"92":5,"93":0,"94":5,"95":2,"96":6,"97":1,"98":4,"99":2,"100":0});
 
+  readers.ellipsis = (function (topics, map) {
+    return function () {
+      var s = (read("es_mastery_100q_v1") || {}).answers || {};
+      return summarize(Object.keys(s),
+        function (id) { return s[id].correct; },
+        function () { return 1; },
+        function (id) { return !s[id].correct; },
+        function (id) { return topics[map[id]]; });
+    };
+  })(["Advanced Integration","Ellipsis","Fundamentals","IELTS Listening","IELTS Reading","IELTS Speaking","IELTS Writing Task 1","IELTS Writing Task 2","Substitution"],
+    {"1":1,"2":1,"3":8,"4":8,"5":8,"6":1,"7":1,"8":2,"9":1,"10":1,"11":8,"12":1,"13":8,"14":1,"15":8,"16":1,"17":8,"18":1,"19":8,"20":2,"21":1,"22":8,"23":1,"24":8,"25":1,"26":8,"27":1,"28":8,"29":1,"30":8,"31":1,"32":1,"33":8,"34":1,"35":8,"36":1,"37":8,"38":1,"39":8,"40":1,"41":8,"42":1,"43":8,"44":1,"45":8,"46":1,"47":1,"48":8,"49":8,"50":1,"51":8,"52":1,"53":8,"54":1,"55":8,"56":1,"57":8,"58":1,"59":8,"60":1,"61":8,"62":1,"63":8,"64":1,"65":8,"66":3,"67":3,"68":3,"69":3,"70":3,"71":4,"72":4,"73":4,"74":4,"75":4,"76":6,"77":6,"78":6,"79":6,"80":6,"81":7,"82":7,"83":7,"84":7,"85":7,"86":5,"87":5,"88":5,"89":5,"90":5,"91":0,"92":0,"93":0,"94":0,"95":0,"96":0,"97":0,"98":0,"99":0,"100":0});
+
   function stats(id) {
     if (readers[id]) return readers[id]();
     var s = read("ielts_quiz_" + id) || {};
@@ -236,7 +248,7 @@
     var original = Storage.prototype.setItem;
     Storage.prototype.setItem = function (key, value) {
       original.call(this, key, value);
-      if (/^(ielts_grammar_300_v1|conditional_mastery_v1|vp-stats|ielts_causative_50_v1|ielts_100_quiz_answers_v1|ielts_complex_v1|ielts_diag_state_v1|ielts_verbals_quiz_v1|ielts_line_graph_300_state_v1|ielts_map_quiz_50_v1|ielts_process_100_v1|ielts_bottleneck_drill_v1|ielts_speaking_300_state_v1|ielts_task2_300_state_v1|ielts_grammar_error_map_v1|ielts_v2_300_competence_state|ielts_grammar_mc_100_v1|cleft_mastery_state_v1)$/.test(key)) sync();
+      if (/^(ielts_grammar_300_v1|conditional_mastery_v1|vp-stats|ielts_causative_50_v1|ielts_100_quiz_answers_v1|ielts_complex_v1|ielts_diag_state_v1|ielts_verbals_quiz_v1|ielts_line_graph_300_state_v1|ielts_map_quiz_50_v1|ielts_process_100_v1|ielts_bottleneck_drill_v1|ielts_speaking_300_state_v1|ielts_task2_300_state_v1|ielts_grammar_error_map_v1|ielts_v2_300_competence_state|ielts_grammar_mc_100_v1|cleft_mastery_state_v1|es_mastery_100q_v1)$/.test(key)) sync();
     };
     var back = document.createElement("a");
     back.href = "index.html";
