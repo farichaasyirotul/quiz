@@ -201,4 +201,22 @@ window.QUIZZES = [
     file: "ellipsis_substitution.html",
     total: 100
   },
+  {
+    id: "matching",
+    skill: "Reading",
+    type: "Kuis",
+    title: "Reading: Matching Information & Paraphrase Lab",
+    desc: "Latihan Matching Information ala ujian, soal Cambridge 17 sampai 20, lengkap dengan highlight dan catatan.",
+    file: "matching-information.html",
+    total: 100
+  },
+  {
+    id: "paraphrase",
+    skill: "Reading",
+    type: "Kuis",
+    title: "Reading: Grammatical Paraphrase Detection",
+    desc: "Mendeteksi parafrase gramatikal: nominalisasi, perubahan kelas kata, aktif-pasif, dan lainnya.",
+    file: "reading-gramatical-paraphrase.html",
+    total: 200
+  },
 ];

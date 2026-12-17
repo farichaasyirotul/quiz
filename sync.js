@@ -10,7 +10,7 @@ const KEYS = [
   "ielts_causative_50_v1", "ielts_100_quiz_answers_v1", "ielts_complex_v1", "ielts_diag_state_v1",
   "ielts_verbals_quiz_v1", "ielts_line_graph_300_state_v1", "ielts_map_quiz_50_v1",
   "ielts_process_100_v1", "ielts_bottleneck_drill_v1",
-  "ielts_speaking_300_state_v1", "ielts_task2_300_state_v1", "ielts_grammar_error_map_v1", "ielts_v2_300_competence_state", "ielts_grammar_mc_100_v1", "cleft_mastery_state_v1", "es_mastery_100q_v1",
+  "ielts_speaking_300_state_v1", "ielts_task2_300_state_v1", "ielts_grammar_error_map_v1", "ielts_v2_300_competence_state", "ielts_grammar_mc_100_v1", "cleft_mastery_state_v1", "es_mastery_100q_v1", "ielts_matching_100_v2", "ielts_gp200_state_v1",
   ...(window.QUIZZES || []).map(q => "ielts_quiz_" + q.id),
   "ielts_log" /* harus paling akhir */
 ];
@@ -42,7 +42,10 @@ const tries = v => (v && (v.attemptCount || v.attempts || v.n)) || 0;
 function merge(a, b, useMax) {
   if (a === undefined) return b;
   if (b === undefined) return a;
-  if (Array.isArray(a) && Array.isArray(b)) return [...new Set([...a, ...b])];
+  if (Array.isArray(a) && Array.isArray(b)) {
+    const seen = new Set();
+    return [...a, ...b].filter(x => { const k = stable(x); return seen.has(k) ? false : (seen.add(k), true); });
+  }
   if (isAnswer(a) || isAnswer(b)) {
     if (tries(a) !== tries(b)) return tries(a) > tries(b) ? a : b;
     return String((b && b.timestamp) || "") > String((a && a.timestamp) || "") ? b : a;
