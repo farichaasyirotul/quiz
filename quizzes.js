@@ -219,4 +219,13 @@ window.QUIZZES = [
     file: "reading-gramatical-paraphrase.html",
     total: 200
   },
+  {
+    id: "readingmcq",
+    skill: "Reading",
+    type: "Kuis",
+    title: "Reading: Multiple Choice Diagnostic",
+    desc: "Diagnostik soal pilihan ganda Reading berdasarkan keterampilan dan mekanisme grammar, dengan highlight dan catatan.",
+    file: "reading-multiple-choice.html",
+    total: 100
+  },
 ];
