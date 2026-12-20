@@ -228,4 +228,13 @@ window.QUIZZES = [
     file: "reading-multiple-choice.html",
     total: 100
   },
+  {
+    id: "readingmaster",
+    skill: "Reading",
+    type: "Kuis",
+    title: "Reading: MCQ Master System",
+    desc: "Sistem latihan pilihan ganda Reading per subskill, soal Cambridge 17 sampai 21, dengan tingkat keyakinan dan remedial.",
+    file: "ielts_reading_mcq_master_system_100_questions_cam_17_21.html",
+    total: 100
+  },
 ];

@@ -239,6 +239,18 @@
   })(["Cause–Effect Mapping","Context Tracking","Proposition Matching","Research Function","Rhetorical Function","Semantic Decomposition","Semantic Inference"],
     {"1":["C",4],"2":["A",3],"3":["D",3],"4":["C",5],"5":["D",4],"6":["D",3],"7":["A",5],"8":["B",2],"9":["A",0],"10":["A",1],"11":["B",6],"12":["C",4],"13":["B",3],"14":["D",5],"15":["C",4],"16":["C",3],"17":["C",5],"18":["C",2],"19":["B",0],"20":["A",1],"21":["D",6],"22":["C",4],"23":["A",3],"24":["B",5],"25":["D",4],"26":["A",3],"27":["A",5],"28":["C",2],"29":["C",0],"30":["B",1],"31":["B",6],"32":["C",4],"33":["B",3],"34":["B",5],"35":["B",4],"36":["C",3],"37":["C",5],"38":["C",2],"39":["D",0],"40":["C",1],"41":["D",6],"42":["C",4],"43":["B",3],"44":["B",5],"45":["B",4],"46":["D",3],"47":["A",5],"48":["B",2],"49":["A",0],"50":["A",1],"51":["D",6],"52":["D",4],"53":["C",3],"54":["D",5],"55":["B",4],"56":["C",3],"57":["A",5],"58":["A",2],"59":["D",0],"60":["C",1],"61":["B",6],"62":["A",4],"63":["C",3],"64":["C",5],"65":["D",4],"66":["B",3],"67":["A",5],"68":["B",2],"69":["C",0],"70":["B",1],"71":["D",6],"72":["B",4],"73":["C",3],"74":["C",5],"75":["A",4],"76":["C",3],"77":["A",5],"78":["D",2],"79":["A",0],"80":["B",1],"81":["D",6],"82":["D",4],"83":["A",3],"84":["C",5],"85":["D",4],"86":["C",3],"87":["D",5],"88":["B",2],"89":["B",0],"90":["C",1],"91":["B",6],"92":["D",4],"93":["C",3],"94":["A",5],"95":["C",4],"96":["D",3],"97":["B",5],"98":["C",2],"99":["D",0],"100":["B",1]});
 
+  readers.readingmaster = (function (topics, map) {
+    return function () {
+      var s = (read("ielts_mcq_100_master_v1") || {}).submitted || {};
+      return summarize(Object.keys(s),
+        function (id) { return s[id].correct; },
+        function () { return 1; },
+        function (id) { return !s[id].correct; },
+        function (id) { return topics[map[id]]; });
+    };
+  })(["Causality, Voice & Semantic Roles","Complex Noun Phrase Anatomy","Emphatic & Non-standard Structures","Main Clause vs. Embedded Clauses","Modality, Hedging & Certainty","Negation & Logical Equivalence","Nominalisation & Clause-to-Phrase Transformation","Paragraph Purpose","Quantifier & Modifier Scope","Reduced Clauses & Participle Phrases","Relational Shifts & Comparison","Rhetorical Relationship Between Paragraphs","Why Does the Writer Mention...?","Writer's Action","Writer's Attitude & Stance"],
+    {"1":1,"2":1,"3":1,"4":1,"5":1,"6":1,"7":1,"8":1,"9":3,"10":3,"11":3,"12":3,"13":3,"14":3,"15":3,"16":3,"17":6,"18":6,"19":6,"20":6,"21":6,"22":6,"23":6,"24":6,"25":6,"26":9,"27":9,"28":9,"29":9,"30":9,"31":9,"32":2,"33":2,"34":2,"35":2,"36":0,"37":0,"38":0,"39":0,"40":0,"41":0,"42":0,"43":0,"44":5,"45":5,"46":5,"47":5,"48":5,"49":5,"50":5,"51":4,"52":4,"53":4,"54":4,"55":4,"56":4,"57":4,"58":8,"59":8,"60":8,"61":8,"62":8,"63":8,"64":8,"65":10,"66":10,"67":10,"68":10,"69":10,"70":10,"71":7,"72":7,"73":7,"74":7,"75":7,"76":7,"77":13,"78":13,"79":13,"80":13,"81":13,"82":13,"83":12,"84":12,"85":12,"86":12,"87":12,"88":12,"89":14,"90":14,"91":14,"92":14,"93":14,"94":14,"95":11,"96":11,"97":11,"98":11,"99":11,"100":11});
+
   function stats(id) {
     if (readers[id]) return readers[id]();
     var s = read("ielts_quiz_" + id) || {};
@@ -284,7 +296,7 @@
     var original = Storage.prototype.setItem;
     Storage.prototype.setItem = function (key, value) {
       original.call(this, key, value);
-      if (/^(ielts_grammar_300_v1|conditional_mastery_v1|vp-stats|ielts_causative_50_v1|ielts_100_quiz_answers_v1|ielts_complex_v1|ielts_diag_state_v1|ielts_verbals_quiz_v1|ielts_line_graph_300_state_v1|ielts_map_quiz_50_v1|ielts_process_100_v1|ielts_bottleneck_drill_v1|ielts_speaking_300_state_v1|ielts_task2_300_state_v1|ielts_grammar_error_map_v1|ielts_v2_300_competence_state|ielts_grammar_mc_100_v1|cleft_mastery_state_v1|es_mastery_100q_v1|ielts_matching_100_v2|ielts_gp200_state_v1|ielts_mcq_100_diag_v1)$/.test(key)) sync();
+      if (/^(ielts_grammar_300_v1|conditional_mastery_v1|vp-stats|ielts_causative_50_v1|ielts_100_quiz_answers_v1|ielts_complex_v1|ielts_diag_state_v1|ielts_verbals_quiz_v1|ielts_line_graph_300_state_v1|ielts_map_quiz_50_v1|ielts_process_100_v1|ielts_bottleneck_drill_v1|ielts_speaking_300_state_v1|ielts_task2_300_state_v1|ielts_grammar_error_map_v1|ielts_v2_300_competence_state|ielts_grammar_mc_100_v1|cleft_mastery_state_v1|es_mastery_100q_v1|ielts_matching_100_v2|ielts_gp200_state_v1|ielts_mcq_100_diag_v1|ielts_mcq_100_master_v1)$/.test(key)) sync();
     };
     var back = document.createElement("a");
     back.href = "index.html";
