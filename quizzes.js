@@ -237,4 +237,13 @@ window.QUIZZES = [
     file: "ielts_reading_mcq_master_system_100_questions_cam_17_21.html",
     total: 100
   },
+  {
+    id: "diagnostic",
+    skill: "Listening",
+    type: "Kuis",
+    title: "Reading & Listening Diagnostic",
+    desc: "Tes diagnostik 60 soal untuk Reading dan Listening, dengan mode putar sekali dan latihan bertahap.",
+    file: "ielts_academic_reading_listening_diagnostic_assessment_60_soal.html",
+    total: 60
+  },
 ];
