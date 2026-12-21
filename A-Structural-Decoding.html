@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Academic Reading — Structural Decoding: Modul 1 (Sentence Skeleton)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tab-active {
+      background-color: #0f172a;
+      color: #ffffff;
+    }
+    .token-btn {
+      transition: all 0.15s ease;
+    }
+    .token-btn:hover:not(:disabled) {
+      background-color: #e0e7ff;
+      border-color: #6366f1;
+    }
+    .token-selected {
+      background-color: #4f46e5 !important;
+      color: #ffffff !important;
+      border-color: #4338ca !important;
+    }
+    .token-correct {
+      background-color: #059669 !important;
+      color: #ffffff !important;
+      border-color: #047857 !important;
+    }
+    .token-wrong {
+      background-color: #dc2626 !important;
+      color: #ffffff !important;
+      border-color: #b91c1c !important;
+    }
+    .token-missed {
+      background-color: #fef3c7 !important;
+      color: #92400e !important;
+      border-color: #f59e0b !important;
+      border-style: dashed !important;
+    }
+    .chip-pool-btn:hover:not(:disabled) {
+      border-color: #4f46e5;
+      background-color: #eef2ff;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <div class="mx-auto max-w-6xl px-4 py-3 sm:px-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
+            <i data-lucide="layers" class="h-5 w-5"></i>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-sm font-bold tracking-tight text-slate-900 sm:text-base">
+                Structural Decoding — Modul 1: Sentence Skeleton
+              </h1>
+              <span class="inline-flex items-center rounded-full bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-700 ring-1 ring-inset ring-indigo-200">
+                IELTS Academic Reading
+              </span>
+            </div>
+            <p class="text-xs text-slate-500">
+              Terintegrasi dengan NotebookLM <span class="font-medium text-slate-700">Review Grammar</span> &amp; Cambridge IELTS 16–20
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div class="hidden items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs sm:flex">
+            <span class="text-slate-500">Progres Inti:</span>
+            <span id="headerProgressText" class="font-bold text-slate-900">0/15</span>
+            <div class="h-2 w-16 overflow-hidden rounded-full bg-slate-200">
+              <div id="headerProgressBar" class="h-full rounded-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+          <button id="openResetBtn" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 hover:text-rose-600">
+            <i data-lucide="rotate-ccw" class="h-3.5 w-3.5"></i>
+            <span>Reset</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="no-scrollbar mt-3 flex gap-1.5 overflow-x-auto pb-0.5" role="tablist" aria-label="Navigasi Modul 1">
+        <button type="button" data-tab="overview" class="tab-btn tab-active inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition">
+          <i data-lucide="compass" class="h-3.5 w-3.5"></i>
+          Ringkasan
+        </button>
+        <button type="button" data-tab="learn" class="tab-btn inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200 transition">
+          <i data-lucide="book-open" class="h-3.5 w-3.5"></i>
+          Tahap 1: Fondasi Konsep
+        </button>
+        <button type="button" data-tab="quiz" class="tab-btn inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200 transition">
+          <i data-lucide="check-square" class="h-3.5 w-3.5"></i>
+          Kuis Inti (15 Soal)
+        </button>
+        <button type="button" data-tab="tracker" class="tab-btn inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200 transition">
+          <i data-lucide="bar-chart-3" class="h-3.5 w-3.5"></i>
+          Error Tracker &amp; Laporan
+        </button>
+        <button type="button" data-tab="remediation" id="remediationTabBtn" class="tab-btn inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200 transition">
+          <i data-lucide="wrench" class="h-3.5 w-3.5"></i>
+          Remediasi
+          <span id="remediationBadge" class="hidden rounded-full bg-amber-500 px-1.5 py-0.5 text-[10px] font-bold text-white">!</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl border border-slate-200 bg-slate-900 px-4 py-3 text-xs font-medium text-white shadow-lg"></div>
+
+    <!-- TAB 1: OVERVIEW -->
+    <section id="tab-overview" class="tab-panel space-y-6">
+      <!-- Hero Banner -->
+      <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-6 text-white shadow-sm sm:p-8">
+        <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+          <div class="max-w-2xl space-y-3">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/20 px-3 py-1 text-xs font-medium text-indigo-200 ring-1 ring-indigo-400/30">
+              <i data-lucide="target" class="h-3.5 w-3.5"></i>
+              Program Pelatihan Bertahap · Modul 1 dari 6
+            </span>
+            <h2 class="text-2xl font-extrabold tracking-tight sm:text-3xl">
+              Bedah Kerangka Kalimat Akademik Sebelum Terjebak Detail
+            </h2>
+            <p class="text-sm leading-relaxed text-slate-300">
+              Tujuan Modul 1 adalah melatih mata Anda menemukan <strong class="text-white">Main Subject</strong>, <strong class="text-white">Main Finite Predicate</strong>, serta <strong class="text-white">proposisi inti (S–V–O/C)</strong> secara akurat—meskipun kalimat dipenuhi appositive, frasa preposisi, klausa relatif, maupun nominalisasi khas IELTS Academic Reading.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button type="button" data-goto="learn" class="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-slate-900 shadow hover:bg-slate-100">
+                <i data-lucide="book-open" class="h-4 w-4 text-indigo-600"></i>
+                Pelajari Tahap 1 Dulu
+              </button>
+              <button type="button" data-goto="quiz" class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white shadow hover:bg-indigo-500">
+                <i data-lucide="play" class="h-4 w-4"></i>
+                Mulai Kuis 15 Soal
+              </button>
+            </div>
+          </div>
+
+          <div class="grid w-full grid-cols-2 gap-3 sm:w-auto sm:min-w-[260px]">
+            <div class="rounded-xl bg-white/10 p-4 backdrop-blur ring-1 ring-white/15">
+              <p class="text-[11px] font-medium uppercase tracking-wide text-indigo-200">Soal Dijawab</p>
+              <p id="ovAnswered" class="mt-1 text-2xl font-extrabold">0<span class="text-sm font-medium text-slate-300">/15</span></p>
+              <p class="mt-1 text-[11px] text-slate-300">10 Foundation + 5 Cambridge</p>
+            </div>
+            <div class="rounded-xl bg-white/10 p-4 backdrop-blur ring-1 ring-white/15">
+              <p class="text-[11px] font-medium uppercase tracking-wide text-indigo-200">Akurasi Saat Ini</p>
+              <p id="ovAccuracy" class="mt-1 text-2xl font-extrabold">—</p>
+              <p class="mt-1 text-[11px] text-slate-300">Target lanjut: ≥ 80%</p>
+            </div>
+            <div class="col-span-2 rounded-xl bg-white/10 p-3.5 backdrop-blur ring-1 ring-white/15">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-medium text-indigo-200">Status Kesiapan Modul 2</span>
+                <span id="ovStatusBadge" class="rounded-full bg-slate-700 px-2 py-0.5 font-semibold text-slate-200">Belum Dimulai</span>
+              </div>
+              <p id="ovStatusHint" class="mt-1 text-[11px] text-slate-300">
+                Selesaikan 15 soal inti untuk mengaktifkan evaluasi penguasaan.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Initial Diagnostic Background -->
+      <div class="grid gap-6 lg:grid-cols-3">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-2">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">Profil Diagnostik Awal Anda</h3>
+              <p class="text-xs text-slate-500">Bukti awal dari tes diagnostik IELTS Academic Reading sebelum program dimulai</p>
+            </div>
+            <span class="rounded-md bg-amber-50 px-2 py-1 text-[11px] font-semibold text-amber-700 ring-1 ring-amber-200">
+              Fokus Utama: SD1 &amp; SD2
+            </span>
+          </div>
+          <div id="initialDiagnosticBars" class="mt-4 space-y-3"></div>
+          <div class="mt-5 grid gap-3 border-t border-slate-100 pt-4 sm:grid-cols-3">
+            <div class="rounded-xl bg-rose-50/70 p-3 ring-1 ring-rose-100">
+              <p class="text-[11px] font-bold text-rose-700">R01 · Head Noun</p>
+              <p class="mt-0.5 text-[11px] text-slate-600">Terkecoh kata benda lain di dalam frasa nomina kompleks. <span class="font-medium text-slate-800">Dilatih di Q4 &amp; Q12.</span></p>
+            </div>
+            <div class="rounded-xl bg-amber-50/70 p-3 ring-1 ring-amber-100">
+              <p class="text-[11px] font-bold text-amber-800">R02 · Modifier Attachment</p>
+              <p class="mt-0.5 text-[11px] text-slate-600">Salah menentukan noun mana yang dimodifikasi reduced relative clause. <span class="font-medium text-slate-800">Akan didalami di Modul 2 &amp; 5.</span></p>
+            </div>
+            <div class="rounded-xl bg-slate-50 p-3 ring-1 ring-slate-200">
+              <p class="text-[11px] font-bold text-slate-700">R04 · Inversion (Not until)</p>
+              <p class="mt-0.5 text-[11px] text-slate-600">Salah membaca urutan kejadian pada kalimat inversi. <span class="font-medium text-slate-800">Akan didalami di Modul 6.</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Source Integration Card -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h3 class="flex items-center gap-2 text-sm font-bold text-slate-900">
+            <i data-lucide="database" class="h-4 w-4 text-indigo-600"></i>
+            Sumber Terverifikasi yang Dipakai
+          </h3>
+          <ul class="mt-3 space-y-2.5 text-xs text-slate-600">
+            <li class="flex items-start gap-2">
+              <span class="mt-0.5 h-2 w-2 shrink-0 rounded-full bg-emerald-500"></span>
+              <div>
+                <span class="font-semibold text-slate-900">NotebookLM "Review Grammar"</span>
+                <p class="text-[11px] text-slate-500">Integrasi aturan <em>Simple vs Complete Subject</em>, <em>Finite vs Non-finite</em>, <em>Object of Preposition ≠ Subject</em>, dan <em>Nominalisation</em> dari dokumen Anda.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="mt-0.5 h-2 w-2 shrink-0 rounded-full bg-emerald-500"></span>
+              <div>
+                <span class="font-semibold text-slate-900">PART 3 CAM 20 TEST 1.pdf</span>
+                <p class="text-[11px] text-slate-500">Kutipan asli <em>How Stress Affects Our Judgement</em> (soal Q15) dari sumber NotebookLM Anda.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="mt-0.5 h-2 w-2 shrink-0 rounded-full bg-emerald-500"></span>
+              <div>
+                <span class="font-semibold text-slate-900">Cambridge IELTS 16, 17, 18 PDF</span>
+                <p class="text-[11px] text-slate-500">4 kalimat autentik terverifikasi visual langsung dari halaman PDF yang Anda lampirkan (Q11–Q14).</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="mt-0.5 h-2 w-2 shrink-0 rounded-full bg-sky-500"></span>
+              <div>
+                <span class="font-semibold text-slate-900">10 Soal Grammar Foundation</span>
+                <p class="text-[11px] text-slate-500">Berlabel jelas <strong>AI-Generated</strong> (3 Basic · 4 Intermediate · 3 Advanced) untuk isolasi konsep sebelum aplikasi Cambridge.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 6-Module Roadmap -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Peta Kurikulum Structural Decoding (105 Soal Total)</h3>
+            <p class="text-xs text-slate-500">Sesuai instruksi Master Prompt, hanya <strong>Modul 1</strong> yang dibuat saat ini. Modul 2–6 akan dibuka bertahap.</p>
+          </div>
+          <span class="rounded-full bg-indigo-50 px-2.5 py-1 text-[11px] font-semibold text-indigo-700">
+            Cross-Module: Nominalisation terintegrasi
+          </span>
+        </div>
+        <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="rounded-xl border-2 border-indigo-600 bg-indigo-50/40 p-4">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase text-indigo-700">Modul 1 · Aktif</span>
+              <span class="rounded bg-indigo-600 px-1.5 py-0.5 text-[10px] font-bold text-white">15 Soal</span>
+            </div>
+            <h4 class="mt-1.5 text-sm font-bold text-slate-900">Sentence Skeleton</h4>
+            <p class="mt-1 text-[11px] text-slate-600">S–V–O–C–A, Main Subject &amp; Predicate, Finite vs Non-finite, Verb Patterns, Jenis Kalimat.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 opacity-75">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase text-slate-500">Modul 2 · Berikutnya</span>
+              <i data-lucide="lock" class="h-3.5 w-3.5 text-slate-400"></i>
+            </div>
+            <h4 class="mt-1.5 text-sm font-bold text-slate-700">Complex Noun Phrase</h4>
+            <p class="mt-1 text-[11px] text-slate-500">Head noun, pre/postmodifiers, nested NP, of-phrases, attachment ambiguity (Fokus R01/R02).</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 opacity-75">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase text-slate-500">Modul 3 · Terkunci</span>
+              <i data-lucide="lock" class="h-3.5 w-3.5 text-slate-400"></i>
+            </div>
+            <h4 class="mt-1.5 text-sm font-bold text-slate-700">Clause Identification &amp; Hierarchy</h4>
+            <p class="mt-1 text-[11px] text-slate-500">Main vs subordinate, noun/relative/adverbial clauses, batas klausa &amp; tanda baca.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 opacity-75">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase text-slate-500">Modul 4 · Terkunci</span>
+              <i data-lucide="lock" class="h-3.5 w-3.5 text-slate-400"></i>
+            </div>
+            <h4 class="mt-1.5 text-sm font-bold text-slate-700">Complement vs Modifier</h4>
+            <p class="mt-1 text-[11px] text-slate-500">Subject/Object/Verb/Prep complement vs adjunct, attachment preposisi.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 opacity-75">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase text-slate-500">Modul 5 · Terkunci</span>
+              <i data-lucide="lock" class="h-3.5 w-3.5 text-slate-400"></i>
+            </div>
+            <h4 class="mt-1.5 text-sm font-bold text-slate-700">Clause &amp; Phrase Reduction</h4>
+            <p class="mt-1 text-[11px] text-slate-500">Reduced relative clauses, participle/infinitive/gerund phrases, pemulihan subjek tersembunyi.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 opacity-75">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase text-slate-500">Modul 6 · Terkunci</span>
+              <i data-lucide="lock" class="h-3.5 w-3.5 text-slate-400"></i>
+            </div>
+            <h4 class="mt-1.5 text-sm font-bold text-slate-700">Advanced &amp; Marked Structures</h4>
+            <p class="mt-1 text-[11px] text-slate-500">Negative inversion (<em>Not until</em>, <em>Rarely</em>), cleft, pseudo-cleft, fronting (Fokus R04).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: STAGE 1 CONCEPTUAL FOUNDATION -->
+    <section id="tab-learn" class="tab-panel hidden space-y-5">
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wide text-indigo-600">Tahap 1 — Conceptual Foundation</span>
+            <h2 class="text-xl font-extrabold text-slate-900">Membedah Sentence Skeleton (Kerangka Kalimat)</h2>
+            <p class="mt-1 text-xs text-slate-500">Disarikan dari catatan NotebookLM <em>Review Grammar</em> Anda dan disesuaikan untuk IELTS Academic Reading.</p>
+          </div>
+          <button type="button" data-goto="quiz" class="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-indigo-500">
+            Lanjut ke Kuis 15 Soal
+            <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+          </button>
+        </div>
+
+        <div class="mt-5 grid gap-4 md:grid-cols-2">
+          <!-- Concept 1 -->
+          <div class="rounded-xl border border-slate-200 p-4">
+            <div class="flex items-center gap-2 text-sm font-bold text-slate-900">
+              <span class="flex h-6 w-6 items-center justify-center rounded-md bg-indigo-100 text-xs font-extrabold text-indigo-700">1</span>
+              Unsur Inti Klausa (S–V–O–C–A)
+            </div>
+            <p class="mt-2 text-xs leading-relaxed text-slate-600">
+              Setiap kalimat akademik dibangun dari maksimal lima unsur: <strong>Subject (S)</strong>, <strong>Verb/Predicate (V)</strong>, <strong>Object (O)</strong>, <strong>Complement (C)</strong>, dan <strong>Adverbial/Adjunct (A)</strong>. Fokus utama saat membaca cepat adalah menemukan <em>siapa/apa</em> (S) dan <em>melakukan/adalah apa</em> (V).
+            </p>
+            <div class="mt-3 space-y-1.5 rounded-lg bg-slate-50 p-3 text-[11px]">
+              <div><span class="font-bold text-indigo-700">S + V + DO:</span> <em>Researchers analyzed the samples.</em></div>
+              <div><span class="font-bold text-indigo-700">S + LV + SC:</span> <em>The policy remains controversial.</em> (SC mendeskripsikan/menamai ulang S)</div>
+              <div><span class="font-bold text-indigo-700">S + V + DO + OC:</span> <em>The panel considered the proposal viable.</em> (OC melengkapi DO)</div>
+              <div><span class="font-bold text-slate-600">+ A (Opsional):</span> <em>...in northern Europe last decade.</em> (bisa dihapus tanpa merusak kerangka)</div>
+            </div>
+          </div>
+
+          <!-- Concept 2 -->
+          <div class="rounded-xl border border-slate-200 p-4">
+            <div class="flex items-center gap-2 text-sm font-bold text-slate-900">
+              <span class="flex h-6 w-6 items-center justify-center rounded-md bg-indigo-100 text-xs font-extrabold text-indigo-700">2</span>
+              Simple Subject vs Complete Subject (Kunci R01)
+            </div>
+            <p class="mt-2 text-xs leading-relaxed text-slate-600">
+              Sesuai catatan <em>Review Grammar</em> Anda: <strong>Complete Subject</strong> adalah seluruh frasa nomina subjek beserta modifier-nya, sedangkan <strong>Simple Subject (Head Noun)</strong> adalah satu kata inti penentu <em>agreement</em> verb.
+            </p>
+            <div class="mt-3 rounded-lg bg-amber-50 p-3 text-[11px] text-amber-900 ring-1 ring-amber-200">
+              <p class="font-bold">⚠️ Aturan Emas: Object of Preposition ≠ Subject</p>
+              <p class="mt-1"><em>"The small <strong>carton</strong> <span class="underline decoration-dotted">of nails</span> <strong>was</strong> found under the seat."</em></p>
+              <p class="mt-1 text-slate-700">Kata <em>nails</em> berada setelah preposisi <em>of</em> — ia bukan subjek! Verba harus cocok dengan <strong>carton</strong> (tunggal).</p>
+            </div>
+          </div>
+
+          <!-- Concept 3 -->
+          <div class="rounded-xl border border-slate-200 p-4">
+            <div class="flex items-center gap-2 text-sm font-bold text-slate-900">
+              <span class="flex h-6 w-6 items-center justify-center rounded-md bg-indigo-100 text-xs font-extrabold text-indigo-700">3</span>
+              Finite Verb vs Non-Finite Verb (Jebakan Utama IELTS)
+            </div>
+            <p class="mt-2 text-xs leading-relaxed text-slate-600">
+              <strong>Finite Verb</strong> terikat oleh <em>subject</em> dan menunjukkan <em>tense/number</em> — hanya finite verb yang bisa menjadi <strong>Main Predicate</strong>. <strong>Non-Finite Verb</strong> (<em>to-infinitive</em>, <em>gerund -ing</em>, <em>present/past participle</em>) <strong>tidak</strong> bisa menjadi kata kerja utama sendiri.
+            </p>
+            <div class="mt-3 space-y-1.5 rounded-lg bg-slate-50 p-3 text-[11px]">
+              <div><span class="font-bold text-emerald-700">Finite (Main Verb):</span> <em>The lecturers <strong>selected</strong> some students to speak.</em></div>
+              <div><span class="font-bold text-rose-700">Past Participle (Modifier):</span> <em>Some <strong>selected</strong> students <strong>gave</strong> a speech.</em></div>
+              <div><span class="font-bold text-sky-700">Gerund (Noun/Subject):</span> <em><strong>Selecting</strong> students <strong>must be done</strong> soon.</em></div>
+              <div><span class="font-bold text-purple-700">To-Infinitive (Tujuan/Noun):</span> <em>They met <strong>to discuss</strong> the budget.</em></div>
+            </div>
+          </div>
+
+          <!-- Concept 4 -->
+          <div class="rounded-xl border border-slate-200 p-4">
+            <div class="flex items-center gap-2 text-sm font-bold text-slate-900">
+              <span class="flex h-6 w-6 items-center justify-center rounded-md bg-indigo-100 text-xs font-extrabold text-indigo-700">4</span>
+              Simple, Compound, &amp; Complex Sentences
+            </div>
+            <p class="mt-2 text-xs leading-relaxed text-slate-600">
+              Jangan tertipu kalimat panjang! Kalimat dengan satu subjek dan dua verb yang digabung <em>and/but</em> (<strong>compound predicate</strong>) tetaplah <strong>Simple Sentence</strong>, bukan Compound Sentence.
+            </p>
+            <div class="mt-3 space-y-1.5 rounded-lg bg-slate-50 p-3 text-[11px]">
+              <div><span class="font-bold text-slate-800">Simple (Compound Predicate):</span> <em>Adam <strong>lives</strong> in Bangor and <strong>speaks</strong> Welsh.</em> (1 subjek, 2 verb)</div>
+              <div><span class="font-bold text-slate-800">Compound (FANBOYS):</span> <em>Prices rose<strong>, but</strong> demand did not fall.</em> (2 klausa independen)</div>
+              <div><span class="font-bold text-slate-800">Complex:</span> <em><strong>Although</strong> prices rose, demand stayed strong.</em> (1 independen + ≥1 dependen)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cross-module Nominalisation + Misconceptions -->
+        <div class="mt-4 grid gap-4 md:grid-cols-2">
+          <div class="rounded-xl border border-indigo-200 bg-indigo-50/50 p-4">
+            <div class="flex items-center gap-2 text-sm font-bold text-indigo-950">
+              <i data-lucide="sparkles" class="h-4 w-4 text-indigo-600"></i>
+              Cross-Module: Nominalisation dalam Skeleton
+            </div>
+            <p class="mt-2 text-xs leading-relaxed text-slate-700">
+              Dari <em>IELTS Grammar Sheet 14 (Nominalisation)</em> di NotebookLM Anda: teks akademik suka memampatkan klausa utuh (<em>"Factories pollute the air, so people get sick"</em>) menjadi dua frasa nomina yang dihubungkan satu kata kerja penghubung (<em>"<strong>Industrial pollution</strong> <strong>has led to</strong> <strong>widespread illness</strong>"</em>).
+            </p>
+            <p class="mt-2 text-[11px] font-medium text-indigo-900">
+              💡 Saat membaca IELTS Reading, "urai kembali" nominalisasi (mis. <em>algorithmication</em>, <em>rapid expansion</em>) menjadi aksi nyata agar maknanya jernih.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-rose-200 bg-rose-50/40 p-4">
+            <div class="flex items-center gap-2 text-sm font-bold text-rose-950">
+              <i data-lucide="alert-triangle" class="h-4 w-4 text-rose-600"></i>
+              3 Miskonsepsi Paling Sering di IELTS Reading
+            </div>
+            <ul class="mt-2 space-y-1.5 text-xs text-slate-700">
+              <li><strong>1. Verb pertama pasti Main Verb.</strong> Salah! Di awal/tengah kalimat sering ada <em>participle</em> (<em>Published in 2020, the report...</em>) atau verb di dalam <em>relative clause</em>.</li>
+              <li><strong>2. Kata benda terdekat sebelum verb adalah subjeknya.</strong> Salah! Frasa <em>of.../with.../together with...</em> adalah jebakan klasik <em>agreement</em> dan makna.</li>
+              <li><strong>3. Informasi di antara koma/em-dash (– ... –) adalah ide utama.</strong> Salah! Biasanya itu adalah <em>appositive</em> atau sisipan penjelas; lompati dulu untuk menangkap kerangka inti.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: INTERACTIVE QUIZ (15 QUESTIONS) -->
+    <section id="tab-quiz" class="tab-panel hidden space-y-5">
+      <!-- Top Quiz Filter & Progress Strip -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-qfilter="all" class="qfilter-btn rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white">Semua (15)</button>
+            <button type="button" data-qfilter="A" class="qfilter-btn rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200">Part A: Foundation (10)</button>
+            <button type="button" data-qfilter="B" class="qfilter-btn rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200">Part B: Cambridge (5)</button>
+          </div>
+          <div class="text-xs font-medium text-slate-600">
+            Terjawab: <span id="quizAnsweredCount" class="font-bold text-slate-900">0</span>/15 · Benar: <span id="quizCorrectCount" class="font-bold text-emerald-700">0</span>
+          </div>
+        </div>
+
+        <!-- Question Number Pills -->
+        <div id="questionPills" class="mt-3 flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Active Question Card -->
+      <div id="questionCard" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"></div>
+    </section>
+
+    <!-- TAB 4: ERROR TRACKER & MASTERY REPORT -->
+    <section id="tab-tracker" class="tab-panel hidden space-y-6">
+      <div id="masteryBanner" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"></div>
+
+      <div class="grid gap-6 lg:grid-cols-2">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900">Akurasi per Subskill (SD1–SD10)</h3>
+          <p class="text-xs text-slate-500">Menampilkan kategori yang diuji pada Modul 1 beserta kode error diagnostik Anda.</p>
+          <div id="sdBarsContainer" class="mt-4 space-y-3"></div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900">Ringkasan Diagnostik Modul 1</h3>
+          <div id="diagnosticSummaryContainer" class="mt-4 space-y-3 text-xs"></div>
+          <p class="mt-4 rounded-lg bg-slate-50 p-3 text-[11px] text-slate-500 ring-1 ring-slate-200">
+            Catatan: Hasil latihan ini mengukur ketepatan analisis sintaksis (<em>Structural Decoding</em>) dan <strong>bukan</strong> konversi resmi ke skor band IELTS Reading.
+          </p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Log Kesalahan Kumulatif (Error Tracker)</h3>
+            <p class="text-xs text-slate-500">Mencatat setiap jawaban salah beserta kode error, akar masalah, penalaran benar, dan rekomendasi remediasi.</p>
+          </div>
+          <span id="errorCountPill" class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-700">0 Kesalahan Tercatat</span>
+        </div>
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full min-w-[700px] border-collapse text-left text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                <th class="px-3 py-2.5">Soal</th>
+                <th class="px-3 py-2.5">Kode</th>
+                <th class="px-3 py-2.5">Jawaban Anda</th>
+                <th class="px-3 py-2.5">Jawaban Benar</th>
+                <th class="px-3 py-2.5">Akar Masalah &amp; Rekomendasi</th>
+              </tr>
+            </thead>
+            <tbody id="errorLogTbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: REMEDIATION MODE -->
+    <section id="tab-remediation" class="tab-panel hidden space-y-5">
+      <div id="remediationHeader" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"></div>
+      <div id="remediationQuizArea" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- In-page Reset Confirmation Modal -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-600">
+          <i data-lucide="trash-2" class="h-5 w-5"></i>
+        </div>
+        <div>
+          <h3 class="text-sm font-bold text-slate-900">Reset Semua Progres?</h3>
+          <p class="text-xs text-slate-500">Semua jawaban kuis inti, error log, dan remediasi Modul 1 akan dihapus.</p>
+        </div>
+      </div>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="cancelResetBtn" type="button" class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">Batal</button>
+        <button id="confirmResetBtn" type="button" class="rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-500">Ya, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA: INITIAL DIAGNOSTIC PROFILE & ERROR TAXONOMY (SD1 - SD10)
+    // =========================================================================
+    const INITIAL_DIAGNOSTIC = [
+      { label: 'Structural Decoding', score: 2, max: 5, color: 'bg-rose-500' },
+      { label: 'Semantic & Logical Interpretation', score: 2, max: 5, color: 'bg-rose-500' },
+      { label: 'Rhetorical Function', score: 3, max: 5, color: 'bg-amber-500' },
+      { label: 'Grammatical Paraphrase Recognition', score: 4, max: 5, color: 'bg-emerald-500' },
+      { label: 'Information Integration', score: 4, max: 5, color: 'bg-emerald-500' },
+      { label: 'Reference and Cohesion', score: 5, max: 5, color: 'bg-emerald-600' },
+    ];
+
+    const SD_CATEGORIES = {
+      SD1: { name: 'Main clause & predicate identification', tip: 'Buang dulu frasa di antara koma/em-dash dan klausa bawahan (which/that/although) untuk melihat pasangan S–V utama.' },
+      SD2: { name: 'Head noun identification (R01)', tip: 'Cari kata benda inti SEBELUM preposisi pertama (of/in/with/for). Objek preposisi bukan head noun subjek.' },
+      SD3: { name: 'Modifier attachment (R02)', tip: 'Periksa makna logis: noun mana yang bisa melakukan/menerima aksi pada modifier.' },
+      SD4: { name: 'Clause hierarchy & boundaries', tip: 'Hitung jumlah pasangan S–V dan kenali konjungsi (FANBOYS vs subordinator) untuk memisahkan klausa utama.' },
+      SD5: { name: 'Complement vs modifier', tip: 'Uji apakah unsur tersebut wajib melengkapi linking/transitive verb (Complement) atau opsional (Adverbial/Modifier).' },
+      SD6: { name: 'Finite vs non-finite verb recognition', tip: 'Cek apakah verb berubah karena tense/subject (Finite). Bentuk V-ing tanpa to be, V3 pasif, dan to-V adalah Non-finite.' },
+      SD7: { name: 'Reduced clause interpretation', tip: 'Pulihkan kembali marker yang dihilangkan (who/which + be) untuk memastikan fungsinya sebagai penjelas noun.' },
+      SD8: { name: 'Inversion & marked structures (R04)', tip: 'Akan dilatih intensif di Modul 6 (Negative adverbials & cleft sentences).' },
+      SD9: { name: 'Nominalisation & phrase reconstruction', tip: 'Urai kata benda abstrak (-tion/-ment/-ity) kembali menjadi aksi/kata kerja agar hubungan sebab-akibat jelas.' },
+      SD10: { name: 'Sentence meaning reconstruction', tip: 'Terjemahkan kerangka inti (S + V + O/C) terlebih dahulu dalam Bahasa Indonesia sebelum menyisipkan detail tambahan.' },
+    };
+
+    // =========================================================================
+    // DATA: 15 CORE QUESTIONS (MODULE 1 — SENTENCE SKELETON)
+    // Part A: 10 AI-Generated | Part B: 5 Verbatim Cambridge IELTS 16-20
+    // =========================================================================
+    const CORE_QUESTIONS = [
+      // --- PART A: BASIC (3) ---
+      {
+        id: 'Q1', num: 1, part: 'A', level: 'Basic', origin: 'AI-Generated', type: 'mcq',
+        sd: 'SD1', title: 'Identifikasi Main Subject & Main Predicate',
+        sentence: 'During the last decade, renewable energy sources have expanded rapidly across rural regions.',
+        prompt: 'Manakah pasangan Main Subject dan Main Predicate (finite verb) dari kalimat di atas?',
+        options: [
+          { id: 'a', text: 'the last decade / have expanded', whyWrong: '"the last decade" berada di dalam frasa preposisi waktu (During...) sehingga hanya berfungsi sebagai Adverbial, bukan Subject.' },
+          { id: 'b', text: 'renewable energy sources / have expanded', whyWrong: '' },
+          { id: 'c', text: 'renewable energy sources / rapidly', whyWrong: '"rapidly" adalah adverb (keterangan cara), bukan kata kerja predikat.' },
+          { id: 'd', text: 'rural regions / have expanded', whyWrong: '"rural regions" adalah objek preposisi "across", sehingga bukan subjek kalimat.' },
+        ],
+        correct: 'b',
+        skeleton: '[A: During the last decade,] [S: renewable energy sources] [V: have expanded] [A: rapidly] [A: across rural regions].',
+        steps: [
+          'Pisahkan frasa preposisi pembuka "During the last decade" — ini keterangan waktu (Adverbial), bukan subjek.',
+          'Temukan frasa nomina sebelum kata kerja utama: "renewable energy sources" (head noun: sources).',
+          'Identifikasi kata kerja finite utama (memiliki tense present perfect & cocok dengan subjek jamak): "have expanded".',
+          'Kata "rapidly" dan "across rural regions" adalah adverbial tambahan.'
+        ],
+        misconception: 'Mengira kata benda pertama yang muncul di awal kalimat (seperti di dalam frasa "During...") otomatis adalah Main Subject.',
+        remediationNote: 'Latih kebiasaan mencoret frasa preposisi pembuka sebelum mencari pasangan S–V utama.'
+      },
+      {
+        id: 'Q2', num: 2, part: 'A', level: 'Basic', origin: 'AI-Generated', type: 'token',
+        sd: 'SD6', title: 'Finite vs Non-Finite Verb Recognition',
+        sentence: 'The researchers interviewed local farmers to collect reliable data on seasonal rainfall.',
+        tokens: ['The', 'researchers', 'interviewed', 'local', 'farmers', 'to', 'collect', 'reliable', 'data', 'on', 'seasonal', 'rainfall.'],
+        correctIndices: [2],
+        selectMode: 'single',
+        prompt: 'Klik tepat SATU kata yang merupakan kata kerja FINITE (Main Verb) dalam kalimat tersebut.',
+        skeleton: '[S: The researchers] [V (Finite): interviewed] [DO: local farmers] [A (to-infinitive tujuan): to collect reliable data on seasonal rainfall].',
+        steps: [
+          'Cek seluruh kandidat kata yang mirip kata kerja: "interviewed" dan "collect".',
+          '"interviewed" terikat pada subjek "The researchers" dan menunjukkan past tense — ini adalah Finite Main Verb.',
+          '"to collect" adalah to-infinitive (Non-finite) yang hanya menjelaskan tujuan wawancara.'
+        ],
+        misconception: 'Menganggap semua kata yang berasal dari verb (termasuk to-infinitive "to collect") bisa menjadi predikat utama kalimat.',
+        remediationNote: 'Uji dengan mengganti subjek/tense: hanya "interviewed" yang berubah (mis. interviews / will interview), sedangkan "to collect" tetap sama.'
+      },
+      {
+        id: 'Q3', num: 3, part: 'A', level: 'Basic', origin: 'AI-Generated', type: 'mcq',
+        sd: 'SD4', title: 'Simple (Compound Predicate) vs Compound Sentence',
+        sentence: 'Urban planners redesigned the central square and added wider pedestrian lanes.',
+        options: [
+          { id: 'a', text: 'Compound sentence (dua klausa independen)', whyWrong: 'Setelah "and" tidak ada subjek baru ("added" masih memakai subjek "Urban planners"). Itu adalah Compound Predicate, bukan Compound Sentence.' },
+          { id: 'b', text: 'Simple sentence dengan compound predicate', whyWrong: '' },
+          { id: 'c', text: 'Complex sentence (independen + dependen)', whyWrong: 'Tidak ada subordinating conjunction atau relative pronoun (seperti because/although/which).' },
+          { id: 'd', text: 'Compound-complex sentence', whyWrong: 'Kalimat ini hanya memiliki satu klausa independen (1 subjek, 2 verb).' },
+        ],
+        correct: 'b',
+        skeleton: '[S: Urban planners] [V1: redesigned] [DO1: the central square] and [V2: added] [DO2: wider pedestrian lanes].',
+        steps: [
+          'Temukan subjek kalimat: "Urban planners".',
+          'Temukan kata kerja utama yang berbagi subjek tersebut: "redesigned" dan "added".',
+          'Karena tidak ada subjek kedua setelah "and", ini hanya 1 klausa independen dengan Compound Predicate → Simple Sentence.'
+        ],
+        misconception: 'Menyangka keberadaan kata hubung "and" selalu mengubah kalimat menjadi Compound Sentence.',
+        remediationNote: 'Periksa kanan-kiri konjungsi "and/but": wajib ada pasangan S+V baru di sisi kanan agar disebut Compound Sentence.'
+      },
+
+      // --- PART A: INTERMEDIATE (4) ---
+      {
+        id: 'Q4', num: 4, part: 'A', level: 'Intermediate', origin: 'AI-Generated', type: 'token',
+        sd: 'SD2', title: 'Simple Subject (Head Noun) vs Object of Preposition (R01)',
+        sentence: 'The rapid expansion of digital banking services in emerging economies has transformed consumer habits.',
+        tokens: ['The', 'rapid', 'expansion', 'of', 'digital', 'banking', 'services', 'in', 'emerging', 'economies', 'has', 'transformed', 'consumer', 'habits.'],
+        correctIndices: [2],
+        selectMode: 'single',
+        prompt: 'Klik tepat SATU kata yang menjadi Simple Subject (Head Noun) dan menentukan pemakaian kata kerja "has".',
+        skeleton: '[Complete S: The rapid (expansion) of digital banking services in emerging economies] [V: has transformed] [DO: consumer habits].',
+        steps: [
+          'Batas Complete Subject berakhir sebelum auxiliary "has".',
+          'Coret semua frasa preposisi di dalam subjek: "of digital banking services" dan "in emerging economies".',
+          'Kata benda inti yang tersisa adalah "expansion" (tunggal), sehingga predikatnya wajib "has transformed" (bukan "have").'
+        ],
+        misconception: 'Memilih "services" atau "economies" sebagai subjek karena posisinya lebih dekat dengan kata kerja (error R01).',
+        remediationNote: 'Terapkan aturan emas dari catatan Review Grammar Anda: Object of Preposition tidak pernah menjadi subjek.'
+      },
+      {
+        id: 'Q5', num: 5, part: 'A', level: 'Intermediate', origin: 'AI-Generated', type: 'mcq',
+        sd: 'SD5', title: 'Pola S–LV–SC vs S–V–DO–OC',
+        sentence: 'Most economists consider early childhood education a highly profitable investment.',
+        options: [
+          { id: 'a', text: 'S – LV – SC (Subject Complement)', whyWrong: '"consider" di sini adalah transitive action verb yang butuh objek langsung ("early childhood education"), bukan linking verb.' },
+          { id: 'b', text: 'S – V – DO – OC (Object Complement)', whyWrong: '' },
+          { id: 'c', text: 'S – V – DO – A (Adverbial)', whyWrong: '"a highly profitable investment" bukan keterangan tempat/waktu/cara; tanpa frasa ini makna "consider" tidak lengkap.' },
+          { id: 'd', text: 'S – V – IO – DO (Indirect + Direct Object)', whyWrong: 'Pendidikan anak usia dini bukan penerima dari "investment"; kedua frasa nomina merujuk pada entitas yang sama.' },
+        ],
+        correct: 'b',
+        skeleton: '[S: Most economists] [Vtrans: consider] [DO: early childhood education] [OC: a highly profitable investment].',
+        steps: [
+          'Identifikasi subjek ("Most economists") dan kata kerja transitif ("consider").',
+          'Tanya "consider what?": "early childhood education" → Direct Object (DO).',
+          'Frasa "a highly profitable investment" mendefinisikan/menilai ulang DO tersebut → Object Complement (OC).'
+        ],
+        misconception: 'Mengira setiap kalimat dengan dua noun phrase berurutan selalu berarti IO + DO atau Subject Complement.',
+        remediationNote: 'Uji dengan menyisipkan kata "to be" di antara DO dan unsur berikutnya: "...education [to be] a highly profitable investment" → valid berarti OC.'
+      },
+      {
+        id: 'Q6', num: 6, part: 'A', level: 'Intermediate', origin: 'AI-Generated', type: 'error',
+        sd: 'SD2', title: 'Error Correction: Jebakan Agreement pada Skeleton',
+        sentence: 'A container of ancient clay vessels and iron tools were discovered beneath the marketplace.',
+        errorSegments: [
+          { id: 's1', text: 'A container', isError: false, fix: '' },
+          { id: 's2', text: 'of ancient clay vessels and iron tools', isError: false, fix: '' },
+          { id: 's3', text: 'were discovered', isError: true, fix: 'was discovered' },
+          { id: 's4', text: 'beneath the marketplace.', isError: false, fix: '' },
+        ],
+        fixChoices: ['was discovered', 'have been discovered', 'discovering', 'are discovered'],
+        correctFix: 'was discovered',
+        prompt: 'Pilih segmen yang mengandung kesalahan gramatikal lalu tentukan bentuk perbaikannya agar sesuai dengan kerangka subjek utama.',
+        skeleton: '[S (tunggal): A container] [PP: of ancient clay vessels and iron tools] [V pasif tunggal: was discovered] [A: beneath the marketplace].',
+        steps: [
+          'Temukan Complete Subject: "A container of ancient clay vessels and iron tools".',
+          'Coret frasa preposisi "of ancient clay vessels and iron tools" karena tidak menentukan bentuk verb.',
+          'Simple Subject adalah "container" (tunggal), jadi predikat pasif lampau yang benar adalah "was discovered", bukan "were discovered".'
+        ],
+        misconception: 'Menyesuaikan verb ke bentuk jamak "were" karena terpengaruh kata "vessels" dan "tools" yang jamak tepat di depan verb.',
+        remediationNote: 'Mirip contoh catatan Anda: "A container of nuts and bolts was found in the attic."'
+      },
+      {
+        id: 'Q7', num: 7, part: 'A', level: 'Intermediate', origin: 'AI-Generated', type: 'meaning',
+        sd: 'SD10', title: 'Interpretasi Makna Inti (Main Proposition)',
+        sentence: 'The new regulation, introduced after months of heated debate among local councils, restricts single-use plastic packaging in public hospitals.',
+        prompt: 'Pilih terjemahan Bahasa Indonesia yang PALING akurat menangkap kerangka utama (S–V–O) tanpa memutarbalikkan pelaku dan aksi:',
+        options: [
+          { id: 'a', text: 'Dewan lokal memperkenalkan debat sengit untuk membatasi rumah sakit umum menggunakan plastik.', whyWrong: 'Ini memutarbalikkan subjek utama ("regulation") menjadi "dewan lokal" dan mencampur keterangan tambahan sebagai aksi utama.' },
+          { id: 'b', text: 'Peraturan baru tersebut membatasi kemasan plastik sekali pakai di rumah sakit umum (dan peraturan itu diperkenalkan setelah berbulan-bulan perdebatan di antara dewan lokal).', whyWrong: '' },
+          { id: 'c', text: 'Kemasan plastik sekali pakai diperkenalkan oleh dewan lokal setelah perdebatan sengit di rumah sakit umum.', whyWrong: 'Yang diperkenalkan ("introduced") adalah "the new regulation", bukan kemasan plastik.' },
+          { id: 'd', text: 'Perdebatan sengit selama berbulan-bulan di antara dewan lokal secara langsung melarang penggunaan plastik.', whyWrong: 'Pelaku aksi "restricts" adalah "The new regulation", bukan perdebatan.' },
+        ],
+        correct: 'b',
+        skeleton: '[S: The new regulation], [Participle penjelas: introduced after months of heated debate...], [V: restricts] [DO: single-use plastic packaging] [A: in public hospitals].',
+        steps: [
+          'Lompati dulu appositive/participle di antara dua koma ("introduced after...").',
+          'Baca kerangka inti: "The new regulation restricts single-use plastic packaging in public hospitals."',
+          'Setelah inti jelas, tempelkan kembali informasi latar bahwa peraturan itu diperkenalkan setelah berbulan-bulan perdebatan.'
+        ],
+        misconception: 'Menerjemahkan kata demi kata dari kiri ke kanan sehingga frasa sisipan di tengah dianggap sebagai aksi utama.',
+        remediationNote: 'Biasakan menyalin 3 unsur inti (S + V + DO) dulu ke bahasa Anda, baru sisipkan detail tambahan.'
+      },
+
+      // --- PART A: ADVANCED (3) ---
+      {
+        id: 'Q8', num: 8, part: 'A', level: 'Advanced', origin: 'AI-Generated', type: 'token',
+        sd: 'SD1', title: 'Main Predicate di Tengah Jebakan Participle',
+        sentence: 'Proposals aimed at reducing carbon emissions by encouraging public transit use often face fierce resistance from motorists.',
+        tokens: ['Proposals', 'aimed', 'at', 'reducing', 'carbon', 'emissions', 'by', 'encouraging', 'public', 'transit', 'use', 'often', 'face', 'fierce', 'resistance', 'from', 'motorists.'],
+        correctIndices: [12],
+        selectMode: 'single',
+        prompt: 'Klik tepat SATU kata yang menjadi MAIN FINITE VERB (Predikat Utama) pada kalimat akademik ini.',
+        skeleton: '[S: Proposals (aimed at reducing... transit use)] [A: often] [V (Finite): face] [DO: fierce resistance] [A: from motorists].',
+        steps: [
+          'Evaluasi semua kata mirip verb: "aimed", "reducing", "encouraging", dan "face".',
+          '"aimed" = past participle (memodifikasi Proposals, bukan verb utama).',
+          '"reducing" dan "encouraging" = gerund setelah preposisi "at" dan "by" (bukan finite verb).',
+          'Satu-satunya finite main verb yang cocok dengan subjek jamak "Proposals" adalah "face".'
+        ],
+        misconception: 'Mengira "aimed" adalah verb lampau utama karena muncul tepat setelah subjek "Proposals".',
+        remediationNote: 'Tanya: "Proposals aimed" sudah masuk akal sebagai kalimat utuh? Belum! Itu masih frasa nomina subjek yang belum punya predikat.'
+      },
+      {
+        id: 'Q9', num: 9, part: 'A', level: 'Advanced', origin: 'AI-Generated', type: 'classify',
+        sd: 'SD6', title: 'Klasifikasi Fungsi Verb & Non-Finite dalam Satu Kalimat',
+        sentence: 'Analyzing large datasets collected from wearable devices allows scientists to detect early signs of fatigue.',
+        prompt: 'Pasangkan setiap kata/frasa bergaris bawah dengan fungsi gramatikalnya yang tepat di dalam struktur kalimat:',
+        items: [
+          { key: 'c1', label: 'Analyzing large datasets', answer: 'gerund_subj', options: [
+            { value: 'gerund_subj', text: 'Gerund Phrase sebagai Subject' },
+            { value: 'main_verb', text: 'Finite Main Verb' },
+            { value: 'part_mod', text: 'Past Participle Modifier' },
+            { value: 'inf_comp', text: 'To-Infinitive Complement/Tujuan' },
+          ]},
+          { key: 'c2', label: 'collected from wearable devices', answer: 'part_mod', options: [
+            { value: 'gerund_subj', text: 'Gerund Phrase sebagai Subject' },
+            { value: 'main_verb', text: 'Finite Main Verb' },
+            { value: 'part_mod', text: 'Past Participle Modifier' },
+            { value: 'inf_comp', text: 'To-Infinitive Complement/Tujuan' },
+          ]},
+          { key: 'c3', label: 'allows', answer: 'main_verb', options: [
+            { value: 'gerund_subj', text: 'Gerund Phrase sebagai Subject' },
+            { value: 'main_verb', text: 'Finite Main Verb' },
+            { value: 'part_mod', text: 'Past Participle Modifier' },
+            { value: 'inf_comp', text: 'To-Infinitive Complement/Tujuan' },
+          ]},
+          { key: 'c4', label: 'to detect early signs', answer: 'inf_comp', options: [
+            { value: 'gerund_subj', text: 'Gerund Phrase sebagai Subject' },
+            { value: 'main_verb', text: 'Finite Main Verb' },
+            { value: 'part_mod', text: 'Past Participle Modifier' },
+            { value: 'inf_comp', text: 'To-Infinitive Complement/Tujuan' },
+          ]},
+        ],
+        skeleton: '[S (Gerund Phrase): Analyzing large datasets (collected from wearable devices)] [V (Finite): allows] [DO: scientists] [OC (Infinitive): to detect early signs of fatigue].',
+        steps: [
+          '"Analyzing large datasets..." adalah satu kesatuan Gerund Phrase yang berperan sebagai Subject tunggal (sehingga butuh "allows" dengan -s).',
+          '"collected from wearable devices" adalah Past Participle Modifier pasif yang menerangkan "datasets".',
+          '"allows" adalah satu-satunya Finite Main Verb.',
+          '"to detect early signs" melengkapi pola verb "allow + object + to-infinitive".'
+        ],
+        misconception: 'Tertipu melihat kata benda jamak "devices" tepat sebelum "allows" atau menyangka "collected" adalah main verb.',
+        remediationNote: 'Gerund subject selalu diperlakukan sebagai subjek tunggal.'
+      },
+      {
+        id: 'Q10', num: 10, part: 'A', level: 'Advanced', origin: 'AI-Generated', type: 'reconstruct',
+        sd: 'SD9', title: 'Sentence Reconstruction dari Kalimat Nominalisasi',
+        sentence: 'The widespread adoption of automated translation tools in multinational corporations has significantly lowered communication barriers.',
+        prompt: 'Susun ulang potongan berikut menjadi urutan kerangka inti (Subject → Main Verb → Direct Object) yang paling akurat:',
+        chunks: [
+          { id: 'k1', text: 'communication barriers' },
+          { id: 'k2', text: 'The widespread adoption (of automated translation tools)' },
+          { id: 'k3', text: 'has lowered' },
+        ],
+        correctOrder: ['k2', 'k3', 'k1'],
+        skeleton: '[S (Nominalisation): The widespread adoption...] [V: has (significantly) lowered] [DO: communication barriers].',
+        steps: [
+          'Nominalisasi "adoption" (dari kata kerja adopt) menjadi head noun dari subjek kalimat.',
+          'Main verb-nya adalah "has lowered" (adverb "significantly" hanya memodifikasi verb).',
+          'Direct Object yang menerima aksi penurunan adalah "communication barriers".',
+          'Makna terurai: Karena perusahaan multinasional banyak mengadopsi alat terjemahan otomatis, hambatan komunikasi turun drastis.'
+        ],
+        misconception: 'Mengira subjek inti adalah "automated translation tools" (padahal itu ada di dalam frasa "of...").',
+        remediationNote: 'Saat bertemu pola "The + [Nominalisation] + of + [X]", subjek gramatikalnya tetap kata benda nominalisasi tersebut.'
+      },
+
+      // --- PART B: CAMBRIDGE AUTHENTIC APPLICATION (5) ---
+      {
+        id: 'Q11', num: 11, part: 'B', level: 'Cambridge', origin: 'Cambridge Authentic',
+        sourceRef: 'Cambridge IELTS 18 Academic · Test 1 · Reading Passage 1 ("Urban farming"), hlm. 16, Par. 2',
+        type: 'token', sd: 'SD1',
+        title: 'Cambridge App 1 — Melewati Appositive & Parenthetical',
+        sentence: 'Pascal Hardy, an engineer and sustainable development consultant, began experimenting with vertical farming and aeroponic growing towers – as the soil-free plastic tubes are known – on his Paris apartment block roof five years ago.',
+        tokens: ['Pascal', 'Hardy,', 'an', 'engineer', 'and', 'sustainable', 'development', 'consultant,', 'began', 'experimenting', 'with', 'vertical', 'farming', 'and', 'aeroponic', 'growing', 'towers', '–', 'as', 'the', 'soil-free', 'plastic', 'tubes', 'are', 'known', '–', 'on', 'his', 'Paris', 'apartment', 'block', 'roof', 'five', 'years', 'ago.'],
+        correctIndices: [0, 1, 8],
+        selectMode: 'multi',
+        prompt: 'Klik 3 kata yang membentuk pasangan inti Main Subject (2 kata) + Main Finite Verb (1 kata) pada kalimat autentik Cambridge ini. (Abaikan appositive & sisipan tanda pisah!)',
+        skeleton: '[S: Pascal Hardy], [Appositive: an engineer... consultant], [V (Finite): began] [Objek Gerund: experimenting with...] – [Sisipan: as ... are known] – [A: on his Paris apartment block roof five years ago].',
+        steps: [
+          'Lompati appositive di antara dua koma: "an engineer and sustainable development consultant".',
+          'Lompati sisipan di antara em-dash: "– as the soil-free plastic tubes are known –" (ini klausa sisipan, bukan predikat utama).',
+          'Tersisa inti: "Pascal Hardy" (Main Subject) + "began" (Main Finite Verb).'
+        ],
+        misconception: 'Tertarik memilih "are known" (di dalam sisipan) atau "experimenting" (gerund non-finite) sebagai Main Finite Verb.',
+        remediationNote: 'Di teks Passage 1, tanda koma ganda dan em-dash (– ... –) hampir selalu menyembunyikan informasi penjelas yang aman dilewati saat membaca skeleton.'
+      },
+      {
+        id: 'Q12', num: 12, part: 'B', level: 'Cambridge', origin: 'Cambridge Authentic',
+        sourceRef: 'Cambridge IELTS 18 Academic · Test 1 · Reading Passage 2 ("Forest management in Pennsylvania, USA"), hlm. 20, Par. C',
+        type: 'mcq', sd: 'SD2',
+        title: 'Cambridge App 2 — Head Noun & Verb Utama Melompati Relative Clause',
+        sentence: 'Several tree- and plant-cutting approaches, which could greatly improve the long-term quality of a forest, focus strongly or solely on the use of wood for those markets.',
+        options: [
+          { id: 'a', text: 'Head noun: "forest" · Main verb: "improve"', whyWrong: 'Keduanya terkurung di dalam non-defining relative clause ("which could greatly improve..."). Klausa ini hanya memberi info tambahan.' },
+          { id: 'b', text: 'Head noun: "approaches" · Main verb: "focus"', whyWrong: '' },
+          { id: 'c', text: 'Head noun: "quality" · Main verb: "focus"', whyWrong: '"quality" adalah objek di dalam klausa "which...", bukan subjek dari "focus".' },
+          { id: 'd', text: 'Head noun: "tree- and plant-cutting" · Main verb: "could improve"', whyWrong: '"tree- and plant-cutting" adalah premodifier (adjective majemuk), bukan head noun.' },
+        ],
+        correct: 'b',
+        skeleton: '[S: Several tree- and plant-cutting (approaches)], [Non-defining RC: which could greatly improve...] [V: focus] [A: strongly or solely] [Prep Phrase: on the use of wood for those markets].',
+        steps: [
+          'Pisahkan klausa relatif non-defining di antara koma: ", which could greatly improve the long-term quality of a forest,".',
+          'Subjek yang tersisa adalah "Several tree- and plant-cutting approaches" → Head noun: "approaches" (jamak).',
+          'Main finite verb yang langsung menyambung ke "approaches" adalah "focus" (bentuk jamak tanpa -s).'
+        ],
+        misconception: 'Salah memilih "could improve" sebagai aksi utama karena lebih dekat ke awal kalimat (SD1) atau salah memilih "forest" sebagai head noun (SD2/R01).',
+        remediationNote: 'Perhatikan tanda koma pembuka-penutup: di IELTS Passage 2, klausa "which..." di antara subjek dan verb adalah jebakan jarak jauh.'
+      },
+      {
+        id: 'Q13', num: 13, part: 'B', level: 'Cambridge', origin: 'Cambridge Authentic',
+        sourceRef: 'Cambridge IELTS 17 Academic · Test 1 · Reading Passage 2 ("Stadiums: past, present and future"), hlm. 20, Sec. B',
+        type: 'classify', sd: 'SD5',
+        title: 'Cambridge App 3 — Membedah Pola S–LV–SC & Frasa Preposisi',
+        sentence: 'The amphitheatre of Arles in southwest France, with a capacity of 25,000 spectators, is perhaps the best example of just how versatile stadiums can be.',
+        prompt: 'Klasifikasikan fungsi gramatikal setiap segmen dari kalimat autentik Cambridge ini:',
+        items: [
+          { key: 'b1', label: 'The amphitheatre', answer: 'subj', options: [
+            { value: 'subj', text: 'Head Noun / Main Subject' },
+            { value: 'pp_mod', text: 'Prepositional Phrase Modifier (bukan subjek)' },
+            { value: 'lv', text: 'Main Linking Verb' },
+            { value: 'sc', text: 'Subject Complement (SC)' },
+          ]},
+          { key: 'b2', label: 'with a capacity of 25,000 spectators', answer: 'pp_mod', options: [
+            { value: 'subj', text: 'Head Noun / Main Subject' },
+            { value: 'pp_mod', text: 'Prepositional Phrase Modifier (bukan subjek)' },
+            { value: 'lv', text: 'Main Linking Verb' },
+            { value: 'sc', text: 'Subject Complement (SC)' },
+          ]},
+          { key: 'b3', label: 'is', answer: 'lv', options: [
+            { value: 'subj', text: 'Head Noun / Main Subject' },
+            { value: 'pp_mod', text: 'Prepositional Phrase Modifier (bukan subjek)' },
+            { value: 'lv', text: 'Main Linking Verb' },
+            { value: 'sc', text: 'Subject Complement (SC)' },
+          ]},
+          { key: 'b4', label: 'the best example of just how versatile stadiums can be', answer: 'sc', options: [
+            { value: 'subj', text: 'Head Noun / Main Subject' },
+            { value: 'pp_mod', text: 'Prepositional Phrase Modifier (bukan subjek)' },
+            { value: 'lv', text: 'Main Linking Verb' },
+            { value: 'sc', text: 'Subject Complement (SC)' },
+          ]},
+        ],
+        skeleton: '[S: The amphitheatre (of Arles in southwest France)], [PP: with a capacity...], [LV: is] [A: perhaps] [SC: the best example of just how versatile stadiums can be].',
+        steps: [
+          'Kata benda inti subjek adalah "amphitheatre" (tunggal) → cocok dengan linking verb "is" (bukan "are", walau ada "spectators" jamak sebelum koma).',
+          '"of Arles", "in southwest France", dan "with a capacity of 25,000 spectators" adalah prepositional phrases yang memperluas subjek.',
+          '"is" adalah Main Linking Verb.',
+          'Frasa "the best example of just how versatile stadiums can be" menamai ulang/mendeskripsikan subjek → Subject Complement (SC).'
+        ],
+        misconception: 'Mengira "25,000 spectators" ikut menentukan predikat atau menganggap "can be" adalah predikat utama kalimat.',
+        remediationNote: 'Perhatikan kaitan ke soal Matching Headings / Summary: kalimat ini menegaskan bahwa stadion bisa sangat serbaguna (versatile).'
+      },
+      {
+        id: 'Q14', num: 14, part: 'B', level: 'Cambridge', origin: 'Cambridge Authentic',
+        sourceRef: 'Cambridge IELTS 16 Academic · Test 1 · Reading Passage 3 ("The future of work"), hlm. 24, Par. 2',
+        type: 'mcq', sd: 'SD4',
+        title: 'Cambridge App 4 — Klausa Utama vs That-Noun Clause & Nominalisasi',
+        sentence: "Dr Stella Pachidi from Cambridge Judge Business School believes that some of the most fundamental changes are happening as a result of the 'algorithmication' of jobs that are dependent on data rather than on production – the so-called knowledge economy.",
+        options: [
+          { id: 'a', text: 'Predikat utama kalimat adalah "are happening", dengan subjek "fundamental changes".', whyWrong: '"some of the most fundamental changes are happening..." berada di dalam "that-clause" (Noun Clause) yang berfungsi sebagai objek dari "believes".' },
+          { id: 'b', text: 'Predikat utama adalah "believes", dan seluruh klausa "that ..." adalah Direct Object dari "believes".', whyWrong: '' },
+          { id: 'c', text: 'Klausa "that are dependent on data" adalah klausa independen utama.', whyWrong: 'Itu adalah relative clause yang memodifikasi kata benda "jobs".' },
+          { id: 'd', text: 'Kata "algorithmication" berfungsi sebagai finite verb di kalimat ini.', whyWrong: '"algorithmication" adalah nominalisasi (noun dengan akhiran -tion) setelah artikel "the".' },
+        ],
+        correct: 'b',
+        skeleton: '[S: Dr Stella Pachidi (from...)] [V: believes] [DO (Noun Clause): that some of the most fundamental changes are happening as a result of the \'algorithmication\' of jobs (RC: that are dependent on data...)].',
+        steps: [
+          'Identifikasi klausa paling luar (main clause): "Dr Stella Pachidi believes [something]".',
+          'Pertanyaan "believes what?" dijawab oleh seluruh Noun Clause yang diawali "that".',
+          'Di dalam Noun Clause itu sendiri terdapat nominalisasi "\'algorithmication\' of jobs" (proses menjadikan pekerjaan berbasis algoritma) dan relative clause "that are dependent on data...".'
+        ],
+        misconception: 'Bingung membedakan kata "that" pertama (pembuka Noun Clause objek) dengan kata "that" kedua (Relative Pronoun penjelas "jobs").',
+        remediationNote: 'Dalam soal opini/Matching People di Passage 3, selalu kunci siapa subjek klausa utama ("Dr Stella Pachidi believes...") agar jelas mana klaim ahli vs fakta.'
+      },
+      {
+        id: 'Q15', num: 15, part: 'B', level: 'Cambridge', origin: 'Cambridge Authentic',
+        sourceRef: 'Cambridge IELTS 20 Academic · Test 1 ("How Stress Affects Our Judgement") · Sumber NotebookLM: PART 3 CAM 20 TEST 1.pdf (Paragraf collective fear)',
+        type: 'meaning', sd: 'SD10',
+        title: 'Cambridge App 5 — Ultimate Skeleton & Makna Passage 3',
+        sentence: 'The fact that stress increases the likelihood that we will focus more on alarming messages, together with the fact that it spreads extremely rapidly, can create collective fear that is not always justified.',
+        prompt: 'Setelah melucuti seluruh klausa bertingkat dan sisipan "together with...", manakah kerangka inti (S + V + DO) beserta makna yang paling tepat?',
+        options: [
+          { id: 'a', text: 'Kerangka: "stress spreads rapidly" → Stres yang menyebar cepat selalu menyebabkan ketakutan kolektif yang dibenarkan.', whyWrong: 'Ini membalik makna "not always justified" (tidak selalu dapat dibenarkan) dan salah memilih subjek utama.' },
+          { id: 'b', text: 'Kerangka: "The fact (...) can create collective fear" → Fakta bahwa stres membuat kita lebih fokus pada pesan mengkhawatirkan (bersama fakta bahwa stres menyebar sangat cepat) dapat menciptakan ketakutan kolektif yang tidak selalu beralasan.', whyWrong: '' },
+          { id: 'c', text: 'Kerangka: "alarming messages create stress" → Pesan mengkhawatirkan menciptakan stres yang memicu kita mengabaikan berita buruk.', whyWrong: 'Tidak sesuai teks; stres justru meningkatkan fokus pada pesan mengkhawatirkan.' },
+          { id: 'd', text: 'Kerangka: "we will focus on collective fear" → Kita cenderung fokus pada ketakutan kolektif ketika menyebarkan berita.', whyWrong: '"we will focus" berada di dalam klausa pelengkap yang menjelaskan "likelihood", bukan predikat utama.' },
+        ],
+        correct: 'b',
+        skeleton: '[S: The fact (that stress increases the likelihood...)] , [Adjunct: together with the fact (that it spreads...)] , [V (Modal): can create] [DO: collective fear (RC: that is not always justified)].',
+        steps: [
+          'Head noun dari subjek kalimat adalah "The fact" (bukan "stress", "likelihood", atau "messages").',
+          'Sisipan ", together with the fact that it spreads extremely rapidly," adalah keterangan tambahan — tidak mengubah head noun.',
+          'Main finite predicate adalah frasa modal "can create".',
+          'Direct Object adalah "collective fear", diikuti relative clause "that is not always justified" (tidak selalu beralasan/dibenarkan).',
+          'Ini langsung menjelaskan mengapa pernyataan Q13 ("can lead us to take unnecessary precautions") bernilai YES.'
+        ],
+        misconception: 'Tenggelam di tumpukan tiga klausa "that" berurutan sehingga gagal melihat "can create" sebagai satu-satunya kata kerja utama kalimat.',
+        remediationNote: 'Ketika melihat pola "The fact that ... , [sisipan] , can/may/will [Verb]", loncat langsung ke kata kerja modalnya untuk menemukan ide utama!'
+      },
+    ];
+
+    // =========================================================================
+    // DATA: REMEDIATION QUESTION BANK (AI-Generated, Targeted by SD Code)
+    // =========================================================================
+    const REMEDIATION_BANK = [
+      {
+        id: 'REM1', sd: 'SD1', origin: 'AI-Generated (Remediasi)', title: 'Remediasi SD1 — Main Verb vs Sisipan Koma',
+        sentence: 'The initial findings, published prematurely in an online journal, sparked intense skepticism among peer reviewers.',
+        options: [
+          { id: 'a', text: 'published' },
+          { id: 'b', text: 'sparked' },
+          { id: 'c', text: 'online' },
+        ],
+        correct: 'b',
+        explain: 'Frasa ", published prematurely in an online journal," adalah sisipan past participle. Kerangka utamanya: "The initial findings sparked intense skepticism."'
+      },
+      {
+        id: 'REM2', sd: 'SD2', origin: 'AI-Generated (Remediasi)', title: 'Remediasi SD2 (R01) — Head Noun di Frasa Preposisi',
+        sentence: 'A detailed assessment of several competing renewable technologies is scheduled for next quarter.',
+        options: [
+          { id: 'a', text: 'technologies' },
+          { id: 'b', text: 'assessment' },
+          { id: 'c', text: 'quarter' },
+        ],
+        correct: 'b',
+        explain: '"of several competing renewable technologies" adalah frasa preposisi penjelas. Head noun subjek tunggalnya adalah "assessment" (cocok dengan "is scheduled").'
+      },
+      {
+        id: 'REM3', sd: 'SD4', origin: 'AI-Generated (Remediasi)', title: 'Remediasi SD4 — Batas Klausa & Jenis Kalimat',
+        sentence: 'The committee reviewed the budget carefully and rejected two costly proposals.',
+        options: [
+          { id: 'a', text: 'Simple sentence (compound predicate)' },
+          { id: 'b', text: 'Compound sentence' },
+          { id: 'c', text: 'Complex sentence' },
+        ],
+        correct: 'a',
+        explain: 'Hanya ada 1 subjek ("The committee") dengan 2 verb ("reviewed" dan "rejected"). Tanpa subjek kedua, ini tetap Simple Sentence.'
+      },
+      {
+        id: 'REM4', sd: 'SD5', origin: 'AI-Generated (Remediasi)', title: 'Remediasi SD5 — Linking Verb + Subject Complement',
+        sentence: 'Despite heavy investment in automated software, human judgment remains indispensable in clinical diagnosis.',
+        options: [
+          { id: 'a', text: 'Direct Object (DO)' },
+          { id: 'b', text: 'Subject Complement (SC)' },
+          { id: 'c', text: 'Object Complement (OC)' },
+        ],
+        correct: 'b',
+        explain: '"remains" adalah linking verb (sejenis to be/become), sehingga kata sifat "indispensable" mendeskripsikan subjek "human judgment" → Subject Complement.'
+      },
+      {
+        id: 'REM5', sd: 'SD6', origin: 'AI-Generated (Remediasi)', title: 'Remediasi SD6 — Finite vs Non-Finite',
+        sentence: 'To improve long-term retention, instructors often assign short retrieval quizzes.',
+        options: [
+          { id: 'a', text: 'To improve' },
+          { id: 'b', text: 'assign' },
+          { id: 'c', text: 'retention' },
+        ],
+        correct: 'b',
+        explain: '"To improve" adalah non-finite to-infinitive tujuan; satu-satunya finite main verb yang terikat pada subjek "instructors" adalah "assign".'
+      },
+      {
+        id: 'REM6', sd: 'SD9', origin: 'AI-Generated (Remediasi)', title: 'Remediasi SD9 — Nominalisation Skeleton',
+        sentence: 'The gradual decline in manual manufacturing jobs reflects rapid technological automation.',
+        options: [
+          { id: 'a', text: 'manufacture' },
+          { id: 'b', text: 'decline (yang merujuk pada turunnya pekerjaan manufaktur)' },
+          { id: 'c', text: 'automation (menjadi subjek utama)' },
+        ],
+        correct: 'b',
+        explain: 'Subjek gramatikalnya adalah nominalisasi "The gradual decline" (bukan "jobs" atau "automation"). Intinya: Penurunan pekerjaan manual mencerminkan otomatisasi teknologi.'
+      },
+      {
+        id: 'REM7', sd: 'SD10', origin: 'AI-Generated (Remediasi)', title: 'Remediasi SD10 — Makna Proposisi Inti',
+        sentence: 'The policy, which critics initially dismissed as impractical, reduced urban congestion by nearly 20 percent.',
+        options: [
+          { id: 'a', text: 'Para kritikus mengurangi kemacetan kota hampir 20 persen.' },
+          { id: 'b', text: 'Kebijakan itu (meski awalnya dianggap tidak praktis oleh kritikus) mengurangi kemacetan kota hampir 20 persen.' },
+          { id: 'c', text: 'Kemacetan kota dianggap tidak praktis oleh kebijakan tersebut.' },
+        ],
+        correct: 'b',
+        explain: 'Kerangka inti: "The policy reduced urban congestion by nearly 20 percent." Klausa "which critics initially dismissed..." hanya info latar.'
+      },
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT (with safe localStorage wrapper)
+    // =========================================================================
+    const STORAGE_KEY = 'ielts_sd_mod1_state_v1';
+    const defaultState = () => ({
+      activeTab: 'overview',
+      qFilter: 'all',
+      currentIndex: 0,
+      answers: {}, // { [qId]: { submitted: true, userVal: any, displayUser: string, isCorrect: bool } }
+      drafts: {},  // { [qId]: any }
+      remediationAnswers: {}, // { [remId]: { submitted: true, picked: string, isCorrect: bool } }
+    });
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return { ...defaultState(), ...parsed };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) { /* ignore storage restrictions */ }
+    }
+
+    let state = loadState();
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getFilteredQuestions() {
+      if (state.qFilter === 'all') return CORE_QUESTIONS;
+      return CORE_QUESTIONS.filter(q => q.part === state.qFilter);
+    }
+
+    function getStats() {
+      const total = CORE_QUESTIONS.length;
+      let answered = 0, correct = 0;
+      const errors = [];
+      const bySd = {};
+
+      for (const q of CORE_QUESTIONS) {
+        if (!bySd[q.sd]) bySd[q.sd] = { total: 0, answered: 0, correct: 0 };
+        bySd[q.sd].total += 1;
+
+        const ans = state.answers[q.id];
+        if (ans && ans.submitted) {
+          answered += 1;
+          bySd[q.sd].answered += 1;
+          if (ans.isCorrect) {
+            correct += 1;
+            bySd[q.sd].correct += 1;
+          } else {
+            errors.push({ q, ans });
+          }
+        }
+      }
+      const pct = answered > 0 ? Math.round((correct / answered) * 100) : null;
+      const finalPct = answered === total ? Math.round((correct / total) * 100) : null;
+      return { total, answered, correct, pct, finalPct, errors, bySd };
+    }
+
+    function formatCorrectAnswer(q) {
+      if (q.type === 'mcq' || q.type === 'meaning') {
+        const opt = q.options.find(o => o.id === q.correct);
+        return opt ? opt.text : q.correct;
+      }
+      if (q.type === 'token') {
+        return q.correctIndices.map(i => q.tokens[i].replace(/[.,]+$/, '')).join(' + ');
+      }
+      if (q.type === 'error') {
+        const seg = q.errorSegments.find(s => s.isError);
+        return `"${seg.text}" → "${q.correctFix}"`;
+      }
+      if (q.type === 'classify') {
+        return q.items.map(it => {
+          const o = it.options.find(op => op.value === it.answer);
+          return `${it.label}: ${o ? o.text : it.answer}`;
+        }).join('; ');
+      }
+      if (q.type === 'reconstruct') {
+        return q.correctOrder.map(id => q.chunks.find(c => c.id === id).text).join(' → ');
+      }
+      return '';
+    }
+
+    // =========================================================================
+    // TAB NAVIGATION
+    // =========================================================================
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      saveState();
+
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const panel = document.getElementById(`tab-${tabName}`);
+      if (panel) panel.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle('tab-active', active);
+        btn.classList.toggle('bg-slate-100', !active);
+        btn.classList.toggle('text-slate-700', !active);
+      });
+
+      if (tabName === 'quiz') renderQuiz();
+      if (tabName === 'tracker') renderTracker();
+      if (tabName === 'remediation') renderRemediation();
+      if (tabName === 'overview') renderOverview();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // RENDER: HEADER & OVERVIEW
+    // =========================================================================
+    function updateHeaderAndBadges() {
+      const s = getStats();
+      document.getElementById('headerProgressText').textContent = `${s.answered}/${s.total}`;
+      document.getElementById('headerProgressBar').style.width = `${(s.answered / s.total) * 100}%`;
+
+      const remBadge = document.getElementById('remediationBadge');
+      if (s.answered === s.total && s.finalPct < 80) {
+        remBadge.classList.remove('hidden');
+      } else {
+        remBadge.classList.add('hidden');
+      }
+    }
+
+    function renderOverview() {
+      updateHeaderAndBadges();
+      const s = getStats();
+
+      document.getElementById('ovAnswered').innerHTML = `${s.answered}<span class="text-sm font-medium text-slate-300">/${s.total}</span>`;
+      document.getElementById('ovAccuracy').textContent = s.pct !== null ? `${s.pct}%` : '—';
+
+      const badge = document.getElementById('ovStatusBadge');
+      const hint = document.getElementById('ovStatusHint');
+      if (s.answered === 0) {
+        badge.textContent = 'Belum Dimulai';
+        badge.className = 'rounded-full bg-slate-700 px-2 py-0.5 font-semibold text-slate-200';
+        hint.textContent = 'Selesaikan 15 soal inti untuk mengaktifkan evaluasi penguasaan.';
+      } else if (s.answered < s.total) {
+        badge.textContent = 'Sedang Berjalan';
+        badge.className = 'rounded-full bg-indigo-500 px-2 py-0.5 font-semibold text-white';
+        hint.textContent = `Tersisa ${s.total - s.answered} soal inti lagi sebelum laporan kelulusan Modul 1.`;
+      } else if (s.finalPct >= 80) {
+        badge.textContent = 'Siap ke Modul 2';
+        badge.className = 'rounded-full bg-emerald-500 px-2 py-0.5 font-semibold text-white';
+        hint.textContent = `Skor Anda ${s.finalPct}% (${s.correct}/15) — melampaui ambang batas awal 80%!`;
+      } else {
+        badge.textContent = 'Perlu Remediasi';
+        badge.className = 'rounded-full bg-amber-500 px-2 py-0.5 font-semibold text-white';
+        hint.textContent = `Skor Anda ${s.finalPct}% (${s.correct}/15) — di bawah 80%. Buka tab Remediasi untuk latihan terarah.`;
+      }
+
+      // Render Initial Diagnostic bars
+      const barsEl = document.getElementById('initialDiagnosticBars');
+      barsEl.innerHTML = INITIAL_DIAGNOSTIC.map(d => `
+        <div>
+          <div class="mb-1 flex justify-between text-xs">
+            <span class="font-medium text-slate-700">${escapeHtml(d.label)}</span>
+            <span class="font-bold text-slate-900">${d.score}/${d.max}</span>
+          </div>
+          <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+            <div class="h-full rounded-full ${d.color}" style="width: ${(d.score / d.max) * 100}%"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // RENDER: QUIZ (15 CORE QUESTIONS)
+    // =========================================================================
+    function renderQuiz() {
+      updateHeaderAndBadges();
+      const s = getStats();
+      document.getElementById('quizAnsweredCount').textContent = s.answered;
+      document.getElementById('quizCorrectCount').textContent = s.correct;
+
+      // Filter button styling
+      document.querySelectorAll('.qfilter-btn').forEach(btn => {
+        const active = btn.dataset.qfilter === state.qFilter;
+        btn.className = active
+          ? 'qfilter-btn rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white'
+          : 'qfilter-btn rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200';
+      });
+
+      const list = getFilteredQuestions();
+      if (state.currentIndex >= list.length) state.currentIndex = 0;
+      const q = list[state.currentIndex];
+
+      // Pills
+      const pillsEl = document.getElementById('questionPills');
+      pillsEl.innerHTML = list.map((item, idx) => {
+        const ans = state.answers[item.id];
+        let cls = 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50';
+        if (ans && ans.submitted) {
+          cls = ans.isCorrect
+            ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
+            : 'border-rose-300 bg-rose-50 text-rose-800';
+        }
+        if (idx === state.currentIndex) {
+          cls += ' ring-2 ring-indigo-500 ring-offset-1';
+        }
+        return `<button type="button" data-qidx="${idx}" class="qpill-btn flex h-8 w-8 items-center justify-center rounded-lg border text-xs font-bold transition ${cls}">${item.num}</button>`;
+      }).join('');
+
+      // Active Question Card
+      const card = document.getElementById('questionCard');
+      const ans = state.answers[q.id];
+      const submitted = Boolean(ans && ans.submitted);
+      const isCam = q.part === 'B';
+
+      const originBadge = isCam
+        ? `<span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700 ring-1 ring-emerald-200"><i data-lucide="bookmark-check" class="h-3 w-3"></i> Cambridge Authentic</span>`
+        : `<span class="inline-flex items-center gap-1 rounded-full bg-sky-50 px-2.5 py-0.5 text-[11px] font-bold text-sky-700 ring-1 ring-sky-200"><i data-lucide="cpu" class="h-3 w-3"></i> AI-Generated (${escapeHtml(q.level)})</span>`;
+
+      const typeLabelMap = {
+        mcq: 'Multiple Choice',
+        token: 'Klik Kata di Kalimat',
+        error: 'Error Correction',
+        classify: 'Klasifikasi Fungsi',
+        reconstruct: 'Sentence Reconstruction',
+        meaning: 'Interpretasi Makna',
+      };
+
+      const sourceBlock = q.sourceRef
+        ? `<div class="mt-2 flex items-start gap-1.5 rounded-lg bg-emerald-50/70 px-3 py-1.5 text-[11px] font-medium text-emerald-900 ring-1 ring-emerald-200/70">
+             <i data-lucide="book" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600"></i>
+             <span>${escapeHtml(q.sourceRef)}</span>
+           </div>`
+        : '';
+
+      // Render interaction area by question type
+      let inputHtml = '';
+      if (q.type === 'mcq' || q.type === 'meaning') {
+        const picked = submitted ? ans.userVal : state.drafts[q.id];
+        inputHtml = `<div class="mt-4 space-y-2.5">` + q.options.map(opt => {
+          let style = 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-indigo-50/30';
+          if (!submitted && picked === opt.id) style = 'border-indigo-600 bg-indigo-50 ring-1 ring-indigo-500';
+          if (submitted) {
+            if (opt.id === q.correct) style = 'border-emerald-500 bg-emerald-50 text-emerald-950';
+            else if (picked === opt.id && picked !== q.correct) style = 'border-rose-400 bg-rose-50 text-rose-950';
+            else style = 'border-slate-200 bg-slate-50/60 opacity-75';
+          }
+          return `
+            <button type="button" ${submitted ? 'disabled' : ''} data-mcq="${opt.id}" class="mcq-opt flex w-full items-start gap-3 rounded-xl border p-3.5 text-left text-xs transition sm:text-sm ${style}">
+              <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-current text-xs font-bold uppercase">${opt.id}</span>
+              <span class="leading-relaxed">${escapeHtml(opt.text)}</span>
+            </button>
+          `;
+        }).join('') + `</div>`;
+      } else if (q.type === 'token') {
+        const selected = submitted ? ans.userVal : (state.drafts[q.id] || []);
+        const modeHint = q.selectMode === 'single'
+          ? 'Pilih tepat 1 kata pada kalimat di bawah (klik ulang untuk membatalkan).'
+          : `Pilih tepat ${q.correctIndices.length} kata pada kalimat di bawah (klik ulang untuk membatalkan).`;
+        inputHtml = `
+          <div class="mt-3 text-[11px] font-medium text-indigo-700">${modeHint}</div>
+          <div class="mt-2 flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-slate-50 p-4">
+            ${q.tokens.map((tok, i) => {
+              let cls = 'bg-white border-slate-300 text-slate-800';
+              if (!submitted && selected.includes(i)) cls = 'token-selected';
+              if (submitted) {
+                const isCorr = q.correctIndices.includes(i);
+                const isSel = selected.includes(i);
+                if (isCorr && isSel) cls = 'token-correct';
+                else if (!isCorr && isSel) cls = 'token-wrong';
+                else if (isCorr && !isSel) cls = 'token-missed';
+                else cls = 'bg-white border-slate-200 text-slate-400';
+              }
+              return `<button type="button" ${submitted ? 'disabled' : ''} data-tok="${i}" class="token-btn rounded-lg border px-2.5 py-1.5 text-sm font-medium ${cls}">${escapeHtml(tok)}</button>`;
+            }).join('')}
+          </div>
+          <div class="mt-2 text-xs text-slate-600">
+            Pilihan Anda saat ini: <span class="font-semibold text-slate-900">${selected.length ? selected.map(i => q.tokens[i].replace(/[.,]+$/, '')).join(' · ') : '(belum ada)'}</span>
+          </div>
+        `;
+      } else if (q.type === 'error') {
+        const draft = submitted ? ans.userVal : (state.drafts[q.id] || { segId: null, fix: '' });
+        inputHtml = `
+          <div class="mt-3 space-y-3">
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Langkah 1: Klik segmen yang salah</div>
+            <div class="flex flex-wrap gap-2 rounded-xl border border-slate-200 bg-slate-50 p-4">
+              ${q.errorSegments.map(seg => {
+                let cls = 'border-slate-300 bg-white text-slate-800 hover:border-indigo-400';
+                if (!submitted && draft.segId === seg.id) cls = 'border-indigo-600 bg-indigo-600 text-white';
+                if (submitted) {
+                  if (seg.isError) cls = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold';
+                  else if (draft.segId === seg.id) cls = 'border-rose-400 bg-rose-50 text-rose-900';
+                  else cls = 'border-slate-200 bg-white text-slate-500';
+                }
+                return `<button type="button" ${submitted ? 'disabled' : ''} data-seg="${seg.id}" class="err-seg rounded-lg border px-3 py-1.5 text-sm transition ${cls}">${escapeHtml(seg.text)}</button>`;
+              }).join('')}
+            </div>
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Langkah 2: Pilih bentuk perbaikannya</div>
+            <div class="flex flex-wrap gap-2">
+              ${q.fixChoices.map(fc => {
+                let cls = 'border-slate-300 bg-white text-slate-800 hover:border-indigo-400';
+                if (!submitted && draft.fix === fc) cls = 'border-indigo-600 bg-indigo-50 font-semibold text-indigo-800 ring-1 ring-indigo-500';
+                if (submitted) {
+                  if (fc === q.correctFix) cls = 'border-emerald-500 bg-emerald-50 font-semibold text-emerald-900';
+                  else if (draft.fix === fc) cls = 'border-rose-400 bg-rose-50 text-rose-900';
+                  else cls = 'border-slate-200 bg-slate-50 text-slate-400';
+                }
+                return `<button type="button" ${submitted ? 'disabled' : ''} data-fix="${escapeHtml(fc)}" class="err-fix rounded-lg border px-3 py-1.5 text-xs transition ${cls}">${escapeHtml(fc)}</button>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      } else if (q.type === 'classify') {
+        const draft = submitted ? ans.userVal : (state.drafts[q.id] || {});
+        inputHtml = `
+          <div class="mt-4 space-y-2.5">
+            ${q.items.map(it => {
+              const val = draft[it.key] || '';
+              let rowCls = 'border-slate-200 bg-slate-50/70';
+              if (submitted) {
+                rowCls = val === it.answer
+                  ? 'border-emerald-300 bg-emerald-50/60'
+                  : 'border-rose-300 bg-rose-50/60';
+              }
+              return `
+                <div class="flex flex-col justify-between gap-2 rounded-xl border p-3 sm:flex-row sm:items-center ${rowCls}">
+                  <div class="text-sm font-semibold text-slate-900">"${escapeHtml(it.label)}"</div>
+                  <select ${submitted ? 'disabled' : ''} data-clskey="${it.key}" class="cls-select w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 sm:w-72">
+                    <option value="">— Pilih fungsi gramatikal —</option>
+                    ${it.options.map(op => `<option value="${op.value}" ${val === op.value ? 'selected' : ''}>${escapeHtml(op.text)}</option>`).join('')}
+                  </select>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (q.type === 'reconstruct') {
+        const order = submitted ? ans.userVal : (state.drafts[q.id] || []);
+        const remaining = q.chunks.filter(c => !order.includes(c.id));
+        inputHtml = `
+          <div class="mt-4 space-y-3">
+            <div class="rounded-xl border border-dashed border-indigo-300 bg-indigo-50/40 p-3.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wide text-indigo-700">Urutan Anda (Subject → Verb → Object)</span>
+                ${!submitted && order.length ? `<button type="button" id="clearOrderBtn" class="text-[11px] font-semibold text-rose-600 hover:underline">Ulangi urutan</button>` : ''}
+              </div>
+              <div class="mt-2 flex flex-wrap items-center gap-2 min-h-[36px]">
+                ${order.length === 0 ? `<span class="text-xs text-slate-400">Klik potongan frasa di bawah sesuai urutan kerangka inti...</span>` :
+                  order.map((cid, i) => {
+                    const ch = q.chunks.find(c => c.id === cid);
+                    return `
+                      <span class="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white">
+                        <span class="rounded bg-white/20 px-1 text-[10px]">${i + 1}</span>
+                        ${escapeHtml(ch.text)}
+                        ${!submitted ? `<button type="button" data-rmchunk="${cid}" class="rm-chunk ml-1 hover:text-amber-200">×</button>` : ''}
+                      </span>
+                      ${i < order.length - 1 ? `<span class="text-slate-400 font-bold">→</span>` : ''}
+                    `;
+                  }).join('')
+                }
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${remaining.map(ch => `
+                <button type="button" ${submitted ? 'disabled' : ''} data-addchunk="${ch.id}" class="chip-pool-btn add-chunk rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-800 transition">
+                  + ${escapeHtml(ch.text)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // Feedback Block (ONLY shown after submit!)
+      let feedbackHtml = '';
+      if (submitted) {
+        const whyWrongDetail = (() => {
+          if (ans.isCorrect) return '';
+          if (q.type === 'mcq' || q.type === 'meaning') {
+            const pickedOpt = q.options.find(o => o.id === ans.userVal);
+            return pickedOpt && pickedOpt.whyWrong
+              ? `<p class="mt-2 text-xs text-rose-900"><strong>Mengapa jawaban Anda kurang tepat:</strong> ${escapeHtml(pickedOpt.whyWrong)}</p>`
+              : '';
+          }
+          if (q.type === 'token') {
+            return `<p class="mt-2 text-xs text-rose-900"><strong>Mengapa jawaban Anda kurang tepat:</strong> Anda memilih <em>"${escapeHtml(ans.displayUser)}"</em>, yang bukan merupakan target struktur utama (perhatikan highlight kuning putus-putus untuk posisi yang seharusnya).</p>`;
+          }
+          return `<p class="mt-2 text-xs text-rose-900"><strong>Jawaban Anda:</strong> ${escapeHtml(ans.displayUser)}</p>`;
+        })();
+
+        feedbackHtml = `
+          <div class="mt-6 rounded-2xl border p-4 sm:p-5 ${ans.isCorrect ? 'border-emerald-200 bg-emerald-50/70' : 'border-rose-200 bg-rose-50/70'}">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="flex h-7 w-7 items-center justify-center rounded-full ${ans.isCorrect ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">
+                  <i data-lucide="${ans.isCorrect ? 'check' : 'x'}" class="h-4 w-4"></i>
+                </span>
+                <div>
+                  <h4 class="text-sm font-extrabold ${ans.isCorrect ? 'text-emerald-900' : 'text-rose-900'}">
+                    ${ans.isCorrect ? 'Analisis Tepat!' : 'Belum Tepat — Tercatat di Error Tracker'}
+                  </h4>
+                  <p class="text-[11px] font-medium ${ans.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+                    Kategori Subskill: ${q.sd} · ${escapeHtml(SD_CATEGORIES[q.sd].name)}
+                  </p>
+                </div>
+              </div>
+              <span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold ${ans.isCorrect ? 'bg-emerald-200/70 text-emerald-900' : 'bg-rose-200/70 text-rose-900'}">${q.sd}</span>
+            </div>
+
+            ${whyWrongDetail}
+
+            <div class="mt-3 rounded-xl bg-white p-3.5 ring-1 ring-slate-200/80">
+              <p class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Jawaban Benar</p>
+              <p class="mt-0.5 text-xs font-bold text-slate-900 sm:text-sm">${escapeHtml(formatCorrectAnswer(q))}</p>
+              <p class="mt-2 text-[11px] font-bold uppercase tracking-wide text-indigo-600">Pemetaan Kerangka Kalimat (Sentence Skeleton)</p>
+              <p class="mt-0.5 font-mono text-[11px] leading-relaxed text-slate-800 sm:text-xs">${escapeHtml(q.skeleton)}</p>
+            </div>
+
+            <div class="mt-3 space-y-1.5 text-xs text-slate-800">
+              <p class="font-bold text-slate-900">Analisis Langkah demi Langkah:</p>
+              <ol class="list-decimal space-y-1 pl-4">
+                ${q.steps.map(st => `<li>${escapeHtml(st)}</li>`).join('')}
+              </ol>
+            </div>
+
+            <div class="mt-3 grid gap-2 sm:grid-cols-2">
+              <div class="rounded-lg bg-amber-50 p-2.5 text-[11px] text-amber-950 ring-1 ring-amber-200">
+                <span class="font-bold">Miskonsepsi yang Sering Terjadi:</span> ${escapeHtml(q.misconception)}
+              </div>
+              <div class="rounded-lg bg-indigo-50 p-2.5 text-[11px] text-indigo-950 ring-1 ring-indigo-200">
+                <span class="font-bold">Latihan Penguatan Singkat:</span> ${escapeHtml(q.remediationNote)}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Sentence box (hide duplicate plain sentence for token/error types since interactive tokens already display it)
+      const sentenceBox = (q.type === 'token' || q.type === 'error')
+        ? ''
+        : `<div class="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm font-medium leading-relaxed text-slate-900 sm:text-base">
+             “${escapeHtml(q.sentence)}”
+           </div>`;
+
+      card.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded-lg bg-slate-900 px-2.5 py-1 text-xs font-extrabold text-white">Soal ${q.num} / 15</span>
+            ${originBadge}
+            <span class="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">${typeLabelMap[q.type]}</span>
+            <span class="rounded-md bg-indigo-50 px-2 py-0.5 text-[11px] font-bold text-indigo-700">${q.sd}</span>
+          </div>
+        </div>
+        ${sourceBlock}
+        <h3 class="mt-4 text-base font-bold text-slate-900">${escapeHtml(q.title)}</h3>
+        ${sentenceBox}
+        <p class="mt-3 text-xs font-semibold text-slate-700 sm:text-sm">${escapeHtml(q.prompt)}</p>
+        ${inputHtml}
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
+          <div class="flex gap-2">
+            <button type="button" id="prevQBtn" ${state.currentIndex === 0 ? 'disabled' : ''} class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40">
+              <i data-lucide="chevron-left" class="h-3.5 w-3.5"></i> Sebelumnya
+            </button>
+            <button type="button" id="nextQBtn" ${state.currentIndex === list.length - 1 ? 'disabled' : ''} class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40">
+              Berikutnya <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
+            </button>
+          </div>
+          ${!submitted
+            ? `<button type="button" id="submitQBtn" class="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-5 py-2.5 text-xs font-bold text-white shadow hover:bg-indigo-500">
+                 <i data-lucide="check-circle-2" class="h-4 w-4"></i> Periksa Jawaban
+               </button>`
+            : (state.currentIndex < list.length - 1
+                ? `<button type="button" id="nextAfterSubmitBtn" class="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-bold text-white hover:bg-slate-800">
+                     Lanjut Soal Berikutnya <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                   </button>`
+                : `<button type="button" data-goto="tracker" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-emerald-500">
+                     Lihat Laporan Diagnostik <i data-lucide="bar-chart-3" class="h-4 w-4"></i>
+                   </button>`)
+          }
+        </div>
+        ${feedbackHtml}
+      `;
+
+      // Attach listeners for the active question
+      pillsEl.querySelectorAll('.qpill-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          state.currentIndex = Number(b.dataset.qidx);
+          saveState();
+          renderQuiz();
+        });
+      });
+
+      card.querySelectorAll('.mcq-opt').forEach(b => {
+        b.addEventListener('click', () => {
+          state.drafts[q.id] = b.dataset.mcq;
+          saveState();
+          renderQuiz();
+        });
+      });
+
+      card.querySelectorAll('[data-tok]').forEach(b => {
+        b.addEventListener('click', () => {
+          const i = Number(b.dataset.tok);
+          let cur = Array.isArray(state.drafts[q.id]) ? [...state.drafts[q.id]] : [];
+          if (q.selectMode === 'single') {
+            cur = cur.includes(i) ? [] : [i];
+          } else {
+            if (cur.includes(i)) cur = cur.filter(x => x !== i);
+            else {
+              if (cur.length >= q.correctIndices.length) cur.shift();
+              cur.push(i);
+            }
+          }
+          state.drafts[q.id] = cur.sort((a, z) => a - z);
+          saveState();
+          renderQuiz();
+        });
+      });
+
+      card.querySelectorAll('.err-seg').forEach(b => {
+        b.addEventListener('click', () => {
+          const cur = state.drafts[q.id] || { segId: null, fix: '' };
+          cur.segId = b.dataset.seg;
+          state.drafts[q.id] = cur;
+          saveState();
+          renderQuiz();
+        });
+      });
+
+      card.querySelectorAll('.err-fix').forEach(b => {
+        b.addEventListener('click', () => {
+          const cur = state.drafts[q.id] || { segId: null, fix: '' };
+          cur.fix = b.dataset.fix;
+          state.drafts[q.id] = cur;
+          saveState();
+          renderQuiz();
+        });
+      });
+
+      card.querySelectorAll('.cls-select').forEach(sel => {
+        sel.addEventListener('change', () => {
+          const cur = state.drafts[q.id] || {};
+          cur[sel.dataset.clskey] = sel.value;
+          state.drafts[q.id] = cur;
+          saveState();
+        });
+      });
+
+      card.querySelectorAll('.add-chunk').forEach(b => {
+        b.addEventListener('click', () => {
+          const cur = Array.isArray(state.drafts[q.id]) ? [...state.drafts[q.id]] : [];
+          if (!cur.includes(b.dataset.addchunk)) cur.push(b.dataset.addchunk);
+          state.drafts[q.id] = cur;
+          saveState();
+          renderQuiz();
+        });
+      });
+
+      card.querySelectorAll('.rm-chunk').forEach(b => {
+        b.addEventListener('click', () => {
+          const cur = (state.drafts[q.id] || []).filter(id => id !== b.dataset.rmchunk);
+          state.drafts[q.id] = cur;
+          saveState();
+          renderQuiz();
+        });
+      });
+
+      const clearOrderBtn = document.getElementById('clearOrderBtn');
+      if (clearOrderBtn) {
+        clearOrderBtn.addEventListener('click', () => {
+          state.drafts[q.id] = [];
+          saveState();
+          renderQuiz();
+        });
+      }
+
+      const prevBtn = document.getElementById('prevQBtn');
+      if (prevBtn) prevBtn.addEventListener('click', () => {
+        if (state.currentIndex > 0) { state.currentIndex--; saveState(); renderQuiz(); }
+      });
+      const nextBtn = document.getElementById('nextQBtn');
+      if (nextBtn) nextBtn.addEventListener('click', () => {
+        if (state.currentIndex < list.length - 1) { state.currentIndex++; saveState(); renderQuiz(); }
+      });
+      const nextAfterBtn = document.getElementById('nextAfterSubmitBtn');
+      if (nextAfterBtn) nextAfterBtn.addEventListener('click', () => {
+        if (state.currentIndex < list.length - 1) { state.currentIndex++; saveState(); renderQuiz(); }
+      });
+      const gotoTrackerBtn = card.querySelector('[data-goto="tracker"]');
+      if (gotoTrackerBtn) gotoTrackerBtn.addEventListener('click', () => switchTab('tracker'));
+
+      const submitBtn = document.getElementById('submitQBtn');
+      if (submitBtn) submitBtn.addEventListener('click', () => submitQuestion(q));
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function submitQuestion(q) {
+      const draft = state.drafts[q.id];
+      let isCorrect = false;
+      let displayUser = '';
+
+      if (q.type === 'mcq' || q.type === 'meaning') {
+        if (!draft) { showToast('Pilih salah satu jawaban terlebih dahulu.'); return; }
+        isCorrect = draft === q.correct;
+        const opt = q.options.find(o => o.id === draft);
+        displayUser = opt ? `${opt.id.toUpperCase()}. ${opt.text}` : draft;
+      } else if (q.type === 'token') {
+        const sel = Array.isArray(draft) ? draft : [];
+        if (sel.length !== q.correctIndices.length) {
+          showToast(`Pilih tepat ${q.correctIndices.length} kata pada kalimat.`);
+          return;
+        }
+        const sortedSel = [...sel].sort((a, b) => a - b);
+        const sortedCor = [...q.correctIndices].sort((a, b) => a - b);
+        isCorrect = sortedSel.every((v, i) => v === sortedCor[i]);
+        displayUser = sortedSel.map(i => q.tokens[i].replace(/[.,]+$/, '')).join(' + ');
+      } else if (q.type === 'error') {
+        if (!draft || !draft.segId || !draft.fix) {
+          showToast('Lengkapi Langkah 1 (segmen salah) dan Langkah 2 (perbaikan).');
+          return;
+        }
+        const seg = q.errorSegments.find(s => s.id === draft.segId);
+        isCorrect = Boolean(seg && seg.isError && draft.fix === q.correctFix);
+        displayUser = `"${seg ? seg.text : ''}" → "${draft.fix}"`;
+      } else if (q.type === 'classify') {
+        const obj = draft || {};
+        const missing = q.items.some(it => !obj[it.key]);
+        if (missing) { showToast('Lengkapi semua pilihan klasifikasi terlebih dahulu.'); return; }
+        isCorrect = q.items.every(it => obj[it.key] === it.answer);
+        displayUser = q.items.map(it => {
+          const op = it.options.find(o => o.value === obj[it.key]);
+          return `${it.label}: ${op ? op.text : ''}`;
+        }).join('; ');
+      } else if (q.type === 'reconstruct') {
+        const ord = Array.isArray(draft) ? draft : [];
+        if (ord.length !== q.chunks.length) {
+          showToast('Susun semua potongan frasa terlebih dahulu.');
+          return;
+        }
+        isCorrect = ord.every((id, i) => id === q.correctOrder[i]);
+        displayUser = ord.map(id => q.chunks.find(c => c.id === id).text).join(' → ');
+      }
+
+      state.answers[q.id] = {
+        submitted: true,
+        userVal: draft,
+        displayUser,
+        isCorrect,
+      };
+      saveState();
+      renderQuiz();
+      showToast(isCorrect ? 'Jawaban tepat!' : `Tercatat di Error Tracker (${q.sd}).`);
+    }
+
+    // =========================================================================
+    // RENDER: ERROR TRACKER & MASTERY REPORT
+    // =========================================================================
+    function renderTracker() {
+      updateHeaderAndBadges();
+      const s = getStats();
+
+      // Mastery Banner
+      const banner = document.getElementById('masteryBanner');
+      if (s.answered === 0) {
+        banner.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900">Laporan Diagnostik Belum Tersedia</h2>
+              <p class="mt-1 text-xs text-slate-600">Kerjakan minimal beberapa soal (idealnya 15 soal inti) agar pelacakan error SD1–SD10 dan kesiapan Modul 2 dapat dihitung.</p>
+            </div>
+            <button type="button" id="trGoQuiz" class="rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-indigo-500">Mulai Kuis Modul 1</button>
+          </div>
+        `;
+      } else if (s.answered < s.total) {
+        banner.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">Progres Sementara</span>
+              <h2 class="mt-1.5 text-lg font-extrabold text-slate-900">Skor Saat Ini: ${s.correct}/${s.answered} (${s.pct}%)</h2>
+              <p class="mt-1 text-xs text-slate-600">Masih ada ${s.total - s.answered} soal inti yang belum dijawab. Ambang batas lanjut ke Modul 2 adalah <strong>80% (12/15 benar)</strong>.</p>
+            </div>
+            <button type="button" id="trGoQuiz" class="rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-indigo-500">Lanjutkan Kuis</button>
+          </div>
+        `;
+      } else if (s.finalPct >= 80) {
+        banner.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">Memenuhi Ambang Penguasaan ≥ 80%</span>
+              <h2 class="mt-1.5 text-lg font-extrabold text-emerald-950">Skor Akhir Modul 1: ${s.correct}/15 (${s.finalPct}%)</h2>
+              <p class="mt-1 text-xs text-slate-700">Kerangka dasar Sentence Skeleton Anda sudah stabil. Anda siap meminta <strong>Modul 2 — Complex Noun Phrase</strong> (Fokus lanjutan R01 &amp; R02).</p>
+            </div>
+            <button type="button" id="trGoRem" class="rounded-xl border border-emerald-300 bg-white px-4 py-2.5 text-xs font-bold text-emerald-800 hover:bg-emerald-50">Latihan Pengayaan (Opsional)</button>
+          </div>
+        `;
+      } else {
+        banner.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">Di Bawah Ambang 80% — Remediasi Direkomendasikan</span>
+              <h2 class="mt-1.5 text-lg font-extrabold text-slate-900">Skor Akhir Modul 1: ${s.correct}/15 (${s.finalPct}%)</h2>
+              <p class="mt-1 text-xs text-slate-600">Ditemukan ${s.errors.length} kesalahan. Selesaikan <strong>Mode Remediasi</strong> yang menargetkan kode error Anda sebelum lanjut ke Modul 2.</p>
+            </div>
+            <button type="button" id="trGoRem" class="rounded-xl bg-amber-500 px-4 py-2.5 text-xs font-bold text-white hover:bg-amber-600">Buka Mode Remediasi</button>
+          </div>
+        `;
+      }
+
+      const goQuiz = document.getElementById('trGoQuiz');
+      if (goQuiz) goQuiz.addEventListener('click', () => switchTab('quiz'));
+      const goRem = document.getElementById('trGoRem');
+      if (goRem) goRem.addEventListener('click', () => switchTab('remediation'));
+
+      // Subskill bars
+      const sdBars = document.getElementById('sdBarsContainer');
+      const sdOrder = Object.keys(s.bySd).sort();
+      sdBars.innerHTML = sdOrder.map(code => {
+        const d = s.bySd[code];
+        const acc = d.answered > 0 ? Math.round((d.correct / d.answered) * 100) : 0;
+        const barCol = d.answered === 0 ? 'bg-slate-200' : (acc >= 80 ? 'bg-emerald-500' : (acc >= 50 ? 'bg-amber-500' : 'bg-rose-500'));
+        return `
+          <div>
+            <div class="mb-1 flex items-center justify-between text-xs">
+              <span class="font-semibold text-slate-800">${code} — ${escapeHtml(SD_CATEGORIES[code].name)}</span>
+              <span class="font-bold text-slate-900">${d.answered > 0 ? `${d.correct}/${d.answered} (${acc}%)` : `0/${d.total} dijawab`}</span>
+            </div>
+            <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+              <div class="h-full rounded-full transition-all duration-300 ${barCol}" style="width: ${d.answered > 0 ? acc : 0}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Diagnostic Summary
+      const stable = [], weak = [];
+      for (const code of sdOrder) {
+        const d = s.bySd[code];
+        if (d.answered === 0) continue;
+        const acc = d.correct / d.answered;
+        if (acc >= 0.8) stable.push(code);
+        else weak.push(code);
+      }
+
+      document.getElementById('diagnosticSummaryContainer').innerHTML = `
+        <div class="rounded-xl bg-emerald-50 p-3 ring-1 ring-emerald-200">
+          <p class="font-bold text-emerald-900">Skill Stabil (≥ 80%)</p>
+          <p class="mt-0.5 text-emerald-800">${stable.length ? stable.map(c => `${c} (${SD_CATEGORIES[c].name})`).join(', ') : 'Belum ada data mencukupi.'}</p>
+        </div>
+        <div class="rounded-xl bg-rose-50 p-3 ring-1 ring-rose-200">
+          <p class="font-bold text-rose-900">Skill Perlu Penguatan (&lt; 80%)</p>
+          <p class="mt-0.5 text-rose-800">${weak.length ? weak.map(c => `${c} (${SD_CATEGORIES[c].name})`).join(', ') : (s.answered ? 'Tidak ada skill lemah pada percobaan sejauh ini!' : 'Belum ada data mencukupi.')}</p>
+        </div>
+        <div class="rounded-xl bg-indigo-50 p-3 ring-1 ring-indigo-200">
+          <p class="font-bold text-indigo-900">Fokus Tinjauan Konsep</p>
+          <p class="mt-0.5 text-indigo-800">${weak.length ? weak.map(c => `<strong>${c}:</strong> ${escapeHtml(SD_CATEGORIES[c].tip)}`).join(' ') : 'Pertahankan kebiasaan memisahkan modifier sebelum membaca pasangan S–V utama.'}</p>
+        </div>
+      `;
+
+      // Error Log Table
+      document.getElementById('errorCountPill').textContent = `${s.errors.length} Kesalahan Tercatat`;
+      const tbody = document.getElementById('errorLogTbody');
+      if (s.errors.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="px-3 py-6 text-center text-slate-500">Belum ada kesalahan tercatat.</td></tr>`;
+      } else {
+        tbody.innerHTML = s.errors.map(({ q, ans }) => `
+          <tr class="hover:bg-slate-50/80 align-top">
+            <td class="px-3 py-3 font-bold text-slate-900 whitespace-nowrap">Q${q.num}<div class="text-[10px] font-normal text-slate-500">${q.part === 'B' ? 'Cambridge' : 'Foundation'}</div></td>
+            <td class="px-3 py-3"><span class="rounded bg-rose-100 px-2 py-0.5 text-[11px] font-bold text-rose-800">${q.sd}</span></td>
+            <td class="px-3 py-3 text-rose-700">${escapeHtml(ans.displayUser)}</td>
+            <td class="px-3 py-3 font-medium text-emerald-800">${escapeHtml(formatCorrectAnswer(q))}</td>
+            <td class="px-3 py-3 text-slate-600">
+              <div><strong class="text-slate-800">Akar:</strong> ${escapeHtml(q.misconception)}</div>
+              <div class="mt-1"><strong class="text-indigo-700">Saran:</strong> ${escapeHtml(q.remediationNote)}</div>
+            </td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    // =========================================================================
+    // RENDER: REMEDIATION MODE (Targeted 5-7 questions)
+    // =========================================================================
+    function renderRemediation() {
+      updateHeaderAndBadges();
+      const s = getStats();
+      const missedCodes = [...new Set(s.errors.map(e => e.q.sd))];
+      const activeSet = missedCodes.length
+        ? REMEDIATION_BANK.filter(r => missedCodes.includes(r.sd)).concat(
+            REMEDIATION_BANK.filter(r => !missedCodes.includes(r.sd))
+          ).slice(0, Math.max(5, Math.min(7, missedCodes.length + 3)))
+        : REMEDIATION_BANK.slice(0, 5);
+
+      const header = document.getElementById('remediationHeader');
+      header.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">Mode Remediasi Terarah</span>
+            <h2 class="mt-1.5 text-lg font-extrabold text-slate-900">Latihan Penguatan Berdasarkan Pola Error Anda</h2>
+            <p class="mt-1 text-xs text-slate-600">
+              ${missedCodes.length
+                ? `Diprioritaskan pada kategori error Anda: <strong>${missedCodes.join(', ')}</strong>. Semua soal di bawah berlabel <strong>AI-Generated</strong>.`
+                : 'Belum ada kesalahan pada kuis inti. Anda tetap dapat mencoba 5 soal penguatan di bawah (berlabel <strong>AI-Generated</strong>).'}
+            </p>
+          </div>
+          <span class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">${activeSet.length} Soal Penguatan</span>
+        </div>
+      `;
+
+      const area = document.getElementById('remediationQuizArea');
+      area.innerHTML = activeSet.map((r, idx) => {
+        const ra = state.remediationAnswers[r.id];
+        const done = Boolean(ra && ra.submitted);
+        const isTarget = missedCodes.includes(r.sd);
+        return `
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="rounded bg-slate-900 px-2 py-0.5 text-[11px] font-bold text-white">R${idx + 1}</span>
+              <span class="rounded bg-indigo-50 px-2 py-0.5 text-[11px] font-bold text-indigo-700">${r.sd}</span>
+              ${isTarget ? `<span class="rounded bg-rose-100 px-2 py-0.5 text-[11px] font-bold text-rose-800">Prioritas Error Anda</span>` : ''}
+              <span class="rounded bg-sky-50 px-2 py-0.5 text-[11px] font-semibold text-sky-700">${r.origin}</span>
+            </div>
+            <h3 class="mt-2 text-sm font-bold text-slate-900">${escapeHtml(r.title)}</h3>
+            <p class="mt-2 rounded-xl bg-slate-50 p-3 text-sm font-medium text-slate-900 ring-1 ring-slate-200">“${escapeHtml(r.sentence)}”</p>
+            <div class="mt-3 grid gap-2 sm:grid-cols-3">
+              ${r.options.map(op => {
+                let cls = 'border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40';
+                if (done) {
+                  if (op.id === r.correct) cls = 'border-emerald-500 bg-emerald-50 font-bold text-emerald-900';
+                  else if (ra.picked === op.id) cls = 'border-rose-400 bg-rose-50 text-rose-900';
+                  else cls = 'border-slate-200 bg-slate-50 text-slate-400';
+                }
+                return `<button type="button" ${done ? 'disabled' : ''} data-remid="${r.id}" data-remopt="${op.id}" class="rem-btn rounded-xl border px-3 py-2 text-left text-xs transition ${cls}">
+                  <span class="font-bold uppercase">${op.id}.</span> ${escapeHtml(op.text)}
+                </button>`;
+              }).join('')}
+            </div>
+            ${done ? `
+              <div class="mt-3 rounded-lg p-3 text-xs ${ra.isCorrect ? 'bg-emerald-50 text-emerald-900 ring-1 ring-emerald-200' : 'bg-rose-50 text-rose-900 ring-1 ring-rose-200'}">
+                <strong>${ra.isCorrect ? 'Benar!' : 'Kurang tepat.'}</strong> ${escapeHtml(r.explain)}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      area.querySelectorAll('.rem-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const rid = btn.dataset.remid;
+          const opt = btn.dataset.remopt;
+          const item = REMEDIATION_BANK.find(x => x.id === rid);
+          if (!item) return;
+          state.remediationAnswers[rid] = {
+            submitted: true,
+            picked: opt,
+            isCorrect: opt === item.correct,
+          };
+          saveState();
+          renderRemediation();
+        });
+      });
+    }
+
+    // =========================================================================
+    // INIT & GLOBAL EVENT LISTENERS
+    // =========================================================================
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll('[data-goto]').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.goto));
+    });
+
+    document.querySelectorAll('.qfilter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.qFilter = btn.dataset.qfilter;
+        state.currentIndex = 0;
+        saveState();
+        renderQuiz();
+      });
+    });
+
+    // Reset modal (no confirm())
+    const resetModal = document.getElementById('resetModal');
+    document.getElementById('openResetBtn').addEventListener('click', () => {
+      resetModal.classList.remove('hidden');
+      resetModal.classList.add('flex');
+    });
+    document.getElementById('cancelResetBtn').addEventListener('click', () => {
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+    });
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      state = defaultState();
+      saveState();
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+      switchTab('overview');
+      showToast('Semua progres Modul 1 telah direset.');
+    });
+
+    // Initial render
+    switchTab(state.activeTab || 'overview');
+  </script>
+</body>
+</html>
