@@ -264,4 +264,13 @@ window.QUIZZES = [
     file: "A-Structural-Decoding-2.html",
     total: 105
   },
+  {
+    id: "structuralrevisi",
+    skill: "Reading",
+    type: "Kuis",
+    title: "A. Revisi Structural Decoding",
+    desc: "Kuis remedial 64 soal untuk titik lemah Structural Decoding, dengan revisi jawaban dan latihan hambatan.",
+    file: "A-Revisi-Structural-Decoding.html",
+    total: 64
+  },
 ];

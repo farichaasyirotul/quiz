@@ -10,7 +10,7 @@ const KEYS = [
   "ielts_causative_50_v1", "ielts_100_quiz_answers_v1", "ielts_complex_v1", "ielts_diag_state_v1",
   "ielts_verbals_quiz_v1", "ielts_line_graph_300_state_v1", "ielts_map_quiz_50_v1",
   "ielts_process_100_v1", "ielts_bottleneck_drill_v1",
-  "ielts_speaking_300_state_v1", "ielts_task2_300_state_v1", "ielts_grammar_error_map_v1", "ielts_v2_300_competence_state", "ielts_grammar_mc_100_v1", "cleft_mastery_state_v1", "es_mastery_100q_v1", "ielts_matching_100_v2", "ielts_gp200_state_v1", "ielts_mcq_100_diag_v1", "ielts_mcq_100_master_v1", "ielts_diag_v1", "ielts_sd_mod1_state_v1", "ielts_sd_all_modules_v1",
+  "ielts_speaking_300_state_v1", "ielts_task2_300_state_v1", "ielts_grammar_error_map_v1", "ielts_v2_300_competence_state", "ielts_grammar_mc_100_v1", "cleft_mastery_state_v1", "es_mastery_100q_v1", "ielts_matching_100_v2", "ielts_gp200_state_v1", "ielts_mcq_100_diag_v1", "ielts_mcq_100_master_v1", "ielts_diag_v1", "ielts_sd_mod1_state_v1", "ielts_sd_all_modules_v1", "ielts_sd_remedial_64_v1",
   ...(window.QUIZZES || []).map(q => "ielts_quiz_" + q.id),
   "ielts_log" /* harus paling akhir */
 ];
@@ -36,8 +36,8 @@ function status(text, label, action) {
 
 /* ---------- menggabungkan data dua perangkat ---------- */
 const isObject = v => v && typeof v === "object" && !Array.isArray(v);
-const isAnswer = v => isObject(v) && ("isCorrect" in v || "correct" in v || "ok" in v || "status" in v);
-const tries = v => (v && (v.attemptCount || v.attempts || v.n)) || 0;
+const isAnswer = v => isObject(v) && ("isCorrect" in v || "correct" in v || "ok" in v || "status" in v || "currentCorrect" in v);
+const tries = v => (v && (v.attemptCount || v.attempts || v.n || (v.revisions && v.revisions.length))) || 0;
 
 function merge(a, b, useMax) {
   if (a === undefined) return b;

@@ -286,6 +286,18 @@
     };
   })({"SD1":"Skeleton & Head Noun","SD2":"Modifier Attachment","SD3":"Clause Hierarchy","SD4":"Complement Structure","SD5":"Preposition & Noun Complement","SD6":"Finite vs Non-Finite","SD7":"Clause & Phrase Reduction","SD8":"Inversion & Marked Order","SD9":"Nominalisation","SD10":"Structural Meaning"});
 
+  readers.structuralrevisi = (function (topics, map) {
+    return function () {
+      var s = (read("ielts_sd_remedial_64_v1") || {}).records || {};
+      return summarize(Object.keys(s).filter(function (id) { return id in map; }),
+        function (id) { return s[id].currentCorrect; },
+        function (id) { return (s[id].revisions || []).length; },
+        function (id) { return !s[id].currentCorrect; },
+        function (id) { return topics[map[id]]; });
+    };
+  })(["Inversion & Marked Order","Modifier Attachment","Preposition & Noun Complement","SD6 + SD9 — Finite/Non-Finite & Nominalisation","Sentence Skeleton & Head Noun"],
+    {"Q1":2,"Q2":2,"Q3":2,"Q4":2,"Q5":2,"Q6":2,"Q7":2,"Q8":2,"Q9":2,"Q10":2,"Q11":2,"Q12":2,"Q13":2,"Q14":2,"Q15":2,"Q16":4,"Q17":4,"Q18":4,"Q19":4,"Q20":4,"Q21":4,"Q22":4,"Q23":4,"Q24":4,"Q25":4,"Q26":4,"Q27":4,"Q28":4,"Q29":4,"Q30":4,"Q31":0,"Q32":0,"Q33":0,"Q34":0,"Q35":0,"Q36":0,"Q37":0,"Q38":0,"Q39":0,"Q40":0,"Q41":0,"Q42":0,"Q43":1,"Q44":1,"Q45":1,"Q46":1,"Q47":1,"Q48":1,"Q49":1,"Q50":1,"Q51":1,"Q52":1,"Q53":1,"Q54":1,"Q55":3,"Q56":3,"Q57":3,"Q58":3,"Q59":3,"Q60":3,"Q61":3,"Q62":3,"Q63":3,"Q64":3});
+
   function stats(id) {
     if (readers[id]) return readers[id]();
     var s = read("ielts_quiz_" + id) || {};
@@ -331,7 +343,7 @@
     var original = Storage.prototype.setItem;
     Storage.prototype.setItem = function (key, value) {
       original.call(this, key, value);
-      if (/^(ielts_grammar_300_v1|conditional_mastery_v1|vp-stats|ielts_causative_50_v1|ielts_100_quiz_answers_v1|ielts_complex_v1|ielts_diag_state_v1|ielts_verbals_quiz_v1|ielts_line_graph_300_state_v1|ielts_map_quiz_50_v1|ielts_process_100_v1|ielts_bottleneck_drill_v1|ielts_speaking_300_state_v1|ielts_task2_300_state_v1|ielts_grammar_error_map_v1|ielts_v2_300_competence_state|ielts_grammar_mc_100_v1|cleft_mastery_state_v1|es_mastery_100q_v1|ielts_matching_100_v2|ielts_gp200_state_v1|ielts_mcq_100_diag_v1|ielts_mcq_100_master_v1|ielts_diag_v1|ielts_sd_mod1_state_v1|ielts_sd_all_modules_v1)$/.test(key)) sync();
+      if (/^(ielts_grammar_300_v1|conditional_mastery_v1|vp-stats|ielts_causative_50_v1|ielts_100_quiz_answers_v1|ielts_complex_v1|ielts_diag_state_v1|ielts_verbals_quiz_v1|ielts_line_graph_300_state_v1|ielts_map_quiz_50_v1|ielts_process_100_v1|ielts_bottleneck_drill_v1|ielts_speaking_300_state_v1|ielts_task2_300_state_v1|ielts_grammar_error_map_v1|ielts_v2_300_competence_state|ielts_grammar_mc_100_v1|cleft_mastery_state_v1|es_mastery_100q_v1|ielts_matching_100_v2|ielts_gp200_state_v1|ielts_mcq_100_diag_v1|ielts_mcq_100_master_v1|ielts_diag_v1|ielts_sd_mod1_state_v1|ielts_sd_all_modules_v1|ielts_sd_remedial_64_v1)$/.test(key)) sync();
     };
     var back = document.createElement("a");
     back.href = "index.html";
