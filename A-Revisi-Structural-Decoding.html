@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Structural Decoding — Remedial Quiz (64 Soal)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .sentence-box strong { background: #fef3c7; color: #92400e; padding: 0 3px; border-radius: 4px; font-weight: 700; }
+    .sentence-box code { background: #f1f5f9; color: #0f172a; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+    .diag-body code { background: #f1f5f9; color: #0f172a; padding: 1px 5px; border-radius: 4px; font-size: 0.88em; }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0">
+          <i data-lucide="git-branch" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">IELTS Structural Decoding Remedial</h1>
+          <p class="text-xs text-slate-500 hidden sm:block truncate">64 Soal Terarah • Diagnosis 9-Poin • Revisi Tanpa Reset</p>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar">
+        <button data-tab="quiz" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-indigo-50 text-indigo-700">Latihan</button>
+        <button data-tab="dashboard" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-600 hover:bg-slate-100">Dashboard</button>
+        <button data-tab="remedial" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-600 hover:bg-slate-100 flex items-center gap-1">
+          Remedial <span id="nav-recurring-badge" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-rose-600 text-white">0</span>
+        </button>
+        <button data-tab="report" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-600 hover:bg-slate-100">Laporan Akhir</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6">
+    <!-- TAB: QUIZ -->
+    <section id="tab-quiz" class="space-y-5">
+      <!-- Compact Live Metrics Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5">
+        <div class="bg-white rounded-xl border border-slate-200 p-3">
+          <div class="text-[11px] font-medium text-slate-500">Progres</div>
+          <div class="text-lg font-bold text-slate-900"><span id="kpi-answered">0</span><span class="text-xs font-medium text-slate-400"> / 64</span></div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-3">
+          <div class="text-[11px] font-medium text-slate-500">Akurasi Awal</div>
+          <div class="text-lg font-bold text-indigo-700" id="kpi-first-acc">—</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-3">
+          <div class="text-[11px] font-medium text-slate-500">Setelah Revisi</div>
+          <div class="text-lg font-bold text-emerald-700" id="kpi-curr-acc">—</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-3">
+          <div class="text-[11px] font-medium text-slate-500">Benar Awal</div>
+          <div class="text-lg font-bold text-emerald-600" id="kpi-first-correct">0</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-3">
+          <div class="text-[11px] font-medium text-slate-500">Diperbaiki</div>
+          <div class="text-lg font-bold text-amber-600" id="kpi-corrected">0</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-3 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-[11px] font-medium text-slate-500">Masih Salah</div>
+            <div class="text-lg font-bold text-rose-600" id="kpi-still-wrong">0</div>
+          </div>
+          <button id="btn-open-reset" class="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Reset progres">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Stage Selector Bar -->
+      <div id="stage-tabs" class="flex flex-wrap gap-2"></div>
+
+      <!-- Main Quiz Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left/Main Column -->
+        <div class="lg:col-span-8 space-y-4">
+          <!-- Stage Intro Card (Collapsible) -->
+          <div id="stage-intro-card" class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+            <div class="px-5 py-4 flex items-center justify-between gap-3 bg-gradient-to-r from-indigo-50 to-slate-50 border-b border-slate-200">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span id="intro-badge" class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-indigo-600 text-white"></span>
+                  <span id="intro-priority" class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-amber-100 text-amber-800"></span>
+                  <span id="intro-prior-acc" class="text-xs text-slate-600 font-medium"></span>
+                </div>
+                <h2 id="intro-title" class="text-base sm:text-lg font-bold text-slate-900 mt-1"></h2>
+              </div>
+              <button id="btn-toggle-intro" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 shrink-0">
+                Tutup Konsep
+              </button>
+            </div>
+            <div id="stage-intro-body" class="p-5 space-y-4">
+              <p id="intro-summary" class="text-sm text-slate-700 leading-relaxed"></p>
+              <div id="intro-cards" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+              <div class="bg-slate-50 rounded-xl border border-slate-200 p-3.5 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Perbandingan Kontrastif</div>
+                <div id="intro-contrast" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+              </div>
+              <div id="stage1-quickstart" class="hidden flex flex-wrap items-center justify-between gap-3 pt-1">
+                <span class="text-xs text-slate-600">Disarankan mulai dari <strong>5 soal pertama</strong> untuk kalibrasi cepat, atau tampilkan seluruh 15 soal Stage 1.</span>
+                <div class="flex gap-2">
+                  <button id="btn-filter-first5" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">Fokus 5 Soal Pertama</button>
+                  <button id="btn-filter-all" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition">Semua 15 Soal</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Question Card -->
+          <div id="question-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <!-- Header -->
+            <div class="px-5 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="q-number" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold"></span>
+                <span id="q-skill" class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-xs font-semibold"></span>
+                <span id="q-diff" class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-700 text-xs font-medium"></span>
+                <span id="q-format" class="text-xs text-slate-500 font-medium hidden sm:inline"></span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="q-source-badge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold"></span>
+                <span id="q-status-badge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold"></span>
+              </div>
+            </div>
+
+            <!-- Body -->
+            <div class="p-5 space-y-4">
+              <div id="q-source-ref" class="hidden text-[11px] text-slate-500 flex items-center gap-1.5">
+                <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                <span></span>
+              </div>
+
+              <div id="q-prompt" class="text-sm sm:text-base font-semibold text-slate-900 leading-snug"></div>
+
+              <div class="sentence-box bg-slate-50 border border-slate-200 border-l-4 border-l-indigo-500 rounded-xl p-4 text-sm sm:text-base text-slate-800 leading-relaxed" id="q-sentence"></div>
+
+              <!-- Options container -->
+              <div id="q-options" class="space-y-2.5"></div>
+
+              <!-- Action Row -->
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                <div class="flex items-center gap-2">
+                  <button id="btn-submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-1.5">
+                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                    <span>Kirim Jawaban</span>
+                  </button>
+                  <button id="btn-edit" class="hidden px-4 py-2 rounded-xl text-sm font-semibold border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 transition flex items-center gap-1.5">
+                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                    <span>Edit Jawaban</span>
+                  </button>
+                  <button id="btn-cancel-edit" class="hidden px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+                    Batal
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <button id="btn-prev" class="px-3 py-2 rounded-xl text-sm font-medium border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 flex items-center gap-1">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i> Sebelumnya
+                  </button>
+                  <button id="btn-next" class="px-3 py-2 rounded-xl text-sm font-medium border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 flex items-center gap-1">
+                    Berikutnya <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Revision History Mini Strip -->
+              <div id="q-history-box" class="hidden bg-slate-50 rounded-xl border border-slate-200 p-3 text-xs text-slate-600">
+                <div class="font-semibold text-slate-800 mb-1 flex items-center gap-1.5">
+                  <i data-lucide="history" class="w-3.5 h-3.5"></i> Riwayat Jawaban & Revisi
+                </div>
+                <div id="q-history-list" class="space-y-1"></div>
+              </div>
+
+              <!-- 9-Point Diagnostic Feedback -->
+              <div id="q-feedback" class="hidden rounded-2xl border overflow-hidden"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sidebar: Navigator Grid -->
+        <aside class="lg:col-span-4 space-y-4 lg:sticky lg:top-20">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-900">Navigasi Soal (1–64)</h3>
+              <span id="nav-progress-pct" class="text-xs font-semibold text-indigo-700">0%</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div id="nav-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width:0%"></div>
+            </div>
+            <div class="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-600">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-200 inline-block"></span> Belum</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span> Benar Awal</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></span> Diperbaiki</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span> Salah</span>
+            </div>
+            <div id="navigator-grid" class="space-y-3 max-h-[58vh] overflow-y-auto custom-scroll pr-1"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB: DASHBOARD -->
+    <section id="tab-dashboard" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <h2 class="text-lg font-bold text-slate-900">Dashboard Progres & Akurasi Ganda</h2>
+        <p class="text-sm text-slate-600 mt-1"><strong>Akurasi Awal (First-Attempt)</strong> tidak pernah ditimpa saat Anda merevisi jawaban, sehingga kemajuan murni tetap terukur jujur terpisah dari <strong>Akurasi Setelah Revisi</strong>.</p>
+        <div id="dash-summary-cards" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <h3 class="text-sm font-bold text-slate-900">Akurasi per Tahap / Skill</h3>
+          <div id="dash-stage-bars" class="space-y-3"></div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <h3 class="text-sm font-bold text-slate-900">Top Bottlenecks (B1–B12)</h3>
+          <div id="dash-bottlenecks" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: REMEDIAL HUB -->
+    <section id="tab-remedial" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <h2 class="text-lg font-bold text-slate-900">Adaptive Remedial Hub (Bottleneck B1–B12)</h2>
+        <p class="text-sm text-slate-600 mt-1">Setiap kode bottleneck yang muncul <strong>2 kali atau lebih</strong> otomatis ditandai sebagai <span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 font-semibold text-xs">Recurring Error</span> dan membuka Mini-Lesson serta 1 soal konfirmasi cepat.</p>
+      </div>
+      <div id="remedial-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB: FINAL REPORT -->
+    <section id="tab-report" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Laporan Diagnostik Akhir</h2>
+          <p class="text-sm text-slate-600 mt-0.5">Ringkasan objektif Structural Decoding berdasarkan percobaan pertama vs pasca-revisi dan status kelulusan 85%.</p>
+        </div>
+        <div id="report-mastery-pill" class="px-4 py-2 rounded-xl text-sm font-bold"></div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm overflow-x-auto">
+        <h3 class="text-sm font-bold text-slate-900 mb-3">Tabel Evaluasi per Skill</h3>
+        <table class="w-full text-sm text-left border-collapse min-w-[600px]">
+          <thead>
+            <tr class="border-b border-slate-200 text-xs uppercase text-slate-500">
+              <th class="py-2 pr-4">Tahap & Skill</th>
+              <th class="py-2 px-3">Baseline 105</th>
+              <th class="py-2 px-3">Akurasi Awal</th>
+              <th class="py-2 px-3">Setelah Revisi</th>
+              <th class="py-2 px-3">Diagnosis</th>
+              <th class="py-2 pl-3">Status</th>
+            </tr>
+          </thead>
+          <tbody id="report-skill-table" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <h3 class="text-sm font-bold text-slate-900">Peringkat Bottleneck & Pola Kesalahan</h3>
+          <div id="report-bottleneck-rank" class="space-y-2 text-sm text-slate-700"></div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <h3 class="text-sm font-bold text-slate-900">Rekomendasi Remedial Lanjutan</h3>
+          <div id="report-recommendations" class="space-y-2 text-sm text-slate-700 leading-relaxed"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- In-page Reset Confirmation Modal -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center gap-3 text-rose-600">
+        <div class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <h3 class="text-base font-bold text-slate-900">Reset seluruh progres?</h3>
+      </div>
+      <p class="text-sm text-slate-600">Semua jawaban, riwayat revisi, catatan bottleneck, dan drill konfirmasi pada 64 soal ini akan dihapus dari penyimpanan browser Anda.</p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="btn-cancel-reset" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100">Batal</button>
+        <button id="btn-confirm-reset" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700">Ya, Reset Semua</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const APP_DATA = {"stages": [{"id": "S1", "code": "Stage 1", "skill": "SD5", "title": "SD5 — Preposition & Noun Complement", "priorAcc": 50, "count": 15, "priority": "Prioritas #1", "intro": {"summary": "Akurasi awal Anda pada SD5 adalah <strong>50%</strong>. Masalah utamanya bukan kurang hafal arti preposisi, melainkan belum konsisten membedakan apakah sebuah frasa/klausa <em>wajib melengkapi</em> nomina/verba/adjektiva (<strong>complement</strong>) atau hanya memberi keterangan tambahan yang bisa dihapus (<strong>modifier/adjunct</strong>).", "cards": [{"title": "Complement vs Modifier (PP)", "body": "<strong>Prepositional Complement</strong> diminta oleh makna kata intinya (<em>depend <u>on</u> X</em>, <em>awareness <u>of</u> Y</em>, <em>link <u>between</u> A and B</em>). <strong>Modifier/Adjunct</strong> bebas dan opsional (<em>in 2019</em>, <em>on the rooftop</em>, <em>with great care</em>).", "example": "the <strong>lack</strong> <u>of evidence</u> (complement) vs. the <strong>report</strong> <u>in Paris</u> (modifier lokasi)."}, {"title": "Noun Complement Clause vs Relative Clause", "body": "Pada <strong>Noun Complement Clause</strong>, kata <code>that</code> adalah <em>complementizer</em> dan klausa sesudahnya <strong>lengkap</strong> (tanpa posisi kosong). Pada <strong>Relative Clause</strong>, <code>that/which</code> menggantikan nomina di depan sehingga ada posisi <strong>kosong</strong> di dalam klausa.", "example": "the belief <u>that climate is changing</u> (lengkap → Complement) vs. the belief <u>which scientists tested __</u> (ada gap → Relative)."}, {"title": "Attachment & Semantic Role", "body": "Frasa preposisi tidak selalu menempel pada nomina yang paling dekat. Uji peran semantik (<em>agent, patient, beneficiary, instrument, topic</em>) dan tanyakan: <em>kata mana yang secara logis menuntut frasa ini?</em>", "example": "The committee issued a <strong>warning</strong> [to local residents] [about flooding] → keduanya melengkapi <em>warning</em>."}], "contrast": [{"label": "Noun Complement Clause", "en": "The idea <strong>that intelligence is not fixed</strong> gained support.", "note": "Klausa <em>intelligence is not fixed</em> lengkap; <em>that</em> bukan pengganti <em>idea</em>."}, {"label": "Relative Clause", "en": "The idea <strong>that/which the team proposed __</strong> gained support.", "note": "Ada objek kosong setelah <em>proposed</em>; <em>that/which</em> merujuk kembali ke <em>idea</em>."}]}, "questions": [{"id": "Q1", "stage": "S1", "skill": "SD5", "difficulty": "Basic", "source": "AI-Generated", "type": "mcq", "formatLabel": "Multiple Choice", "bottleneck": "B6", "prompt": "Identifikasi fungsi klausa yang dicetak tebal pada kalimat berikut.", "sentence": "The belief <strong>that urban trees cool city streets</strong> has influenced recent planning.", "options": ["Noun Complement Clause — merinci isi dari 'belief'", "Relative Clause — 'that' menggantikan subjek 'belief'", "Adverbial Clause — menyatakan alasan", "Main Clause — inti kalimat utama"], "correctIndex": 0, "correctDisplay": "Noun Complement Clause", "errorLoc": "Klausa 'that urban trees cool city streets' setelah nomina abstrak 'belief'.", "structure": "NP Subjek: [The belief [that urban trees cool city streets]] + Main Verb: [has influenced] + Object: [recent planning].", "whyWrong": "Jika Anda mengiranya Relative Clause, cek apakah ada subjek/objek kosong di dalam klausa: 'urban trees' (S) + 'cool' (V) + 'city streets' (O) sudah lengkap!", "whyRight": "Karena klausa sesudah 'that' sudah lengkap secara sintaktis dan menjelaskan ISI dari 'the belief', ini adalah Noun Complement Clause.", "principle": "Noun Complement Clause: <code>[Abstract Noun] + that + [Complete Clause]</code>. Kata <em>that</em> tidak bisa diganti dengan <em>which</em>.", "transfer": "<em>The claim <u>that vaccines reduce severe illness</u> is well documented.</em> (lengkap → Noun Complement Clause)."}, {"id": "Q2", "stage": "S1", "skill": "SD5", "difficulty": "Basic", "source": "AI-Generated", "type": "mcq", "formatLabel": "Compare Two Structures", "bottleneck": "B6", "prompt": "Bandingkan dua kalimat ini. Manakah analisis yang tepat?", "sentence": "(A) The report <strong>that the council rejected</strong> was leaked. | (B) The report <strong>that the budget was cut</strong> was leaked.", "options": ["(A) Relative Clause; (B) Noun Complement Clause", "(A) Noun Complement Clause; (B) Relative Clause", "Keduanya adalah Relative Clause", "Keduanya adalah Noun Complement Clause"], "correctIndex": 0, "correctDisplay": "(A) Relative Clause; (B) Noun Complement Clause", "errorLoc": "Perbedaan kelengkapan klausa setelah kata 'that' pada (A) vs (B).", "structure": "(A) 'the council rejected ___' (objek kosong → Relative). (B) 'the budget was cut' (pasif lengkap → Complement).", "whyWrong": "Jangan menyamakan dua struktur hanya karena sama-sama dimulai dengan 'The report that...'.", "whyRight": "Pada (A), 'that' berfungsi sebagai objek tersembunyi dari 'rejected'. Pada (B), 'that' hanya penghubung isi laporan.", "principle": "Uji cepat: ganti <em>that</em> dengan <em>which</em>. Jika kalimat tetap gramatikal (seperti A), itu Relative Clause.", "transfer": "<em>The theory <u>which Darwin proposed</u></em> (Relative) vs. <em>The theory <u>that species evolve</u></em> (Complement)."}, {"id": "Q3", "stage": "S1", "skill": "SD5", "difficulty": "Basic", "source": "AI-Generated", "type": "classify", "formatLabel": "Classify Grammatical Functions", "bottleneck": "B4", "prompt": "Klasifikasikan setiap frasa preposisional bertanda kurung sebagai <strong>Complement</strong> atau <strong>Modifier/Adjunct</strong>.", "sentence": "The laboratory has a shortage [of trained technicians] [during peak seasons].", "items": [{"label": "[of trained technicians]", "choices": ["Noun Complement (wajib melengkapi 'shortage')", "Modifier/Adjunct opsional"], "correctIndex": 0}, {"label": "[during peak seasons]", "choices": ["Noun Complement (wajib)", "Modifier/Adjunct waktu (opsional)"], "correctIndex": 1}], "correctDisplay": "1) Noun Complement, 2) Modifier/Adjunct", "errorLoc": "Hubungan 'shortage of X' vs keterangan waktu 'during peak seasons'.", "structure": "S [The laboratory] + V [has] + O [a shortage [of trained technicians]] + A [during peak seasons].", "whyWrong": "'shortage' secara makna menuntut informasi 'kekurangan apa?', sedangkan 'during peak seasons' hanya info waktu tambahan.", "whyRight": "Menghapus 'of trained technicians' membuat makna 'a shortage' tidak lengkap; menghapus 'during peak seasons' tetap menyisakan kalimat utuh.", "principle": "Nomina hasil proses/keadaan (<em>shortage, lack, increase, need</em>) hampir selalu menuntut complement berpreposisi <em>of/in/for</em>.", "transfer": "<em>There is a growing demand <u>for clean energy</u> (complement) <u>in Europe</u> (adjunct).</em>"}, {"id": "Q4", "stage": "S1", "skill": "SD5", "difficulty": "Basic", "source": "AI-Generated", "type": "mcq", "formatLabel": "Multiple Choice", "bottleneck": "B4", "prompt": "Pada kalimat berikut, frasa preposisional <em>on public funding</em> berfungsi sebagai apa?", "sentence": "Several regional museums remain heavily dependent <strong>on public funding</strong>.", "options": ["Complement of Adjective ('dependent')", "Complement of Verb ('remain')", "Modifier of Noun ('museums')", "Adverbial of Place"], "correctIndex": 0, "correctDisplay": "Complement of Adjective ('dependent')", "errorLoc": "Keterikatan preposisi 'on' dengan adjektiva 'dependent'.", "structure": "S [Several regional museums] + V [remain] + AdjP [heavily dependent [on public funding]].", "whyWrong": "'on public funding' tidak menjelaskan di mana museum berada atau memodifikasi kata benda 'museums' secara langsung.", "whyRight": "Adjektiva 'dependent' secara leksikal wajib berpasangan dengan preposisi 'on' untuk menunjukkan pihak yang diandalkan.", "principle": "Adjective + Preposition Complement: <em>dependent on, aware of, capable of, responsible for, sensitive to</em>.", "transfer": "<em>Younger trees are vulnerable <u>to fungal infections</u>.</em> (complement of adjective 'vulnerable')."}, {"id": "Q5", "stage": "S1", "skill": "SD5", "difficulty": "Basic", "source": "AI-Generated", "type": "mcq", "formatLabel": "Identify Object of Preposition", "bottleneck": "B5", "prompt": "Identifikasi <strong>head/inti objek preposisi</strong> dari frasa <em>by</em> pada kalimat berikut.", "sentence": "The policy was delayed by <strong>a sudden disagreement among senior economists regarding trade tariffs</strong>.", "options": ["disagreement", "economists", "tariffs", "policy"], "correctIndex": 0, "correctDisplay": "disagreement", "errorLoc": "Memilih nomina terdekat ('economists' atau 'tariffs') alih-alih inti objek preposisi 'by'.", "structure": "by + NP [a sudden <u>disagreement</u> [among senior economists] [regarding trade tariffs]].", "whyWrong": "'economists' adalah objek dari 'among', dan 'tariffs' adalah objek dari 'regarding'. Keduanya tertanam di dalam NP yang lebih besar.", "whyRight": "Yang secara langsung menyebabkan penundaan kebijakan (objek dari 'by') adalah 'disagreement'.", "principle": "Dalam PP bersarang, objek preposisi pertama adalah <strong>head noun</strong> paling awal sebelum preposisi berikutnya.", "transfer": "<em>caused by the <u>collapse</u> of a bridge near the port</em> → objek 'by' = <em>collapse</em>."}, {"id": "Q6", "stage": "S1", "skill": "SD5", "difficulty": "Intermediate", "source": "AI-Generated", "type": "mcq", "formatLabel": "Preposition Attachment", "bottleneck": "B5", "prompt": "Pada kalimat berikut, frasa preposisional <em>with high-resolution sonar</em> secara sintaktis menempel pada unsur mana?", "sentence": "Marine biologists mapped the submerged wreck <strong>with high-resolution sonar</strong>.", "options": ["Verba 'mapped' (peran semantik: Instrument/alat)", "Nomina 'wreck' (bangkai kapal yang memiliki sonar)", "Subjek 'Marine biologists' sebagai Noun Complement", "Kata sifat 'submerged'"], "correctIndex": 0, "correctDisplay": "Verba 'mapped' (Instrument)", "errorLoc": "Menempelkan PP 'with...' secara membabi buta ke nomina terdekat ('wreck').", "structure": "S [Marine biologists] + V [mapped] + O [the submerged wreck] + PP-Adjunct [with high-resolution sonar].", "whyWrong": "Bangkai kapal yang tenggelam tidak mengoperasikan sonar beresolusi tinggi untuk dipetakan.", "whyRight": "'with high-resolution sonar' adalah instrumen yang dipakai peneliti saat melakukan tindakan 'mapped'.", "principle": "Uji semantik pada <code>V + NP + with + NP</code>: apakah PP adalah <em>alat verba</em> atau <em>atribut fisik objek</em>?", "transfer": "<em>Scientists inspected the fossil <u>with an electron microscope</u></em> (menempel pada 'inspected')."}, {"id": "Q7", "stage": "S1", "skill": "SD5", "difficulty": "Intermediate", "source": "AI-Generated", "type": "error", "formatLabel": "Correct Incorrect Analysis", "bottleneck": "B4", "prompt": "Seorang siswa menganalisis: <em>'for three consecutive winters' adalah complement wajib dari verba 'monitored'.</em> Pilih koreksi analisis yang tepat.", "sentence": "The team monitored the migrating cranes <strong>for three consecutive winters</strong>.", "options": ["Salah: 'for three consecutive winters' adalah Adjunct durasi opsional; objek wajibnya adalah 'the migrating cranes'.", "Benar: verba 'monitor' tidak bisa berdiri tanpa keterangan durasi.", "Salah: frasa tersebut adalah Noun Complement dari 'cranes'.", "Salah: frasa tersebut adalah Subject Complement dari 'The team'."], "correctIndex": 0, "correctDisplay": "Adjunct durasi opsional, bukan complement", "errorLoc": "Klasifikasi frasa durasi 'for three consecutive winters' sebagai complement.", "structure": "S [The team] + V [monitored] + O [the migrating cranes] + A [for three consecutive winters].", "whyWrong": "Verba transitif 'monitor' sudah lengkap dengan objek langsung ('The team monitored the migrating cranes').", "whyRight": "Frasa durasi 'for + waktu' bersifat opsional (dapat dihapus atau dipindah ke awal kalimat) sehingga merupakan Adjunct.", "principle": "Complement tidak dapat dihapus tanpa merusak tata bahasa/makna inti; Adjunct durasi/waktu selalu opsional.", "transfer": "<em>They observed the colony <u>for six weeks</u></em> → 'for six weeks' adalah Adjunct."}, {"id": "Q8", "stage": "S1", "skill": "SD5", "difficulty": "Intermediate", "source": "AI-Generated", "type": "mcq", "formatLabel": "Choose Correct Structure", "bottleneck": "B6", "prompt": "Manakah struktur yang <strong>benar secara gramatikal</strong> untuk mengekspresikan sebuah <em>Noun Complement Clause</em>?", "sentence": "Pilih kalimat yang klausa setelah 'idea' adalah Noun Complement Clause (bukan Relative Clause).", "options": ["The idea that machines can learn without supervision surprised engineers.", "The idea which machines can learn without supervision surprised engineers.", "The idea who machines can learn without supervision surprised engineers.", "The idea whom engineers tested surprised machines."], "correctIndex": 0, "correctDisplay": "The idea that machines can learn without supervision...", "errorLoc": "Pemilihan complementizer 'that' vs relative pronoun 'which'.", "structure": "NP [The idea [that [machines] [can learn] [without supervision]]] + V [surprised] + O [engineers].", "whyWrong": "'which' hanya dipakai untuk Relative Clause (harus ada gap/posisi kosong di dalam klausa). Klausa 'machines can learn...' sudah utuh.", "whyRight": "Complementizer 'that' adalah satu-satunya penanda standar untuk Noun Complement Clause di depan klausa deklaratif lengkap.", "principle": "Gunakan <code>that</code> (bukan <code>which</code>) untuk memperkenalkan isi dari <em>idea, fact, belief, evidence, claim</em>.", "transfer": "<em>The evidence <u>that temperatures rose</u></em> (✓) vs. <em>*The evidence which temperatures rose</em> (✗)."}, {"id": "Q9", "stage": "S1", "skill": "SD5", "difficulty": "Intermediate", "source": "AI-Generated", "type": "mcq", "formatLabel": "Identify Clause Boundaries", "bottleneck": "B5", "prompt": "Tentukan batas yang tepat dari <strong>prepositional complement</strong> milik kata kerja <em>consists</em>.", "sentence": "The revised curriculum consists <strong>of three core modules designed for first-year students</strong> before the internship begins.", "options": ["of three core modules designed for first-year students", "of three core modules", "for first-year students before the internship begins", "before the internship begins"], "correctIndex": 0, "correctDisplay": "of three core modules designed for first-year students", "errorLoc": "Memotong batas NP di dalam prepositional complement terlalu awal atau memasukkan adjunct waktu.", "structure": "V [consists] + PP-Comp [of [three core modules [designed for first-year students]]] + A-Time [before the internship begins].", "whyWrong": "'designed for first-year students' masih menempel pada 'three core modules', sedangkan 'before the internship begins' adalah adverbial waktu kalimat utama.", "whyRight": "Seluruh frasa benda 'three core modules designed for first-year students' adalah objek utuh dari preposisi 'of'.", "principle": "Reduced relative clause tepat sesudah objek preposisi adalah bagian dari objek preposisi tersebut.", "transfer": "<em>composed of <u>cells adapted to extreme heat</u></em> → seluruh frasa itu objek 'of'."}, {"id": "Q10", "stage": "S1", "skill": "SD5", "difficulty": "Advanced", "source": "AI-Generated", "type": "mcq", "formatLabel": "Identify Why Interpretation Is Incorrect", "bottleneck": "B5", "prompt": "Interpretasi berikut keliru: <em>'between the two treaties' melengkapi kata 'parliament'</em>. Mengapa analisis itu salah?", "sentence": "A fundamental contradiction in the legal interpretation of the agreement <strong>between the two treaties</strong> divided parliament.", "options": ["Karena 'parliament' adalah objek utama verba 'divided', sedangkan 'between the two treaties' bergantung pada nomina relasional 'contradiction'/'agreement'.", "Karena 'between' selalu menempel pada verba terakhir dalam kalimat.", "Karena 'divided' membutuhkan preposisi 'between' setelah 'parliament'.", "Karena kalimat ini tidak memiliki prepositional complement."], "correctIndex": 0, "correctDisplay": "'between...' melengkapi nomina di subjek, bukan objek 'parliament'", "errorLoc": "Melewati batas subjek-predikat saat mencari attachment preposisi.", "structure": "Subjek [A fundamental contradiction ... between the two treaties] + V [divided] + O [parliament].", "whyWrong": "Menempelkan frasa di dalam subjek ke objek setelah verba merusak batas konstituen dasar kalimat.", "whyRight": "Frasa 'between the two treaties' berada di dalam NP subjek dan menuntut entitas dua pihak (seperti 'contradiction' atau 'agreement').", "principle": "Batas <strong>main verb</strong> selalu memisahkan rantai modifier subjek dari objek.", "transfer": "<em>The gap <u>between theory and practice</u> frustrated teachers.</em>"}, {"id": "Q11", "stage": "S1", "skill": "SD5", "difficulty": "Intermediate", "source": "Cambridge Authentic", "sourceRef": "C18, Test 1, Passage 2 (Forest management in Pennsylvania, USA), Book p. 20, Section A", "type": "mcq", "formatLabel": "IELTS Authentic — Complement Analysis", "bottleneck": "B4", "prompt": "Pada kalimat autentik Cambridge 18 berikut, apa fungsi kedua frasa <em>on ...</em> setelah kata kerja <em>depends</em>?", "sentence": "A tree's 'value' depends on several factors including its species, size, form, condition, quality, function, and accessibility, and depends on the management goals for a given forest.", "options": ["Keduanya adalah Prepositional Complement wajib bagi verba 'depends'", "Keduanya adalah Adverbial of Place opsional", "Yang pertama complement, yang kedua Noun Complement bagi 'accessibility'", "Keduanya memodifikasi nomina 'forest'"], "correctIndex": 0, "correctDisplay": "Prepositional Complement wajib bagi 'depends'", "errorLoc": "Mengira 'on...' setelah 'depends' hanya keterangan opsional.", "structure": "S [A tree's 'value'] + V1 [depends [on several factors...]] + and + V2 [depends [on the management goals [for a given forest]]].", "whyWrong": "'depend' tidak bisa bermakna lengkap tanpa frasa preposisi 'on + NP'.", "whyRight": "Kata kerja 'depend' menuntut 'on' sebagai complement wajib, dan struktur paralel mengulangnya pada klausa kedua.", "principle": "Verb + Obligatory Preposition: <em>depend on, rely on, consist of, result in, lead to</em>.", "transfer": "<em>Success relies <u>on consistent practice</u> and relies <u>on accurate feedback</u>.</em>"}, {"id": "Q12", "stage": "S1", "skill": "SD5", "difficulty": "Advanced", "source": "Cambridge Authentic", "sourceRef": "C18, Test 4, Passage 2 (The growth mindset), Book p. 88, Par. 1", "type": "mcq", "formatLabel": "IELTS Authentic — Clause Function", "bottleneck": "B6", "prompt": "Pada kalimat Cambridge 18 berikut, apa fungsi struktur <em>that intelligence is not fixed</em>?", "sentence": "The concept of intelligence as something innate has been supplanted by the idea that intelligence is not fixed, and that, with the right training, we can be the authors of our own cognitive capabilities.", "options": ["Noun Complement Clause yang merinci isi dari 'the idea'", "Relative Clause yang menggantikan 'the idea' sebagai objek", "Adverbial Clause of Result", "Main Clause pertama"], "correctIndex": 0, "correctDisplay": "Noun Complement Clause bagi 'the idea'", "errorLoc": "Kebingungan membedakan 'the idea that...' (complement) vs 'the idea which...' (relative).", "structure": "by [the idea [that intelligence is not fixed] and [that ... we can be the authors...]].", "whyWrong": "Di dalam 'intelligence is not fixed' tidak ada posisi kosong yang bisa diisi oleh 'the idea'.", "whyRight": "Kedua klausa 'that' sejajar dan sama-sama menjabarkan isi dari 'the idea'.", "principle": "Dua klausa <code>that</code> terkoordinasi (<em>the idea that X, and that Y</em>) menandakan Noun Complement berlapis.", "transfer": "<em>The belief <u>that sleep aids memory</u> and <u>that rest prevents burnout</u> is widely held.</em>"}, {"id": "Q13", "stage": "S1", "skill": "SD5", "difficulty": "Advanced", "source": "Cambridge Authentic", "sourceRef": "C19, Test 1, Passage 3 (The persistence and peril of misinformation), Book p. 25, Par. 3", "type": "mcq", "formatLabel": "IELTS Authentic — Preposition Attachment", "bottleneck": "B5", "prompt": "Pada kalimat panjang Cambridge 19 ini, frasa preposisional <em>of the University of Bristol</em> menempel pada unsur mana?", "sentence": "The main worry regarding misinformation is its potential to unduly influence attitudes and behavior, leading people to think and act differently than they would if they were correctly informed, as suggested by the research teams of Stephan Lewandowsky of the University of Bristol and Elizabeth Marsh of Duke University, among others.", "options": ["Stephan Lewandowsky (afiliasi institusi)", "the research teams", "attitudes and behavior", "misinformation"], "correctIndex": 0, "correctDisplay": "Stephan Lewandowsky", "errorLoc": "Menempelkan frasa afiliasi ke nomina yang lebih jauh di depan.", "structure": "of [Stephan Lewandowsky [of the University of Bristol]] and [Elizabeth Marsh [of Duke University]].", "whyWrong": "Struktur paralel memasangkan masing-masing nama peneliti dengan universitasnya sendiri.", "whyRight": "'of the University of Bristol' langsung memodifikasi nama orang tepat di depannya, sejajar dengan 'Elizabeth Marsh of Duke University'.", "principle": "Pada koordinasi akademik <code>A of X and B of Y</code>, setiap frasa <em>of</em> mengikat nama tepat sebelumnya.", "transfer": "<em>led by Dr. Ali <u>of Oxford</u> and Prof. Kim <u>of Seoul National University</u></em>."}, {"id": "Q14", "stage": "S1", "skill": "SD5", "difficulty": "Advanced", "source": "Cambridge Authentic", "sourceRef": "C16, Test 4, Passage 2 (Changes in reading habits), Book p. 87, Par. 7", "type": "mcq", "formatLabel": "IELTS Authentic — Noun Complement vs Skeleton", "bottleneck": "B6", "prompt": "Dalam subjek panjang Cambridge 16 berikut, apakah hubungan <em>that critical analysis, empathy and other deep reading processes could become...</em> terhadap <em>The possibility</em>?", "sentence": "The possibility that critical analysis, empathy and other deep reading processes could become the unintended 'collateral damage' of our digital culture is not a straightforward binary issue about print versus digital reading.", "options": ["Noun Complement Clause — menjabarkan isi dari 'The possibility'", "Relative Clause — 'that' menggantikan subjek 'The possibility'", "Predikat utama kalimat", "Modifier bagi 'binary issue'"], "correctIndex": 0, "correctDisplay": "Noun Complement Clause bagi 'The possibility'", "errorLoc": "Salah mengira 'that...' sebagai relative clause atau mengira 'could become' adalah main verb kalimat.", "structure": "S [The possibility [that ... could become ... culture]] + Main V [is not] + C [a straightforward binary issue...].", "whyWrong": "Klausa 'that...' sudah memiliki subjek lengkap ('critical analysis, empathy and other deep reading processes') dan predikat ('could become'). Main verb kalimat sebenarnya adalah 'is not'.", "whyRight": "Nomina abstrak 'possibility' diikuti klausa 'that' lengkap sebagai complement isinya.", "principle": "Waspadai pola subjek super panjang: <code>The possibility/fact/claim that [klausa lengkap] + IS/WAS...</code>", "transfer": "<em>The risk <u>that coastal towns could flood</u> <strong>requires</strong> immediate action.</em>"}, {"id": "Q15", "stage": "S1", "skill": "SD5", "difficulty": "Intermediate", "source": "Cambridge Authentic", "sourceRef": "C17, Test 3, Passage 2 (Palm oil), Book p. 64, Section G", "type": "mcq", "formatLabel": "IELTS Authentic — Preposition & Clause Distinction", "bottleneck": "B6", "prompt": "Pada kalimat Cambridge 17 berikut, klasifikasikan struktur <em>that producers of palm oil have to meet</em> yang muncul tepat setelah <em>standards</em>.", "sentence": "Over the past decade or so, an agreement has gradually been reached regarding standards that producers of palm oil have to meet in order for their product to be regarded as officially 'sustainable'.", "options": ["Relative Clause — 'that' menggantikan objek yang hilang setelah 'meet'", "Noun Complement Clause — klausa setelah 'that' sudah lengkap", "Adverbial Clause — menyatakan syarat", "Main Clause kalimat"], "correctIndex": 0, "correctDisplay": "Relative Clause (objek 'meet' hilang)", "errorLoc": "Mengira 'standards that...' adalah Noun Complement Clause.", "structure": "regarding [standards [that producers of palm oil have to meet ___]].", "whyWrong": "Verba transitif 'meet' (memenuhi) belum memiliki objek di dalam klausa — artinya ada gap (__).", "whyRight": "Karena ada posisi objek kosong setelah 'meet', 'that' berfungsi sebagai Relative Pronoun merujuk ke 'standards'.", "principle": "Cek selalu ada-tidaknya objek kosong setelah verba transitif di dalam klausa 'that'. Gap = Relative Clause.", "transfer": "<em>rules <u>that all applicants must follow ___</u></em> (Relative) vs. <em>the rule <u>that applicants arrive early</u></em> (Complement)."}]}, {"id": "S2", "code": "Stage 2", "skill": "SD1", "title": "SD1 — Sentence Skeleton & Head Noun", "priorAcc": 69, "count": 15, "priority": "Prioritas #2", "intro": {"summary": "Akurasi awal Anda pada SD1 adalah <strong>69%</strong>. Tantangan utamanya adalah mengabaikan <em>noise</em> (frasa preposisi, apositif, klausa sisipan) agar bisa menemukan <strong>head noun</strong> subjek (R01) dan <strong>main finite verb</strong> secara otomatis.", "cards": [{"title": "Aturan Head Noun (R01)", "body": "Dalam konstruksi <code>NP1 of NP2</code>, <strong>head noun</strong> hampir selalu berada di <strong>kiri</strong> (sebelum preposisi <em>of/in/with/for</em>). Gunakan kecocokan <em>subject–verb agreement</em> sebagai alat uji cepat.", "example": "The <u>expansion</u> of automated factories <strong>has</strong> raised output (<em>expansion</em> = tunggal → <em>has</em>)."}, {"title": "Main Verb vs Embedded Verb", "body": "Jangan tertipu oleh kata kerja di dalam klausa relatif (<em>which/who/that</em>) atau klausa subordinat (<em>although/while/because</em>). Main verb adalah satu-satunya verba finite di <strong>klausa utama</strong>.", "example": "The study [that examined 50 cities] <strong>reveals</strong> a clear pattern."}, {"title": "What-Clause sebagai Subjek / Complement", "body": "Seluruh <code>what + S + V</code> bertindak sebagai satu blok nomina (tunggal) yang bisa mengisi posisi subjek sebelum <em>is/was</em> atau complement setelah <em>be</em>.", "example": "[What matters most] <strong>is</strong> [that the data remains reliable]."}], "contrast": [{"label": "SVO (Object)", "en": "The team <strong>published</strong> the annual report.", "note": "<em>annual report</em> dikenai tindakan (Direct Object)."}, {"label": "SVC (Subject Complement)", "en": "The annual report <strong>remains</strong> inconclusive.", "note": "<em>inconclusive</em> menerangkan subjek setelah linking verb."}]}, "questions": [{"id": "Q16", "stage": "S2", "skill": "SD1", "difficulty": "Basic", "source": "AI-Generated", "type": "mcq", "formatLabel": "Identify the Head Noun", "bottleneck": "B3", "prompt": "Tentukan <strong>head noun</strong> dari subjek kalimat berikut.", "sentence": "The sudden appearance of invasive weeds in coastal wetlands alarms local biologists.", "options": ["appearance", "weeds", "wetlands", "biologists"], "correctIndex": 0, "correctDisplay": "appearance", "errorLoc": "Memilih 'weeds' atau 'wetlands' (jamak) yang berada di dalam frasa preposisi.", "structure": "S [The sudden <u>appearance</u> [of invasive weeds] [in coastal wetlands]] + V [alarms] + O [local biologists].", "whyWrong": "Jika head noun-nya jamak ('weeds'/'wetlands'), kata kerjanya harus 'alarm', bukan 'alarms'.", "whyRight": "'appearance' adalah head noun tunggal yang selaras dengan verba tunggal 'alarms'.", "principle": "Cocokkan selalu head noun dengan bentuk tunggal/jamak main verb.", "transfer": "<em>The <u>cost</u> of new solar panels <strong>continues</strong> to fall.</em>"}, {"id": "Q17", "stage": "S2", "skill": "SD1", "difficulty": "Basic", "source": "AI-Generated", "type": "mcq", "formatLabel": "Multiple Choice — SVO/SVC/SVA", "bottleneck": "B2", "prompt": "Apakah pola kerangka inti kalimat berikut?", "sentence": "After three months of testing, the prototype became noticeably quieter.", "options": ["A – S – V – C (Subject Complement)", "A – S – V – O (Direct Object)", "S – V – A (Adverbial)", "A – S – V – O – C"], "correctIndex": 0, "correctDisplay": "A – S – V – C", "errorLoc": "Mengira adjektiva setelah 'became' adalah Direct Object.", "structure": "A [After three months of testing] + S [the prototype] + V [became] + C [noticeably quieter].", "whyWrong": "'noticeably quieter' adalah frasa sifat yang menggambarkan kondisi subjek, bukan benda yang menerima aksi.", "whyRight": "'became' adalah linking verb yang menghubungkan subjek dengan Subject Complement.", "principle": "Linking verbs (<em>be, become, remain, seem, appear</em>) membentuk pola <code>S–V–C</code>.", "transfer": "<em>The evidence <strong>appears</strong> reliable.</em> (S–V–C)."}, {"id": "Q18", "stage": "S2", "skill": "SD1", "difficulty": "Basic", "source": "AI-Generated", "type": "mcq", "formatLabel": "Identify the Main Verb", "bottleneck": "B1", "prompt": "Manakah <strong>main finite verb</strong> pada kalimat berikut?", "sentence": "Researchers who collect samples during severe storms often encounter equipment failures.", "options": ["encounter", "collect", "severe", "failures"], "correctIndex": 0, "correctDisplay": "encounter", "errorLoc": "Memilih verba 'collect' yang tertanam di dalam relative clause 'who collect...'.", "structure": "S [Researchers [who collect samples during severe storms]] + Main V [encounter] + O [equipment failures].", "whyWrong": "'collect' hanya berada di dalam klausa relatif 'who...' yang menjelaskan 'Researchers'.", "whyRight": "'encounter' adalah predikat utama klausa induk.", "principle": "Selalu lingkari/pisahkan klausa 'who/which/that' terlebih dahulu sebelum memilih main verb.", "transfer": "<em>Patients who exercise regularly <strong>recover</strong> faster.</em>"}, {"id": "Q19", "stage": "S2", "skill": "SD1", "difficulty": "Basic", "source": "AI-Generated", "type": "mcq", "formatLabel": "Reconstruct Sentence Skeleton", "bottleneck": "B11", "prompt": "Pilih <strong>kerangka inti (skeleton)</strong> paling bersih dari kalimat berikut.", "sentence": "Despite tight deadlines, the newly formed committee, appointed by the mayor, submitted its final report.", "options": ["The committee submitted its report.", "The mayor appointed the committee.", "Deadlines submitted the report.", "The final report formed the committee."], "correctIndex": 0, "correctDisplay": "The committee submitted its report.", "errorLoc": "Mengambil isi frasa sisipan ('appointed by the mayor') sebagai inti kalimat.", "structure": "A [Despite...] + S [the ... committee] + (appositive: appointed...) + V [submitted] + O [its final report].", "whyWrong": "Bagian di antara koma adalah keterangan tambahan, bukan proposisi utama.", "whyRight": "S-V-O inti kalimat adalah 'committee – submitted – report'.", "principle": "Buang semua frasa pembuka dan sisipan di antara koma untuk membaca kerangka utama.", "transfer": "<em>In contrast, the bridge, built in 1910, <strong>remains</strong> open.</em> → <em>The bridge remains open.</em>"}, {"id": "Q20", "stage": "S2", "skill": "SD1", "difficulty": "Basic", "source": "AI-Generated", "type": "mcq", "formatLabel": "Identify the Head Noun", "bottleneck": "B3", "prompt": "Klik pilihan yang merupakan <strong>head noun</strong> pada subjek kompleks berikut.", "sentence": "A rapid decline in the number of rural post offices has affected older residents.", "options": ["decline", "number", "offices", "residents"], "correctIndex": 0, "correctDisplay": "decline", "errorLoc": "Tertarik pada 'number' atau 'offices' yang lebih dekat ke kata kerja.", "structure": "S [A rapid <u>decline</u> [in the number [of rural post offices]]] + V [has affected] + O [older residents].", "whyWrong": "'number' ada di dalam 'in the number', dan 'offices' ada di dalam 'of rural post offices'.", "whyRight": "'decline' adalah inti subjek tunggal yang memicu 'has affected'.", "principle": "Pada rantai <code>A in B of C</code>, inti subjeknya tetap <strong>A</strong>.", "transfer": "<em>A sharp <u>rise</u> in the price of raw materials <strong>squeezes</strong> margins.</em>"}, {"id": "Q21", "stage": "S2", "skill": "SD1", "difficulty": "Intermediate", "source": "AI-Generated", "type": "mcq", "formatLabel": "What-Clause Function", "bottleneck": "B2", "prompt": "Apa fungsi sintaktis dari klausa <em>What worried local planners most</em>?", "sentence": "<strong>What worried local planners most</strong> was the steep cost of underground cabling.", "options": ["Subjek kalimat (seluruh klausa bertindak sebagai satu blok nomina tunggal)", "Direct Object dari kata 'was'", "Adverbial Clause waktu", "Relative Clause yang menerangkan 'cost'"], "correctIndex": 0, "correctDisplay": "Subjek kalimat (nominal clause)", "errorLoc": "Mencari satu kata benda tunggal sebagai subjek alih-alih mengenali satu klausa utuh.", "structure": "S [What worried local planners most] + V [was] + C [the steep cost of underground cabling].", "whyWrong": "Di depan 'was' tidak ada nomina terpisah; seluruh What-clause mengisi slot subjek.", "whyRight": "What-clause selalu bisa diuji dengan menggantinya menjadi kata 'It' ('It was the steep cost...').", "principle": "What-clause = nominal clause tunggal → selalu diikuti singular verb (<em>is/was</em>).", "transfer": "<em>[What surprised analysts] <strong>was</strong> the speed of adoption.</em>"}, {"id": "Q22", "stage": "S2", "skill": "SD1", "difficulty": "Intermediate", "source": "AI-Generated", "type": "mcq", "formatLabel": "Identify the Main Clause", "bottleneck": "B7", "prompt": "Manakah <strong>main clause</strong> pada kalimat berikut?", "sentence": "Although early prototypes failed under extreme pressure, engineers refined the alloy until it exceeded safety standards.", "options": ["engineers refined the alloy", "Although early prototypes failed under extreme pressure", "until it exceeded safety standards", "early prototypes failed"], "correctIndex": 0, "correctDisplay": "engineers refined the alloy", "errorLoc": "Memilih klausa yang diawali 'Although' atau 'until' sebagai klausa utama.", "structure": "Subord [Although...] + Main [engineers refined the alloy] + Subord [until...].", "whyWrong": "Klausa dengan subordinator (<em>although, until, because, while</em>) tidak bisa berdiri sendiri sebagai kalimat utuh.", "whyRight": "'engineers refined the alloy' adalah satu-satunya klausa independen.", "principle": "Main clause = klausa tanpa subordinator yang dapat berdiri sendiri.", "transfer": "<em>While demand rose, <u>factories paused expansion</u> because power failed.</em>"}, {"id": "Q23", "stage": "S2", "skill": "SD1", "difficulty": "Intermediate", "source": "AI-Generated", "type": "mcq", "formatLabel": "Identify Pattern (SVA vs SVC)", "bottleneck": "B2", "prompt": "Tentukan pola inti kalimat berikut.", "sentence": "The archive of historical maps lies beneath the central courtyard.", "options": ["S – V – A (Adverbial tempat wajib)", "S – V – O (Direct Object)", "S – V – C (Subject Complement)", "S – V – O – A"], "correctIndex": 0, "correctDisplay": "S – V – A", "errorLoc": "Mengira 'beneath the central courtyard' adalah objek langsung dari 'lies'.", "structure": "S [The archive of historical maps] + V [lies] + A [beneath the central courtyard].", "whyWrong": "'lies' (berada/terletak) adalah intransitive verb; ia tidak mengambil objek langsung.", "whyRight": "Frasa lokasi 'beneath the central courtyard' melengkapi posisi subjek (pola SVA).", "principle": "Kata kerja posisi/keberadaan (<em>lie, sit, stay, remain</em> + lokasi) membentuk pola <code>S–V–A</code>.", "transfer": "<em>The ancient port <strong>stands</strong> near the river mouth.</em> (S–V–A)."}, {"id": "Q24", "stage": "S2", "skill": "SD1", "difficulty": "Intermediate", "source": "AI-Generated", "type": "error", "formatLabel": "Correct Incorrect Analysis", "bottleneck": "B3", "prompt": "Analisis siswa: <em>'Subject kalimat ini adalah \"older bridges\" karena langsung sebelum verb.'</em> Perbaiki analisis tersebut.", "sentence": "The structural integrity of older bridges requires regular inspection.", "options": ["Salah: subjek inti (head noun) adalah 'integrity' (tunggal), sehingga verb-nya 'requires'.", "Benar: 'older bridges' adalah subjek karena paling dekat dengan verb.", "Salah: subjeknya adalah 'regular inspection'.", "Salah: kalimat ini tidak memiliki subjek."], "correctIndex": 0, "correctDisplay": "Head noun = 'integrity' (tunggal)", "errorLoc": "Kesalahan kedekatan (proximity error) dalam menentukan subjek.", "structure": "S [The structural <u>integrity</u> [of older bridges]] + V [requires] + O [regular inspection].", "whyWrong": "'older bridges' adalah objek dari preposisi 'of', bukan subjek kalimat.", "whyRight": "Yang membutuhkan inspeksi rutin adalah 'structural integrity' (tunggal → 'requires').", "principle": "Abaikan <em>proximity trap</em>: objek preposisi tidak pernah menjadi subjek kalimat.", "transfer": "<em>The reliability of these measurements <strong>is</strong> questionable.</em>"}, {"id": "Q25", "stage": "S2", "skill": "SD1", "difficulty": "Advanced", "source": "AI-Generated", "type": "mcq", "formatLabel": "Reconstruct Sentence Skeleton", "bottleneck": "B11", "prompt": "Identifikasi <strong>proposisi utama (skeleton)</strong> dari kalimat akademik panjang berikut.", "sentence": "Whether electric ferries replace diesel vessels on short coastal routes depends largely on the cost of high-capacity batteries.", "options": ["[Whether-clause] depends on the cost of batteries.", "Electric ferries replace diesel vessels.", "High-capacity batteries are expensive on coastal routes.", "Short coastal routes depend on diesel vessels."], "correctIndex": 0, "correctDisplay": "[Whether-clause] depends on the cost of batteries.", "errorLoc": "Mengambil isi klausa 'Whether...' sebagai klausa utama.", "structure": "S [Whether electric ferries replace diesel vessels on short coastal routes] + V [depends] + PP [on the cost...].", "whyWrong": "Kalimat ini tidak menyatakan bahwa feri listrik pasti menggantikan diesel; ia menyatakan bahwa HAL TERSEBUT bergantung pada biaya baterai.", "whyRight": "Seluruh klausa 'Whether...' berfungsi sebagai subjek tunggal dari main verb 'depends'.", "principle": "Sama seperti <em>that-clause</em> atau <em>what-clause</em>, <code>Whether + clause</code> di awal kalimat adalah subjek tunggal.", "transfer": "<em>[Whether the plan succeeds] <strong>hinges</strong> on local support.</em>"}, {"id": "Q26", "stage": "S2", "skill": "SD1", "difficulty": "Basic", "source": "Cambridge Authentic", "sourceRef": "C18, Test 1, Passage 3 (Conquering Earth's space junk problem), Book p. 25, Section C", "type": "mcq", "formatLabel": "IELTS Authentic — Head Noun", "bottleneck": "B3", "prompt": "Pilih <strong>head noun</strong> dari subjek kalimat autentik Cambridge 18 berikut.", "sentence": "International groups such as the Inter-Agency Space Debris Coordination Committee have developed guidelines on space sustainability.", "options": ["groups", "Committee", "guidelines", "sustainability"], "correctIndex": 0, "correctDisplay": "groups", "errorLoc": "Mengira nama lembaga panjang 'Committee' (tunggal) adalah head noun.", "structure": "S [International <u>groups</u> [such as ... Committee]] + V [have developed] + O [guidelines on space sustainability].", "whyWrong": "'such as ... Committee' hanya contoh; verba jamak 'have developed' membuktikan subjek intinya jamak.", "whyRight": "'groups' adalah head noun jamak yang langsung cocok dengan 'have developed'.", "principle": "Frasa contoh <em>such as / including / along with</em> tidak pernah mengubah head noun subjek.", "transfer": "<em>European <u>cities</u>, such as Paris, <strong>have</strong> expanded cycle lanes.</em>"}, {"id": "Q27", "stage": "S2", "skill": "SD1", "difficulty": "Advanced", "source": "Cambridge Authentic", "sourceRef": "C19, Test 2, Passage 3 (An inquiry into the existence of the gifted child), Book p. 48, Par. 4", "type": "mcq", "formatLabel": "IELTS Authentic — What-Clause Skeleton", "bottleneck": "B1", "prompt": "Di luar klausa pembuka <em>While...</em>, apakah <strong>main verb</strong> pertama dari klausa utama kalimat Cambridge 19 ini?", "sentence": "While the jury is out on giftedness being innate and other factors potentially making the difference, what is certain is that the behaviours associated with high levels of performance are replicable and most can be taught – even traits such as curiosity.", "options": ["is (tepat setelah 'what is certain')", "are (sebelum 'replicable')", "can be taught", "is out"], "correctIndex": 0, "correctDisplay": "is (setelah 'what is certain')", "errorLoc": "Tertukar antara main verb ('is') dengan verb di dalam subjek ('what is certain') atau verb di dalam complement ('are replicable').", "structure": "A [While...] + S [what is certain] + Main V [is] + C [that the behaviours ... are replicable...].", "whyWrong": "'is out' ada di klausa subordinat 'While...', dan 'are replicable' ada di dalam klausa complement 'that...'.", "whyRight": "Kerangka inti klausa utama adalah <code>[what is certain] IS [that...]</code>.", "principle": "Dalam pseudo-cleft <code>What ... is that ...</code>, kata kerja <strong>is</strong> di tengah selalu merupakan main verb.", "transfer": "<em>[What remains unclear] <strong>is</strong> [how the virus spread].</em>"}, {"id": "Q28", "stage": "S2", "skill": "SD1", "difficulty": "Advanced", "source": "Cambridge Authentic", "sourceRef": "C20, Test 1, Passage 3 (How stress affects our judgement), PDF p. 19, Par. 4", "type": "mcq", "formatLabel": "IELTS Authentic — Main Verb Identification", "bottleneck": "B1", "prompt": "Temukan <strong>main verb (predikat utama)</strong> dari kalimat padat Cambridge 20 berikut.", "sentence": "The fact that stress increases the likelihood that we will focus more on alarming messages, together with the fact that it spreads extremely rapidly, can create collective fear that is not always justified.", "options": ["can create", "increases", "will focus", "spreads"], "correctIndex": 0, "correctDisplay": "can create", "errorLoc": "Memilih verba yang tertanam di dalam dua klausa 'The fact that...'.", "structure": "S [The fact [that...], together with the fact [that...]] + Main V [can create] + O [collective fear [that is not always justified]].", "whyWrong": "'increases', 'will focus', dan 'spreads' semuanya berada di dalam Noun Complement Clause.", "whyRight": "Setelah seluruh subjek majemuk selesai, predikat utamanya adalah 'can create'.", "principle": "Tutup dalam kurung setiap klausa <em>that</em> di dalam subjek untuk langsung melihat predikat utama.", "transfer": "<em>The fact [that costs rose], together with [that demand fell], <strong>forced</strong> closures.</em>"}, {"id": "Q29", "stage": "S2", "skill": "SD1", "difficulty": "Intermediate", "source": "Cambridge Authentic", "sourceRef": "C16, Test 1, Passage 2 (The Step Pyramid of Djoser), Book p. 21, Section D", "type": "mcq", "formatLabel": "IELTS Authentic — Head Noun & Main Verb", "bottleneck": "B3", "prompt": "Manakah pasangan <strong>head noun subjek + main verb pertama</strong> yang benar dari kalimat Cambridge 16 berikut?", "sentence": "The complex in which it was built was the size of a city in ancient Egypt and included a temple, courtyards, shrines, and living quarters for the priests.", "options": ["complex + was", "it + was built", "city + included", "Egypt + included"], "correctIndex": 0, "correctDisplay": "complex + was", "errorLoc": "Mengira 'was built' adalah predikat utama kalimat.", "structure": "S [The <u>complex</u> [in which it was built]] + V1 [was] ... + and + V2 [included] ...", "whyWrong": "'in which it was built' adalah relative clause yang memodifikasi 'The complex'.", "whyRight": "Predikat utamanya adalah pasangan terkoordinasi 'was ... and included ...' dengan subjek 'The complex'.", "principle": "Dua kata kerja <code>was</code> berdampingan (<em>was built was</em>): yang pertama milik embedded clause, yang kedua main verb.", "transfer": "<em>The room [in which we met] <strong>was</strong> surprisingly bright.</em>"}, {"id": "Q30", "stage": "S2", "skill": "SD1", "difficulty": "Intermediate", "source": "Cambridge Authentic", "sourceRef": "C17, Test 4, Passage 1 (Bats to the rescue), Book p. 81, Par. 1", "type": "mcq", "formatLabel": "IELTS Authentic — Passive Skeleton", "bottleneck": "B3", "prompt": "Dalam kalimat pasif Cambridge 17 berikut, apakah <strong>head noun subjek</strong> dan <strong>pola kalimat</strong> utamanya?", "sentence": "Much of this destruction is fuelled by the cultivation of the country's main staple crop: rice.", "options": ["Much (subjek kuantifier tunggal) | Passive S–V–by-Agent", "destruction | Active S–V–O", "cultivation | S–V–C", "rice | S–V–O"], "correctIndex": 0, "correctDisplay": "Much (tunggal) | Passive S–V–by-Agent", "errorLoc": "Mengira 'the cultivation' atau 'rice' adalah subjek utama kalimat pasif.", "structure": "S [<u>Much</u> [of this destruction]] + V [is fuelled] + by-Agent [by the cultivation of ... rice].", "whyWrong": "'the cultivation...' berada setelah preposisi 'by' sehingga berperan sebagai agent, bukan subjek sintaktis.", "whyRight": "Subjek intinya adalah 'Much' (merujuk ke 'this destruction'), diikuti verba pasif 'is fuelled'.", "principle": "Pada kalimat pasif <code>X is V3 by Y</code>, subjek gramatikalnya tetap <strong>X</strong>.", "transfer": "<em>Little of the budget <strong>was spent</strong> by local councils.</em>"}]}, {"id": "S3", "code": "Stage 3", "skill": "SD8", "title": "SD8 — Inversion & Marked Order", "priorAcc": 75, "count": 12, "priority": "Prioritas #3", "intro": {"summary": "Akurasi awal Anda pada SD8 adalah <strong>75%</strong>. Fokus utama tahap ini adalah membongkar kalimat dengan urutan tidak kanonik (<em>marked order</em>) — seperti <strong>negative inversion</strong>, <strong>Not until / Only when</strong>, <strong>cleft sentence</strong>, <strong>inverted conditional</strong>, dan <strong>locative/fronting inversion</strong> — lalu merekonstruksinya kembali ke urutan dasar <code>S–V–O</code>.", "cards": [{"title": "Negative & Restrictive Inversion", "body": "Saat elemen negatif atau restriktif (<em>Not only, Never, Seldom, Nor, Only by, Only after</em>) diletakkan di awal kalimat, klausa utama mengalami <strong>subject-auxiliary inversion</strong> (<code>Aux + S + V</code>).", "example": "<strong>Only by</strong> studying the data <u>can researchers</u> confirm the pattern."}, {"title": "Not until vs It was not until ... that", "body": "Pada <strong>Not until + X + Aux + S + V</strong>, inversi terjadi di <strong>klausa utama</strong>. Pada <strong>It wasn't until + X + that + S + V</strong> (<em>it-cleft</em>), tidak ada inversi setelah <code>that</code>.", "example": "It wasn't until the 19th century <u>that his ideas were applied</u>."}, {"title": "Inverted Conditionals", "body": "Klausa pengandaian formal sering menghapus <em>if</em> dan memindahkan <em>Had / Were / Should</em> ke depan subjek: <code>Had S V3</code> = <code>If S had V3</code>.", "example": "<strong>Had</strong> the team checked earlier, they would have found the fault."}], "contrast": [{"label": "Marked / Inverted Order", "en": "<strong>Not only was elm</strong> common in European forests, it became a key component...", "note": "Subjek = <em>elm</em>; <em>was</em> mendahului subjek karena <em>Not only</em> di awal."}, {"label": "Canonical Order (S–V–C)", "en": "<strong>Elm was not only</strong> common in European forests, it also became a key component...", "note": "Rekonstruksi dasar mengembalikan subjek <em>elm</em> tepat di depan predikat <em>was</em>."}]}, "questions": [{"id": "Q31", "stage": "S3", "skill": "SD8", "difficulty": "Basic", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 18, Test 2, Passage 3 (An ideal city), p. 49, Par. 4", "type": "mcq", "formatLabel": "Reconstruct Canonical Order", "bottleneck": "B11", "prompt": "Pilih rekonstruksi urutan kalimat dasar (<em>canonical order</em>) yang paling akurat dari kalimat berikut.", "sentence": "Indeed, <strong>it wasn't until the 19th century that some of his ideas were applied</strong>.", "options": ["Some of his ideas were not applied until the 19th century.", "All of his ideas were applied before the 19th century.", "The 19th century applied his ideas after rejecting them.", "Some of his ideas stopped being applied in the 19th century."], "correctIndex": 0, "correctDisplay": "Some of his ideas were not applied until the 19th century.", "errorLoc": "Pemisahan fokus waktu 'the 19th century' oleh struktur it-cleft.", "structure": "It-cleft: [It] + [wasn't] + [until the 19th century (fokus)] + [that [some of his ideas (S) were applied (V)]].", "whyWrong": "Struktur 'it wasn't until X that Y' menegaskan bahwa peristiwa Y baru mulai terjadi pada waktu X, bukan sebelum atau berhenti pada X.", "whyRight": "Mengembalikan kerangka 'it wasn't until X that Y' menghasilkan kalimat standar 'Y did not happen until X' ('Some of his ideas were not applied until the 19th century').", "principle": "<code>It wasn't until X that [S + V]</code> → <code>S + didn't V + until X</code> (urutan kronologis: X lebih dulu, lalu Y terjadi).", "transfer": "<em>It wasn't until 1953 that scientists discovered the structure of DNA.</em> → Scientists did not discover it until 1953."}, {"id": "Q32", "stage": "S3", "skill": "SD8", "difficulty": "Intermediate", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 19, Test 4, Passage 1 (The impact of climate change on butterflies in Britain), p. 84, Par. 1", "type": "mcq", "formatLabel": "Identify Inversion Trigger & Main Verb", "bottleneck": "B9", "prompt": "Identifikasi <strong>subjek utama</strong> dan <strong>predikat utama</strong> pada klausa yang mengalami inversi berikut.", "sentence": "Only by arming themselves with an understanding of why butterfly numbers are down <strong>can conservationists hope</strong> to halt or reverse the decline.", "options": ["Subject: 'conservationists' | Main Predicate: 'can hope'", "Subject: 'butterfly numbers' | Main Predicate: 'are down'", "Subject: 'arming themselves' | Main Predicate: 'can hope'", "Subject: 'understanding' | Main Predicate: 'halt or reverse'"], "correctIndex": 0, "correctDisplay": "Subject: 'conservationists' | Main Predicate: 'can hope'", "errorLoc": "Inversi auxiliary 'can' di depan subjek 'conservationists' setelah 'Only by...'.", "structure": "[Only by + gerund phrase (trigger)] + Aux [can] + S [conservationists] + V [hope] + [to halt or reverse the decline].", "whyWrong": "Bagian 'why butterfly numbers are down' adalah klausa bawahan di dalam 'understanding of...', bukan klausa utama kalimat.", "whyRight": "Frasa restriktif 'Only by...' memicu inversi 'can conservationists hope', sehingga subjek utamanya 'conservationists' dan predikatnya 'can hope'.", "principle": "Setelah <code>Only by / Only after / Only when</code> di awal kalimat, carilah <code>Aux + S + V</code> untuk menemukan klausa utama.", "transfer": "<em>Only by reducing emissions <u>can cities improve</u> air quality.</em> (S = cities, V = can improve)."}, {"id": "Q33", "stage": "S3", "skill": "SD8", "difficulty": "Basic", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 20, Test 1, Passage 2 (Elm reintroduction to Britain), PDF p. 12, Sec. D", "type": "mcq", "formatLabel": "Identify Inverted Structure", "bottleneck": "B9", "prompt": "Mengapa kata kerja <em>was</em> muncul sebelum nomina <em>elm</em> pada klausa pertama kalimat ini?", "sentence": "<strong>Not only was elm common</strong> in European forests, it became a key component of birch, ash and hazel woodlands.", "options": ["Karena ekspresi negatif 'Not only' di awal klausa memicu subject-verb inversion.", "Karena kalimat tersebut adalah kalimat tanya (interrogative).", "Karena 'common' adalah subjek yang dipindahkan ke akhir.", "Karena klausa pertama adalah reduced relative clause."], "correctIndex": 0, "correctDisplay": "Negative fronting 'Not only' memicu inversi", "errorLoc": "Salah mengenali inversi deklaratif sebagai kalimat tanya.", "structure": "Trigger [Not only] + V [was] + S [elm] + C [common] + A [in European forests] , [it became a key component...].", "whyWrong": "Kalimat ini berakhiran titik (deklaratif), bukan kalimat tanya, dan 'elm' tetap subjek asli yang dipasangkan dengan 'was'.", "whyRight": "Dalam bahasa Inggris akademik, menempatkan 'Not only' di posisi paling depan mewajibkan inversi pada klausa langsung sesudahnya.", "principle": "<code>Not only + Aux/Be + S + ...</code> adalah struktur deklaratif untuk penekanan, bukan pertanyaan.", "transfer": "<em>Not only <u>did the project lower</u> costs, it also cut waste.</em>"}, {"id": "Q34", "stage": "S3", "skill": "SD8", "difficulty": "Intermediate", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 17, Test 2, Passage 3 (Insight or evolution?), p. 46, Par. 1", "type": "mcq", "formatLabel": "Auxiliary & Subject Identification", "bottleneck": "B9", "prompt": "Tentukan struktur verbal dari bagian awal kalimat ini.", "sentence": "<strong>Had Westrope conducted</strong> methodical investigations or examined extensive film records in a shrewd plan to outrun his rivals?", "options": ["Past perfect auxiliary 'Had' + Subject 'Westrope' + past participles 'conducted / examined' (struktur tanya).", "Inverted conditional tanpa 'if' karena terdapat tanda tanya.", "Simple past tense tanpa auxiliary dengan 'Had' sebagai kata kerja utama.", "Reduced participle clause yang tidak memiliki subjek."], "correctIndex": 0, "correctDisplay": "Past perfect inversion (pertanyaan) dengan 'Had'", "errorLoc": "Membedakan 'Had + S + V3' sebagai kalimat tanya vs inverted conditional.", "structure": "Aux [Had] + S [Westrope] + V3 [conducted] [methodical investigations] or V3 [examined] [extensive film records]?", "whyWrong": "Kehadiran tanda tanya (?) dan tidak adanya klausa akibat ('would have...') menunjukkan ini pertanyaan Past Perfect, bukan conditional.", "whyRight": "Auxiliary 'Had' dipindahkan ke depan subjek 'Westrope' untuk membentuk pertanyaan Past Perfect dengan dua kata kerja sejajar (conducted / examined).", "principle": "Cek tanda baca dan klausa kedua: <code>Had + S + V3, S + would have V3</code> = conditional; <code>Had + S + V3 ...?</code> = pertanyaan.", "transfer": "<em>Had the researchers tested the sample earlier?</em> (tanya) vs. <em>Had they tested it earlier, they would have seen the change.</em> (conditional)."}, {"id": "Q35", "stage": "S3", "skill": "SD8", "difficulty": "Basic", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 16, Test 4, Passage 2 (Changes in reading habits), p. 87, Par. 7", "type": "mcq", "formatLabel": "Reconstruct Negative Inversion", "bottleneck": "B9", "prompt": "Apa bentuk urutan standar (non-inversi) yang setara secara gramatikal dengan kalimat pendek berikut?", "sentence": "<strong>Nor is it</strong> only about the young.", "options": ["And it is not only about the young.", "Because it is only about the young.", "Either it is only about the young.", "So it was never about the young."], "correctIndex": 0, "correctDisplay": "And it is not only about the young.", "errorLoc": "Fungsi kohesif negatif 'Nor' yang memicu inversi 'is it'.", "structure": "Neg. Coord. [Nor] + V [is] + S [it] + [only about the young].", "whyWrong": "'Nor' membawa makna negatif tambahan (= 'and ... not / neither ...'), sehingga tidak bisa direkonstruksi menjadi klausa positif.", "whyRight": "'Nor is it...' setara dengan 'And it is not...' dengan kata kerja 'is' dipindahkan ke depan subjek 'it'.", "principle": "<code>Nor + Aux/Be + S</code> selalu ekuivalen dengan <code>And + S + Aux/Be + not</code>.", "transfer": "<em>Nor <u>does the study claim</u> universal accuracy.</em> → And the study does not claim universal accuracy."}, {"id": "Q36", "stage": "S3", "skill": "SD8", "difficulty": "Intermediate", "source": "AI-Generated", "type": "mcq", "formatLabel": "Reconstruct Not Until", "bottleneck": "B11", "prompt": "Rekonstruksi urutan waktu dan struktur kalimat berikut secara tepat.", "sentence": "<strong>Not until the soil samples were dried</strong> did the laboratory begin chemical testing.", "options": ["Step 1: Soil samples were dried. Step 2: Laboratory began chemical testing.", "Step 1: Laboratory began chemical testing. Step 2: Soil samples were dried.", "Both events occurred simultaneously before testing ended.", "The laboratory never began chemical testing."], "correctIndex": 0, "correctDisplay": "1) Sampel dikeringkan → 2) Pengujian kimia dimulai", "errorLoc": "Kesalahan membaca urutan peristiwa pada kalimat berawalan 'Not until'.", "structure": "Trigger [Not until [the soil samples were dried]] + Aux [did] + S [the laboratory] + V [begin] [chemical testing].", "whyWrong": "Inversi terjadi pada klausa kedua ('did the laboratory begin'), yang merupakan akibat/peristiwa yang terjadi SETELAH syarat di klausa 'until' selesai.", "whyRight": "Bentuk kanoniknya adalah: 'The laboratory did not begin chemical testing until the soil samples were dried.'", "principle": "Pada <code>Not until [A] did [B]</code>, peristiwa <strong>A</strong> selalu terjadi lebih dulu daripada <strong>B</strong>.", "transfer": "<em>Not until funding arrived did construction resume.</em> (1: funding arrived → 2: construction resumed)."}, {"id": "Q37", "stage": "S3", "skill": "SD8", "difficulty": "Intermediate", "source": "AI-Generated", "type": "mcq", "formatLabel": "Locative / Prepositional Inversion", "bottleneck": "B9", "prompt": "Identifikasi <strong>subjek gramatikal</strong> pada kalimat yang mengalami inversi lokasi berikut.", "sentence": "Beneath the limestone plateau <strong>lie</strong> several interconnected chambers filled with ancient sediment.", "options": ["several interconnected chambers (jamak → verb 'lie')", "the limestone plateau (tunggal)", "ancient sediment (tunggal)", "Beneath the limestone plateau (frasa preposisi)"], "correctIndex": 0, "correctDisplay": "several interconnected chambers", "errorLoc": "Menganggap frasa preposisi lokasi di awal sebagai subjek.", "structure": "A [Beneath the limestone plateau] + V [lie] + S [several interconnected chambers [filled with ancient sediment]].", "whyWrong": "Frasa preposisi ('Beneath the limestone plateau') tidak pernah menjadi subjek kalimat.", "whyRight": "Bentuk normalnya: 'Several interconnected chambers filled with ancient sediment lie beneath the limestone plateau.' Karena jamak, verb-nya 'lie' (bukan 'lies').", "principle": "Pada <strong>locative inversion</strong> (<code>PP lokasi + V + S</code>), subjek berada <em>setelah</em> kata kerja.", "transfer": "<em>At the centre of the village <u>stands</u> a 12th-century church.</em> (S = a 12th-century church)."}, {"id": "Q38", "stage": "S3", "skill": "SD8", "difficulty": "Advanced", "source": "AI-Generated", "type": "mcq", "formatLabel": "Inverted Conditional", "bottleneck": "B11", "prompt": "Pilih bentuk rekonstruksi bersyarat (<em>if-clause</em>) yang tepat.", "sentence": "<strong>Were the dam to fail</strong> during the monsoon, downstream settlements would face severe flooding.", "options": ["If the dam were to fail during the monsoon, ...", "When the dam failed during the monsoon, ...", "Because the dam failed during the monsoon, ...", "Did the dam fail during the monsoon? ..."], "correctIndex": 0, "correctDisplay": "If the dam were to fail during the monsoon, ...", "errorLoc": "Tidak mengenali 'Were + S + to V' sebagai conditional formal.", "structure": "Inverted If-Clause [Were the dam to fail during the monsoon] + Main Clause [downstream settlements would face severe flooding].", "whyWrong": "Kalimat ini bukan kalimat tanya atau laporan fakta masa lalu, melainkan skenario hipotetis di masa depan.", "whyRight": "'Were + S + to-infinitive' adalah bentuk inversi resmi dari 'If + S + were to-infinitive' (Second Conditional hipotetis).", "principle": "Tiga pola inversi conditional: <code>Should S V</code> (= if S should), <code>Were S to V</code> (= if S were to), <code>Had S V3</code> (= if S had V3).", "transfer": "<em>Should demand rise further, prices will adjust.</em> (= If demand should rise...)."}, {"id": "Q39", "stage": "S3", "skill": "SD8", "difficulty": "Intermediate", "source": "AI-Generated", "type": "error", "formatLabel": "Correct Incorrect Analysis", "bottleneck": "B9", "prompt": "Analisis siswa: <em>'Pada kalimat \"Seldom have historians agreed...\", subjeknya adalah \"Seldom\" dan main verb-nya \"agreed\".'</em> Pilih koreksi yang benar.", "sentence": "Seldom <strong>have historians agreed</strong> on the exact causes of the collapse.", "options": ["Salah: 'Seldom' adalah negative adverb pemicu inversi; subjeknya 'historians' dan main verb-nya 'have agreed'.", "Benar: kata paling depan dalam kalimat selalu merupakan subjek.", "Salah: 'the exact causes' adalah subjek kalimat.", "Salah: 'have' hanya berfungsi sebagai main verb kepemilikan."], "correctIndex": 0, "correctDisplay": "S = 'historians', Main V = 'have agreed'", "errorLoc": "Mengira adverbia negatif di awal kalimat adalah subjek.", "structure": "Neg. Adv [Seldom] + Aux [have] + S [historians] + V [agreed] + [on the exact causes of the collapse].", "whyWrong": "'Seldom' adalah adverbia frekuensi bermakna negatif, bukan noun phrase sehingga tidak bisa menjadi subjek.", "whyRight": "Bentuk normalnya: 'Historians have seldom agreed on the exact causes of the collapse.'", "principle": "Frasa negatif seperti <em>Seldom, Rarely, Never, Hardly, Little</em> di awal kalimat memisahkan auxiliary dari lexical verb (<code>Aux + S + V</code>).", "transfer": "<em>Rarely <u>does a single factor explain</u> an entire economic crisis.</em>"}, {"id": "Q40", "stage": "S3", "skill": "SD8", "difficulty": "Intermediate", "source": "AI-Generated", "type": "mcq", "formatLabel": "Auxiliary Separation", "bottleneck": "B1", "prompt": "Pada kalimat berikut, mana <strong>satu-satunya subjek</strong> yang mengendalikan kata kerja <em>do</em>?", "sentence": "Little <strong>do most consumers realize</strong> how much embedded water goes into producing a single cotton shirt.", "options": ["most consumers", "Little", "embedded water", "a single cotton shirt"], "correctIndex": 0, "correctDisplay": "most consumers", "errorLoc": "Terjebak oleh posisi 'Little' dan auxiliary 'do' di awal kalimat.", "structure": "Neg. Adv [Little] + Aux [do] + S [most consumers] + V [realize] + [how much embedded water goes...].", "whyWrong": "'Little' adalah adverbia pembatas (= scarcely/hardly), bukan subjek tunggal yang menuntut 'does'.", "whyRight": "Bentuk normalnya: 'Most consumers realize very little about how much embedded water...' → subjek jamak 'most consumers' cocok dengan 'do'.", "principle": "Gunakan <em>subject-verb agreement</em> untuk memvalidasi subjek asli pada kalimat inversi.", "transfer": "<em>Little <u>did the surveyors suspect</u> that a tunnel lay below.</em>"}, {"id": "Q41", "stage": "S3", "skill": "SD8", "difficulty": "Advanced", "source": "AI-Generated", "type": "mcq", "formatLabel": "Wh-Cleft / Pseudo-Cleft", "bottleneck": "B11", "prompt": "Fungsi sintaktis klausa <em>What worried the engineers most</em> dalam kalimat pseudo-cleft ini adalah...", "sentence": "<strong>What worried the engineers most</strong> was the uneven settling of the northern foundation.", "options": ["Subject Clause (berfungsi sebagai subjek tunggal bagi verb 'was')", "Direct Object dari verb 'worried'", "Adverbial Clause of Reason", "Relative Clause yang memodifikasi 'foundation'"], "correctIndex": 0, "correctDisplay": "Subject Clause bagi 'was'", "errorLoc": "Gagal mengenali klausa 'What...' sebagai subjek utuh kalimat.", "structure": "S [What worried the engineers most] + V [was] + C [the uneven settling of the northern foundation].", "whyWrong": "'What worried the engineers most' tidak memodifikasi kata benda apa pun; ia menempati slot subjek penuh sebelum 'was'.", "whyRight": "Pseudo-cleft memakai struktur <code>What-clause + be + fokus</code>. Bentuk sederhananya: 'The uneven settling of the northern foundation worried the engineers most.'", "principle": "Uji cepat <em>What-clause</em>: ganti seluruh klausa dengan kata <strong>'It'</strong> atau <strong>'The thing'</strong>.", "transfer": "<em>What the data shows <u>is</u> a steady seasonal decline.</em> (S = What the data shows)."}, {"id": "Q42", "stage": "S3", "skill": "SD8", "difficulty": "Advanced", "source": "AI-Generated", "type": "mcq", "formatLabel": "Fronted Complement", "bottleneck": "B11", "prompt": "Pilih rekonstruksi urutan kalimat dasar yang tepat untuk struktur <em>fronted adjective</em> berikut.", "sentence": "<strong>Equally striking</strong> is the speed with which coastal marshes recover after controlled flooding.", "options": ["The speed with which coastal marshes recover after controlled flooding is equally striking.", "Coastal marshes strike equally quickly after controlled flooding.", "Controlled flooding is equally striking when marshes recover.", "The recovery of coastal marshes strikes the speed equally."], "correctIndex": 0, "correctDisplay": "The speed with which ... is equally striking.", "errorLoc": "Membalik posisi subject complement ('Equally striking') dengan subjek asli ('the speed...').", "structure": "C [Equally striking] + V [is] + S [the speed [with which coastal marshes recover after controlled flooding]].", "whyWrong": "'Equally striking' adalah frasa adjektiva (Subject Complement), bukan subjek.", "whyRight": "Penulisan akademik sering memindahkan complement pendek ke depan agar subjek yang panjang berada di akhir kalimat (prinsip <em>end-weight</em>).", "principle": "Pola <code>AdjP + be + Long NP</code> → rekonstruksi menjadi <code>Long NP + be + AdjP</code>.", "transfer": "<em>More surprising <u>was</u> the lack of genetic variation across isolated islands.</em>"}]}, {"id": "S4", "code": "Stage 4", "skill": "SD2", "title": "SD2 — Modifier Attachment", "priorAcc": 78, "count": 12, "priority": "Prioritas #4", "intro": {"summary": "Akurasi awal Anda pada SD2 adalah <strong>78%</strong>. Di kalimat akademik panjang, modifier (<em>participial phrase, prepositional phrase, relative clause</em>) sering diletakkan jauh dari nomina aslinya atau menempel pada nomina yang lebih dekat secara keliru. Tahap ini melatih <strong>ketepatan penempelan modifier (attachment)</strong>.", "cards": [{"title": "Head Noun vs Nearest Noun", "body": "Jangan otomatis menempelkan modifier pada nomina terakhir sebelum klausa/frasa. Cek kesesuaian <strong>makna, jumlah (singular/plural), dan agency</strong> (siapa yang melakukan aksi).", "example": "Areas of the brain <u>linked to detection</u> → yang 'linked' adalah <strong>areas</strong>, bukan 'brain' semata."}, {"title": "Reduced Relative Clauses (-ing / -ed)", "body": "<strong>V-ing</strong> berarti relasi <em>aktif</em> (= <code>which + active V</code>). <strong>V-ed</strong> berarti relasi <em>pasif</em> (= <code>which is/was + V3</code>).", "example": "Research <u>involving brain imaging</u> (= which involves); chambers <u>filled with sediment</u> (= which are filled)."}, {"title": "Trailing Participial Clauses (, V-ing)", "body": "Frasa <code>, V-ing ...</code> di akhir kalimat umumnya mengambil subjek dari <strong>klausa utama</strong> atau merangkum aksi klausa utama (bukan objek di dekatnya).", "example": "Pirates prowled the Mediterranean, <u>raiding merchant ships</u> → pelakunya adalah <strong>pirates</strong>."}], "contrast": [{"label": "Active Participle (-ing)", "en": "The students <strong>conducting the experiment</strong> wore gloves.", "note": "<em>conducting</em> = <em>who were conducting</em> (aksi aktif oleh <em>students</em>)."}, {"label": "Passive Participle (-ed)", "en": "The experiment <strong>conducted in 2022</strong> lasted six months.", "note": "<em>conducted</em> = <em>which was conducted</em> (aksi pasif terhadap <em>experiment</em>)."}]}, "questions": [{"id": "Q43", "stage": "S4", "skill": "SD2", "difficulty": "Basic", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 18, Test 1, Passage 1 (Urban farming), p. 16, Par. 2", "type": "mcq", "formatLabel": "Attachment Identification", "bottleneck": "B5", "prompt": "Pada kalimat pembuka berikut, frasa <em>On top of a striking new exhibition hall in southern Paris</em> berfungsi memodifikasi apa?", "sentence": "<strong>On top of a striking new exhibition hall in southern Paris</strong>, the world's largest urban rooftop farm has started to bear fruit.", "options": ["Klausa utama (lokasi di mana 'the rooftop farm' berada dan mulai berbuah)", "Hanya kata 'fruit' di akhir kalimat", "Hanya kata kerja 'started'", "Menjelaskan waktu terjadinya peristiwa"], "correctIndex": 0, "correctDisplay": "Lokasi dari keseluruhan klausa utama (subjek 'rooftop farm')", "errorLoc": "Mempersempit cakupan adverbial pembuka hanya ke objek akhir ('fruit').", "structure": "A (Place) [On top of ... in southern Paris], S [the world's largest urban rooftop farm] + V [has started to bear fruit].", "whyWrong": "Bukan hanya 'fruit' yang berada di atas gedung pameran, melainkan seluruh 'urban rooftop farm' beserta aktivitasnya.", "whyRight": "Frasa preposisional pembuka yang dipisahkan koma umumnya berfungsi sebagai sentence/clause adverbial yang membingkai keseluruhan proposisi utama.", "principle": "Struktur <code>[Fronted PP], [S + V + O]</code> membingkai konteks lokasi/waktu bagi seluruh klausa utama.", "transfer": "<em>Along the western coastline, traditional fishing methods remain common.</em>"}, {"id": "Q44", "stage": "S4", "skill": "SD2", "difficulty": "Intermediate", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 19, Test 1, Passage 2 (The pirates of the ancient Mediterranean), p. 20, Sec. A", "type": "mcq", "formatLabel": "Trailing Participle Attachment", "bottleneck": "B5", "prompt": "Siapa subjek logis yang melakukan aksi <em>raiding merchant ships and threatening vital trade routes</em>?", "sentence": "Yet from the first to the third millennium BCE, thousands of years before these swashbucklers began spreading fear across the Caribbean, pirates prowled the Mediterranean, <strong>raiding merchant ships and threatening vital trade routes</strong>.", "options": ["pirates (subjek klausa utama di Laut Mediterania)", "these swashbucklers (subjek klausa 'before' di Karibia)", "the Mediterranean (objek terdekat sebelum koma)", "merchant ships"], "correctIndex": 0, "correctDisplay": "pirates", "errorLoc": "Terjebak oleh kedekatan kata 'Mediterranean' atau 'swashbucklers'.", "structure": "S [pirates] + V [prowled] + O [the Mediterranean], Participle [raiding ... and threatening ...].", "whyWrong": "'the Mediterranean' adalah laut (tidak mungkin merampok kapal); 'swashbucklers' ada di dalam klausa waktu 'before...' (bukan subjek klausa utama).", "whyRight": "Participle trailing (, V-ing) mengacu ke subjek klausa utama: <strong>pirates</strong>.", "principle": "Untuk <code>, V-ing</code> di akhir kalimat, lompati objek dan klausa bawahan — cari <strong>subject dari main clause</strong>.", "transfer": "<em>Researchers surveyed the canyon, <u>mapping</u> every cave entrance.</em> (pelaku = researchers)."}, {"id": "Q45", "stage": "S4", "skill": "SD2", "difficulty": "Advanced", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 20, Test 2, Passage 2 (Procrastination), PDF p. 47, Sec. B", "type": "mcq", "formatLabel": "Reduced Relative Attachment", "bottleneck": "B5", "prompt": "Dalam subjek <em>that-clause</em> berikut, frasa <em>linked to detection of threats and emotion regulation</em> menempel pada nomina yang mana?", "sentence": "Research involving brain imaging has found that <strong>areas</strong> of the brain <strong>linked to detection of threats and emotion regulation</strong> are actually different in people who chronically procrastinate compared to those who don't procrastinate frequently.", "options": ["areas (head noun yang juga menjadi subjek jamak bagi 'are')", "brain (nomina tepat sebelum 'linked')", "Research (subjek kalimat utama)", "people (nomina setelah 'different in')"], "correctIndex": 0, "correctDisplay": "areas", "errorLoc": "Proximity trap: mengira 'linked to...' memodifikasi 'brain' karena lebih dekat.", "structure": "NP [<u>areas</u> [of the brain] [linked to detection of threats and emotion regulation]] + V [are] + Adj [different].", "whyWrong": "Seluruh otak memang terlibat emosi, namun kalimat spesifik menunjuk bagian-bagian ('areas') tertentu yang berbeda — terbukti pula dari verb jamak 'are'.", "whyRight": "'linked to...' adalah reduced relative clause (= which are linked to...) yang memodifikasi head noun 'areas'.", "principle": "Jangan otomatis menempelkan modifier pada kata tepat di kirinya; uji kesesuaian dengan <strong>head noun</strong> dan <strong>main verb</strong>.", "transfer": "<em>Sections of the wall <u>damaged by water</u> require immediate repair.</em> ('damaged' memodifikasi 'sections')."}, {"id": "Q46", "stage": "S4", "skill": "SD2", "difficulty": "Basic", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 16, Test 2, Passage 1 (The White Horse of Uffington), p. 39, Par. 2", "type": "mcq", "formatLabel": "Passive Agent Modifier", "bottleneck": "B4", "prompt": "Dalam kalimat pasif berikut, apakah fungsi sintaktis frasa <em>by Bronze Age burial mounds</em>?", "sentence": "The Uffington Horse is also surrounded <strong>by Bronze Age burial mounds</strong>.", "options": ["Prepositional phrase (by-phrase) yang menempel pada verb pasif 'is surrounded' untuk menyebut agen/pengeliling.", "Reduced relative clause yang memodifikasi 'Horse'.", "Adverbial of time yang menjelaskan kapan kuda dibuat.", "Noun complement dari 'Horse'."], "correctIndex": 0, "correctDisplay": "By-phrase dari konstruksi pasif 'is surrounded'", "errorLoc": "Salah mengklasifikasikan by-phrase pasif sebagai noun modifier biasa.", "structure": "S [The Uffington Horse] + V(pass) [is surrounded] + PP(agent) [by Bronze Age burial mounds].", "whyWrong": "Bentuk aktifnya adalah 'Bronze Age burial mounds surround the Uffington Horse', sehingga frasa 'by...' berperan langsung terhadap predikat pasif.", "whyRight": "Pada kalimat pasif, 'by + NP' merupakan pelengkap/argumen agen dari konstruksi verbal pasif.", "principle": "Ubah kalimat pasif menjadi aktif untuk melihat peran sejati frasa <em>by + NP</em>.", "transfer": "<em>The island is bordered <u>by steep volcanic cliffs</u>.</em>"}, {"id": "Q47", "stage": "S4", "skill": "SD2", "difficulty": "Basic", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 17, Test 1, Passage 1 (London underground railway), p. 17, Par. 2", "type": "mcq", "formatLabel": "Non-Restrictive Relative Clause", "bottleneck": "B5", "prompt": "Apa fungsi struktural klausa <em>, which opened on 10 January 1863,</em> pada kalimat ini?", "sentence": "The Metropolitan line, <strong>which opened on 10 January 1863</strong>, was the world's first underground railway.", "options": ["Non-restrictive (non-defining) relative clause yang memberi informasi tambahan tentang 'The Metropolitan line'.", "Restrictive relative clause yang membedakan satu jalur dari jalur Metropolitan lain.", "Main clause kalimat.", "Noun complement clause."], "correctIndex": 0, "correctDisplay": "Non-restrictive relative clause", "errorLoc": "Mengabaikan fungsi pasangan koma pada relative clause.", "structure": "S [The Metropolitan line] , [which opened on 10 January 1863] , V [was] + C [the world's first underground railway].", "whyWrong": "Nama 'The Metropolitan line' sudah spesifik; pasangan koma menandakan klausa tersebut bisa dihapus tanpa menghilangkan identitas subjek.", "whyRight": "Non-restrictive relative clause selalu diapit koma, diawali 'which/who' (bukan 'that'), dan menambahkan info pelengkap.", "principle": "<code>NP, which ... , VP</code> → singkirkan sementara isi di antara koma untuk membaca kerangka utama kalimat dengan cepat.", "transfer": "<em>Mount Fuji, <u>which last erupted in 1707</u>, attracts millions of climbers.</em>"}, {"id": "Q48", "stage": "S4", "skill": "SD2", "difficulty": "Intermediate", "source": "AI-Generated", "type": "mcq", "formatLabel": "Distant Modifier Attachment", "bottleneck": "B5", "prompt": "Frasa <em>requiring minimal maintenance</em> memodifikasi kata benda yang mana?", "sentence": "Engineers installed a series of solar panels on the roof of the library <strong>requiring minimal maintenance</strong>.", "options": ["a series of solar panels (panel surya, bukan perpustakaannya)", "the library", "Engineers", "maintenance"], "correctIndex": 0, "correctDisplay": "a series of solar panels (atau solar panels)", "errorLoc": "Ambiguitas jarak karena modifier diletakkan setelah 'library'.", "structure": "NP [a series of solar panels] [on the roof of the library] [requiring minimal maintenance] — attachment jarak jauh berdasarkan logika instalasi.", "whyWrong": "Secara sintaktis dekat ke 'library', tetapi secara semantik-teknis yang dipasang insinyur dengan keunggulan minim perawatan adalah panel suryanya.", "whyRight": "Pembaca akademik harus memeriksa apakah modifier menempel ke head noun objek ('solar panels') atau ke nomina lokasi di sebelahnya.", "principle": "Saat dua nomina sama-sama cocok secara tata bahasa, verifikasi siapa yang paling logis menerima sifat tersebut (<em>semantic plausibility</em>).", "transfer": "<em>They planted drought-resistant shrubs along the highway <u>capable of surviving extreme heat</u>.</em>"}, {"id": "Q49", "stage": "S4", "skill": "SD2", "difficulty": "Intermediate", "source": "AI-Generated", "type": "mcq", "formatLabel": "Active vs Passive Reduction", "bottleneck": "B8", "prompt": "Pilih bentuk lengkap (unreduced) yang tepat untuk frasa <em>built in the 18th century</em>.", "sentence": "The aqueduct <strong>built in the 18th century</strong> still supplies water to the village.", "options": ["which was built in the 18th century (passive)", "which built in the 18th century (active)", "that is building in the 18th century (progressive)", "built it in the 18th century"], "correctIndex": 0, "correctDisplay": "which was built in the 18th century", "errorLoc": "Keliru membaca V-ed sebagai kata kerja aktif masa lampau (past simple).", "structure": "S [The aqueduct [which was built in the 18th century]] + V [still supplies] + O [water].", "whyWrong": "Akuaduk tidak membangun dirinya sendiri; lagi pula sudah ada main verb 'supplies' di kalimat ini.", "whyRight": "Past participle 'built' di posisi setelah nomina adalah bentuk ringkas dari relative clause pasif.", "principle": "<code>NP + V3</code> = <code>NP + which is/was + V3</code> (pasif), kecuali tidak ada main verb lain.", "transfer": "<em>Data <u>collected last autumn</u> showed a sharp rise.</em> (= Data which was collected...)."}, {"id": "Q50", "stage": "S4", "skill": "SD2", "difficulty": "Intermediate", "source": "AI-Generated", "type": "mcq", "formatLabel": "Attachment in Complex NP", "bottleneck": "B5", "prompt": "Pada kalimat ini, frasa <em>with limited access to fresh water</em> menerangkan siapa/apa?", "sentence": "The survey compared farming practices in coastal villages <strong>with limited access to fresh water</strong>.", "options": ["coastal villages", "farming practices", "The survey", "water"], "correctIndex": 0, "correctDisplay": "coastal villages", "errorLoc": "Menempelkan 'with + kondisi fisik/sumber daya' ke nomina abstrak yang tidak tepat.", "structure": "O [farming practices [in coastal villages [with limited access to fresh water]]].", "whyWrong": "'farming practices' (praktik bertani) tidak 'memiliki akses air tawar'; yang punya atau kekurangan akses air adalah desa-desa ('coastal villages').", "whyRight": "Modifier preposisional bertingkat bisa menempel ke nomina di dalam PP sebelumnya jika secara makna tepat.", "principle": "Uji proposisi mikro: <em>'X has limited access to fresh water'</em> → X yang logis adalah <strong>coastal villages</strong>.", "transfer": "<em>Doctors studied patients in rural clinics <u>with outdated diagnostic tools</u>.</em> (klinik, bukan pasien)."}, {"id": "Q51", "stage": "S4", "skill": "SD2", "difficulty": "Advanced", "source": "AI-Generated", "type": "mcq", "formatLabel": "Relative Clause Attachment", "bottleneck": "B5", "prompt": "Kata <em>which</em> pada kalimat ini merujuk pada apa?", "sentence": "The committee delayed the vote on the proposal, <strong>which surprised several observers</strong>.", "options": ["Seluruh tindakan 'menunda pemungutan suara' (sentential relative clause)", "Hanya nomina 'the proposal'", "Hanya nomina 'the committee'", "Hanya kata 'vote'"], "correctIndex": 0, "correctDisplay": "Seluruh klausa sebelumnya (fakta bahwa voting ditunda)", "errorLoc": "Mengira 'which' selalu merujuk ke satu kata benda tunggal tepat di kirinya.", "structure": "Main Clause [The committee delayed the vote on the proposal], Sentential Relative [which surprised several observers].", "whyWrong": "Proposal itu sendiri bukan hal yang paling mengejutkan para pengamat — yang mengejutkan adalah <em>tindakan penundaan voting</em>.", "whyRight": "Klausa <code>, which + V</code> di akhir kalimat sering berfungsi sebagai <strong>sentential relative clause</strong> yang merujuk ke keseluruhan peristiwa sebelumnya.", "principle": "Ganti <em>which</em> dengan <em>'this fact / the fact that...'</em> untuk mengecek apakah cakupannya satu klausa penuh.", "transfer": "<em>Temperatures stayed below freezing for ten days, <u>which</u> damaged the citrus crop.</em>"}, {"id": "Q52", "stage": "S4", "skill": "SD2", "difficulty": "Intermediate", "source": "AI-Generated", "type": "error", "formatLabel": "Correct Incorrect Analysis", "bottleneck": "B5", "prompt": "Analisis siswa: <em>'Pada kalimat \"The book on the table that belongs to Maria...\", klausa \"that belongs to Maria\" pasti memodifikasi \"table\".'</em> Pilih koreksi yang tepat.", "sentence": "The book on the table <strong>that belongs to Maria</strong> contains rare maps.", "options": ["Salah secara struktural: 'that belongs to Maria' memodifikasi 'The book' (head noun) karena 'book' adalah barang yang berisi peta dan biasa dimiliki orang.", "Benar: relative clause selalu wajib memodifikasi nomina terdekat.", "Salah: 'that belongs to Maria' adalah main clause.", "Benar: 'table' memiliki peta langka."], "correctIndex": 0, "correctDisplay": "'that belongs to Maria' memodifikasi 'The book'", "errorLoc": "Aturan kaku proximity attachment yang mengabaikan head noun.", "structure": "S [The <u>book</u> [on the table] [that belongs to Maria]] + V [contains] + O [rare maps].", "whyWrong": "Meski secara teoretis bisa ambigu tanpa konteks, kedekatan tidak mengalahkan fungsi head noun dalam mengidentifikasi objek utama kalimat.", "whyRight": "Dua modifier ('on the table' dan 'that belongs to Maria') dapat sama-sama memodifikasi head noun 'book' (stacked postmodifiers).", "principle": "<strong>Stacked postmodifiers</strong>: satu head noun bisa diikuti dua atau lebih modifier yang sejajar.", "transfer": "<em>The man in the blue coat <u>who spoke earlier</u> is the director.</em> (keduanya memodifikasi 'man')."}, {"id": "Q53", "stage": "S4", "skill": "SD2", "difficulty": "Basic", "source": "AI-Generated", "type": "mcq", "formatLabel": "Identify Appositive Modifier", "bottleneck": "B5", "prompt": "Apa fungsi frasa di antara tanda koma pada kalimat berikut?", "sentence": "Dr. Okafor, <strong>a specialist in tropical forestry</strong>, presented the findings on Thursday.", "options": ["Appositive phrase — menamakan ulang / menjelaskan siapa Dr. Okafor.", "Reduced passive clause.", "Adverbial of manner.", "Main predicate kalimat."], "correctIndex": 0, "correctDisplay": "Appositive phrase untuk 'Dr. Okafor'", "errorLoc": "Mengacaukan appositive dengan main verb atau clause baru.", "structure": "S [Dr. Okafor] , Appositive [a specialist in tropical forestry] , V [presented] + O [the findings] + A [on Thursday].", "whyWrong": "Frasa tersebut tidak mengandung kata kerja (verb) sehingga bukan klausa utama ataupun adverbial cara.", "whyRight": "Appositive adalah noun phrase yang diletakkan berdampingan dengan nomina lain untuk mengidentifikasi atau menjelaskannya.", "principle": "Appositive diapit koma dan memiliki <strong>referen yang identik</strong> dengan nomina sebelumnya.", "transfer": "<em>The Nile, <u>the longest river in northeastern Africa</u>, flows northward.</em>"}, {"id": "Q54", "stage": "S4", "skill": "SD2", "difficulty": "Advanced", "source": "AI-Generated", "type": "mcq", "formatLabel": "Opening Participle Check", "bottleneck": "B5", "prompt": "Pada kalimat pembuka participle berikut, siapa subjek yang mengalami kondisi <em>Exhausted by the long drought</em>?", "sentence": "<strong>Exhausted by the long drought</strong>, the young saplings failed to produce leaves in spring.", "options": ["the young saplings (subjek utama segera setelah koma)", "the long drought", "leaves", "spring"], "correctIndex": 0, "correctDisplay": "the young saplings", "errorLoc": "Membaca 'by the long drought' sebagai subjek yang kelelahan.", "structure": "Participle Clause [Exhausted by the long drought], S [the young saplings] + V [failed to produce leaves] + A [in spring].", "whyWrong": "'the long drought' adalah penyebabnya (agent di dalam by-phrase), bukan entitas yang kelelahan.", "whyRight": "Dalam bahasa Inggris standar, subjek implisit dari opening participle clause harus identik dengan subjek gramatikal klausa utama sesudah koma.", "principle": "<code>[V-ed / V-ing ...], [S + V]</code> → pelaku/pengalam participle = <strong>S</strong>.", "transfer": "<em><u>Designed for Arctic climates</u>, the battery retains power at −30 °C.</em> (subjek = the battery)."}]}, {"id": "S5", "code": "Stage 5", "skill": "SD6 + SD9", "title": "SD6 + SD9 — Finite/Non-Finite & Nominalisation", "priorAcc": 63, "count": 10, "priority": "Validasi (Prioritas #5)", "intro": {"summary": "Tahap ini memvalidasi dua keterampilan dengan jumlah soal awal relatif sedikit: <strong>SD6 — Finite vs Non-Finite (50%)</strong> dan <strong>SD9 — Nominalisation (75%)</strong>. Tujuannya memastikan apakah skor awal tersebut mencerminkan kelemahan struktural nyata atau sekadar kesalahan sesaat.", "cards": [{"title": "SD6: Finite vs Non-Finite Verbs", "body": "<strong>Finite verb</strong> menunjukkan <em>tense/agreement</em> dan menjadi predikat klausa (<code>remained, have been damaged, means</code>). <strong>Non-finite</strong> (<code>V-ing, V3, to-V</code>) tidak menunjukkan tense dan tidak bisa sendirian menjadi predikat kalimat utama.", "example": "Birdseye <strong>returned</strong> (finite) and <strong>began</strong> (finite) <u>developing</u> (non-finite gerund) freezers."}, {"title": "SD9: Nominalisation (Verba/Adj → Nomina)", "body": "Penulisan akademik sering memadatkan klausa menjadi noun phrase abstrak menggunakan akhiran <code>-tion, -ity, -ment, -ance, -ness</code>.", "example": "<em>Things cannot be predicted</em> → <strong>The unpredictability</strong> (nomina subjek yang memadatkan seluruh klausa)."}, {"title": "Unpacking untuk Pemahaman Cepat", "body": "Ubah kembali nomina abstrak menjadi klausa sederhana (<em>siapa melakukan apa</em>) agar struktur kalimat akademik kembali transparan.", "example": "<em>the rapid expansion of rail networks</em> → rail networks expanded rapidly."}], "contrast": [{"label": "Finite Clause (Tense + Agreement)", "en": "Many of those that <strong>remain</strong> <strong>have been damaged</strong>.", "note": "<em>remain</em> (present plural) dan <em>have been damaged</em> (present perfect passive) keduanya finite."}, {"label": "Non-Finite Phrase (Tanpa Tense)", "en": "<strong>saving</strong> on energy costs, <strong>mitigating</strong> the risk of floods, <strong>making</strong> habitats...", "note": "Deretan gerund (<em>V-ing</em>) ini berfungsi sebagai subjek jamak yang dikemas tanpa tense."}]}, "questions": [{"id": "Q55", "stage": "S5", "skill": "SD6", "difficulty": "Basic", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 18, Test 4, Passage 1 (Green roofs), p. 84, Sec. A", "type": "mcq", "formatLabel": "Finite vs Non-Finite", "bottleneck": "B8", "prompt": "Pada kalimat inversi berikut, mana <strong>satu-satunya finite verb</strong> (predikat utama)?", "sentence": "Among the benefits <strong>are</strong> saving on energy costs, mitigating the risk of floods, making habitats for urban wildlife, tackling air pollution and even growing food.", "options": ["are", "saving", "mitigating", "tackling and growing"], "correctIndex": 0, "correctDisplay": "are", "errorLoc": "Mengira gerund (V-ing) berfungsi sebagai predikat utama kalimat.", "structure": "PP [Among the benefits] + V(finite) [are] + S [saving..., mitigating..., making..., tackling..., and growing...].", "whyWrong": "Semua bentuk '-ing' di sini adalah gerund (non-finite) tanpa auxiliary 'be' langsung di depannya sebagai continuous tense.", "whyRight": "Satu-satunya kata kerja yang membawa tense (present) dan agreement (plural) adalah 'are'.", "principle": "<code>V-ing</code> tanpa auxiliary <code>am/is/are/was/were</code> sebelum kata kerja tersebut bukanlah predikat finite.", "transfer": "<em>Key priorities <u>include</u> cutting waste, improving transit and training staff.</em> (finite = include)."}, {"id": "Q56", "stage": "S5", "skill": "SD6", "difficulty": "Intermediate", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 19, Test 3, Passage 2 (The global importance of wetlands), p. 66, Sec. A", "type": "classify", "formatLabel": "Classify Finite Verbs", "bottleneck": "B8", "prompt": "Klasifikasikan setiap frasa verbal pada kalimat berikut: <strong>Main Clause Finite Verb</strong> atau <strong>Subordinate Finite Verb</strong>.", "sentence": "Many of those that <strong>remain</strong> <strong>have been damaged</strong> by agricultural pesticides and fertilisers, industrial pollutants, and construction works.", "items": [{"label": "remain (di dalam 'that remain')", "choices": ["Main Clause Finite Verb", "Subordinate (Relative) Clause Finite Verb"], "correctIndex": 1}, {"label": "have been damaged", "choices": ["Main Clause Finite Verb", "Non-Finite Participle"], "correctIndex": 0}], "correctDisplay": "1) Subordinate Finite Verb, 2) Main Clause Finite Verb", "errorLoc": "Membedakan finite verb milik klausa utama vs relative clause.", "structure": "S [Many of those [that remain (sub. finite)]] + V(main finite) [have been damaged] + PP(by...).", "whyWrong": "Meskipun 'remain' adalah finite verb (present), ia terkunci di dalam relative clause 'that remain' sehingga tidak menjadi predikat utama.", "whyRight": "Yang dialami oleh 'Many of those' sebagai pernyataan utama adalah 'have been damaged'.", "principle": "Satu kalimat selalu bisa punya beberapa finite verb, tetapi hanya <strong>satu</strong> yang berada di luar semua subordinator (<code>that, which, because</code>).", "transfer": "<em>Buildings that <u>stood</u> near the river <u>were evacuated</u>.</em> (main = were evacuated)."}, {"id": "Q57", "stage": "S5", "skill": "SD6", "difficulty": "Basic", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 20, Test 3, Passage 1 (Frozen Food), PDF p. 77, Par. 3", "type": "mcq", "formatLabel": "Non-Finite Function", "bottleneck": "B8", "prompt": "Apa status gramatikal dari <em>developing</em> dan <em>quick-freezing</em> dalam kalimat berikut?", "sentence": "Birdseye returned to the USA in 1917 and began <strong>developing</strong> mechanical freezers capable of <strong>quick-freezing</strong> food.", "options": ["Keduanya non-finite (gerund): 'developing' sebagai objek dari 'began', 'quick-freezing' sebagai objek preposisi 'of'.", "Keduanya finite verb karena mengandung -ing.", "'developing' finite, 'quick-freezing' non-finite.", "Keduanya adjective murni."], "correctIndex": 0, "correctDisplay": "Keduanya non-finite (gerund)", "errorLoc": "Mengira semua kata berakhiran -ing menandakan tense continuous.", "structure": "S [Birdseye] + V1 [returned] and V2 [began] + O [developing mechanical freezers [capable of [quick-freezing food]]].", "whyWrong": "Tense kalimat (Past Simple) hanya dibawa oleh 'returned' dan 'began'.", "whyRight": "Setelah verba seperti 'begin' atau preposisi seperti 'of', bentuk V-ing berfungsi sebagai nomina verbal (gerund/non-finite).", "principle": "Uji non-finite: ubah subjek atau tense kalimat ('Birdseye returns...' → 'developing' dan 'quick-freezing' tidak berubah).", "transfer": "<em>She avoided <u>discussing</u> the budget before <u>reviewing</u> the report.</em>"}, {"id": "Q58", "stage": "S5", "skill": "SD6", "difficulty": "Intermediate", "source": "AI-Generated", "type": "mcq", "formatLabel": "Spot Finite vs Non-Finite Trap", "bottleneck": "B8", "prompt": "Dalam kalimat berikut, mana yang merupakan <strong>non-finite clause</strong>?", "sentence": "To reduce urban heat, architects painted rooftops white, reflecting sunlight back into the atmosphere.", "options": ["'To reduce urban heat' dan 'reflecting sunlight back into the atmosphere'", "'architects painted rooftops white'", "Hanya 'painted rooftops'", "Kalimat ini tidak memiliki non-finite clause"], "correctIndex": 0, "correctDisplay": "To reduce... dan reflecting...", "errorLoc": "Gagal mengenali to-infinitive dan -ing clause sebagai non-finite.", "structure": "Non-finite(purpose) [To reduce urban heat], Main Clause [architects painted rooftops white], Non-finite(result) [reflecting sunlight...].", "whyWrong": "Satu-satunya finite verb pembawa tense past di kalimat ini adalah 'painted'.", "whyRight": "Baik 'to + V' (infinitive) maupun 'V-ing' (participle) tidak memiliki penanda tense sehingga keduanya non-finite.", "principle": "Bentuk non-finite terdiri dari 3 jenis utama: <code>to-infinitive</code>, <code>-ing participle/gerund</code>, dan <code>-ed past participle</code>.", "transfer": "<em><u>Equipped with sensors</u> (non-finite), the drone <u>tracks</u> (finite) water levels <u>to predict</u> (non-finite) floods.</em>"}, {"id": "Q59", "stage": "S5", "skill": "SD6", "difficulty": "Advanced", "source": "AI-Generated", "type": "error", "formatLabel": "Correct Incorrect Analysis", "bottleneck": "B8", "prompt": "Analisis siswa: <em>'Kata \"rejected\" dalam \"The proposal rejected by the board never received funding\" adalah main verb.'</em> Pilih koreksi yang benar.", "sentence": "The proposal <strong>rejected by the board</strong> never <strong>received</strong> funding.", "options": ["Salah: 'rejected' adalah non-finite past participle dalam reduced relative clause; main verb-nya adalah 'received'.", "Benar: 'rejected' muncul lebih dulu sehingga pasti menjadi main verb.", "Salah: 'funding' adalah main verb kalimat.", "Benar: kedua verb ('rejected' dan 'received') adalah main verb setara."], "correctIndex": 0, "correctDisplay": "'rejected' = non-finite; Main V = 'received'", "errorLoc": "Tidak membedakan V-ed pasif (non-finite) dari past simple (finite).", "structure": "S [The proposal [which was rejected by the board]] + A [never] + V(finite) [received] + O [funding].", "whyWrong": "Kehadiran 'by the board' menunjukkan hubungan pasif; jika 'rejected' finite, subjeknya harus berbentuk aktif ('the board rejected the proposal').", "whyRight": "Kata kerja utama yang menyatakan nasib 'the proposal' adalah 'received' (finite past simple).", "principle": "Uji 'which was': jika <code>which was + V-ed</code> terdengar gramatikal setelah nomina, itu <strong>non-finite participle</strong>.", "transfer": "<em>The samples <u>frozen at −20 °C</u> <u>retained</u> their proteins.</em>"}, {"id": "Q60", "stage": "S5", "skill": "SD9", "difficulty": "Basic", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 16, Test 3, Passage 2 (Norway's glaciers), p. 65, Sec. B", "type": "mcq", "formatLabel": "Unpack Nominalisation", "bottleneck": "B10", "prompt": "Nomina abstrak <em>The unpredictability</em> pada awal kalimat berikut memadatkan konsep klausal apa?", "sentence": "<strong>The unpredictability</strong> means that glacial archaeologists need to be systematic in their approach to fieldwork.", "options": ["Fakta bahwa kondisi (cuaca/pencairan es) tidak dapat diprediksi.", "Arkeolog gagal menggunakan metode yang benar.", "Peralatan lapangan selalu rusak.", "Penelitian dilakukan secara tergesa-gesa."], "correctIndex": 0, "correctDisplay": "Kondisi tidak dapat diprediksi (adj 'unpredictable' → noun)", "errorLoc": "Menerjemahkan nomina abstrak secara kaku tanpa mengembalikannya ke bentuk verba/adjektiva.", "structure": "S(nominalised) [The unpredictability] + V [means] + O(that-clause) [that glacial archaeologists need to be systematic...].", "whyWrong": "Bentuk 'unpredictability' berasal dari akar kata <em>un- + predict + -able + -ity</em>, bukan berarti 'kesalahan' atau 'kerusakan'.", "whyRight": "Nominalisation meringkas kalimat sebelumnya ('the weather/melting cannot be predicted') menjadi satu subjek nomina padat.", "principle": "Saat bertemu akhiran <code>-ity, -tion, -ment, -ness, -ance</code>, uraikan kembali menjadi klausa <code>X cannot be V-ed</code> atau <code>X does V</code>.", "transfer": "<em>The <u>accessibility</u> of digital archives has accelerated research.</em> (= digital archives can be easily accessed)."}, {"id": "Q61", "stage": "S5", "skill": "SD9", "difficulty": "Intermediate", "source": "AI-Generated", "type": "mcq", "formatLabel": "Identify Nominalisation", "bottleneck": "B10", "prompt": "Pilih kalimat yang mengemas ulang klausa berikut menggunakan <strong>nominalisation</strong> secara tepat tanpa mengubah makna intinya.", "sentence": "When cities rapidly expand their rail networks, traffic congestion usually drops.", "options": ["The rapid expansion of urban rail networks usually leads to a reduction in traffic congestion.", "Expanding cities rapidly trains people to drop congestion.", "Traffic congestion expands rapidly when cities drop rail networks.", "Urban rails expand because congestion drops."], "correctIndex": 0, "correctDisplay": "The rapid expansion ... leads to a reduction ...", "errorLoc": "Gagal memetakan kata kerja ('expand', 'drops') menjadi nomina akademik ('expansion', 'reduction').", "structure": "Clause 1 [rapidly expand] → NP [The rapid expansion of...]; Clause 2 [drops] → NP [a reduction in...].", "whyWrong": "Pilihan lain mengubah hubungan subjek-objek atau menyalahgunakan arti verba asal.", "whyRight": "Kata kerja 'expand' dinominalisasi menjadi 'expansion' dan 'drops' menjadi 'reduction', keduanya dihubungkan oleh verba relasional 'leads to'.", "principle": "Teks IELTS sering memparafrase <code>Clause A → Clause B</code> menjadi <code>Nominalisation A + leads to/causes/results in + Nominalisation B</code>.", "transfer": "<em>Forests are cleared → deforestation</em>; <em>species disappear → the disappearance of species</em>."}, {"id": "Q62", "stage": "S5", "skill": "SD9", "difficulty": "Intermediate", "source": "AI-Generated", "type": "mcq", "formatLabel": "Unpack Double Nominalisation", "bottleneck": "B10", "prompt": "Apa makna struktural yang setara dengan subjek <em>noun phrase</em> di bawah ini?", "sentence": "<strong>The gradual acidification of coastal waters</strong> threatens coral reefs.", "options": ["Coastal waters are gradually becoming more acidic.", "Coral reefs are releasing acid into coastal waters.", "Acid is disappearing from coastal waters.", "Coasts are gradually warming up."], "correctIndex": 0, "correctDisplay": "Coastal waters are gradually becoming more acidic.", "errorLoc": "Tidak mengenali sufiks '-ification' (= proses menjadi...).", "structure": "NP [The gradual (manner) + acidification (process: become acidic) + [of coastal waters (patient)]].", "whyWrong": "Terumbu karang adalah pihak yang terancam, bukan penyebab pengasaman; sufiks '-ification' tidak berkaitan dengan pemanasan.", "whyRight": "Objek dari preposisi 'of' ('coastal waters') berperan sebagai entitas yang mengalami proses menjadi asam secara bertahap.", "principle": "Dalam <code>The [X-tion] of [Y]</code>, nomina <strong>Y</strong> biasanya adalah subjek atau objek dari verba dasar <strong>X</strong>.", "transfer": "<em>The <u>urbanisation</u> of rural valleys</em> → rural valleys are becoming urban."}, {"id": "Q63", "stage": "S5", "skill": "SD9", "difficulty": "Advanced", "source": "AI-Generated", "type": "mcq", "formatLabel": "Find Main Verb Around Nominalisation", "bottleneck": "B10", "prompt": "Di antara banyak kata benda panjang pada kalimat berikut, mana <strong>main verb</strong> kalimatnya?", "sentence": "The implementation of stricter emissions standards alongside the modernisation of freight logistics <strong>accelerated</strong> the transition.", "options": ["accelerated", "implementation", "modernisation", "transition"], "correctIndex": 0, "correctDisplay": "accelerated", "errorLoc": "Kelelahan kognitif akibat deretan nominalisation sebelum predikat.", "structure": "S [The <u>implementation</u> [of stricter emissions standards] alongside the modernisation [of freight logistics]] + V [accelerated] + O [the transition].", "whyWrong": "'implementation', 'modernisation', dan 'transition' semuanya adalah nomina abstrak (-tion), bukan kata kerja.", "whyRight": "Satu-satunya kata kerja finite yang menggerakkan seluruh proposisi adalah 'accelerated'.", "principle": "Saat membaca kalimat panjang padat <em>-tion/-ment</em>, lompati frasa benda untuk mencari <strong>verba tense</strong> di tengah kalimat.", "transfer": "<em>The introduction of automated sorting combined with better scheduling <u>improved</u> delivery times.</em>"}, {"id": "Q64", "stage": "S5", "skill": "SD9", "difficulty": "Advanced", "source": "AI-Generated", "type": "mcq", "formatLabel": "Nominalisation & Complement Link", "bottleneck": "B10", "prompt": "Identifikasi <strong>head noun</strong> dan <strong>complement</strong> pada frasa subjek berikut.", "sentence": "<strong>Widespread resistance to automated grading systems</strong> delayed the university's rollout.", "options": ["Head Noun: 'resistance' | Complement: 'to automated grading systems'", "Head Noun: 'systems' | Complement: 'Widespread resistance'", "Head Noun: 'grading' | Complement: 'delayed'", "Head Noun: 'Widespread' | Complement: 'to automated'"], "correctIndex": 0, "correctDisplay": "Head Noun = 'resistance', Complement = 'to automated grading systems'", "errorLoc": "Mengira 'systems' adalah subjek hanya karena terletak sebelum kata kerja 'delayed'.", "structure": "S [Widespread <u>resistance</u> [to automated grading systems]] + V [delayed] + O [the university's rollout].", "whyWrong": "'automated grading systems' adalah objek dari preposisi 'to', bukan subjek yang menunda peluncuran.", "whyRight": "Verba 'resist + NP' dinominalisasi menjadi 'resistance + to + NP'. Inti subjeknya tetap 'resistance'.", "principle": "Nominalisation sering mempertahankan <strong>preposisi pelengkapnya</strong>: <em>resist X → resistance to X; rely on X → reliance on X; invest in X → investment in X.</em>", "transfer": "<em>Public <u>opposition to</u> the bypass slowed approval.</em>"}]}], "bottlenecks": {"B1": {"name": "Tidak mampu menemukan main verb", "lesson": "Pisahkan seluruh klausa bawahan (that/which/because/although) dan frasa non-finite (V-ing, V-ed, to-V). Main verb selalu berupa kata kerja finite (membawa tense/agreement) yang berdiri di luar semua subordinator.", "drillPrompt": "Manakah main verb kalimat berikut?", "drillSentence": "The proposal submitted by three coastal municipalities finally received approval.", "drillOptions": ["received", "submitted", "coastal", "approval"], "drillCorrect": 0, "drillExplain": "'submitted' adalah reduced relative clause pasif (= which was submitted); predikat utama kalimatnya adalah 'received'."}, "B2": {"name": "Salah menentukan subject atau object", "lesson": "Subjek adalah NP penuh yang mengendalikan finite verb, bukan sekadar nomina paling dekat. Objek langsung menjawab 'what/whom?' setelah verba transitif tanpa terhalang preposisi.", "drillPrompt": "Apa objek langsung dari verb 'monitored'?", "drillSentence": "During winter, ecologists carefully monitored the migration routes of Arctic terns.", "drillOptions": ["the migration routes of Arctic terns", "During winter", "ecologists", "Arctic terns saja"], "drillCorrect": 0, "drillExplain": "Seluruh frasa nomina 'the migration routes of Arctic terns' adalah objek langsung yang dimonitor oleh 'ecologists'."}, "B3": {"name": "Salah mengidentifikasi head noun", "lesson": "Dalam complex noun phrase, head noun selalu berada di sebelum preposisi pertama (of, in, with, for) atau sebelum relative clause. Abaikan nomina jamak/tunggal yang terjebak di dalam frasa preposisi.", "drillPrompt": "Tentukan head noun dari frasa subjek berikut.", "drillSentence": "The reliability of early climate models remains debated.", "drillOptions": ["reliability (tunggal → remains)", "models (jamak)", "climate", "early"], "drillCorrect": 0, "drillExplain": "'models' adalah objek preposisi 'of'; subjek inti kalimat adalah 'reliability' (tunggal)."}, "B4": {"name": "Salah membedakan complement dan modifier", "lesson": "Complement wajib melengkapi makna kata intinya (lack of X, dependent on Y, rely on Z) dan tidak bisa dihapus. Modifier/Adjunct bersifat opsional (in 2021, during summer, with care) dan bisa dihapus/dipindah.", "drillPrompt": "Manakah fungsi frasa 'on solar energy'?", "drillSentence": "The island depends heavily on solar energy throughout the dry season.", "drillOptions": ["Prepositional Complement dari verb 'depends'", "Adjunct waktu opsional", "Noun Modifier dari 'island'", "Subject Complement"], "drillCorrect": 0, "drillExplain": "Verba 'depend' menuntut preposisi 'on' untuk melengkapi maknanya, sedangkan 'throughout the dry season' adalah adjunct waktu."}, "B5": {"name": "Salah menentukan attachment", "lesson": "Jangan memakai aturan kaku kedekatan (proximity trap). Cek tiga bukti: (1) head noun vs noun dalam PP, (2) kecocokan jumlah (singular/plural), dan (3) kelogisan makna (siapa yang melakukan atau mengalami sifat tersebut).", "drillPrompt": "Frasa 'designed for deep-sea currents' memodifikasi nomina apa?", "drillSentence": "Sensors on the research vessel designed for deep-sea currents recorded higher salinity.", "options_note": "", "drillOptions": ["Sensors (atau research vessel jika konteks kapal — namun paling kuat 'Sensors' yang mengukur arus dalam)", "currents", "salinity", "recorded"], "drillCorrect": 0, "drillExplain": "Uji proposisi mikro: komponen yang secara teknis dirancang untuk arus laut dalam untuk merekam salinitas adalah 'Sensors'."}, "B6": {"name": "Salah membedakan noun complement dan relative clause", "lesson": "Cek kelengkapan klausa sesudah 'that': jika sudah punya S + V + (O) lengkap → Noun Complement Clause (merinci isi nomina abstrak seperti belief/claim/idea). Jika ada slot kosong (___) atau 'that' bisa diganti 'which' → Relative Clause.", "drillPrompt": "Tentukan jenis klausa bercetak tebal.", "drillSentence": "The assumption that coastal erosion is slowing lacks evidence.", "drillOptions": ["Noun Complement Clause (klausa sesudah 'that' lengkap)", "Relative Clause ('that' menggantikan 'assumption')", "Adverbial Clause", "Main Clause"], "drillCorrect": 0, "drillExplain": "'coastal erosion (S) is slowing (V)' sudah lengkap tanpa gap, sehingga 'that' berfungsi sebagai complementizer isi dari 'assumption'."}, "B7": {"name": "Salah mengidentifikasi main clause dan embedded clause", "lesson": "Tandai semua subordinator (that, which, who, because, while, although). Semua isi di dalam tanda kurung subordinator adalah embedded/subordinate clause; bagian yang tersisa di luar kurung adalah main clause.", "drillPrompt": "Mana yang merupakan main clause kalimat berikut?", "drillSentence": "Although early trials that tested the vaccine showed promise, larger studies are needed.", "drillOptions": ["larger studies are needed", "early trials showed promise", "that tested the vaccine", "Although early trials"], "drillCorrect": 0, "drillExplain": "Seluruh klausa 'Although...' adalah klausa bawahan konsesif; satu-satunya klausa mandiri adalah 'larger studies are needed'."}, "B8": {"name": "Salah memahami finite dan non-finite structures", "lesson": "Finite verb menunjukkan tense (present/past) dan subject agreement (is/are, V/Vs). Non-finite (to-V, V-ing, V-ed tanpa auxiliary tense) tidak punya tense dan tidak dapat menjadi predikat utama sendirian.", "drillPrompt": "Mana satu-satunya finite verb pada kalimat ini?", "drillSentence": "Having finished the survey, the team prepared a report outlining three risks.", "drillOptions": ["prepared", "Having finished", "outlining", "finished"], "drillCorrect": 0, "drillExplain": "'Having finished' (perfect participle) dan 'outlining' (present participle) keduanya non-finite; satu-satunya predikat bertense adalah 'prepared'."}, "B9": {"name": "Salah memahami inversion dan auxiliary", "lesson": "Kata pemicu negatif/restriktif di awal kalimat (Not only, Never, Seldom, Nor, Only by/when, Little) memindahkan auxiliary ke depan subjek (Aux + S + V). Rekonstruksi selalu mengembalikan urutan menjadi S + Aux + V.", "drillPrompt": "Manakah subjek kalimat inversi berikut?", "drillSentence": "Rarely does a single intervention solve a systemic housing shortage.", "drillOptions": ["a single intervention", "Rarely", "housing shortage", "does"], "drillCorrect": 0, "drillExplain": "'Rarely' adalah adverbia negatif pemicu inversi; subjek tunggalnya 'a single intervention' sehingga auxiliary-nya 'does'."}, "B10": {"name": "Salah mengidentifikasi nominalisation", "lesson": "Nominalisation memadatkan kata kerja/adjektiva menjadi nomina abstrak (-tion, -ity, -ment, -ance, -ness). Uraikan kembali 'The X-tion of Y' menjadi klausa sederhana ('Y is X-ed' atau 'Y does X') untuk membongkar strukturnya.", "drillPrompt": "Uraian klausa manakah yang setara dengan subjek kalimat ini?", "drillSentence": "The rapid deterioration of wooden bridges alarmed engineers.", "drillOptions": ["Wooden bridges deteriorated rapidly.", "Engineers deteriorated wooden bridges.", "Wooden bridges alarmed engineers.", "Rapid bridges repaired wood."], "drillCorrect": 0, "drillExplain": "'deterioration' berasal dari verba 'deteriorate', dan 'of wooden bridges' menandai pihak yang mengalami kemunduran kondisi."}, "B11": {"name": "Salah merekonstruksi struktur kalimat", "lesson": "Saat menghadapi it-cleft, pseudo-cleft (What-clause), fronted complement, atau Not until, petakan dulu tiap blok (Trigger / Fokus / Subjek / Verb) lalu susun ulang ke urutan kanonik S–V–O–A tanpa menambah atau membalik waktu.", "drillPrompt": "Rekonstruksi urutan waktu kalimat berikut:", "drillSentence": "Not until the treaty was ratified did trade tariffs fall.", "drillOptions": ["1) Treaty ratified → 2) Trade tariffs fell", "1) Trade tariffs fell → 2) Treaty ratified", "Both ended before trade began", "Tariffs never fell"], "drillCorrect": 0, "drillExplain": "Bentuk kanoniknya: 'Trade tariffs did not fall until the treaty was ratified' → ratifikasi selalu lebih dulu."}, "B12": {"name": "Memahami aturan grammar tetapi gagal menerapkannya pada kalimat kompleks", "lesson": "Gunakan prosedur 3-langkah mekanis pada kalimat panjang: (1) Kurungi semua PP & klausa yang diawali subordinator/participle, (2) Temukan pasangan S + Main Finite V yang tersisa, (3) Buka kurung satu per satu untuk memverifikasi attachment.", "drillPrompt": "Setelah mengurungi bagian sisipan, apa inti S–V–C kalimat ini?", "drillSentence": "The museum, renovated over five years by an international team, reopened yesterday.", "drillOptions": ["The museum reopened yesterday.", "An international team reopened.", "Five years renovated the museum.", "The museum was five years."], "drillCorrect": 0, "drillExplain": "Apabila frasa participle di antara koma disingkirkan sementara, kerangka utama langsung terlihat: 'The museum reopened yesterday'."}}, "priorBaseline": [{"skill": "SD5 — Preposition & Noun Complement", "acc": 50, "priority": "Prioritas #1 (Stage 1)"}, {"skill": "SD1 — Sentence Skeleton & Head Noun", "acc": 69, "priority": "Prioritas #2 (Stage 2)"}, {"skill": "SD8 — Inversion & Marked Order", "acc": 75, "priority": "Prioritas #3 (Stage 3)"}, {"skill": "SD2 — Modifier Attachment", "acc": 78, "priority": "Prioritas #4 (Stage 4)"}, {"skill": "SD6 — Finite vs Non-Finite", "acc": 50, "priority": "Validasi (Stage 5)"}, {"skill": "SD9 — Nominalisation", "acc": 75, "priority": "Validasi (Stage 5)"}, {"skill": "SD3 — Clause Hierarchy", "acc": 80, "priority": "Non-prioritas"}, {"skill": "SD4 — Complement Structure", "acc": 95, "priority": "Non-prioritas"}, {"skill": "SD7 — Clause & Phrase Reduction", "acc": 92, "priority": "Non-prioritas"}, {"skill": "SD10 — Structural Meaning", "acc": 92, "priority": "Non-prioritas"}], "totalQuestions": 64};
+    const STORAGE_KEY = 'ielts_sd_remedial_64_v1';
+
+    // Flatten questions
+    const ALL_QS = [];
+    const Q_MAP = {};
+    const STAGE_MAP = {};
+    APP_DATA.stages.forEach(s => {
+      STAGE_MAP[s.id] = s;
+      s.questions.forEach((q, idx) => {
+        q._globalIndex = ALL_QS.length;
+        q._stageIndex = idx;
+        ALL_QS.push(q);
+        Q_MAP[q.id] = q;
+      });
+    });
+
+    function defaultState() {
+      return {
+        currentQId: ALL_QS[0].id,
+        activeTab: 'quiz',
+        introOpen: true,
+        s1OnlyFirst5: false,
+        editingQId: null,
+        draftSelections: {}, // qId -> answer (number for mcq/error, array for classify)
+        records: {}, // qId -> { firstAnswer, firstCorrect, currentAnswer, currentCorrect, revisions: [{answer, correct, ts, hadFeedback}], masteryState, feedbackSeen }
+        drills: {} // bottleneckCode -> { selected, submitted, correct }
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return Object.assign(defaultState(), parsed);
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    let state = loadState();
+
+    function isAnswerComplete(q, ans) {
+      if (q.type === 'classify') {
+        if (!Array.isArray(ans)) return false;
+        return q.items.every((_, i) => typeof ans[i] === 'number');
+      }
+      return typeof ans === 'number';
+    }
+
+    function evaluateAnswer(q, ans) {
+      if (q.type === 'classify') {
+        return Array.isArray(ans) && q.items.every((item, i) => ans[i] === item.correctIndex);
+      }
+      return ans === q.correctIndex;
+    }
+
+    function formatAnswerText(q, ans) {
+      if (q.type === 'classify') {
+        if (!Array.isArray(ans)) return '—';
+        return q.items.map((it, i) => `${i + 1}) ${typeof ans[i] === 'number' ? it.choices[ans[i]] : '—'}`).join(' | ');
+      }
+      if (typeof ans !== 'number') return '—';
+      return q.options[ans] || '—';
+    }
+
+    function getMasteryInfo(rec) {
+      if (!rec) return { label: 'Belum Dijawab', cls: 'bg-slate-100 text-slate-600', dot: 'bg-slate-200 text-slate-600' };
+      if (rec.firstCorrect && rec.currentCorrect) return { label: 'Benar Awal', cls: 'bg-emerald-100 text-emerald-800', dot: 'bg-emerald-500 text-white' };
+      if (!rec.firstCorrect && rec.currentCorrect) {
+        const lbl = rec.masteryState === 'independent_revision' ? 'Benar (Revisi Mandiri)' : 'Benar Setelah Feedback';
+        return { label: lbl, cls: 'bg-amber-100 text-amber-800', dot: 'bg-amber-400 text-slate-900' };
+      }
+      return { label: 'Masih Salah', cls: 'bg-rose-100 text-rose-800', dot: 'bg-rose-500 text-white' };
+    }
+
+    function computeStats() {
+      let answered = 0, firstCorrect = 0, firstWrong = 0, corrected = 0, stillWrong = 0;
+      const stageStats = {};
+      const bottleneckCounts = {}; // first-attempt errors
+      const bottleneckActive = {}; // still-wrong errors
+
+      APP_DATA.stages.forEach(s => {
+        stageStats[s.id] = { total: s.questions.length, answered: 0, firstCorrect: 0, currentCorrect: 0, corrected: 0, stillWrong: 0 };
+      });
+      Object.keys(APP_DATA.bottlenecks).forEach(code => {
+        bottleneckCounts[code] = 0;
+        bottleneckActive[code] = 0;
+      });
+
+      ALL_QS.forEach(q => {
+        const rec = state.records[q.id];
+        if (!rec) return;
+        answered++;
+        const st = stageStats[q.stage];
+        st.answered++;
+        if (rec.firstCorrect) {
+          firstCorrect++;
+          st.firstCorrect++;
+        } else {
+          firstWrong++;
+          bottleneckCounts[q.bottleneck] = (bottleneckCounts[q.bottleneck] || 0) + 1;
+        }
+        if (rec.currentCorrect) {
+          st.currentCorrect++;
+          if (!rec.firstCorrect) {
+            corrected++;
+            st.corrected++;
+          }
+        } else {
+          stillWrong++;
+          st.stillWrong++;
+          bottleneckActive[q.bottleneck] = (bottleneckActive[q.bottleneck] || 0) + 1;
+        }
+      });
+
+      const recurring = Object.keys(bottleneckCounts).filter(c => bottleneckCounts[c] >= 2).sort((a, b) => bottleneckCounts[b] - bottleneckCounts[a]);
+      const unresolvedRecurring = recurring.filter(c => {
+        const drillPassed = state.drills[c] && state.drills[c].submitted && state.drills[c].correct;
+        return bottleneckActive[c] > 0 && !drillPassed;
+      });
+
+      const firstAcc = answered > 0 ? Math.round((firstCorrect / answered) * 100) : null;
+      const currAcc = answered > 0 ? Math.round(((firstCorrect + corrected) / answered) * 100) : null;
+
+      return { answered, firstCorrect, firstWrong, corrected, stillWrong, firstAcc, currAcc, stageStats, bottleneckCounts, bottleneckActive, recurring, unresolvedRecurring };
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderKPIs(stats) {
+      document.getElementById('kpi-answered').textContent = stats.answered;
+      document.getElementById('kpi-first-acc').textContent = stats.firstAcc === null ? '—' : stats.firstAcc + '%';
+      document.getElementById('kpi-curr-acc').textContent = stats.currAcc === null ? '—' : stats.currAcc + '%';
+      document.getElementById('kpi-first-correct').textContent = stats.firstCorrect;
+      document.getElementById('kpi-corrected').textContent = stats.corrected;
+      document.getElementById('kpi-still-wrong').textContent = stats.stillWrong;
+
+      const pct = Math.round((stats.answered / ALL_QS.length) * 100);
+      document.getElementById('nav-progress-pct').textContent = pct + '%';
+      document.getElementById('nav-progress-bar').style.width = pct + '%';
+
+      const badge = document.getElementById('nav-recurring-badge');
+      if (stats.recurring.length > 0) {
+        badge.textContent = stats.recurring.length;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function renderStageTabs(stats) {
+      const currentQ = Q_MAP[state.currentQId];
+      const container = document.getElementById('stage-tabs');
+      container.innerHTML = APP_DATA.stages.map(s => {
+        const st = stats.stageStats[s.id];
+        const active = currentQ.stage === s.id;
+        return `<button data-stage="${s.id}" class="stage-tab-btn px-3 py-2 rounded-xl border text-left transition ${active ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:border-indigo-300'}">
+          <div class="text-xs font-bold">${s.code} • ${s.skill}</div>
+          <div class="text-[11px] ${active ? 'text-indigo-100' : 'text-slate-500'}">${st.answered}/${st.total} soal</div>
+        </button>`;
+      }).join('');
+
+      container.querySelectorAll('.stage-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const stObj = STAGE_MAP[btn.dataset.stage];
+          state.currentQId = stObj.questions[0].id;
+          state.editingQId = null;
+          saveState();
+          renderAll();
+        });
+      });
+    }
+
+    function renderStageIntro() {
+      const q = Q_MAP[state.currentQId];
+      const s = STAGE_MAP[q.stage];
+      document.getElementById('intro-badge').textContent = `${s.code} • ${s.skill}`;
+      document.getElementById('intro-priority').textContent = s.priority;
+      document.getElementById('intro-prior-acc').textContent = `Baseline 105 soal: ${s.priorAcc}%`;
+      document.getElementById('intro-title').textContent = s.title;
+      document.getElementById('intro-summary').innerHTML = s.intro.summary;
+
+      document.getElementById('intro-cards').innerHTML = s.intro.cards.map(c => `
+        <div class="bg-slate-50 rounded-xl border border-slate-200 p-3 space-y-1.5">
+          <div class="text-xs font-bold text-slate-900">${c.title}</div>
+          <div class="text-xs text-slate-600 leading-relaxed">${c.body}</div>
+          <div class="text-[11px] text-indigo-800 bg-indigo-50/70 rounded-lg px-2 py-1.5 leading-snug">${c.example}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('intro-contrast').innerHTML = s.intro.contrast.map(ct => `
+        <div class="bg-white rounded-lg border border-slate-200 p-3 space-y-1">
+          <div class="text-[11px] font-bold text-indigo-700">${ct.label}</div>
+          <div class="text-xs text-slate-900 leading-relaxed">${ct.en}</div>
+          <div class="text-[11px] text-slate-500">${ct.note}</div>
+        </div>
+      `).join('');
+
+      const qsBar = document.getElementById('stage1-quickstart');
+      if (s.id === 'S1') {
+        qsBar.classList.remove('hidden');
+        document.getElementById('btn-filter-first5').className = state.s1OnlyFirst5
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50';
+        document.getElementById('btn-filter-all').className = !state.s1OnlyFirst5
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50';
+      } else {
+        qsBar.classList.add('hidden');
+      }
+
+      const body = document.getElementById('stage-intro-body');
+      const toggleBtn = document.getElementById('btn-toggle-intro');
+      if (state.introOpen) {
+        body.classList.remove('hidden');
+        toggleBtn.textContent = 'Tutup Konsep';
+      } else {
+        body.classList.add('hidden');
+        toggleBtn.textContent = 'Lihat Konsep';
+      }
+    }
+
+    function renderQuestion(stats) {
+      const q = Q_MAP[state.currentQId];
+      const rec = state.records[q.id];
+      const isEditing = state.editingQId === q.id;
+      const lockedView = Boolean(rec && !isEditing);
+
+      document.getElementById('q-number').textContent = `Soal ${q._globalIndex + 1} / 64 (${q.id})`;
+      document.getElementById('q-skill').textContent = q.skill;
+      document.getElementById('q-diff').textContent = q.difficulty;
+      document.getElementById('q-format').textContent = q.formatLabel || '';
+
+      const srcBadge = document.getElementById('q-source-badge');
+      if (q.source === 'Cambridge Authentic') {
+        srcBadge.textContent = 'Cambridge Authentic';
+        srcBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-100 text-sky-800';
+      } else {
+        srcBadge.textContent = 'AI-Generated';
+        srcBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200 text-slate-700';
+      }
+
+      const stInfo = getMasteryInfo(rec);
+      const stBadge = document.getElementById('q-status-badge');
+      stBadge.textContent = stInfo.label;
+      stBadge.className = `px-2 py-0.5 rounded-full text-[11px] font-semibold ${stInfo.cls}`;
+
+      const refEl = document.getElementById('q-source-ref');
+      if (q.sourceRef) {
+        refEl.classList.remove('hidden');
+        refEl.querySelector('span').textContent = q.sourceRef;
+      } else {
+        refEl.classList.add('hidden');
+      }
+
+      document.getElementById('q-prompt').innerHTML = q.prompt;
+      document.getElementById('q-sentence').innerHTML = q.sentence;
+
+      // Active selection value
+      const activeAns = lockedView ? rec.currentAnswer : state.draftSelections[q.id];
+      const optsEl = document.getElementById('q-options');
+
+      if (q.type === 'classify') {
+        const arr = Array.isArray(activeAns) ? activeAns : [];
+        optsEl.innerHTML = q.items.map((item, itemIdx) => `
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
+            <div class="text-xs sm:text-sm font-bold text-slate-800">${escapeHtml(item.label)}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${item.choices.map((ch, cIdx) => {
+                const selected = arr[itemIdx] === cIdx;
+                let cls = 'border-slate-200 bg-white text-slate-700 hover:border-indigo-400';
+                if (lockedView) {
+                  if (cIdx === item.correctIndex) cls = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold';
+                  else if (selected && cIdx !== item.correctIndex) cls = 'border-rose-500 bg-rose-50 text-rose-900 font-semibold';
+                  else cls = 'border-slate-200 bg-white/60 text-slate-500';
+                } else if (selected) {
+                  cls = 'border-indigo-600 bg-indigo-50 text-indigo-900 font-semibold ring-1 ring-indigo-600';
+                }
+                return `<button type="button" ${lockedView ? 'disabled' : ''} data-item="${itemIdx}" data-choice="${cIdx}" class="classify-opt text-left px-3 py-2 rounded-lg border text-xs sm:text-sm transition ${cls}">${escapeHtml(ch)}</button>`;
+              }).join('')}
+            </div>
+          </div>
+        `).join('');
+
+        if (!lockedView) {
+          optsEl.querySelectorAll('.classify-opt').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const cur = Array.isArray(state.draftSelections[q.id]) ? [...state.draftSelections[q.id]] : [];
+              cur[Number(btn.dataset.item)] = Number(btn.dataset.choice);
+              state.draftSelections[q.id] = cur;
+              saveState();
+              renderQuestion(stats);
+            });
+          });
+        }
+      } else {
+        const letters = ['A', 'B', 'C', 'D', 'E'];
+        optsEl.innerHTML = q.options.map((opt, idx) => {
+          const selected = activeAns === idx;
+          let cls = 'border-slate-200 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50/30';
+          if (lockedView) {
+            if (idx === q.correctIndex) cls = 'border-emerald-500 bg-emerald-50 text-emerald-900';
+            else if (selected && idx !== q.correctIndex) cls = 'border-rose-500 bg-rose-50 text-rose-900';
+            else cls = 'border-slate-200 bg-white/60 text-slate-500';
+          } else if (selected) {
+            cls = 'border-indigo-600 bg-indigo-50 text-indigo-900 ring-1 ring-indigo-600';
+          }
+          return `<button type="button" ${lockedView ? 'disabled' : ''} data-idx="${idx}" class="mcq-opt w-full text-left px-4 py-3 rounded-xl border transition flex items-start gap-3 ${cls}">
+            <span class="w-6 h-6 rounded-md text-xs font-bold flex items-center justify-center shrink-0 ${selected ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'}">${letters[idx] || idx + 1}</span>
+            <span class="text-sm leading-snug">${escapeHtml(opt)}</span>
+          </button>`;
+        }).join('');
+
+        if (!lockedView) {
+          optsEl.querySelectorAll('.mcq-opt').forEach(btn => {
+            btn.addEventListener('click', () => {
+              state.draftSelections[q.id] = Number(btn.dataset.idx);
+              saveState();
+              renderQuestion(stats);
+            });
+          });
+        }
+      }
+
+      // Buttons
+      const submitBtn = document.getElementById('btn-submit');
+      const editBtn = document.getElementById('btn-edit');
+      const cancelEditBtn = document.getElementById('btn-cancel-edit');
+
+      if (lockedView) {
+        submitBtn.classList.add('hidden');
+        editBtn.classList.remove('hidden');
+        cancelEditBtn.classList.add('hidden');
+      } else {
+        submitBtn.classList.remove('hidden');
+        submitBtn.disabled = !isAnswerComplete(q, state.draftSelections[q.id]);
+        submitBtn.querySelector('span').textContent = isEditing ? 'Simpan Revisi' : 'Kirim Jawaban';
+        editBtn.classList.add('hidden');
+        cancelEditBtn.classList.toggle('hidden', !isEditing);
+      }
+
+      document.getElementById('btn-prev').disabled = q._globalIndex === 0;
+      document.getElementById('btn-next').disabled = q._globalIndex === ALL_QS.length - 1;
+
+      // Revision history
+      const histBox = document.getElementById('q-history-box');
+      if (rec) {
+        histBox.classList.remove('hidden');
+        const rows = [];
+        rows.push(`<div>• <strong>Percobaan #1 (Awal):</strong> ${escapeHtml(formatAnswerText(q, rec.firstAnswer))} — <span class="${rec.firstCorrect ? 'text-emerald-700 font-semibold' : 'text-rose-700 font-semibold'}">${rec.firstCorrect ? 'Benar' : 'Salah'}</span></div>`);
+        (rec.revisions || []).forEach((rev, i) => {
+          rows.push(`<div>• <strong>Revisi #${i + 1}:</strong> ${escapeHtml(formatAnswerText(q, rev.answer))} — <span class="${rev.correct ? 'text-emerald-700 font-semibold' : 'text-rose-700 font-semibold'}">${rev.correct ? 'Benar' : 'Salah'}</span> ${rev.hadFeedback ? '(setelah feedback)' : '(mandiri)'}</div>`);
+        });
+        document.getElementById('q-history-list').innerHTML = rows.join('');
+      } else {
+        histBox.classList.add('hidden');
+      }
+
+      // 9-Point Diagnostic Feedback (ONLY after submit, never while unsubmitted)
+      const fbEl = document.getElementById('q-feedback');
+      if (rec && !isEditing) {
+        const bn = APP_DATA.bottlenecks[q.bottleneck] || { name: q.bottleneck };
+        const bnCount = stats.bottleneckCounts[q.bottleneck] || 0;
+        const isRecurring = bnCount >= 2;
+        fbEl.classList.remove('hidden');
+        fbEl.className = `rounded-2xl border overflow-hidden ${rec.currentCorrect ? 'border-emerald-200 bg-emerald-50/40' : 'border-rose-200 bg-rose-50/40'}`;
+        fbEl.innerHTML = `
+          <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-2 border-b ${rec.currentCorrect ? 'bg-emerald-100/70 border-emerald-200 text-emerald-900' : 'bg-rose-100/70 border-rose-200 text-rose-900'}">
+            <div class="text-sm font-bold flex items-center gap-2">
+              <i data-lucide="${rec.currentCorrect ? 'check-circle-2' : 'x-circle'}" class="w-4 h-4"></i>
+              ${rec.currentCorrect ? 'Jawaban Tepat!' : 'Belum Tepat — Analisis Diagnostik 9-Poin'}
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-white/80 text-slate-800">${q.bottleneck}: ${escapeHtml(bn.name)}</span>
+          </div>
+          <div class="diag-body p-4 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-800">
+            <div class="bg-white rounded-xl border border-slate-200 p-3"><div class="text-[11px] font-bold uppercase text-slate-500">1. Jawaban Saya</div><div class="mt-0.5">${escapeHtml(formatAnswerText(q, rec.currentAnswer))}</div></div>
+            <div class="bg-white rounded-xl border border-slate-200 p-3"><div class="text-[11px] font-bold uppercase text-emerald-700">2. Jawaban Benar</div><div class="mt-0.5 font-semibold text-emerald-900">${escapeHtml(q.correctDisplay)}</div></div>
+            <div class="bg-white rounded-xl border border-slate-200 p-3"><div class="text-[11px] font-bold uppercase text-slate-500">3. Letak Kesalahan</div><div class="mt-0.5">${escapeHtml(q.errorLoc)}</div></div>
+            <div class="bg-white rounded-xl border border-slate-200 p-3"><div class="text-[11px] font-bold uppercase text-slate-500">4. Analisis Struktur</div><div class="mt-0.5">${escapeHtml(q.structure)}</div></div>
+            <div class="bg-white rounded-xl border border-slate-200 p-3"><div class="text-[11px] font-bold uppercase text-rose-700">5. Mengapa Jawaban Lain Salah</div><div class="mt-0.5">${escapeHtml(q.whyWrong)}</div></div>
+            <div class="bg-white rounded-xl border border-slate-200 p-3"><div class="text-[11px] font-bold uppercase text-emerald-700">6. Mengapa Jawaban Benar</div><div class="mt-0.5">${escapeHtml(q.whyRight)}</div></div>
+            <div class="bg-white rounded-xl border border-slate-200 p-3"><div class="text-[11px] font-bold uppercase text-indigo-700">7. Bottleneck</div><div class="mt-0.5"><strong>${q.bottleneck}</strong> — ${escapeHtml(bn.name)} ${isRecurring ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[10px] font-bold">Recurring (${bnCount}x)</span>` : ''}</div></div>
+            <div class="bg-white rounded-xl border border-slate-200 p-3"><div class="text-[11px] font-bold uppercase text-indigo-700">8. Prinsip Utama</div><div class="mt-0.5">${q.principle}</div></div>
+            <div class="bg-indigo-50/70 rounded-xl border border-indigo-200 p-3 md:col-span-2"><div class="text-[11px] font-bold uppercase text-indigo-700">9. Transfer (Contoh Baru)</div><div class="mt-0.5">${q.transfer}</div></div>
+          </div>
+          ${isRecurring ? `<div class="mx-4 mb-4 p-3 rounded-xl bg-rose-600 text-white text-xs flex flex-wrap items-center justify-between gap-2">
+            <span><strong>Recurring Error Terdeteksi:</strong> Bottleneck ${q.bottleneck} muncul ${bnCount} kali di percobaan awal Anda.</span>
+            <button type="button" data-goto-remedial="${q.bottleneck}" class="px-3 py-1 rounded-lg bg-white text-rose-700 font-bold hover:bg-rose-50 transition">Buka Mini-Lesson & Drill</button>
+          </div>` : ''}
+        `;
+        const remBtn = fbEl.querySelector('[data-goto-remedial]');
+        if (remBtn) {
+          remBtn.addEventListener('click', () => {
+            state.activeTab = 'remedial';
+            saveState();
+            renderAll();
+          });
+        }
+      } else {
+        fbEl.classList.add('hidden');
+      }
+    }
+
+    function renderNavigator() {
+      const container = document.getElementById('navigator-grid');
+      container.innerHTML = APP_DATA.stages.map(s => {
+        const list = (s.id === 'S1' && state.s1OnlyFirst5) ? s.questions.slice(0, 5) : s.questions;
+        return `<div>
+          <div class="text-[11px] font-bold text-slate-600 mb-1.5 flex items-center justify-between">
+            <span>${s.code}: ${s.skill}</span>
+            <span class="text-slate-400">${s.questions.length} soal</span>
+          </div>
+          <div class="grid grid-cols-5 gap-1.5">
+            ${list.map(q => {
+              const rec = state.records[q.id];
+              const info = getMasteryInfo(rec);
+              const isCur = state.currentQId === q.id;
+              return `<button data-qid="${q.id}" class="nav-q-btn h-8 rounded-lg text-xs font-bold transition ${info.dot} ${isCur ? 'ring-2 ring-indigo-600 ring-offset-1 scale-[1.03]' : 'hover:opacity-90'}">${q._globalIndex + 1}</button>`;
+            }).join('')}
+          </div>
+        </div>`;
+      }).join('');
+
+      container.querySelectorAll('.nav-q-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.currentQId = btn.dataset.qid;
+          state.editingQId = null;
+          saveState();
+          renderAll();
+        });
+      });
+    }
+
+    function renderDashboard(stats) {
+      const cards = [
+        { label: 'Total Soal', val: '64', sub: `${stats.answered} terjawab`, cls: 'text-slate-900' },
+        { label: 'Akurasi Awal', val: stats.firstAcc === null ? '—' : `${stats.firstAcc}%`, sub: `${stats.firstCorrect} benar di percobaan #1`, cls: 'text-indigo-700' },
+        { label: 'Akurasi Setelah Revisi', val: stats.currAcc === null ? '—' : `${stats.currAcc}%`, sub: `${stats.corrected} berhasil diperbaiki`, cls: 'text-emerald-700' },
+        { label: 'Recurring Bottlenecks', val: String(stats.recurring.length), sub: `${stats.unresolvedRecurring.length} belum tuntas`, cls: stats.recurring.length ? 'text-rose-600' : 'text-emerald-600' },
+      ];
+      document.getElementById('dash-summary-cards').innerHTML = cards.map(c => `
+        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
+          <div class="text-xs text-slate-500 font-medium">${c.label}</div>
+          <div class="text-2xl font-extrabold mt-0.5 ${c.cls}">${c.val}</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">${c.sub}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('dash-stage-bars').innerHTML = APP_DATA.stages.map(s => {
+        const st = stats.stageStats[s.id];
+        const fPct = st.answered ? Math.round((st.firstCorrect / st.answered) * 100) : 0;
+        const cPct = st.answered ? Math.round((st.currentCorrect / st.answered) * 100) : 0;
+        return `<div class="space-y-1">
+          <div class="flex justify-between text-xs">
+            <span class="font-bold text-slate-800">${s.code} — ${s.skill}</span>
+            <span class="text-slate-500">${st.answered}/${st.total} | Awal: <strong>${st.answered ? fPct + '%' : '—'}</strong> | Revisi: <strong>${st.answered ? cPct + '%' : '—'}</strong></span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden flex">
+            <div class="h-full bg-indigo-600 transition-all" style="width:${fPct}%"></div>
+            <div class="h-full bg-amber-400 transition-all" style="width:${Math.max(0, cPct - fPct)}%"></div>
+          </div>
+        </div>`;
+      }).join('');
+
+      const ranked = Object.keys(stats.bottleneckCounts).map(c => ({ code: c, count: stats.bottleneckCounts[c], active: stats.bottleneckActive[c] })).filter(x => x.count > 0).sort((a, b) => b.count - a.count);
+      const bnEl = document.getElementById('dash-bottlenecks');
+      if (ranked.length === 0) {
+        bnEl.innerHTML = `<div class="text-sm text-slate-500 py-6 text-center">Belum ada kesalahan tercatat. Mulai jawab soal di tab Latihan untuk memetakan bottleneck Anda.</div>`;
+      } else {
+        bnEl.innerHTML = ranked.map(x => `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${x.count >= 2 ? 'border-rose-200 bg-rose-50/60' : 'border-slate-200 bg-slate-50'}">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-slate-900">${x.code} — ${APP_DATA.bottlenecks[x.code].name}</div>
+              <div class="text-[11px] text-slate-500">Aktif belum tuntas: ${x.active}</div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-xs font-bold shrink-0 ${x.count >= 2 ? 'bg-rose-600 text-white' : 'bg-slate-200 text-slate-700'}">${x.count}x</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderRemedial(stats) {
+      const container = document.getElementById('remedial-list');
+      const codes = Object.keys(APP_DATA.bottlenecks).sort((a, b) => (stats.bottleneckCounts[b] || 0) - (stats.bottleneckCounts[a] || 0));
+      container.innerHTML = codes.map(code => {
+        const bn = APP_DATA.bottlenecks[code];
+        const cnt = stats.bottleneckCounts[code] || 0;
+        const isRec = cnt >= 2;
+        const dr = state.drills[code] || {};
+        return `<div class="bg-white rounded-2xl border ${isRec ? 'border-rose-300 ring-1 ring-rose-100' : 'border-slate-200'} p-4 shadow-sm space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md text-xs font-bold ${isRec ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-700'}">${code}</span>
+                ${isRec ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800">Recurring Error</span>' : ''}
+              </div>
+              <h3 class="text-sm font-bold text-slate-900 mt-1">${bn.name}</h3>
+            </div>
+            <span class="text-xs font-semibold text-slate-500">${cnt}x salah</span>
+          </div>
+          <div class="text-xs text-slate-700 bg-slate-50 rounded-xl p-3 border border-slate-200 leading-relaxed">
+            <strong>Mini-Lesson:</strong> ${bn.lesson}
+          </div>
+          <div class="space-y-2 border-t border-slate-100 pt-2">
+            <div class="text-xs font-bold text-indigo-700">Drill Konfirmasi: ${bn.drillPrompt}</div>
+            <div class="text-xs italic text-slate-800 bg-indigo-50/50 rounded-lg px-2.5 py-1.5">"${bn.drillSentence}"</div>
+            <div class="space-y-1.5">
+              ${bn.drillOptions.map((opt, idx) => {
+                let cls = 'border-slate-200 bg-white text-slate-700 hover:border-indigo-400';
+                if (dr.submitted) {
+                  if (idx === bn.drillCorrect) cls = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold';
+                  else if (dr.selected === idx) cls = 'border-rose-500 bg-rose-50 text-rose-900';
+                } else if (dr.selected === idx) {
+                  cls = 'border-indigo-600 bg-indigo-50 text-indigo-900 font-semibold';
+                }
+                return `<button data-drill-code="${code}" data-drill-idx="${idx}" class="drill-opt w-full text-left text-xs px-3 py-2 rounded-lg border transition ${cls}">${escapeHtml(opt)}</button>`;
+              }).join('')}
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <button data-drill-submit="${code}" class="drill-submit px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-40" ${typeof dr.selected === 'number' ? '' : 'disabled'}>Cek Drill</button>
+              ${dr.submitted ? `<span class="text-xs font-semibold ${dr.correct ? 'text-emerald-700' : 'text-rose-700'}">${dr.correct ? '✓ Lulus Konfirmasi' : '✗ Coba lagi'}</span>` : ''}
+            </div>
+            ${dr.submitted ? `<div class="text-[11px] text-slate-600 bg-slate-50 rounded-lg p-2">${bn.drillExplain}</div>` : ''}
+          </div>
+        </div>`;
+      }).join('');
+
+      container.querySelectorAll('.drill-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const code = btn.dataset.drillCode;
+          state.drills[code] = { selected: Number(btn.dataset.drillIdx), submitted: false, correct: false };
+          saveState();
+          renderRemedial(computeStats());
+        });
+      });
+      container.querySelectorAll('.drill-submit').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const code = btn.dataset.drillSubmit;
+          const dr = state.drills[code];
+          if (!dr || typeof dr.selected !== 'number') return;
+          dr.submitted = true;
+          dr.correct = dr.selected === APP_DATA.bottlenecks[code].drillCorrect;
+          saveState();
+          renderAll();
+        });
+      });
+    }
+
+    function renderReport(stats) {
+      const mastered = stats.answered === ALL_QS.length && stats.firstAcc !== null && stats.firstAcc >= 85 && stats.unresolvedRecurring.length === 0;
+      const pill = document.getElementById('report-mastery-pill');
+      if (mastered) {
+        pill.textContent = '✓ Mastery Check: Lulus (≥85% Awal & 0 Recurring Aktif)';
+        pill.className = 'px-4 py-2 rounded-xl text-sm font-bold bg-emerald-100 text-emerald-800';
+      } else {
+        pill.textContent = `Belum Lulus Mastery (${stats.firstAcc ?? 0}% Awal • ${stats.unresolvedRecurring.length} Recurring Aktif)`;
+        pill.className = 'px-4 py-2 rounded-xl text-sm font-bold bg-amber-100 text-amber-900';
+      }
+
+      document.getElementById('report-skill-table').innerHTML = APP_DATA.stages.map(s => {
+        const st = stats.stageStats[s.id];
+        const fPct = st.answered ? Math.round((st.firstCorrect / st.answered) * 100) : null;
+        const cPct = st.answered ? Math.round((st.currentCorrect / st.answered) * 100) : null;
+        let diag = 'Belum selesai';
+        let stLbl = 'Proses';
+        let stCls = 'bg-slate-100 text-slate-600';
+        if (st.answered === st.total) {
+          if (fPct >= 85) { diag = 'Struktur sudah stabil'; stLbl = 'Mastered'; stCls = 'bg-emerald-100 text-emerald-800'; }
+          else if (cPct >= 85) { diag = 'Cepat pulih dengan feedback'; stLbl = 'Perlu Penguatan'; stCls = 'bg-amber-100 text-amber-800'; }
+          else { diag = 'Perlu remedial terfokus'; stLbl = 'Prioritas Remedial'; stCls = 'bg-rose-100 text-rose-800'; }
+        }
+        return `<tr>
+          <td class="py-2.5 pr-4 font-semibold text-slate-900">${s.code} — ${s.skill}</td>
+          <td class="py-2.5 px-3 text-slate-600">${s.priorAcc}%</td>
+          <td class="py-2.5 px-3 font-bold text-indigo-700">${fPct === null ? '—' : fPct + '%'}</td>
+          <td class="py-2.5 px-3 font-bold text-emerald-700">${cPct === null ? '—' : cPct + '%'}</td>
+          <td class="py-2.5 px-3 text-slate-600">${diag}</td>
+          <td class="py-2.5 pl-3"><span class="px-2 py-0.5 rounded-full text-xs font-semibold ${stCls}">${stLbl}</span></td>
+        </tr>`;
+      }).join('');
+
+      const ranked = Object.keys(stats.bottleneckCounts).map(c => ({ code: c, count: stats.bottleneckCounts[c] })).filter(x => x.count > 0).sort((a, b) => b.count - a.count);
+      document.getElementById('report-bottleneck-rank').innerHTML = ranked.length
+        ? ranked.slice(0, 6).map((x, i) => `<div class="flex justify-between p-2 rounded-lg bg-slate-50 border border-slate-200"><span><strong>#${i + 1} ${x.code}</strong> — ${APP_DATA.bottlenecks[x.code].name}</span><span class="font-bold text-rose-600">${x.count}x</span></div>`).join('')
+        : '<div class="text-slate-500">Belum ada pola kesalahan yang terekam.</div>';
+
+      const recs = [];
+      if (stats.answered < 64) recs.push(`Selesaikan sisa <strong>${64 - stats.answered} soal</strong> untuk mendapatkan diagnosis akhir yang utuh.`);
+      if (stats.recurring.length > 0) recs.push(`Fokuskan ulang pada kode <strong>${stats.recurring.join(', ')}</strong> melalui tab <em>Remedial</em> dan selesaikan drill konfirmasinya.`);
+      const weakStage = APP_DATA.stages.find(s => {
+        const st = stats.stageStats[s.id];
+        return st.answered > 0 && (st.firstCorrect / st.answered) < 0.75;
+      });
+      if (weakStage) recs.push(`Tahap dengan akurasi awal terendah saat ini adalah <strong>${weakStage.code} (${weakStage.skill})</strong>. Ulangi kalimat bertanda <em>Cambridge Authentic</em> di tahap tersebut dengan metode kurungi klausa.`);
+      if (recs.length === 0) recs.push('Semua indikator sementara sangat kuat. Pertahankan ketelitian pada kalimat inversi panjang dan nominalisation bertingkat sebelum beralih ke Semantic & Logical Interpretation.');
+      document.getElementById('report-recommendations').innerHTML = recs.map(r => `<p>• ${r}</p>`).join('');
+    }
+
+    function renderAll() {
+      const stats = computeStats();
+      // Tab switching
+      ['quiz', 'dashboard', 'remedial', 'report'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', state.activeTab !== t);
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const act = btn.dataset.tab === state.activeTab;
+        btn.className = `tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-1 ${act ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-100'}`;
+      });
+
+      renderKPIs(stats);
+      renderStageTabs(stats);
+      renderStageIntro();
+      renderQuestion(stats);
+      renderNavigator();
+      renderDashboard(stats);
+      renderRemedial(stats);
+      renderReport(stats);
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Event bindings
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeTab = btn.dataset.tab;
+        saveState();
+        renderAll();
+      });
+    });
+
+    document.getElementById('btn-toggle-intro').addEventListener('click', () => {
+      state.introOpen = !state.introOpen;
+      saveState();
+      renderStageIntro();
+    });
+
+    document.getElementById('btn-filter-first5').addEventListener('click', () => {
+      state.s1OnlyFirst5 = true;
+      const q = Q_MAP[state.currentQId];
+      if (q.stage === 'S1' && q._stageIndex >= 5) state.currentQId = STAGE_MAP.S1.questions[0].id;
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('btn-filter-all').addEventListener('click', () => {
+      state.s1OnlyFirst5 = false;
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('btn-submit').addEventListener('click', () => {
+      const q = Q_MAP[state.currentQId];
+      const ans = state.draftSelections[q.id];
+      if (!isAnswerComplete(q, ans)) return;
+      const correct = evaluateAnswer(q, ans);
+      const existing = state.records[q.id];
+
+      if (!existing) {
+        state.records[q.id] = {
+          firstAnswer: ans,
+          firstCorrect: correct,
+          currentAnswer: ans,
+          currentCorrect: correct,
+          revisions: [],
+          masteryState: correct ? 'first_correct' : 'still_incorrect',
+          feedbackSeen: true
+        };
+      } else {
+        const hadFb = Boolean(existing.feedbackSeen);
+        existing.revisions.push({ answer: ans, correct, ts: Date.now(), hadFeedback: hadFb });
+        existing.currentAnswer = ans;
+        existing.currentCorrect = correct;
+        existing.feedbackSeen = true;
+        if (!existing.firstCorrect && correct) {
+          existing.masteryState = hadFb ? 'after_feedback' : 'independent_revision';
+        } else if (!correct) {
+          existing.masteryState = 'still_incorrect';
+        }
+      }
+      state.editingQId = null;
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('btn-edit').addEventListener('click', () => {
+      const q = Q_MAP[state.currentQId];
+      const rec = state.records[q.id];
+      if (!rec) return;
+      state.draftSelections[q.id] = Array.isArray(rec.currentAnswer) ? [...rec.currentAnswer] : rec.currentAnswer;
+      state.editingQId = q.id;
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('btn-cancel-edit').addEventListener('click', () => {
+      state.editingQId = null;
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('btn-prev').addEventListener('click', () => {
+      const q = Q_MAP[state.currentQId];
+      if (q._globalIndex > 0) {
+        state.currentQId = ALL_QS[q._globalIndex - 1].id;
+        state.editingQId = null;
+        saveState();
+        renderAll();
+      }
+    });
+
+    document.getElementById('btn-next').addEventListener('click', () => {
+      const q = Q_MAP[state.currentQId];
+      if (q._globalIndex < ALL_QS.length - 1) {
+        state.currentQId = ALL_QS[q._globalIndex + 1].id;
+        state.editingQId = null;
+        saveState();
+        renderAll();
+      }
+    });
+
+    // Reset modal
+    document.getElementById('btn-open-reset').addEventListener('click', () => {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    });
+    document.getElementById('btn-cancel-reset').addEventListener('click', () => {
+      document.getElementById('reset-modal').classList.add('hidden');
+    });
+    document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+      state = defaultState();
+      saveState();
+      document.getElementById('reset-modal').classList.add('hidden');
+      renderAll();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
