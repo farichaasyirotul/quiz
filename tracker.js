@@ -275,6 +275,17 @@
   })(["Clause hierarchy & boundaries","Complement vs modifier","Finite vs non-finite verb recognition","Head noun identification (R01)","Main clause & predicate identification","Nominalisation & phrase reconstruction","Sentence meaning reconstruction"],
     {"Q1":4,"Q2":2,"Q3":0,"Q4":3,"Q5":1,"Q6":3,"Q7":6,"Q8":4,"Q9":2,"Q10":5,"Q11":4,"Q12":3,"Q13":1,"Q14":0,"Q15":6});
 
+  readers.structuralall = (function (labels) {
+    return function () {
+      var s = (read("ielts_sd_all_modules_v1") || {}).answers || {};
+      return summarize(Object.keys(s).filter(function (id) { return !s[id].isRem; }),
+        function (id) { return s[id].correct; },
+        function () { return 1; },
+        function (id) { return !s[id].correct; },
+        function (id) { return labels[s[id].sd] || s[id].sd; });
+    };
+  })({"SD1":"Skeleton & Head Noun","SD2":"Modifier Attachment","SD3":"Clause Hierarchy","SD4":"Complement Structure","SD5":"Preposition & Noun Complement","SD6":"Finite vs Non-Finite","SD7":"Clause & Phrase Reduction","SD8":"Inversion & Marked Order","SD9":"Nominalisation","SD10":"Structural Meaning"});
+
   function stats(id) {
     if (readers[id]) return readers[id]();
     var s = read("ielts_quiz_" + id) || {};
@@ -320,7 +331,7 @@
     var original = Storage.prototype.setItem;
     Storage.prototype.setItem = function (key, value) {
       original.call(this, key, value);
-      if (/^(ielts_grammar_300_v1|conditional_mastery_v1|vp-stats|ielts_causative_50_v1|ielts_100_quiz_answers_v1|ielts_complex_v1|ielts_diag_state_v1|ielts_verbals_quiz_v1|ielts_line_graph_300_state_v1|ielts_map_quiz_50_v1|ielts_process_100_v1|ielts_bottleneck_drill_v1|ielts_speaking_300_state_v1|ielts_task2_300_state_v1|ielts_grammar_error_map_v1|ielts_v2_300_competence_state|ielts_grammar_mc_100_v1|cleft_mastery_state_v1|es_mastery_100q_v1|ielts_matching_100_v2|ielts_gp200_state_v1|ielts_mcq_100_diag_v1|ielts_mcq_100_master_v1|ielts_diag_v1|ielts_sd_mod1_state_v1)$/.test(key)) sync();
+      if (/^(ielts_grammar_300_v1|conditional_mastery_v1|vp-stats|ielts_causative_50_v1|ielts_100_quiz_answers_v1|ielts_complex_v1|ielts_diag_state_v1|ielts_verbals_quiz_v1|ielts_line_graph_300_state_v1|ielts_map_quiz_50_v1|ielts_process_100_v1|ielts_bottleneck_drill_v1|ielts_speaking_300_state_v1|ielts_task2_300_state_v1|ielts_grammar_error_map_v1|ielts_v2_300_competence_state|ielts_grammar_mc_100_v1|cleft_mastery_state_v1|es_mastery_100q_v1|ielts_matching_100_v2|ielts_gp200_state_v1|ielts_mcq_100_diag_v1|ielts_mcq_100_master_v1|ielts_diag_v1|ielts_sd_mod1_state_v1|ielts_sd_all_modules_v1)$/.test(key)) sync();
     };
     var back = document.createElement("a");
     back.href = "index.html";

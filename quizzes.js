@@ -255,4 +255,13 @@ window.QUIZZES = [
     file: "A-Structural-Decoding.html",
     total: 15
   },
+  {
+    id: "structuralall",
+    skill: "Reading",
+    type: "Kuis",
+    title: "A. Structural Decoding: Modul 1–6",
+    desc: "Program lengkap membongkar struktur kalimat Reading, dari sentence skeleton sampai struktur lanjutan, plus penilaian akhir.",
+    file: "A-Structural-Decoding-2.html",
+    total: 105
+  },
 ];
