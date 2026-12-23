@@ -1,0 +1,2490 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Reduced Adverbial Clause: Panduan Lengkap, Aturan Subjek &amp; Aplikasi IELTS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --control-border: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #eaf1f4;
+      --tertiary: #785008;
+      --tag-amber-bg: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fdf0ef;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-soft: #ebf4ef;
+      --warning: #9a5b00;
+      --warning-soft: #fbf4e4;
+
+      /* Focus ring */
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.4vw, 3.85rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.08rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.1rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: var(--heading-tracking);
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+    }
+    ul, ol {
+      margin: 0;
+      padding-left: 1.35rem;
+      max-width: 68ch;
+    }
+    li + li { margin-top: var(--space-xs); }
+
+    code, .mono {
+      font-family: var(--font-label);
+      font-size: 0.9em;
+    }
+    .en {
+      font-style: italic;
+      color: var(--on-surface);
+    }
+    .hl-active {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      padding: 0.1rem 0.35rem;
+      border-radius: var(--badge-radius);
+      font-weight: 600;
+    }
+    .hl-passive {
+      background: var(--tag-amber-bg);
+      color: var(--tertiary);
+      padding: 0.1rem 0.35rem;
+      border-radius: var(--badge-radius);
+      font-weight: 600;
+    }
+    .hl-err {
+      background: var(--error-soft);
+      color: var(--error);
+      padding: 0.1rem 0.35rem;
+      border-radius: var(--badge-radius);
+      font-weight: 600;
+    }
+    .hl-ok {
+      background: var(--positive-soft);
+      color: var(--positive);
+      padding: 0.1rem 0.35rem;
+      border-radius: var(--badge-radius);
+      font-weight: 600;
+    }
+    .strike-del {
+      text-decoration: line-through;
+      color: var(--error);
+      opacity: 0.85;
+    }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: var(--heading-tracking);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      line-height: 1.4;
+      margin-top: var(--space-sm);
+      max-width: 62ch;
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: var(--space-sm);
+    }
+    .section-sub {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      line-height: 1.38;
+      margin-bottom: var(--space-md);
+      max-width: 64ch;
+    }
+    .sub-heading {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.25;
+      margin-bottom: var(--space-sm);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.18rem 0.45rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    /* Cards & Callouts */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .callout-gold {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 4px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Navigation Index Strip */
+    .nav-index {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0.4rem 0.75rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-chip:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .nav-chip-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Hero Asymmetric Grid */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+
+    /* Hero Progress Tracker */
+    .progress-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .progress-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.12rem;
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+    .stat-value {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Buttons & Controls */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--control-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-pill {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      min-height: 44px;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-pill:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Card grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .two-col-asym {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .two-col-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Classifier Card */
+    .clause-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .clause-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .tag-amber {
+      background: var(--tag-amber-bg);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.18rem 0.48rem;
+      border-radius: var(--rounded);
+      display: inline-block;
+    }
+    .tag-slate {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.18rem 0.48rem;
+      border-radius: var(--rounded);
+      display: inline-block;
+    }
+    .tag-pos {
+      background: var(--positive-soft);
+      color: var(--positive);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.18rem 0.48rem;
+      border-radius: var(--rounded);
+      display: inline-block;
+    }
+    .tag-err {
+      background: var(--error-soft);
+      color: var(--error);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.18rem 0.48rem;
+      border-radius: var(--rounded);
+      display: inline-block;
+    }
+
+    .sentence-pair {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .sent-block {
+      background: var(--background);
+      border-left: 3px solid var(--outline-variant);
+      padding: 0.45rem 0.75rem;
+      font-size: 0.96rem;
+    }
+    .sent-block.is-reduced {
+      border-left-color: var(--secondary);
+      background: var(--secondary-soft);
+    }
+    .sent-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: 0.15rem;
+    }
+    .meaning-line {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      border-top: 1px dashed var(--outline-variant);
+      padding-top: var(--space-sm);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.93rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: 1.5px solid var(--outline);
+      padding: 0.75rem 0.9rem;
+      white-space: nowrap;
+    }
+    td {
+      padding: 0.8rem 0.9rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Step-by-Step Interactive Lab */
+    .stepper-shell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .stepper-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      min-width: 240px;
+      flex: 1 1 280px;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    select, input[type="text"], textarea {
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 1px solid var(--control-border);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: 0.55rem 0.75rem;
+      width: 100%;
+    }
+    select {
+      padding-right: 2rem;
+    }
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .step-track {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .step-node {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.5rem 0.65rem;
+      text-align: left;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .step-node.is-current {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .step-node.is-done {
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+      color: var(--on-surface);
+    }
+    .step-node-num {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.8;
+    }
+    .step-node-name {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .step-stage-box {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .stage-sentence {
+      font-family: var(--font-headline);
+      font-size: 1.38rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0;
+    }
+    .stepper-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .stepper-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Diagnostic & Workbench */
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .feedback-panel {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-left: 4px solid var(--secondary);
+      background: var(--surface-container);
+      font-size: 0.94rem;
+    }
+    .feedback-panel.is-correct {
+      background: var(--positive-soft);
+      border-left-color: var(--positive);
+    }
+    .feedback-panel.is-wrong {
+      background: var(--error-soft);
+      border-left-color: var(--error);
+    }
+
+    /* Inline SVG schematic wrapper */
+    .diagram-frame {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .diagram-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Collapsible details */
+    details.inline-drawer {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.inline-drawer summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--secondary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+    }
+    details.inline-drawer summary::-webkit-details-marker { display: none; }
+    details.inline-drawer[open] summary {
+      margin-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.will-animate {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid,
+      .two-col-asym,
+      .two-col-equal {
+        grid-template-columns: 1fr;
+      }
+      .step-track {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .figure-card, .stepper-shell, .quiz-card, .callout-gold, .aside-box {
+        padding: var(--space-md);
+      }
+      .step-track {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HEADER / MASTHEAD -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">GRAMMAR DOSSIER</span>
+          <span class="dossier-meta">SINTAKSIS LANJUTAN &amp; STRATEGI IELTS</span>
+        </div>
+        <span class="dossier-meta">6 MODUL &middot; ALGORITMA 5 LANGKAH &middot; LAB INTERAKTIF</span>
+      </div>
+
+      <h1 class="title">Reduced Adverbial Clause: Peringkasan Klausa Tanpa Mengubah Makna</h1>
+      <p class="standfirst">Panduan menyeluruh mengenai klasifikasi 5 kategori, pola reduksi dasar hingga kompleks, logika subjek, retensi konjungsi, jebakan eror (dangling, tense, ergative verbs), serta penerapannya untuk IELTS Reading &amp; Writing Band 7+.</p>
+
+      <div class="hero-grid">
+        <div class="callout-gold">
+          <div style="display:flex; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+            <span class="dossier-pill">KOREKSI KONSEPTUAL KUNCI</span>
+            <span class="dossier-meta">V-ING (AKTIF) VS V3 (PASIF)</span>
+          </div>
+          <h2 class="sub-heading" style="margin-bottom:var(--space-sm);">
+            <span class="en">&ldquo;Once submitted, the application will be reviewed.&rdquo;</span>
+          </h2>
+          <p style="margin-bottom:var(--space-sm);">
+            Secara gramatikal, struktur ini adalah <strong>Reduced Passive Adverbial Clause of Time</strong> (klausa keterangan waktu pasif yang diringkas).
+          </p>
+          <ul style="font-size:0.95rem;">
+            <li><strong>Bentuk lengkap pasif:</strong> <span class="en">Once <u>the application is</u> submitted, the application will be reviewed.</span></li>
+            <li><strong>Subjek tersirat (Implied Subject):</strong> <span class="hl-passive">the application</span> (bukan <span class="en">you</span>).</li>
+            <li><strong>Arti Bahasa Indonesia:</strong> &ldquo;Begitu [lamaran tersebut] diajukan/dikirimkan, lamaran itu akan ditinjau.&rdquo;</li>
+            <li><strong>Mengapa tidak memakai V-ing?</strong> Menulis <span class="hl-err">Once submitting, the application...</span> salah karena menjadikan lamaran sebagai pelaku yang mengirimkan sesuatu. Participle <span class="hl-passive">submitted (V3)</span> menegaskan posisi pasif bahwa lamaranlah yang dikenai tindakan.</li>
+          </ul>
+        </div>
+
+        <aside class="aside-box">
+          <span class="dossier-meta" style="display:block; margin-bottom:var(--space-sm);">RINGKASAN ARSITEKTUR MATERI</span>
+          <p style="font-size:0.95rem; margin-bottom:var(--space-md);">
+            Peringkasan klausa keterangan (<em>adverbial abridgement</em>) bukan sekadar membuang kata secara mekanis. Keakuratan bergantung pada tiga uji logika: <strong>kesamaan subjek</strong>, <strong>diatesis aktif/pasif</strong> (termasuk jebakan <em>ergative verbs</em>), dan <strong>kejelasan relasi konjungsi</strong>.
+          </p>
+          <div class="stat-item" style="border-top:1px solid var(--outline-variant); padding-top:var(--space-sm);">
+            <span class="stat-label">TARGET PENGUASAAN</span>
+            <span style="font-weight:600; font-size:0.94rem;">Mampu mereduksi, mendiagnosis eror, dan memparafrase klausa untuk IELTS Band 7.0&ndash;8.5.</span>
+          </div>
+        </aside>
+      </div>
+
+      <nav class="nav-index" aria-label="Daftar Bagian">
+        <a class="nav-chip" href="#sec-klasifikasi"><span class="nav-chip-num">01</span> Klasifikasi</a>
+        <a class="nav-chip" href="#sec-pola"><span class="nav-chip-num">02</span> Pola &amp; 5 Langkah</a>
+        <a class="nav-chip" href="#sec-subjek"><span class="nav-chip-num">03</span> Aturan Subjek</a>
+        <a class="nav-chip" href="#sec-konjungsi"><span class="nav-chip-num">04</span> Retensi Konjungsi</a>
+        <a class="nav-chip" href="#sec-jebakan"><span class="nav-chip-num">05</span> Pengecualian &amp; Eror</a>
+        <a class="nav-chip" href="#sec-ielts"><span class="nav-chip-num">06</span> Aplikasi IELTS</a>
+      </nav>
+    </header>
+
+    <!-- PROGRESS BAR -->
+    <section class="progress-strip" aria-label="Ringkasan Progres Latihan">
+      <div class="progress-stats">
+        <div class="stat-item">
+          <span class="stat-label">DIAGNOSTIK EROR</span>
+          <span class="stat-value" id="stat-diag">0 / 6</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">TRANSFORMASI IELTS</span>
+          <span class="stat-value" id="stat-trans">0 / 4</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">STATUS SESI</span>
+          <span style="font-size:0.92rem; font-weight:600; color:var(--secondary);" id="stat-status">Siap berlatih</span>
+        </div>
+      </div>
+      <div>
+        <button type="button" class="btn btn-secondary" id="btn-reset-progress" onclick="handleResetProgress(this)">Reset Progres Latihan</button>
+      </div>
+    </section>
+
+    <!-- SECTION 01: KLASIFIKASI -->
+    <section id="sec-klasifikasi" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">01</span>
+          <span class="dossier-meta">KLASIFIKASI SEMANTIK</span>
+        </div>
+        <span class="dossier-meta">5 KATEGORI UTAMA + SYARAT</span>
+      </div>
+
+      <h2 class="section-title">Hanya Lima Kategori Adverbial Clause yang Lazim Direduksi</h2>
+      <p class="section-sub">Dari seluruh jenis anak kalimat keterangan, peringkasan menjadi frasa partisipel secara konsisten berlaku pada lima hubungan makna: Waktu, Tempat, Sebab, Pertentangan, dan Cara (dengan irisan terbatas pada Syarat).</p>
+
+      <p style="margin-bottom:var(--space-md);">
+        Mengapa tidak semua klausa bisa disingkat? Karena penghapusan subjek dan kata kerja bantu menuntut pembaca tetap dapat menebak hubungan logis antara anak kalimat dan induk kalimat. Pada kategori <strong>Time</strong>, <strong>Contrast</strong>, <strong>Manner</strong>, serta sebagian <strong>Place</strong> dan <strong>Condition</strong>, konjungsi membantu menjaga relasi logis tersebut. Sebaliknya, pada <strong>Reason/Cause</strong>, relasi sebab-akibat dipahami langsung melalui posisi partisipel di awal atau akhir kalimat tanpa konjungsi.
+      </p>
+
+      <div class="filter-row" role="group" aria-label="Filter Klasifikasi Adverbial Clause">
+        <button type="button" class="btn-pill is-active" data-cat="all" onclick="filterClassification('all', this)">Semua Kategori (10)</button>
+        <button type="button" class="btn-pill" data-cat="time" onclick="filterClassification('time', this)">Time (Waktu)</button>
+        <button type="button" class="btn-pill" data-cat="place" onclick="filterClassification('place', this)">Place (Tempat)</button>
+        <button type="button" class="btn-pill" data-cat="reason" onclick="filterClassification('reason', this)">Reason / Cause (Sebab)</button>
+        <button type="button" class="btn-pill" data-cat="contrast" onclick="filterClassification('contrast', this)">Contrast (Pertentangan)</button>
+        <button type="button" class="btn-pill" data-cat="manner" onclick="filterClassification('manner', this)">Manner (Cara)</button>
+        <button type="button" class="btn-pill" data-cat="condition" onclick="filterClassification('condition', this)">Condition (Irisan Syarat)</button>
+      </div>
+
+      <div class="card-grid" id="classification-grid"></div>
+    </section>
+
+    <!-- SECTION 02: POLA REDUKSI & 5 LANGKAH STEP-BY-STEP -->
+    <section id="sec-pola" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">02</span>
+          <span class="dossier-meta">REDUCTION PATTERNS &amp; ALGORITMA</span>
+        </div>
+        <span class="dossier-meta">STEP-BY-STEP + POLA KOMPLEKS</span>
+      </div>
+
+      <h2 class="section-title">Algoritma 5 Langkah &amp; Spektrum Pola Reduksi</h2>
+      <p class="section-sub">Ikuti lima langkah sistematis untuk memastikan bentuk kata kerja (V-ing, V3, Being + Adj, Being + V3, atau Having + V3) selaras dengan diatesis dan urutan waktunya.</p>
+
+      <!-- Interactive 5-Step Stepper -->
+      <div class="stepper-shell" style="margin-bottom:var(--space-lg);">
+        <div class="stepper-controls">
+          <div class="field-group">
+            <label class="field-label" for="stepper-case-select">Pilih Kalimat Uji untuk Dibedah (Step-by-Step)</label>
+            <select id="stepper-case-select" onchange="selectStepperCase(this.value)">
+              <option value="0">Kasus 1: Aktif Simultan (V-ing) &mdash; Dave waiting for the doctor</option>
+              <option value="1">Kasus 2: Pasif Waktu (Once + V3) &mdash; Once submitted, the application</option>
+              <option value="2">Kasus 3: Nominal / Status (Being + Noun) &mdash; Being a professional athlete</option>
+              <option value="3">Kasus 4: Pasif Berlangsung (Being + V3) &mdash; Being interviewed by the press</option>
+              <option value="4">Kasus 5: Selesai Lebih Dulu (Having + V3) &mdash; Having lost the map</option>
+              <option value="5">Kasus 6: Bentuk Negatif Kompleks (Not + V-ing / Not + having been + V3)</option>
+            </select>
+          </div>
+          <div style="display:flex; align-items:center; gap:var(--space-sm);">
+            <span class="tag-slate" id="stepper-badge">LANGKAH 1 / 5</span>
+          </div>
+        </div>
+
+        <div class="step-track" id="stepper-track" role="tablist" aria-label="Langkah Reduksi">
+          <button type="button" class="step-node is-current" onclick="goToStep(0)">
+            <span class="step-node-num">Langkah 01</span>
+            <span class="step-node-name">Klasifikasi Klausa</span>
+          </button>
+          <button type="button" class="step-node" onclick="goToStep(1)">
+            <span class="step-node-num">Langkah 02</span>
+            <span class="step-node-name">Uji Subjek</span>
+          </button>
+          <button type="button" class="step-node" onclick="goToStep(2)">
+            <span class="step-node-num">Langkah 03</span>
+            <span class="step-node-name">Hapus &amp; Cek Diatesis</span>
+          </button>
+          <button type="button" class="step-node" onclick="goToStep(3)">
+            <span class="step-node-num">Langkah 04</span>
+            <span class="step-node-name">Aspek &amp; Konjungsi</span>
+          </button>
+          <button type="button" class="step-node" onclick="goToStep(4)">
+            <span class="step-node-num">Langkah 05</span>
+            <span class="step-node-name">Hasil &amp; Arti Final</span>
+          </button>
+        </div>
+
+        <div class="step-stage-box">
+          <span class="dossier-meta" id="stage-kicker">LANGKAH 1: IDENTIFIKASI BENTUK ASAL</span>
+          <div class="stage-sentence" id="stage-sentence"></div>
+          <p id="stage-explanation" style="margin-bottom:var(--space-sm);"></p>
+          <p class="meaning-line" id="stage-meaning"></p>
+        </div>
+
+        <div class="stepper-nav">
+          <span class="dossier-meta" id="stage-rule-note"></span>
+          <div class="stepper-btn-group">
+            <button type="button" class="btn btn-secondary" id="btn-step-prev" onclick="moveStep(-1)">&larr; Sebelumnya</button>
+            <button type="button" class="btn btn-primary" id="btn-step-next" onclick="moveStep(1)">Langkah Berikutnya &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Complete Matrix of Reduction Patterns -->
+      <h3 class="sub-heading" style="margin-top:var(--space-xl);">Matriks Lengkap Pola Reduksi (Dasar hingga Kompleks)</h3>
+      <p style="margin-bottom:var(--space-md);">
+        Perbedaan antarpola tidak hanya soal bentuk kata kerja, melainkan juga apakah aksinya <strong>aktif atau pasif</strong>, <strong>bersamaan atau selesai lebih dulu</strong>, serta apakah predikatnya berupa <strong>aksi atau status nominal</strong>.
+      </p>
+
+      <div class="table-wrap" style="margin-bottom:var(--space-lg);">
+        <table>
+          <thead>
+            <tr>
+              <th>Pola Reduksi</th>
+              <th>Bentuk Asal &amp; Kondisi</th>
+              <th>Contoh Lengkap &rarr; Ringkas</th>
+              <th>Arti Bahasa Indonesia &amp; Nuansa</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. V-ing</strong><br><span class="tag-slate">Present Participle</span></td>
+              <td>Klausa <strong>aktif</strong>; waktu kejadian berlangsung bersamaan (<em>simultaneous</em>) atau beruntun cepat dengan induk kalimat.</td>
+              <td><span class="en">Because she was walking quickly, she caught up with him.</span><br>&rarr; <strong><span class="en">Walking quickly</span></strong><span class="en">, she caught up with him.</span></td>
+              <td>&ldquo;Karena berjalan cepat, ia segera menyusulnya.&rdquo; Subjek melakukan aksi secara aktif.</td>
+            </tr>
+            <tr>
+              <td><strong>2. V3 (Past Participle)</strong><br><span class="tag-amber">Passive / State</span></td>
+              <td>Klausa <strong>pasif</strong> atau menyatakan kondisi/keadaan hasil (<em>be + V3</em>). <strong>Jangan tambah <em>being</em></strong> jika V3 sudah berdiri kuat sebagai kondisi.</td>
+              <td><span class="en">Because George was lost in the jungle, he had to find the way out.</span><br>&rarr; <strong><span class="en">Lost in the jungle</span></strong><span class="en">, George had to find the way out.</span></td>
+              <td>&ldquo;Karena tersesat di hutan, George harus mencari jalan keluar.&rdquo; (Bukan <em>Being lost in the jungle</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>3. Being + Adjective / Noun</strong><br><span class="tag-slate">Nominal / Stative</span></td>
+              <td>Klausa asal memakai <em>to be + Noun (identitas)</em> atau <em>to be + Adjective</em> untuk menekankan <strong>sebab/alasan</strong> atau sikap sesaat.</td>
+              <td><span class="en">Because he was an ex-convict, he had no hope.</span><br>&rarr; <strong><span class="en">Being an ex-convict</span></strong><span class="en">, he had no hope.</span><br><span class="en">Being tired and all, Jessie started the car.</span></td>
+              <td>&ldquo;Karena berstatus mantan narapidana, ia tidak punya harapan.&rdquo; Untuk kata benda identitas (<em>a student, an athlete</em>), <strong>being</strong> wajib hadir (atau aposisi tanpa <em>being</em>: <em>A student, he...</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>4. Being + V3</strong><br><span class="tag-amber">Ongoing Passive</span></td>
+              <td>Klausa <strong>pasif progresif</strong> (<em>is/was being + V3</em>) yang menekankan proses pasif <em>sedang terjadi bersamaan</em> saat aksi utama berlangsung.</td>
+              <td><span class="en">While he was being interviewed by the press, he stayed calm.</span><br>&rarr; <strong><span class="en">Being interviewed by the press</span></strong><span class="en">, he stayed calm.</span></td>
+              <td>&ldquo;Saat sedang diwawancarai pers, ia tetap tenang.&rdquo; Berbeda dengan <em>Interviewed...</em> yang lebih netral atau bermakna telah selesai.</td>
+            </tr>
+            <tr>
+              <td><strong>5. Having + V3</strong><br><span class="tag-pos">Perfect Active</span></td>
+              <td>Klausa aktif yang <strong>sudah tuntas lebih dulu</strong> sebelum aksi di klausa utama dimulai (menggantikan <em>Past Perfect</em> atau <em>After + Past</em>).</td>
+              <td><span class="en">Because he had lost the map, George got confused.</span><br>&rarr; <strong><span class="en">Having lost the map</span></strong><span class="en">, George got confused.</span></td>
+              <td>&ldquo;Karena sudah kehilangan peta sebelumnya, George menjadi bingung.&rdquo; Menegaskan urutan kronologis sebab-akibat.</td>
+            </tr>
+            <tr>
+              <td><strong>6. Having been + V3</strong><br><span class="tag-pos">Perfect Passive</span></td>
+              <td>Klausa <strong>pasif</strong> yang aksinya <strong>telah selesai</strong> terjadi sebelum peristiwa pada klausa utama.</td>
+              <td><span class="en">Since she had been offered a promotion, she decided to stay.</span><br>&rarr; <strong><span class="en">Having been offered a promotion</span></strong><span class="en">, she decided to stay.</span></td>
+              <td>&ldquo;Karena telah ditawari promosi, ia memutuskan untuk bertahan.&rdquo;</td>
+            </tr>
+            <tr>
+              <td><strong>7. Negatif Kompleks</strong><br><span class="tag-err">Not + Participle</span></td>
+              <td>Tambahkan <strong>not</strong> atau <strong>never</strong> tepat di depan participle (sebelum <em>V-ing</em>, <em>V3</em>, <em>being</em>, atau <em>having</em>).</td>
+              <td><span class="en">Because they had not been informed, they missed the session.</span><br>&rarr; <strong><span class="en">Not having been informed</span></strong><span class="en">, they missed the session.</span></td>
+              <td>&ldquo;Karena belum diberi tahu sebelumnya, mereka melewatkan sesi tersebut.&rdquo;</td>
+            </tr>
+            <tr>
+              <td><strong>8. Prepositional &amp; Verbless</strong><br><span class="tag-slate">Complex Ellipsis</span></td>
+              <td>Konjungsi dipertahankan dengan <em>V-ing</em> (<em>Before/After + V-ing</em>), atau penghapusan total <em>be</em> menyisakan frasa preposisi/adjektiva.</td>
+              <td><span class="en">Before I went out, I turned off the lights.</span> &rarr; <strong><span class="en">Before going out</span></strong><span class="en">, I turned off the lights.</span><br><span class="en">When you are in doubt, check the rules.</span> &rarr; <strong><span class="en">When in doubt</span></strong><span class="en">, check the rules.</span></td>
+              <td>&ldquo;Sebelum keluar, saya mematikan lampu.&rdquo; &amp; &ldquo;Ketika ragu, periksa aturannya.&rdquo;</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details class="inline-drawer">
+        <summary>Aturan Kapan Memakai &ldquo;Being&rdquo; vs Langsung &ldquo;V3&rdquo; (Mencegah Pemborosan Kata)</summary>
+        <div class="two-col-equal">
+          <div>
+            <p style="font-weight:600; color:var(--positive); margin-bottom:var(--space-xs);">Gunakan &ldquo;Being&rdquo; ketika:</p>
+            <ul style="font-size:0.94rem;">
+              <li><strong>Menunjukkan Identitas/Status (Noun):</strong> <span class="en">Being a teacher, she values patience.</span> (Karena berstatus guru...).</li>
+              <li><strong>Menunjukkan Keadaan Adjektiva sebagai Alasan:</strong> <span class="en">Being exhausted, he skipped dinner.</span> atau ringkas: <span class="en">Exhausted, he skipped dinner.</span></li>
+              <li><strong>Menekankan Proses Pasif Sedang Berlangsung:</strong> <span class="en">Being chased by the police, the suspect panicked.</span> (Saat sedang dikejar...).</li>
+            </ul>
+          </div>
+          <div>
+            <p style="font-weight:600; color:var(--error); margin-bottom:var(--space-xs);">Hindari &ldquo;Being&rdquo; ketika:</p>
+            <ul style="font-size:0.94rem;">
+              <li><strong>V3 sudah menyatakan hasil/kondisi:</strong> Tulis <span class="en">Lost in the jungle, George...</span> atau <span class="en">Exhausted by the work, they...</span>; bukan <span class="hl-err">Being lost in the jungle</span> atau <span class="hl-err">Being exhausted by the work</span>.</li>
+              <li><strong>Setelah konjungsi waktu/syarat pasif:</strong> Tulis <span class="en">Once submitted...</span> dan <span class="en">Treated with care...</span>; bukan <span class="hl-err">Once being submitted</span>.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 03: ATURAN SUBJEK -->
+    <section id="sec-subjek" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">03</span>
+          <span class="dossier-meta">LOGIKA SUBJEK KLAUSA</span>
+        </div>
+        <span class="dossier-meta">SAME &middot; DIFFERENT &middot; IMPLIED SUBJECT</span>
+      </div>
+
+      <h2 class="section-title">Aturan Subjek: Syarat Kesamaan, Subjek Berbeda, dan Subjek Tersirat</h2>
+      <p class="section-sub">Setiap partisipel yang tidak memiliki subjek sendiri secara otomatis meminjam subjek dari klausa utama. Di sinilah sumber kesalahan paling sering terjadi.</p>
+
+      <div class="two-col-asym" style="margin-bottom:var(--space-lg);">
+        <div class="diagram-frame">
+          <span class="dossier-meta" style="display:block; margin-bottom:var(--space-sm);">SKEMA LOGIKA SUBJEK (SAME VS IMPLIED VS DIFFERENT)</span>
+          <svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Row 1: Same Subject -->
+            <rect x="8" y="10" width="624" height="86" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+            <text x="22" y="32" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--positive)">1. SAME SUBJECT (SAH DIREDUKSI LANGSUNG)</text>
+            <rect x="22" y="42" width="235" height="38" rx="4" fill="var(--surface-container-low)" stroke="var(--positive)"/>
+            <text x="34" y="65" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--on-surface)">Waiting for the doctor,</text>
+            <path d="M 257 61 L 315 61" stroke="var(--positive)" stroke-width="2" stroke-dasharray="4 3"/>
+            <polygon points="315,56 325,61 315,66" fill="var(--positive)"/>
+            <rect x="330" y="42" width="286" height="38" rx="4" fill="var(--positive-soft)" stroke="var(--positive)"/>
+            <text x="342" y="65" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--on-surface)">Dave (S1 = S2) read a magazine.</text>
+
+            <!-- Row 2: Implied Subject -->
+            <rect x="8" y="110" width="624" height="86" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+            <text x="22" y="132" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">2. IMPLIED SUBJECT PASIF (SUBJEK TERSIRAT = SUBJEK UTAMA)</text>
+            <rect x="22" y="142" width="235" height="38" rx="4" fill="var(--surface-container-low)" stroke="var(--secondary)"/>
+            <text x="34" y="165" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--on-surface)">Once [it is] submitted,</text>
+            <path d="M 257 161 L 315 161" stroke="var(--secondary)" stroke-width="2"/>
+            <polygon points="315,156 325,161 315,166" fill="var(--secondary)"/>
+            <rect x="330" y="142" width="286" height="38" rx="4" fill="var(--secondary-soft)" stroke="var(--secondary)"/>
+            <text x="342" y="165" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--on-surface)">the application will be reviewed.</text>
+
+            <!-- Row 3: Different Subject Trap -->
+            <rect x="8" y="210" width="624" height="90" rx="6" fill="var(--error-soft)" stroke="var(--error)"/>
+            <text x="22" y="232" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--error)">3. DIFFERENT SUBJECT (JANGAN REDUKSI BIASA &rarr; GUNAKAN ABSOLUTE)</text>
+            <rect x="22" y="242" width="250" height="42" rx="4" fill="var(--surface-container-low)" stroke="var(--error)"/>
+            <text x="32" y="260" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--error)">Salah: Being fine, we went out.</text>
+            <text x="32" y="276" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">(Seolah &ldquo;we&rdquo; yang cerah, bukan cuaca)</text>
+            <rect x="288" y="242" width="328" height="42" rx="4" fill="var(--surface-container-low)" stroke="var(--positive)"/>
+            <text x="300" y="260" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--positive)">Benar: The weather being fine, we went out.</text>
+            <text x="300" y="276" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">(Nominative Absolute mempertahankan S1)</text>
+          </svg>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+          <div class="figure-card">
+            <span class="tag-pos" style="margin-bottom:var(--space-xs);">1. SAME SUBJECT</span>
+            <p style="font-size:0.95rem;">
+              Subjek anak kalimat dan induk kalimat harus identik: <span class="en">Sally, being the daughter of a bookshop owner, spent her childhood surrounded by books.</span> (= <span class="en">Being the daughter..., Sally spent...</span>). Kedua bagian merujuk pada <strong>Sally</strong>.
+            </p>
+          </div>
+
+          <div class="figure-card">
+            <span class="tag-err" style="margin-bottom:var(--space-xs);">2. DIFFERENT SUBJECT &amp; 3 SOLUSINYA</span>
+            <p style="font-size:0.95rem; margin-bottom:var(--space-xs);">
+              Jika subjek berbeda (<span class="en">you</span> vs <span class="en">the cocktail</span>, atau <span class="en">the weather</span> vs <span class="en">we</span>), lakukan salah satu dari tiga cara ini:
+            </p>
+            <ul style="font-size:0.9rem;">
+              <li><strong>Ubah induk jadi pasif/subjek sama:</strong> <span class="en">Mixed with soda, the cocktail tastes better.</span> (Arti: Jika dicampur soda, koktail terasa lebih enak).</li>
+              <li><strong>Nominative Absolute (Subjek tetap ditulis):</strong> <span class="en">The weather being fine, we went out.</span> (Karena cuacanya cerah, kami pergi keluar).</li>
+              <li><strong>Pola <em>With / Without + Noun + Participle</em>:</strong> <span class="en">With prices rising sharply, families cut spending.</span> (Dengan harga yang naik tajam, keluarga memangkas belanja).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout-gold">
+        <span class="tag-slate" style="margin-bottom:var(--space-xs);">3. IMPLIED SUBJECT (SUBJEK TERSIRAT) &amp; PENGECUALIAN IMPERSONAL</span>
+        <div class="two-col-equal" style="margin-top:var(--space-sm);">
+          <div>
+            <p style="font-size:0.95rem; margin-bottom:var(--space-xs);"><strong>A. Subjek Tersirat pada Klausa Pasif / Syarat-Waktu</strong></p>
+            <p style="font-size:0.93rem;">
+              Pada <span class="en">&ldquo;Once submitted, the application will be reviewed&rdquo;</span> atau <span class="en">&ldquo;Treated with care, our pottery will last for generations&rdquo;</span>, subjek dan <em>to be</em> dihilangkan, namun secara semantik <strong>subjek tersirat dari <em>submitted</em> adalah <em>the application</em></strong> dan subjek tersirat dari <em>treated</em> adalah <em>our pottery</em>.
+            </p>
+            <p style="font-size:0.9rem; color:var(--error); margin-top:var(--space-xs);">
+              <strong>Jebakan:</strong> Menulis <span class="en">&ldquo;Once submitted, <u>you</u> will receive an email&rdquo;</span> salah secara preskriptif karena subjek tersirat <em>submitted</em> tertempel ke <em>you</em> (seolah-olah kamu yang dikirimkan).
+            </p>
+          </div>
+          <div>
+            <p style="font-size:0.95rem; margin-bottom:var(--space-xs);"><strong>B. Implied Subject Umum (Speaker-Oriented Expressions)</strong></p>
+            <p style="font-size:0.93rem;">
+              Sebagian kecil frasa tetap (<em>fixed phrases</em>) diperbolehkan tanpa kesamaan subjek karena subjek tersiratnya adalah pembicara/penulis secara umum (<em>we / one</em>):
+            </p>
+            <p style="font-size:0.92rem; margin-top:var(--space-xs);">
+              <span class="en"><strong>Judging by</strong> the figures, the policy has worked.</span> (&ldquo;Menilik angkanya, kebijakan itu berhasil.&rdquo;)<br>
+              Lainnya: <span class="en">Considering..., Generally speaking..., Based on..., Taking everything into account..., Given that...</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: ATURAN KONJUNGSI -->
+    <section id="sec-konjungsi" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">04</span>
+          <span class="dossier-meta">ATURAN KONJUNGSI</span>
+        </div>
+        <span class="dossier-meta">RETENTION &middot; OMISSION &middot; PERGESERAN MAKNA</span>
+      </div>
+
+      <h2 class="section-title">Kapan Konjungsi Dipertahankan, Dibuang, dan Bagaimana Makna Berubah</h2>
+      <p class="section-sub">Mempertahankan atau membuang satu kata penghubung dapat menggeser logika kalimat dari hubungan waktu menjadi sebab, atau dari pertentangan menjadi alasan.</p>
+
+      <div class="table-wrap" style="margin-bottom:var(--space-lg);">
+        <table>
+          <thead>
+            <tr>
+              <th>Status Konjungsi</th>
+              <th>Daftar Konjungsi</th>
+              <th>Aturan &amp; Contoh</th>
+              <th>Arti &amp; Penjelasan Logis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tag-pos">WAJIB DIPERTAHANKAN</span><br><small>(Mandatory Retention)</small></td>
+              <td><code>before</code>, <code>since</code> (waktu), <code>until</code>, <code>once</code>, <code>unless</code>, <code>although / though / even though</code>, <code>as if / as though</code></td>
+              <td><span class="en"><strong>Before</strong> going out, I locked the door.</span><br><span class="en"><strong>Once</strong> submitted, the form is final.</span><br><span class="en"><strong>Although</strong> tired, she smiled.</span></td>
+              <td>Tanpa konjungsi, urutan <em>sebelum/sesudah</em>, syarat <em>kecuali jika</em>, atau makna <em>meskipun</em> akan hilang atau berubah menjadi sebab.</td>
+            </tr>
+            <tr>
+              <td><span class="tag-err">WAJIB DIHILANGKAN</span><br><small>(Mandatory Omission)</small></td>
+              <td><code>because</code>, <code>as</code> (sebab), <code>since</code> (sebab)</td>
+              <td><span class="strike-del">Because walking quickly, she...</span><br>&rarr; <span class="en"><strong>Walking quickly</strong>, she caught up.</span><br><span class="en"><strong>Having lost</strong> the map, George...</span></td>
+              <td>Konjungsi sebab tidak boleh menempel pada participle. Jika ingin mempertahankan kata <em>because</em>, ubah strukturnya menjadi frasa preposisi: <span class="en">Because of + Noun/Gerund</span>.</td>
+            </tr>
+            <tr>
+              <td><span class="tag-amber">OPSIONAL</span><br><small>(Kontekstual)</small></td>
+              <td><code>when</code>, <code>while</code>, <code>after</code>, <code>if</code> (pasif)</td>
+              <td><span class="en">(While) waiting for her, he lost patience.</span><br><span class="en">(If) watered at night, plants live longer.</span></td>
+              <td>Boleh dipertahankan demi ketegasan waktu/syarat, atau dihapus bila konteks sudah cukup jelas agar kalimat lebih ringkas dan mengalir.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Meaning-Shift Switcher -->
+      <div class="figure-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <div>
+            <span class="dossier-meta">LAB PERBANDINGAN NUANSA</span>
+            <h3 class="sub-heading">Bagaimana Retensi/Omisi &amp; Bentuk Kata Mengubah Arti?</h3>
+          </div>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Pilih Pasangan Pergeseran Makna">
+          <button type="button" class="btn-pill is-active" onclick="selectMeaningShift(0, this)">1. Although vs Being (Kontras vs Sebab)</button>
+          <button type="button" class="btn-pill" onclick="selectMeaningShift(1, this)">2. While + V-ing vs V-ing Saja</button>
+          <button type="button" class="btn-pill" onclick="selectMeaningShift(2, this)">3. Since (Waktu) vs Omisi (Sebab)</button>
+          <button type="button" class="btn-pill" onclick="selectMeaningShift(3, this)">4. Mixing (Aktif) vs Mixed (Pasif)</button>
+        </div>
+
+        <div class="two-col-equal" id="meaning-shift-panel"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: PENGECUALIAN & JEBAKAN EROR -->
+    <section id="sec-jebakan" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">05</span>
+          <span class="dossier-meta">EXCEPTIONS &amp; ERROR ANALYSIS</span>
+        </div>
+        <span class="dossier-meta">DANGLING &middot; AMBIGUITY &middot; TENSE &middot; ERGATIVE VERBS</span>
+      </div>
+
+      <h2 class="section-title">Empat Jebakan Eror yang Sering Menjerumuskan Penulis</h2>
+      <p class="section-sub">Selain dangling modifier, jebakan paling halus muncul ketika kata kerja bersifat ergative (terlihat aktif padahal bermakna pasif) atau ketika reduced adverbial clause tertukar dengan reduced adjective clause.</p>
+
+      <div class="card-grid" style="margin-bottom:var(--space-lg);">
+        <article class="clause-card">
+          <div class="clause-card-head">
+            <span class="tag-err">EROR 01: DANGLING &amp; MISPLACED</span>
+            <span class="index-num">Subjek Hilang / Salah Posisi</span>
+          </div>
+          <p style="font-size:0.94rem;">
+            <strong>Dangling:</strong> <span class="hl-err"><span class="en">Walking down the street, the buildings looked old.</span></span> (Apakah bangunan berjalan di jalan? Tidak. Subjek pelaku jalan kaki hilang).<br>
+            <strong>Perbaikan:</strong> <span class="hl-ok"><span class="en">Walking down the street, I noticed that the buildings looked old.</span></span>
+          </p>
+          <p style="font-size:0.92rem; color:var(--on-surface-variant);">
+            <strong>Misplaced:</strong> <span class="en">Cycling uphill <u>quickly</u> strengthens your muscles.</span> (Ambigu: apakah bersepeda dengan cepat, atau cepat menguatkan otot?). Letakkan modifier tepat di samping kata yang diterangkan.
+          </p>
+        </article>
+
+        <article class="clause-card">
+          <div class="clause-card-head">
+            <span class="tag-amber">EROR 02: AMBIGUOUS REFERENCE</span>
+            <span class="index-num">Adjective vs Adverbial</span>
+          </div>
+          <p style="font-size:0.94rem;">
+            Participle bisa berasal dari <strong>Adjective Clause</strong> atau <strong>Adverbial Clause</strong>. Kuncinya ada pada <strong>posisi &amp; tanda koma</strong>:
+          </p>
+          <ul style="font-size:0.92rem;">
+            <li><strong>Adjective Clause:</strong> <span class="en">The boy <u>crying in the corner</u> is my brother.</span> (Menempel setelah <em>noun</em>, mengidentifikasi <em>anak yang mana</em>).</li>
+            <li><strong>Adverbial Clause:</strong> <span class="en"><u>Crying because of the pain</u>, the boy left the room.</span> (Dipisahkan koma, menjelaskan <em>mengapa/keadaan</em> aksi keluar ruangan).</li>
+          </ul>
+        </article>
+
+        <article class="clause-card">
+          <div class="clause-card-head">
+            <span class="tag-slate">EROR 03: TENSE &amp; ASPECT</span>
+            <span class="index-num">Simultan vs Tuntas</span>
+          </div>
+          <p style="font-size:0.94rem;">
+            Gunakan <code>V-ing</code> jika dua kejadian terjadi <strong>bersamaan</strong> (<span class="en">Waiting for her, he lost his patience</span> = sambil menunggu, ia hilang sabar).
+          </p>
+          <p style="font-size:0.92rem; color:var(--on-surface-variant);">
+            Gunakan <code>Having + V3</code> hanya jika kejadian pertama <strong>benar-benar selesai lebih dulu</strong> sebelum kejadian kedua (<span class="en">Having finished the exam, the students handed in their papers</span> = setelah selesai ujian, barulah mereka mengumpulkan kertas).
+          </p>
+        </article>
+
+        <article class="clause-card">
+          <div class="clause-card-head">
+            <span class="tag-err">EROR 04: ERGATIVE VERBS</span>
+            <span class="index-num">Middle Voice Trap</span>
+          </div>
+          <p style="font-size:0.94rem;">
+            Kata kerja ergatif (<em>open, close, break, crack, dry, roast, improve, increase, grow, stop, turn</em>) dapat memiliki subjek benda mati yang seolah aktif padahal maknanya pasif: <span class="en">Because the meat roasted for hours, it became tender.</span>
+          </p>
+          <p style="font-size:0.92rem;">
+            <span class="hl-err">Roasting for hours, the meat...</span> ❌ (terdengar seolah daging memanggang sesuatu!).<br>
+            <span class="hl-ok">Roasted for hours, the meat became very tender.</span> ✅ (&ldquo;Karena dipanggang berjam-jam, daging itu menjadi sangat empuk.&rdquo;)
+          </p>
+        </article>
+      </div>
+
+      <!-- Interactive Error Diagnostic Lab -->
+      <div class="quiz-card" id="diagnostic-lab">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); border-bottom:1px solid var(--outline-variant); padding-bottom:var(--space-sm);">
+          <div>
+            <span class="dossier-meta">LAB DIAGNOSTIK EROR INTERAKTIF</span>
+            <h3 class="sub-heading">Uji Ketajaman Analisis: Akurat atau Bermasalah?</h3>
+          </div>
+          <span class="tag-slate" id="diag-counter">SOAL 1 / 6</span>
+        </div>
+
+        <div id="diag-body"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: APLIKASI IELTS -->
+    <section id="sec-ielts" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">06</span>
+          <span class="dossier-meta">APLIKASI IELTS BAND 7.0 &ndash; 8.5+</span>
+        </div>
+        <span class="dossier-meta">READING &middot; PARAPHRASE &middot; TASK 1 &amp; 2</span>
+      </div>
+
+      <h2 class="section-title">Dari Reading Hingga Academic Writing: Strategi Nyata untuk IELTS</h2>
+      <p class="section-sub">Dalam rubrik IELTS, penguasaan reduced adverbial clause membantu Anda membongkar kalimat panjang di Reading dan menampilkan keragaman struktur kompleks bebas eror di Writing Task 1 maupun Task 2.</p>
+
+      <div class="two-col-equal" style="margin-bottom:var(--space-lg);">
+        <div class="figure-card">
+          <span class="tag-slate" style="margin-bottom:var(--space-xs);">1. RECOGNITION (IELTS READING)</span>
+          <h3 class="sub-heading">Membongkar Kalimat Akademik Panjang</h3>
+          <p style="font-size:0.95rem; margin-bottom:var(--space-sm);">
+            Kalimat bacaan IELTS sering membuka paragraf dengan <em>reduced clause</em> panjang sebelum subjek utama muncul. Teknik cepatnya: pisahkan frasa pembuka hingga koma, temukan <strong>True Subject</strong> dan <strong>Main Verb</strong>, lalu cocokkan subjek tersiratnya.
+          </p>
+          <div class="sent-block" style="margin-bottom:var(--space-sm);">
+            <span class="sent-label">CONTOH KALIMAT BACAAN</span>
+            <span class="en"><strong>Having been exposed to urban noise for decades</strong>, local residents reported higher stress levels.</span>
+          </div>
+          <p style="font-size:0.92rem; color:var(--on-surface-variant);">
+            <strong>Dekonstruksi Parafrase:</strong> <em>Having been exposed...</em> = <em>Because local residents had been exposed...</em> (Sebab lampau pasif). Jadi di soal True/False/Not Given, frasa ini dapat diparafrasekan menjadi <em>&ldquo;Long-term exposure to city noise caused stress among inhabitants.&rdquo;</em>
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <span class="tag-amber" style="margin-bottom:var(--space-xs);">2. ACADEMIC WRITING (TASK 1 &amp; TASK 2)</span>
+          <h3 class="sub-heading">Menghindari Pola Band 6 yang Monoton</h3>
+          <p style="font-size:0.95rem; margin-bottom:var(--space-sm);">
+            Penulis Band 6 terlalu sering mengulang <em>and then</em>, <em>because...</em>, atau <em>which caused...</em>. Mengonversinya menjadi <em>reduced adverbial clause</em> menaikkan kepadatan informasi sekaligus skor <em>Grammatical Range</em>:
+          </p>
+          <ul style="font-size:0.92rem;">
+            <li><strong>Task 1 (Urutan Tren):</strong> <span class="en">After January, rainfall steadily increased <strong>before falling</strong> substantially in May.</span> (Nilai lebih tinggi daripada <em>"...and then fell..."</em>).</li>
+            <li><strong>Task 1 (Tren Tambahan):</strong> <span class="en">The number of graduates decreased, <strong>declining</strong> from 300 in 2015 to just above 200 in 2025.</span></li>
+            <li><strong>Task 2 (Argumen Sebab-Akibat):</strong> <span class="en"><strong>Faced with rising living costs</strong>, many households reduce discretionary spending.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Grammatical Paraphrase & Transformation Table -->
+      <h3 class="sub-heading">Tabel Parafrase Gramatikal (Band 6 &harr; Band 7.5&ndash;8+)</h3>
+      <div class="table-wrap" style="margin-bottom:var(--space-lg);">
+        <table>
+          <thead>
+            <tr>
+              <th>Konteks IELTS</th>
+              <th>Versi Klausa Penuh (Band 6)</th>
+              <th>Parafrase Reduced Clause (Band 7.5&ndash;8+)</th>
+              <th>Arti &amp; Nilai Tambah</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Task 1 (Tren Data)</strong></td>
+              <td><span class="en">Rainfall rose until April, and then it dropped sharply in May.</span></td>
+              <td><span class="en">Rainfall rose until April <strong>before dropping</strong> sharply in May.</span></td>
+              <td>&ldquo;Curah hujan naik hingga April sebelum turun tajam pada Mei.&rdquo; Mengeliminasi <em>and then</em> yang repetitif.</td>
+            </tr>
+            <tr>
+              <td><strong>Task 1 (Dampak Proyeksi)</strong></td>
+              <td><span class="en">Greater numbers are expected by 2035, and this results in IT becoming second.</span></td>
+              <td><span class="en">Greater numbers are expected by 2035, <strong>resulting in</strong> IT becoming second.</span></td>
+              <td>&ldquo;Angka yang lebih besar diperkirakan pada 2035, yang mengakibatkan TI menjadi posisi kedua.&rdquo;</td>
+            </tr>
+            <tr>
+              <td><strong>Task 2 (Masalah &amp; Solusi)</strong></td>
+              <td><span class="en">Because the company had lost money for three years, it closed three offices.</span></td>
+              <td><span class="en"><strong>Having lost money for three years</strong>, the company closed three offices.</span></td>
+              <td>&ldquo;Karena telah merugi selama tiga tahun, perusahaan itu menutup tiga kantor.&rdquo;</td>
+            </tr>
+            <tr>
+              <td><strong>Task 2 (Tekanan Kebijakan)</strong></td>
+              <td><span class="en">Unless governments regulate emissions strictly, air quality will worsen.</span></td>
+              <td><span class="en"><strong>Unless strictly regulated</strong>, industrial emissions will worsen air quality.</span></td>
+              <td>&ldquo;Kecuali diatur secara ketat, emisi industri akan memperburuk kualitas udara.&rdquo; (Pastikan subjek utama = <em>industrial emissions</em>!).</td>
+            </tr>
+            <tr>
+              <td><strong>Task 2 (Alternatif Nomina)</strong></td>
+              <td><span class="en">Because prices rose, families cut spending.</span></td>
+              <td><span class="en"><strong>Driven by rising prices</strong>, families cut spending.</span> / <span class="en"><strong>With prices rising</strong>, families cut spending.</span></td>
+              <td>Fleksibilitas struktur saat subjek penyebab berbeda dari subjek terdampak.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Sentence Transformation Workbench -->
+      <div class="quiz-card" id="transform-workbench">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); border-bottom:1px solid var(--outline-variant); padding-bottom:var(--space-sm);">
+          <div>
+            <span class="dossier-meta">SENTENCE TRANSFORMATION WORKBENCH</span>
+            <h3 class="sub-heading">Latihan Transformasi Kalimat Akademik IELTS</h3>
+          </div>
+          <span class="tag-amber" id="trans-counter">TANTANGAN 1 / 4</span>
+        </div>
+
+        <div id="trans-body"></div>
+      </div>
+    </section>
+
+    <!-- FOOTER / SOURCES -->
+    <footer class="source-footer">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-sm);">
+        <strong>Sumber Referensi &amp; Landasan Kurikulum</strong>
+        <span class="dossier-meta">DOKUMEN PEMBELAJARAN MANDIRI</span>
+      </div>
+      <p>
+        Disusun dan disintesiskan dari materi sumber: <em>Review Grammar &amp; Test English</em> (Participle Clauses, Ergative Verbs, dan Adjectival vs Adverbial Reduction), <em>Review Grammar Lanjutan</em> (Grammar Monster &amp; Cleft/Ellipsis), <em>From Grammar to Band 7+</em>, <em>IELTS Academic: From Accurate to Natural</em>, <em>IELTS Writing 1 &amp; 2</em> (Rika), <em>IELTS Grammar Sheet 14: Nominalisation</em>, serta modul <em>TOEFL &amp; IELTS Buddy (Skill 13&ndash;14 Reduced Clauses)</em>.
+      </p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       DATA DEFINITIONS (using backtick template literals for safe apostrophes)
+    ========================================================================= */
+
+    const CLASSIFICATION_ITEMS = [
+      {
+        cat: `time`,
+        catLabel: `Time (Waktu)`,
+        pattern: `While + V-ing`,
+        full: `While she was waiting for the bus, she read a book.`,
+        reduced: `While waiting for the bus, she read a book.`,
+        meaning: `Sambil menunggu bus, ia membaca buku.`,
+        note: `Konjungsi "while" menegaskan dua aksi aktif terjadi secara bersamaan.`
+      },
+      {
+        cat: `time`,
+        catLabel: `Time (Waktu · Pasif)`,
+        pattern: `Once + V3`,
+        full: `Once the application is submitted, it will be reviewed.`,
+        reduced: `Once submitted, the application will be reviewed.`,
+        meaning: `Begitu lamaran tersebut diajukan, lamaran itu akan ditinjau.`,
+        note: `Koreksi kunci: subjek tersirat "submitted" adalah "the application" (bukan "you").`
+      },
+      {
+        cat: `time`,
+        catLabel: `Time (Urutan · IELTS Task 1)`,
+        pattern: `Before + V-ing`,
+        full: `After January, rainfall increased before it fell substantially in May.`,
+        reduced: `After January, rainfall increased before falling substantially in May.`,
+        meaning: `Setelah Januari, curah hujan meningkat sebelum turun drastis pada bulan Mei.`,
+        note: `Konjungsi "before" wajib dipertahankan; jauh lebih akademis dibanding "...and then fell...".`
+      },
+      {
+        cat: `place`,
+        catLabel: `Place (Tempat · Terbatas)`,
+        pattern: `Wherever + Adjective / V3`,
+        full: `Wherever it is possible, governments should invest in clean energy.`,
+        reduced: `Wherever possible, governments should invest in clean energy.`,
+        meaning: `Di mana pun memungkinkan, pemerintah harus berinvestasi pada energi bersih.`,
+        note: `Klausa tempat hanya bisa direduksi jika berisi "be + adjective / V3 / prepositional phrase" (misal "where indicated", "wherever applicable").`
+      },
+      {
+        cat: `reason`,
+        catLabel: `Reason / Cause (Aktif)`,
+        pattern: `V-ing (Omisi Konjungsi)`,
+        full: `Because he heard a strange sound, he checked the door.`,
+        reduced: `Hearing a strange sound, he checked the door.`,
+        meaning: `Karena mendengar suara aneh, ia memeriksa pintu.`,
+        note: `Konjungsi sebab ("because", "since", "as") WAJIB dibuang saat direduksi.`
+      },
+      {
+        cat: `reason`,
+        catLabel: `Reason / Cause (Selesai Lebih Dulu)`,
+        pattern: `Having + V3`,
+        full: `Because the company had lost money for three years, it closed three offices.`,
+        reduced: `Having lost money for three years, the company closed three offices.`,
+        meaning: `Karena telah merugi selama tiga tahun, perusahaan itu menutup tiga kantor.`,
+        note: `Menggantikan Past Perfect untuk menunjukkan sebab yang terjadi sebelum akibatnya.`
+      },
+      {
+        cat: `reason`,
+        catLabel: `Reason / Cause (Nominal)`,
+        pattern: `Being + Noun`,
+        full: `Because he was an ex-convict, he struggled to find employment.`,
+        reduced: `Being an ex-convict, he struggled to find employment.`,
+        meaning: `Karena berstatus mantan narapidana, ia kesulitan mencari pekerjaan.`,
+        note: `"Being" dibutuhkan untuk menghubungkan klausa nominal beridentitas kata benda.`
+      },
+      {
+        cat: `contrast`,
+        catLabel: `Contrast / Concession`,
+        pattern: `Although + Adjective / V3`,
+        full: `Although the car was damaged in the accident, it could still move.`,
+        reduced: `Although damaged in the accident, the car could still move.`,
+        meaning: `Meskipun rusak dalam kecelakaan, mobil itu masih bisa bergerak.`,
+        note: `Konjungsi kontras ("although", "though", "even though") wajib dipertahankan.`
+      },
+      {
+        cat: `manner`,
+        catLabel: `Manner (Cara / Sikap)`,
+        pattern: `As if / As though + V-ing / V3`,
+        full: `She looked at me as if she was trying to remember my face.`,
+        reduced: `She looked at me as if trying to remember my face.`,
+        meaning: `Ia menatapku seolah-olah sedang berusaha mengingat wajahku.`,
+        note: `Untuk klausa pasif: "He walked away as though offended" (= as though he were offended).`
+      },
+      {
+        cat: `condition`,
+        catLabel: `Condition (Irisan Syarat Pasif)`,
+        pattern: `(If / Unless) + V3`,
+        full: `If our pottery is treated with care, it will last for generations.`,
+        reduced: `Treated with care, our pottery will last for generations.`,
+        meaning: `Jika dirawat dengan hati-hati, tembikar kami akan bertahan lintas generasi.`,
+        note: `Contoh dengan konjungsi: "Unless otherwise stated, all data are in percentages."`
+      }
+    ];
+
+    const STEPPER_CASES = [
+      {
+        title: `Kasus 1: Aktif Simultan (V-ing)`,
+        ruleNote: `Pola: [Waktu] Konjungsi opsional + V-ing (Subjek melakukan aksi)`,
+        steps: [
+          {
+            kicker: `LANGKAH 1: IDENTIFIKASI KLASIFIKASI & KONJUNGSI`,
+            sentence: `<u>While Dave was waiting for the doctor</u>, he read a magazine.`,
+            explanation: `Anak kalimat diawali konjungsi waktu <strong>While</strong> dan menggunakan bentuk aktif progresif (<em>was waiting</em>). Dua kejadian berlangsung bersamaan.`,
+            meaning: `Arti awal: "Sementara Dave sedang menunggu dokter, ia membaca majalah."`
+          },
+          {
+            kicker: `LANGKAH 2: UJI KESAMAAN SUBJEK`,
+            sentence: `While <span class="hl-ok">Dave</span> was waiting for the doctor, <span class="hl-ok">he (= Dave)</span> read a magazine.`,
+            explanation: `Subjek anak kalimat adalah <strong>Dave</strong>, dan subjek induk kalimat (<em>he</em>) juga merujuk kepada <strong>Dave</strong>. Syarat kesamaan subjek terpenuhi.`,
+            meaning: `Uji logika: Siapa yang menunggu? Dave. Siapa yang membaca? Dave.`
+          },
+          {
+            kicker: `LANGKAH 3: HAPUS SUBJEK & TO BE, CEK DIATESIS AKTIF`,
+            sentence: `While <span class="strike-del">Dave was</span> <span class="hl-active">waiting</span> for the doctor, Dave read a magazine.`,
+            explanation: `Hapus subjek anak kalimat (<em>Dave</em>) dan kata kerja bantu (<em>was</em>). Karena maknanya aktif, pertahankan bentuk <strong>waiting (V-ing)</strong> dan pindahkan nama "Dave" ke klausa utama agar referensi jelas.`,
+            meaning: `Struktur perantara: "While waiting for the doctor, Dave read a magazine."`
+          },
+          {
+            kicker: `LANGKAH 4: CEK ASPEK WAKTU & RETENSI KONJUNGSI`,
+            sentence: `<span class="strike-del">While</span> <span class="hl-active">Waiting</span> for the doctor, Dave read a magazine.`,
+            explanation: `Kedua aksi terjadi simultan, jadi tetap memakai <strong>V-ing</strong> (bukan <em>Having waited</em>). Konjungsi <em>While</em> boleh dipertahankan untuk penegasan waktu atau dihapus karena konteks sudah sangat jelas.`,
+            meaning: `Keduanya benar: "While waiting..." (lebih tegas waktu) atau "Waiting..." (lebih ringkas).`
+          },
+          {
+            kicker: `LANGKAH 5: HASIL FINAL & VERIFIKASI ARTI`,
+            sentence: `<span class="hl-ok">Waiting for the doctor, Dave read a magazine.</span>`,
+            explanation: `Kalimat selesai direduksi secara alami, ringkas, dan gramatikal tanpa mengubah makna maupun subjek pelaku.`,
+            meaning: `Arti final: "Sambil menunggu dokter, Dave membaca majalah."`
+          }
+        ]
+      },
+      {
+        title: `Kasus 2: Pasif Waktu (Once + V3)`,
+        ruleNote: `Koreksi konseptual: Implied Subject adalah "the application"`,
+        steps: [
+          {
+            kicker: `LANGKAH 1: IDENTIFIKASI BENTUK ASAL (HINDARI JEBAKAN SUBJEK BERBEDA)`,
+            sentence: `<u>Once the application is submitted</u>, the application will be reviewed.`,
+            explanation: `Jika ide awalnya aktif ("Once <em>you</em> submit the application"), subjeknya berbeda dari induk kalimat ("the application will be reviewed"). Kita harus menyamakan subjeknya dulu dalam bentuk pasif: <em>Once the application is submitted...</em>`,
+            meaning: `Arti awal: "Begitu lamaran itu diajukan, lamaran itu akan ditinjau."`
+          },
+          {
+            kicker: `LANGKAH 2: UJI KESAMAAN SUBJEK & SUBJEK TERSIRAT`,
+            sentence: `Once <span class="hl-passive">the application</span> is submitted, <span class="hl-passive">the application</span> will be reviewed.`,
+            explanation: `Sekarang subjek kedua klausa sama persis: <strong>the application</strong>. Ketika nanti dihapus dari anak kalimat, <em>the application</em> akan menjadi <strong>subjek tersirat (implied subject)</strong>.`,
+            meaning: `Uji logika: Apa yang diajukan? Lamaran. Apa yang ditinjau? Lamaran.`
+          },
+          {
+            kicker: `LANGKAH 3: HAPUS SUBJEK & TO BE, GUNAKAN V3 (PASIF)`,
+            sentence: `Once <span class="strike-del">the application is</span> <span class="hl-passive">submitted</span>, the application will be reviewed.`,
+            explanation: `Hapus <em>the application</em> dan <em>is</em>. Karena maknanya pasif, sisakan Past Participle <strong>submitted (V3)</strong>. Jangan menulis <em>submitting</em> atau <em>being submitted</em>.`,
+            meaning: `Peringatan: "Once submitting, the application..." salah karena membuat lamaran bertindak aktif.`
+          },
+          {
+            kicker: `LANGKAH 4: PERTAHANKAN KONJUNGSI "ONCE"`,
+            sentence: `<span class="hl-ok">Once</span> <span class="hl-passive">submitted</span>, the application will be reviewed.`,
+            explanation: `Konjungsi waktu <strong>Once</strong> wajib dipertahankan karena menandai syarat titik waktu ("begitu / setelah selesai"). Jika dihapus, makna batas waktu langsung berubah menjadi sebab.`,
+            meaning: `Perhatikan fungsi "Once": menjaga nuansa waktu segera setelah proses pengiriman selesai.`
+          },
+          {
+            kicker: `LANGKAH 5: HASIL FINAL & VERIFIKASI ARTI`,
+            sentence: `<span class="hl-ok">Once submitted, the application will be reviewed.</span>`,
+            explanation: `Klasifikasi resmi: <strong>Reduced Passive Adverbial Clause of Time</strong>. Subjek tersirat = <em>the application</em>.`,
+            meaning: `Arti final: "Begitu diajukan, lamaran tersebut akan ditinjau."`
+          }
+        ]
+      },
+      {
+        title: `Kasus 3: Nominal / Status (Being + Noun)`,
+        ruleNote: `Pola: [Sebab] Penghapusan "because" + "being" untuk identitas kata benda`,
+        steps: [
+          {
+            kicker: `LANGKAH 1: IDENTIFIKASI KLASIFIKASI & PREDIKAT NOMINAL`,
+            sentence: `<u>Because he was a professional athlete</u>, he understood the importance of training.`,
+            explanation: `Anak kalimat menyatakan <strong>Reason (Sebab)</strong> dengan predikat nominal berupa kata benda identitas (<em>a professional athlete</em>).`,
+            meaning: `Arti awal: "Karena ia seorang atlet profesional, ia memahami pentingnya latihan."`
+          },
+          {
+            kicker: `LANGKAH 2: UJI KESAMAAN SUBJEK`,
+            sentence: `Because <span class="hl-ok">he</span> was a professional athlete, <span class="hl-ok">he</span> understood the importance of training.`,
+            explanation: `Subjek kedua klausa merujuk pada orang yang sama (<em>he</em>). Reduksi aman dilakukan.`,
+            meaning: `Uji logika: Siapa atletnya? Dia. Siapa yang memahami? Dia.`
+          },
+          {
+            kicker: `LANGKAH 3: UBAH "WAS" MENJADI "BEING"`,
+            sentence: `Because <span class="strike-del">he</span> <span class="hl-active">being</span> a professional athlete, he understood the importance of training.`,
+            explanation: `Karena setelah <em>was</em> adalah kata benda identitas (bukan V3 pasif seperti <em>lost</em> atau <em>damaged</em>), kata kerja <em>to be</em> berubah menjadi <strong>being</strong> untuk mempertahankan status.`,
+            meaning: `Catatan: Pada struktur non-restrictive, frasa aposisi langsung ("A professional athlete, he...") juga kadang dipakai, namun "Being..." menegaskan relasi sebab.`
+          },
+          {
+            kicker: `LANGKAH 4: HAPUS KONJUNGSI SEBAB "BECAUSE"`,
+            sentence: `<span class="strike-del">Because</span> <span class="hl-active">Being</span> a professional athlete, he understood the importance of training.`,
+            explanation: `Dalam reduced adverbial clause, konjungsi sebab (<em>because, since, as</em>) <strong>wajib dihilangkan</strong>.`,
+            meaning: `Salah jika menulis: "Because being a professional athlete, he..."`
+          },
+          {
+            kicker: `LANGKAH 5: HASIL FINAL & VERIFIKASI ARTI`,
+            sentence: `<span class="hl-ok">Being a professional athlete, he understood the importance of training.</span>`,
+            explanation: `Struktur ringkas nominal ini sangat natural dan jelas menyatakan alasan yang melekat pada identitas subjek.`,
+            meaning: `Arti final: "Karena berstatus sebagai atlet profesional, ia memahami pentingnya latihan."`
+          }
+        ]
+      },
+      {
+        title: `Kasus 4: Pasif Sedang Berlangsung (Being + V3)`,
+        ruleNote: `Pola: [Waktu/Sebab] Being + V3 menekankan proses pasif yang sedang berlangsung`,
+        steps: [
+          {
+            kicker: `LANGKAH 1: IDENTIFIKASI BENTUK PASIF PROGRESIF`,
+            sentence: `<u>While he was being interviewed by the press</u>, the minister remained calm.`,
+            explanation: `Anak kalimat memakai bentuk <em>Past Continuous Passive</em> (<strong>was being interviewed</strong>), yang menekankan bahwa aksi pasif sedang berlangsung pada saat itu juga.`,
+            meaning: `Arti awal: "Sementara ia sedang diwawancarai oleh pers, menteri tersebut tetap tenang."`
+          },
+          {
+            kicker: `LANGKAH 2: UJI KESAMAAN SUBJEK`,
+            sentence: `While <span class="hl-ok">he</span> was being interviewed, <span class="hl-ok">the minister (= he)</span> remained calm.`,
+            explanation: `<em>He</em> dan <em>the minister</em> adalah orang yang sama. Pastikan kata benda spesifik (<em>the minister</em>) ditempatkan di klausa utama.`,
+            meaning: `Uji logika: Siapa yang diwawancarai? Menteri. Siapa yang tetap tenang? Menteri.`
+          },
+          {
+            kicker: `LANGKAH 3: HAPUS SUBJEK & "WAS", PERTAHANKAN "BEING + V3"`,
+            sentence: `While <span class="strike-del">he was</span> <span class="hl-passive">being interviewed</span> by the press, the minister remained calm.`,
+            explanation: `Kita hanya menghapus subjek dan auxiliary pertama (<em>was</em>). Kata <strong>being</strong> dipertahankan untuk menjaga nuansa "sedang berlangsung" (progressive aspect) pada kalimat pasif.`,
+            meaning: `Bandingkan: "Interviewed by the press..." (umum/netral) vs "Being interviewed..." (sedang berlangsung saat itu).`
+          },
+          {
+            kicker: `LANGKAH 4: KEPUTUSAN KONJUNGSI "WHILE"`,
+            sentence: `<span class="strike-del">While</span> <span class="hl-passive">Being interviewed</span> by the press, the minister remained calm.`,
+            explanation: `<em>While</em> boleh dihapus agar lebih ringkas karena <em>being interviewed</em> sudah menyiratkan kejadian yang tengah berlangsung bersamaan.`,
+            meaning: `Kedua versi ("While being interviewed..." dan "Being interviewed...") berterima.`
+          },
+          {
+            kicker: `LANGKAH 5: HASIL FINAL & VERIFIKASI ARTI`,
+            sentence: `<span class="hl-ok">Being interviewed by the press, the minister remained calm.</span>`,
+            explanation: `Menunjukkan kontrol aspek progresif pasif tingkat lanjut (C1/IELTS Band 8).`,
+            meaning: `Arti final: "Saat sedang diwawancarai oleh pers, menteri itu tetap tenang."`
+          }
+        ]
+      },
+      {
+        title: `Kasus 5: Aksi Selesai Lebih Dulu (Having + V3)`,
+        ruleNote: `Pola: [Sebab/Urutan] Having + V3 untuk Past Perfect / aksi terdahulu`,
+        steps: [
+          {
+            kicker: `LANGKAH 1: IDENTIFIKASI DUA TITIK WAKTU BERURUTAN`,
+            sentence: `<u>Because he had lost the map</u>, George got confused.`,
+            explanation: `Kehilangan peta (<em>had lost</em> — Past Perfect) terjadi <strong>lebih dulu dan tuntas</strong> sebelum George menjadi bingung (<em>got confused</em> — Past Simple).`,
+            meaning: `Arti awal: "Karena telah kehilangan peta, George menjadi bingung."`
+          },
+          {
+            kicker: `LANGKAH 2: UJI KESAMAAN SUBJEK`,
+            sentence: `Because <span class="hl-ok">he (= George)</span> had lost the map, <span class="hl-ok">George</span> got confused.`,
+            explanation: `Subjek sama (George). Pindahkan nama <em>George</em> ke klausa utama agar tidak terjadi ambiguitas kata ganti.`,
+            meaning: `Uji logika: Siapa yang kehilangan peta? George. Siapa yang bingung? George.`
+          },
+          {
+            kicker: `LANGKAH 3: KONVERSI "HAD LOST" MENJADI "HAVING LOST"`,
+            sentence: `Because <span class="strike-del">he</span> <span class="hl-active">having lost</span> the map, George got confused.`,
+            explanation: `Untuk mempertahankan makna "sudah selesai sebelumnya", auxiliary <em>had</em> diubah menjadi <strong>having</strong> + <strong>V3 (lost)</strong>. Jika memakai <em>Losing the map</em>, artinya akan terdengar seperti kehilangan peta tepat pada detik ia bingung.`,
+            meaning: `Jika bentuk asalnya pasif (had been offered), hasilnya menjadi: "Having been offered...".`
+          },
+          {
+            kicker: `LANGKAH 4: HAPUS KONJUNGSI SEBAB "BECAUSE"`,
+            sentence: `<span class="strike-del">Because</span> <span class="hl-active">Having lost</span> the map, George got confused.`,
+            explanation: `Buang konjungsi <em>because</em> karena hubungan sebab-akibat sudah ditanggung oleh frasa <em>Having lost...</em> di awal kalimat.`,
+            meaning: `Posisi koma di antara frasa pembuka dan klausa utama wajib ada.`
+          },
+          {
+            kicker: `LANGKAH 5: HASIL FINAL & VERIFIKASI ARTI`,
+            sentence: `<span class="hl-ok">Having lost the map, George got confused.</span>`,
+            explanation: `Bentuk <strong>Perfect Participle Active</strong> yang presisi secara kronologis dan sering muncul dalam contoh Band 7+ IELTS.`,
+            meaning: `Arti final: "Karena sudah kehilangan peta sebelumnya, George menjadi bingung."`
+          }
+        ]
+      },
+      {
+        title: `Kasus 6: Bentuk Negatif Kompleks (Not + Participle)`,
+        ruleNote: `Pola: Letakkan "Not" di paling depan sebelum V-ing / Having / Being`,
+        steps: [
+          {
+            kicker: `LANGKAH 1: IDENTIFIKASI KLAUSA NEGATIF`,
+            sentence: `<u>Because they had not been informed about the delay</u>, passengers waited for hours.`,
+            explanation: `Klausa sebab berbentuk negatif sekaligus <strong>Past Perfect Passive</strong> (<em>had not been informed</em>).`,
+            meaning: `Arti awal: "Karena mereka belum diberi tahu tentang penundaan, para penumpang menunggu berjam-jam."`
+          },
+          {
+            kicker: `LANGKAH 2: UJI KESAMAAN SUBJEK`,
+            sentence: `Because <span class="hl-ok">they</span> had not been informed, <span class="hl-ok">passengers</span> waited for hours.`,
+            explanation: `<em>They</em> merujuk pada <em>passengers</em>. Subjek identik.`,
+            meaning: `Uji logika: Siapa yang tidak diberi tahu? Para penumpang.`
+          },
+          {
+            kicker: `LANGKAH 3: BENTUK PERFECT PASSIVE + POSISI "NOT"`,
+            sentence: `Because <span class="strike-del">they</span> <span class="hl-err">not</span> <span class="hl-passive">having been informed</span> about the delay, passengers waited for hours.`,
+            explanation: `Jangan gunakan <em>didn't</em> atau menaruh <em>not</em> di tengah (*having not been*). Letakkan <strong>Not</strong> di posisi paling depan sebelum <strong>having been informed</strong>.`,
+            meaning: `Untuk kalimat aktif sederhana: "Because he didn't know..." &rarr; "Not knowing...".`
+          },
+          {
+            kicker: `LANGKAH 4: HAPUS KONJUNGSI "BECAUSE"`,
+            sentence: `<span class="strike-del">Because</span> <span class="hl-err">Not</span> <span class="hl-passive">having been informed</span> about the delay, passengers waited for hours.`,
+            explanation: `Buang kata <em>because</em> dan kapitalkan huruf pertama pada <em>Not</em>.`,
+            meaning: `Struktur negatif selalu dimulai langsung dengan "Not..." atau "Never...".`
+          },
+          {
+            kicker: `LANGKAH 5: HASIL FINAL & VERIFIKASI ARTI`,
+            sentence: `<span class="hl-ok">Not having been informed about the delay, passengers waited for hours.</span>`,
+            explanation: `Struktur tingkat C1 yang menggabungkan negasi, aspek selesai lebih dulu (perfect), dan diatesis pasif dalam satu frasa padat.`,
+            meaning: `Arti final: "Karena tidak diberi tahu sebelumnya mengenai penundaan itu, para penumpang menunggu berjam-jam."`
+          }
+        ]
+      }
+    ];
+
+    const MEANING_SHIFTS = [
+      {
+        leftTitle: `Dengan Konjungsi Kontras (Although)`,
+        leftSent: `Although tired, he finished the presentation.`,
+        leftMeaning: `Meskipun lelah, ia menyelesaikan presentasi itu.`,
+        leftBadge: `KONTRAS / KONSESI`,
+        rightTitle: `Tanpa Konjungsi (Being + Adj)`,
+        rightSent: `Being tired, he cancelled the presentation.`,
+        rightMeaning: `Karena lelah, ia membatalkan presentasi itu.`,
+        rightBadge: `SEBAB / ALASAN`,
+        insight: `Menghapus "although" otomatis membuat frasa adjektiva atau "being + adj" di awal kalimat dibaca sebagai ALASAN (sebab), bukan pertentangan.`
+      },
+      {
+        leftTitle: `Dengan Konjungsi Waktu (While)`,
+        leftSent: `While walking to the station, she met an old friend.`,
+        leftMeaning: `Saat sedang berjalan ke stasiun, ia bertemu teman lama.`,
+        leftBadge: `WAKTU SIMULTAN MURNI`,
+        rightTitle: `Tanpa Konjungsi (V-ing Saja)`,
+        rightSent: `Walking to the station, she saved on bus fare.`,
+        rightMeaning: `Dengan berjalan ke stasiun (atau karena berjalan), ia menghemat ongkos bus.`,
+        rightBadge: `CARA / SEBAB`,
+        insight: `Mempertahankan "while" mengunci makna pada irisan waktu ("selama/ketika"). Menghapusnya membuka penafsiran cara atau sebab.`
+      },
+      {
+        leftTitle: `Dengan Konjungsi "Since" (Waktu)`,
+        leftSent: `Since moving to Surabaya, he has started a business.`,
+        leftMeaning: `Sejak pindah ke Surabaya, ia telah memulai sebuah usaha.`,
+        leftBadge: `TITIK AWAL WAKTU (HINGGA KINI)`,
+        rightTitle: `Tanpa "Since" (V-ing / Having V3)`,
+        rightSent: `Moving to Surabaya, he started a new business.`,
+        rightMeaning: `Ketika pindah / karena pindah ke Surabaya, ia memulai usaha baru.`,
+        rightBadge: `PERISTIWA / SEBAB LAMPAU`,
+        insight: `Jika "since" bermakna WAKTU (sejak), ia wajib dipertahankan dan berpasangan dengan Present Perfect di klausa utama. Jika "since" bermakna SEBAB (karena), ia justru wajib dibuang!`
+      },
+      {
+        leftTitle: `Participle Aktif (V-ing) — Salah Logika`,
+        leftSent: `Mixing it with soda, the cocktail tastes even better.`,
+        leftMeaning: `Bermakna aneh: "Sambil mencampurnya dengan soda, koktail itu mencicipi lebih enak" (koktail dianggap pelaku mencampur).`,
+        leftBadge: `DANGLING / SUBJEK BERBEDA`,
+        rightTitle: `Participle Pasif (V3) — Benar`,
+        rightSent: `Mixed with soda, the cocktail tastes even better.`,
+        rightMeaning: `Jika dicampur dengan soda, koktail itu terasa jauh lebih enak.`,
+        rightBadge: `PASIF / SYARAT TEPAT`,
+        insight: `Pada kalimat asal "If you mix it with soda...", subjeknya berbeda ("you" vs "the cocktail"). Reduksi hanya sah jika diubah menjadi bentuk pasif V3 ("Mixed") yang merujuk pada "the cocktail".`
+      }
+    ];
+
+    const DIAGNOSTIC_QUESTIONS = [
+      {
+        sentence: `Walking along the crowded road, the rain suddenly started.`,
+        context: `Maksud yang ingin disampaikan: "Ketika ia sedang berjalan di jalan yang ramai, hujan tiba-tiba turun."`,
+        options: [
+          { id: `ok`, label: `Sudah Akurat` },
+          { id: `dangling`, label: `Dangling Modifier` },
+          { id: `ergative`, label: `Jebakan Ergative Verb` },
+          { id: `conj`, label: `Kesalahan Konjungsi` }
+        ],
+        answer: `dangling`,
+        explanation: `Subjek di klausa utama adalah "the rain". Kalimat ini seolah menyatakan hujanlah yang sedang berjalan di jalan ramai.`,
+        fix: `Walking along the crowded road, she felt the rain suddenly start.`
+      },
+      {
+        sentence: `Roasting slowly for three hours, the beef became remarkably tender.`,
+        context: `Maksud yang ingin disampaikan: "Karena dipanggang perlahan selama tiga jam, daging sapi itu menjadi sangat empuk."`,
+        options: [
+          { id: `ok`, label: `Sudah Akurat` },
+          { id: `dangling`, label: `Dangling Modifier` },
+          { id: `ergative`, label: `Jebakan Ergative Verb` },
+          { id: `aspect`, label: `Kesalahan Tense / Aspek` }
+        ],
+        answer: `ergative`,
+        explanation: `"Roast" adalah ergative verb (seperti open, dry, increase). Meski klausa lengkapnya bisa berbunyi "Because the beef roasted...", daging tidak memanggang secara aktif; ia dikenai pemanggangan. Gunakan V3 pasif.`,
+        fix: `Roasted slowly for three hours, the beef became remarkably tender.`
+      },
+      {
+        sentence: `Because having failed to meet the deadline, the team lost the contract.`,
+        context: `Maksud yang ingin disampaikan: "Karena gagal memenuhi tenggat waktu, tim itu kehilangan kontrak."`,
+        options: [
+          { id: `ok`, label: `Sudah Akurat` },
+          { id: `dangling`, label: `Dangling Modifier` },
+          { id: `ergative`, label: `Jebakan Ergative Verb` },
+          { id: `conj`, label: `Kesalahan Konjungsi` }
+        ],
+        answer: `conj`,
+        explanation: `Konjungsi sebab ("because", "since", "as") tidak boleh dipertahankan di depan participle clause. Hapus kata "Because".`,
+        fix: `Having failed to meet the deadline, the team lost the contract.`
+      },
+      {
+        sentence: `Once submitting, the thesis will be evaluated by two external examiners.`,
+        context: `Maksud yang ingin disampaikan: "Begitu diserahkan, tesis tersebut akan dinilai oleh dua penguji eksternal."`,
+        options: [
+          { id: `ok`, label: `Sudah Akurat` },
+          { id: `dangling`, label: `Dangling / Salah Diatesis V-ing vs V3` },
+          { id: `aspect`, label: `Kesalahan Tense / Aspek` },
+          { id: `conj`, label: `Kesalahan Konjungsi` }
+        ],
+        answer: `dangling`,
+        explanation: `Subjek tersirat dari frasa setelah "Once" adalah "the thesis" (tesis). Tesis tidak menyerahkan dirinya sendiri secara aktif ("submitting"); ia diserahkan secara pasif ("submitted").`,
+        fix: `Once submitted, the thesis will be evaluated by two external examiners.`
+      },
+      {
+        sentence: `Judging by the recent survey data, public support for rail investment has risen.`,
+        context: `Maksud yang ingin disampaikan: "Menilik data survei terbaru, dukungan publik terhadap investasi kereta api telah meningkat."`,
+        options: [
+          { id: `ok`, label: `Sudah Akurat` },
+          { id: `dangling`, label: `Dangling Modifier` },
+          { id: `ergative`, label: `Jebakan Ergative Verb` },
+          { id: `conj`, label: `Kesalahan Konjungsi` }
+        ],
+        answer: `ok`,
+        explanation: `Tepat! "Judging by..." termasuk pengecualian resmi (fixed speaker-oriented phrase) yang tidak wajib memiliki subjek gramatikal yang sama dengan klausa utama.`
+      },
+      {
+        sentence: `Waiting for her at the airport, he had already read two chapters before she arrived.`,
+        context: `Maksud yang ingin disampaikan: "Sambil menunggunya di bandara, ia sudah membaca dua bab sebelum perempuan itu tiba."`,
+        options: [
+          { id: `ok`, label: `Sudah Akurat` },
+          { id: `dangling`, label: `Dangling Modifier` },
+          { id: `ergative`, label: `Jebakan Ergative Verb` },
+          { id: `conj`, label: `Kesalahan Konjungsi` }
+        ],
+        answer: `ok`,
+        explanation: `Akurat! Aksi membaca berlangsung bersamaan selama proses menunggu (simultaneous), dan subjek di kedua sisi sama ("he"). Jadi bentuk V-ing "Waiting for her" sudah benar.`
+      }
+    ];
+
+    const TRANSFORMATION_TASKS = [
+      {
+        promptLabel: `Task 2 · Sebab Lampau (Reason &amp; Perfect Participle)`,
+        sourceSentence: `Because the government had ignored early warnings, it struggled to contain the housing crisis.`,
+        instruction: `Ringkas klausa sebab di atas menggunakan Perfect Participle (Having + V3) agar lebih ringkas dan bernilai Band 7.5+.`,
+        hint: `Hapus "Because", ganti subjek "the government" ke klausa utama, dan ubah "had ignored" menjadi "Having ignored".`,
+        acceptedPatterns: [
+          `having ignored early warnings the government struggled to contain the housing crisis`,
+          `having ignored early warnings the government struggled to contain the housing crisis`
+        ],
+        modelAnswer: `Having ignored early warnings, the government struggled to contain the housing crisis.`,
+        meaning: `Karena telah mengabaikan peringatan dini, pemerintah kesulitan mengendalikan krisis perumahan.`,
+        ieltsNote: `Menunjukkan kontrol aspek selesai lebih dulu (Perfect Participle) sekaligus menghilangkan konjungsi dasar "because".`
+      },
+      {
+        promptLabel: `Task 1 · Urutan Tren Data (Time Clause)`,
+        sourceSentence: `Oil consumption climbed steadily until 2015, and then it declined sharply over the next five years.`,
+        instruction: `Ubah klausa kedua menjadi reduced adverbial clause menggunakan pola "before + V-ing".`,
+        hint: `Pertahankan "Oil consumption climbed steadily until 2015", lalu ganti ", and then it declined" menjadi "before declining".`,
+        acceptedPatterns: [
+          `oil consumption climbed steadily until 2015 before declining sharply over the next five years`
+        ],
+        modelAnswer: `Oil consumption climbed steadily until 2015 before declining sharply over the next five years.`,
+        meaning: `Konsumsi minyak naik stabil hingga 2015 sebelum turun tajam selama lima tahun berikutnya.`,
+        ieltsNote: `Dalam Task 1, pola "before + V-ing" mendapat skor tata bahasa lebih tinggi dibanding pola dasar "...and then + V2".`
+      },
+      {
+        promptLabel: `Task 2 · Syarat / Waktu Pasif (Implied Subject)`,
+        sourceSentence: `Once the new policy is implemented, it will reduce urban traffic congestion significantly.`,
+        instruction: `Ringkas anak kalimat waktu pasif di awal kalimat menjadi bentuk paling padat dengan mempertahankan "Once".`,
+        hint: `Hapus subjek "the new policy" dan "is", sisakan V3 "implemented", lalu pindahkan "the new policy" sebagai subjek klausa utama.`,
+        acceptedPatterns: [
+          `once implemented the new policy will reduce urban traffic congestion significantly`,
+          `once implemented it will reduce urban traffic congestion significantly`
+        ],
+        modelAnswer: `Once implemented, the new policy will reduce urban traffic congestion significantly.`,
+        meaning: `Begitu diterapkan, kebijakan baru tersebut akan mengurangi kemacetan lalu lintas perkotaan secara signifikan.`,
+        ieltsNote: `Memindahkan kata benda spesifik "the new policy" ke induk kalimat memastikan subjek tersirat "implemented" tidak ambigu.`
+      },
+      {
+        promptLabel: `Task 2 · Konsesi Pasif (Contrast)`,
+        sourceSentence: `Although electric vehicles are often praised as zero-emission transport, they still rely on power grids.`,
+        instruction: `Ringkas anak kalimat pertentangan pasif di atas dengan mempertahankan "Although".`,
+        hint: `Hapus subjek "electric vehicles" dan "are", sisakan "Although often praised as zero-emission transport," lalu lanjutkan dengan "electric vehicles still rely on power grids."`,
+        acceptedPatterns: [
+          `although often praised as zero-emission transport electric vehicles still rely on power grids`,
+          `although praised often as zero-emission transport electric vehicles still rely on power grids`
+        ],
+        modelAnswer: `Although often praised as zero-emission transport, electric vehicles still rely on power grids.`,
+        meaning: `Meskipun sering dipuji sebagai transportasi bebas emisi, kendaraan listrik tetap bergantung pada jaringan listrik.`,
+        ieltsNote: `Menunjukkan kemampuan membangun kalimat konsesi ringkas yang sangat efektif untuk paragraf argumen seimbang di Task 2.`
+      }
+    ];
+
+    /* =========================================================================
+       STATE MANAGEMENT
+    ========================================================================= */
+    let appState = {
+      activeCat: `all`,
+      stepperCaseIdx: 0,
+      stepperStepIdx: 0,
+      meaningShiftIdx: 0,
+      diagCurrentIdx: 0,
+      diagAnswers: {}, // { index: selectedOptionId }
+      transCurrentIdx: 0,
+      transSolved: {}  // { index: { input: string, correct: boolean } }
+    };
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Safe no-op outside sandbox host
+      }
+    }
+
+    async function loadInitialState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              activeCat: saved.activeCat || `all`,
+              stepperCaseIdx: typeof saved.stepperCaseIdx === `number` ? saved.stepperCaseIdx : 0,
+              stepperStepIdx: typeof saved.stepperStepIdx === `number` ? saved.stepperStepIdx : 0,
+              meaningShiftIdx: typeof saved.meaningShiftIdx === `number` ? saved.meaningShiftIdx : 0,
+              diagCurrentIdx: typeof saved.diagCurrentIdx === `number` ? saved.diagCurrentIdx : 0,
+              diagAnswers: saved.diagAnswers && typeof saved.diagAnswers === `object` ? saved.diagAnswers : {},
+              transCurrentIdx: typeof saved.transCurrentIdx === `number` ? saved.transCurrentIdx : 0,
+              transSolved: saved.transSolved && typeof saved.transSolved === `object` ? saved.transSolved : {}
+            };
+          }
+        }
+      } catch (err) {
+        // Fallback to default state
+      }
+    }
+
+    /* =========================================================================
+       SECTION 01: CLASSIFICATION RENDER & FILTER
+    ========================================================================= */
+    function renderClassification() {
+      const grid = document.getElementById(`classification-grid`);
+      if (!grid) return;
+      const items = appState.activeCat === `all`
+        ? CLASSIFICATION_ITEMS
+        : CLASSIFICATION_ITEMS.filter(function (item) { return item.cat === appState.activeCat; });
+
+      grid.innerHTML = items.map(function (item) {
+        return `
+          <article class="clause-card">
+            <div class="clause-card-head">
+              <span class="tag-amber">${item.catLabel}</span>
+              <span class="tag-slate">${item.pattern}</span>
+            </div>
+            <div class="sentence-pair">
+              <div class="sent-block">
+                <span class="sent-label">KLAUSA LENGKAP</span>
+                <span class="en">${item.full}</span>
+              </div>
+              <div class="sent-block is-reduced">
+                <span class="sent-label">HASIL REDUKSI</span>
+                <strong><span class="en">${item.reduced}</span></strong>
+              </div>
+            </div>
+            <p class="meaning-line"><strong>Arti:</strong> &ldquo;${item.meaning}&rdquo;</p>
+            <p style="font-size:0.88rem; color:var(--on-surface-variant);">${item.note}</p>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function filterClassification(cat, btnEl) {
+      appState.activeCat = cat;
+      const buttons = document.querySelectorAll(`#sec-klasifikasi .btn-pill`);
+      buttons.forEach(function (b) { b.classList.remove(`is-active`); });
+      if (btnEl) btnEl.classList.add(`is-active`);
+      renderClassification();
+      persistState();
+    }
+
+    /* =========================================================================
+       SECTION 02: 5-STEP STEPPER
+    ========================================================================= */
+    function renderStepper() {
+      const cIdx = appState.stepperCaseIdx;
+      const sIdx = appState.stepperStepIdx;
+      const currentCase = STEPPER_CASES[cIdx] || STEPPER_CASES[0];
+      const currentStep = currentCase.steps[sIdx] || currentCase.steps[0];
+
+      const selectEl = document.getElementById(`stepper-case-select`);
+      if (selectEl) selectEl.value = String(cIdx);
+
+      const badge = document.getElementById(`stepper-badge`);
+      if (badge) badge.textContent = `LANGKAH ${sIdx + 1} / 5`;
+
+      const kicker = document.getElementById(`stage-kicker`);
+      if (kicker) kicker.textContent = currentStep.kicker;
+
+      const sentEl = document.getElementById(`stage-sentence`);
+      if (sentEl) sentEl.innerHTML = currentStep.sentence;
+
+      const expEl = document.getElementById(`stage-explanation`);
+      if (expEl) expEl.innerHTML = currentStep.explanation;
+
+      const meanEl = document.getElementById(`stage-meaning`);
+      if (meanEl) meanEl.textContent = currentStep.meaning;
+
+      const ruleNote = document.getElementById(`stage-rule-note`);
+      if (ruleNote) ruleNote.textContent = currentCase.ruleNote;
+
+      const nodes = document.querySelectorAll(`#stepper-track .step-node`);
+      nodes.forEach(function (node, idx) {
+        node.classList.remove(`is-current`, `is-done`);
+        if (idx === sIdx) {
+          node.classList.add(`is-current`);
+        } else if (idx < sIdx) {
+          node.classList.add(`is-done`);
+        }
+      });
+
+      const prevBtn = document.getElementById(`btn-step-prev`);
+      const nextBtn = document.getElementById(`btn-step-next`);
+      if (prevBtn) prevBtn.disabled = sIdx === 0;
+      if (nextBtn) {
+        nextBtn.disabled = sIdx === 4;
+        nextBtn.textContent = sIdx === 4 ? `Selesai (Langkah 5)` : `Langkah Berikutnya →`;
+      }
+    }
+
+    function selectStepperCase(val) {
+      appState.stepperCaseIdx = parseInt(val, 10) || 0;
+      appState.stepperStepIdx = 0;
+      renderStepper();
+      persistState();
+    }
+
+    function goToStep(stepIdx) {
+      appState.stepperStepIdx = stepIdx;
+      renderStepper();
+      persistState();
+    }
+
+    function moveStep(delta) {
+      const next = appState.stepperStepIdx + delta;
+      if (next >= 0 && next <= 4) {
+        appState.stepperStepIdx = next;
+        renderStepper();
+        persistState();
+      }
+    }
+
+    /* =========================================================================
+       SECTION 04: MEANING SHIFT SWITCHER
+    ========================================================================= */
+    function renderMeaningShift() {
+      const panel = document.getElementById(`meaning-shift-panel`);
+      if (!panel) return;
+      const item = MEANING_SHIFTS[appState.meaningShiftIdx] || MEANING_SHIFTS[0];
+
+      panel.innerHTML = `
+        <div class="sent-block" style="border-left-color:var(--secondary); background:var(--background); padding:var(--space-md);">
+          <span class="tag-slate" style="margin-bottom:var(--space-xs);">${item.leftBadge}</span>
+          <p style="font-weight:600; font-size:0.9rem; margin-bottom:var(--space-xs);">${item.leftTitle}</p>
+          <p class="en" style="font-size:1.05rem; font-weight:600; margin-bottom:var(--space-xs);">${item.leftSent}</p>
+          <p style="font-size:0.9rem; color:var(--on-surface-variant);"><strong>Arti:</strong> &ldquo;${item.leftMeaning}&rdquo;</p>
+        </div>
+        <div class="sent-block" style="border-left-color:var(--tertiary); background:var(--background); padding:var(--space-md);">
+          <span class="tag-amber" style="margin-bottom:var(--space-xs);">${item.rightBadge}</span>
+          <p style="font-weight:600; font-size:0.9rem; margin-bottom:var(--space-xs);">${item.rightTitle}</p>
+          <p class="en" style="font-size:1.05rem; font-weight:600; margin-bottom:var(--space-xs);">${item.rightSent}</p>
+          <p style="font-size:0.9rem; color:var(--on-surface-variant);"><strong>Arti:</strong> &ldquo;${item.rightMeaning}&rdquo;</p>
+        </div>
+        <div style="grid-column: 1 / -1; background:var(--surface-container); padding:var(--space-sm) var(--space-md); border-radius:var(--rounded); font-size:0.93rem;">
+          <strong>Inti Pergeseran Makna:</strong> ${item.insight}
+        </div>
+      `;
+    }
+
+    function selectMeaningShift(idx, btnEl) {
+      appState.meaningShiftIdx = idx;
+      const buttons = document.querySelectorAll(`#sec-konjungsi .btn-pill`);
+      buttons.forEach(function (b) { b.classList.remove(`is-active`); });
+      if (btnEl) btnEl.classList.add(`is-active`);
+      renderMeaningShift();
+      persistState();
+    }
+
+    /* =========================================================================
+       SECTION 05: ERROR DIAGNOSTIC LAB
+    ========================================================================= */
+    function renderDiagnostic() {
+      const container = document.getElementById(`diag-body`);
+      const counter = document.getElementById(`diag-counter`);
+      if (!container) return;
+
+      const idx = appState.diagCurrentIdx;
+      const q = DIAGNOSTIC_QUESTIONS[idx] || DIAGNOSTIC_QUESTIONS[0];
+      if (counter) counter.textContent = `SOAL ${idx + 1} / ${DIAGNOSTIC_QUESTIONS.length}`;
+
+      const chosen = appState.diagAnswers[String(idx)];
+      const isAnswered = typeof chosen === `string`;
+      const isCorrect = isAnswered && chosen === q.answer;
+
+      const optionsHtml = q.options.map(function (opt) {
+        let cls = `btn btn-secondary`;
+        if (isAnswered) {
+          if (opt.id === q.answer) {
+            cls = `btn btn-primary`;
+          } else if (opt.id === chosen) {
+            cls = `btn btn-secondary`;
+          }
+        }
+        const indicator = isAnswered && opt.id === q.answer ? ` ✓` : (isAnswered && opt.id === chosen && chosen !== q.answer ? ` ✕` : ``);
+        return `<button type="button" class="${cls}" onclick="answerDiagnostic(${idx}, '${opt.id}')">${opt.label}${indicator}</button>`;
+      }).join(``);
+
+      let feedbackHtml = ``;
+      if (isAnswered) {
+        feedbackHtml = `
+          <div class="feedback-panel ${isCorrect ? `is-correct` : `is-wrong`}">
+            <p style="font-weight:700; margin-bottom:var(--space-xs);">${isCorrect ? `Diagnosis Tepat!` : `Belum Tepat — Analisis Koreksi:`}</p>
+            <p style="margin-bottom:var(--space-xs);">${q.explanation}</p>
+            ${q.fix ? `<p><strong>Versi Perbaikan:</strong> <span class="en">${q.fix}</span></p>` : ``}
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="sent-block" style="padding:var(--space-md);">
+          <span class="sent-label">PERIKSA KALIMAT BERIKUT</span>
+          <p class="en" style="font-size:1.18rem; font-weight:600; margin-bottom:var(--space-xs);">${q.sentence}</p>
+          <p style="font-size:0.9rem; color:var(--on-surface-variant);">${q.context}</p>
+        </div>
+        <div class="option-grid">${optionsHtml}</div>
+        ${feedbackHtml}
+        <div class="stepper-nav">
+          <span class="dossier-meta">Pilih diagnosis paling akurat</span>
+          <div class="stepper-btn-group">
+            <button type="button" class="btn btn-secondary" onclick="moveDiag(-1)" ${idx === 0 ? `disabled` : ``}>&larr; Soal Sebelumnya</button>
+            <button type="button" class="btn btn-primary" onclick="moveDiag(1)" ${idx === DIAGNOSTIC_QUESTIONS.length - 1 ? `disabled` : ``}>Soal Berikutnya &rarr;</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function answerDiagnostic(idx, optId) {
+      appState.diagAnswers[String(idx)] = optId;
+      renderDiagnostic();
+      updateProgressBar();
+      persistState();
+    }
+
+    function moveDiag(delta) {
+      const next = appState.diagCurrentIdx + delta;
+      if (next >= 0 && next < DIAGNOSTIC_QUESTIONS.length) {
+        appState.diagCurrentIdx = next;
+        renderDiagnostic();
+        persistState();
+      }
+    }
+
+    /* =========================================================================
+       SECTION 06: SENTENCE TRANSFORMATION WORKBENCH
+    ========================================================================= */
+    function normalizeText(str) {
+      return String(str || ``)
+        .toLowerCase()
+        .replace(/[.,;!?'"“”‘’]/g, ` `)
+        .replace(/\s+/g, ` `)
+        .trim();
+    }
+
+    function renderTransformation() {
+      const body = document.getElementById(`trans-body`);
+      const counter = document.getElementById(`trans-counter`);
+      if (!body) return;
+
+      const idx = appState.transCurrentIdx;
+      const task = TRANSFORMATION_TASKS[idx] || TRANSFORMATION_TASKS[0];
+      if (counter) counter.textContent = `TANTANGAN ${idx + 1} / ${TRANSFORMATION_TASKS.length}`;
+
+      const record = appState.transSolved[String(idx)] || null;
+      const savedInput = record ? record.input : ``;
+
+      let statusHtml = ``;
+      if (record && record.checked) {
+        statusHtml = `
+          <div class="feedback-panel ${record.correct ? `is-correct` : `is-wrong`}">
+            <p style="font-weight:700; margin-bottom:var(--space-xs);">${record.correct ? `Sempurna! Transformasi memenuhi standar Band 7.5+.` : `Hampir atau belum sesuai pola yang diharapkan.`}</p>
+            <p style="margin-bottom:var(--space-xs);"><strong>Jawaban Model:</strong> <span class="en">${task.modelAnswer}</span></p>
+            <p style="margin-bottom:var(--space-xs);"><strong>Arti:</strong> &ldquo;${task.meaning}&rdquo;</p>
+            <p style="font-size:0.9rem; color:var(--on-surface-variant);"><strong>Nilai IELTS:</strong> ${task.ieltsNote}</p>
+          </div>
+        `;
+      } else if (record && record.showHint) {
+        statusHtml = `
+          <div class="feedback-panel">
+            <p><strong>Petunjuk:</strong> ${task.hint}</p>
+          </div>
+        `;
+      }
+
+      body.innerHTML = `
+        <div class="sent-block" style="padding:var(--space-md);">
+          <span class="tag-slate" style="margin-bottom:var(--space-xs);">${task.promptLabel}</span>
+          <p class="en" style="font-size:1.12rem; font-weight:600; margin-bottom:var(--space-xs);">${task.sourceSentence}</p>
+          <p style="font-size:0.92rem; color:var(--on-surface-variant);">${task.instruction}</p>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="trans-input-${idx}">Ketik Hasil Transformasi Reduced Adverbial Clause Anda</label>
+          <textarea id="trans-input-${idx}" placeholder="Tulis ulang kalimat di atas dalam versi ringkas...">${savedInput}</textarea>
+        </div>
+        <div class="stepper-btn-group">
+          <button type="button" class="btn btn-primary" onclick="checkTransformation(${idx})">Periksa Transformasi</button>
+          <button type="button" class="btn btn-secondary" onclick="showTransformHint(${idx})">Tampilkan Petunjuk</button>
+          <button type="button" class="btn btn-secondary" onclick="fillModelAnswer(${idx})">Muat Jawaban Model</button>
+        </div>
+        <div id="trans-inline-msg" style="font-size:0.9rem; color:var(--error); font-weight:600;"></div>
+        ${statusHtml}
+        <div class="stepper-nav">
+          <span class="dossier-meta">Latihan produksi kalimat kompleks</span>
+          <div class="stepper-btn-group">
+            <button type="button" class="btn btn-secondary" onclick="moveTrans(-1)" ${idx === 0 ? `disabled` : ``}>&larr; Sebelumnya</button>
+            <button type="button" class="btn btn-primary" onclick="moveTrans(1)" ${idx === TRANSFORMATION_TASKS.length - 1 ? `disabled` : ``}>Tantangan Berikutnya &rarr;</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function checkTransformation(idx) {
+      const inputEl = document.getElementById(`trans-input-${idx}`);
+      const msgEl = document.getElementById(`trans-inline-msg`);
+      if (!inputEl) return;
+
+      const raw = inputEl.value.trim();
+      if (raw.length < 10) {
+        if (msgEl) msgEl.textContent = `Tulis kalimat transformasi minimal 10 karakter terlebih dahulu sebelum memeriksa.`;
+        return;
+      }
+      if (msgEl) msgEl.textContent = ``;
+
+      const task = TRANSFORMATION_TASKS[idx];
+      const norm = normalizeText(raw);
+      const isMatch = task.acceptedPatterns.some(function (pat) {
+        return norm === normalizeText(pat);
+      });
+
+      appState.transSolved[String(idx)] = {
+        input: raw,
+        checked: true,
+        correct: isMatch,
+        showHint: false
+      };
+      renderTransformation();
+      updateProgressBar();
+      persistState();
+    }
+
+    function showTransformHint(idx) {
+      const inputEl = document.getElementById(`trans-input-${idx}`);
+      const raw = inputEl ? inputEl.value : ``;
+      const prev = appState.transSolved[String(idx)] || {};
+      appState.transSolved[String(idx)] = {
+        input: raw,
+        checked: prev.checked || false,
+        correct: prev.correct || false,
+        showHint: true
+      };
+      renderTransformation();
+      persistState();
+    }
+
+    function fillModelAnswer(idx) {
+      const task = TRANSFORMATION_TASKS[idx];
+      appState.transSolved[String(idx)] = {
+        input: task.modelAnswer,
+        checked: true,
+        correct: true,
+        showHint: false
+      };
+      renderTransformation();
+      updateProgressBar();
+      persistState();
+    }
+
+    function moveTrans(delta) {
+      const next = appState.transCurrentIdx + delta;
+      if (next >= 0 && next < TRANSFORMATION_TASKS.length) {
+        appState.transCurrentIdx = next;
+        renderTransformation();
+        persistState();
+      }
+    }
+
+    /* =========================================================================
+       PROGRESS & RESET (INLINE TWO-STEP CONFIRMATION)
+    ========================================================================= */
+    function updateProgressBar() {
+      const diagEl = document.getElementById(`stat-diag`);
+      const transEl = document.getElementById(`stat-trans`);
+      const statusEl = document.getElementById(`stat-status`);
+
+      let diagCorrect = 0;
+      let diagAnswered = 0;
+      DIAGNOSTIC_QUESTIONS.forEach(function (q, i) {
+        const ans = appState.diagAnswers[String(i)];
+        if (typeof ans === `string`) {
+          diagAnswered++;
+          if (ans === q.answer) diagCorrect++;
+        }
+      });
+
+      let transDone = 0;
+      TRANSFORMATION_TASKS.forEach(function (t, i) {
+        const rec = appState.transSolved[String(i)];
+        if (rec && rec.correct) transDone++;
+      });
+
+      if (diagEl) diagEl.textContent = `${diagCorrect} / ${DIAGNOSTIC_QUESTIONS.length}`;
+      if (transEl) transEl.textContent = `${transDone} / ${TRANSFORMATION_TASKS.length}`;
+      if (statusEl) {
+        if (diagAnswered === 0 && transDone === 0) {
+          statusEl.textContent = `Belum ada latihan dikerjakan`;
+        } else if (diagCorrect === DIAGNOSTIC_QUESTIONS.length && transDone === TRANSFORMATION_TASKS.length) {
+          statusEl.textContent = `Seluruh latihan dikuasai sempurna`;
+        } else {
+          statusEl.textContent = `${diagAnswered} soal diagnostik dicoba · ${transDone} transformasi tuntas`;
+        }
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik Sekali Lagi untuk Reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Progres Latihan`;
+      appState.diagAnswers = {};
+      appState.transSolved = {};
+      appState.diagCurrentIdx = 0;
+      appState.transCurrentIdx = 0;
+      renderDiagnostic();
+      renderTransformation();
+      updateProgressBar();
+      persistState();
+    }
+
+    /* =========================================================================
+       SCROLL REVEAL & INITIALIZATION
+    ========================================================================= */
+    function initScrollReveal() {
+      const sections = document.querySelectorAll(`.reveal-section`);
+      if (!(`IntersectionObserver` in window)) return;
+      const observer = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            entry.target.classList.remove(`will-animate`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      sections.forEach(function (sec) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top > window.innerHeight * 0.9) {
+          sec.classList.add(`will-animate`);
+          observer.observe(sec);
+        }
+      });
+    }
+
+    async function initApp() {
+      await loadInitialState();
+
+      // Sync active filter button
+      const catBtns = document.querySelectorAll(`#sec-klasifikasi .btn-pill`);
+      catBtns.forEach(function (b) {
+        b.classList.toggle(`is-active`, b.dataset.cat === appState.activeCat);
+      });
+
+      // Sync active meaning shift button
+      const shiftBtns = document.querySelectorAll(`#sec-konjungsi .btn-pill`);
+      shiftBtns.forEach(function (b, idx) {
+        b.classList.toggle(`is-active`, idx === appState.meaningShiftIdx);
+      });
+
+      renderClassification();
+      renderStepper();
+      renderMeaningShift();
+      renderDiagnostic();
+      renderTransformation();
+      updateProgressBar();
+      initScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

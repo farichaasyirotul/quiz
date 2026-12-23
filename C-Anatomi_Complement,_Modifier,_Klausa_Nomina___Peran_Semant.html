@@ -1,0 +1,2482 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Anatomi Complement, Modifier, Klausa Nomina &amp; Peran Semantik — Panduan IELTS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --button-border: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-container: #e6f0f4;
+      --tertiary: #785008;
+      --tertiary-container: #f5e6c4;
+      --error: #b42318;
+      --error-container: #fceceb;
+      --on-error: #ffffff;
+
+      /* Semantic & data series */
+      --positive: #2b6e52;
+      --positive-container: #e5f2ec;
+      --warning: #d99000;
+      --focus: #1f4e5f;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.125rem, 1.35rem + 3vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.15rem);
+      --subhead-size: clamp(1.15rem, 1.02rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+    }
+    p + p {
+      margin-top: var(--space-md);
+    }
+    .prose-wide {
+      max-width: 72ch;
+    }
+    .title {
+      font-size: var(--display-size);
+      line-height: 1.08;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.15;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.22rem);
+      line-height: 1.48;
+      color: var(--secondary);
+      margin-top: var(--space-md);
+      max-width: 66ch;
+    }
+
+    /* Briefing defining treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      line-height: 1.2;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.05em;
+    }
+
+    /* Quick Jump Index (in-flow roadmap, not tabs) */
+    .roadmap-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .roadmap-link {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .roadmap-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .roadmap-link strong {
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* Grid patterns */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .two-col-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .equal-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .card-wrapper {
+      container-type: inline-size;
+    }
+    .card-inner {
+      display: grid;
+      gap: var(--space-md);
+    }
+    @container (min-width: 520px) {
+      .card-inner-split {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    /* Sections */
+    .narrative-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+    }
+    .section-header-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Tags & Syntax Chips */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+      line-height: 1.3;
+    }
+    .tag-complement {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .tag-modifier {
+      background: var(--tertiary-container);
+      color: var(--tertiary);
+    }
+    .tag-valid {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .tag-error {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .tag-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Syntax Tokens inside Examples */
+    .syn-head {
+      font-weight: 700;
+      color: var(--on-surface);
+      text-decoration: underline;
+      text-decoration-color: var(--primary-container);
+      text-decoration-thickness: 2.5px;
+      text-underline-offset: 3px;
+    }
+    .syn-comp {
+      background: var(--secondary-container);
+      color: var(--secondary);
+      padding: 0.08rem 0.35rem;
+      border-radius: var(--badge-radius);
+      font-weight: 600;
+    }
+    .syn-mod {
+      background: var(--tertiary-container);
+      color: var(--tertiary);
+      padding: 0.08rem 0.35rem;
+      border-radius: var(--badge-radius);
+      font-weight: 600;
+    }
+    .syn-rel {
+      background: var(--positive-container);
+      color: var(--positive);
+      padding: 0.08rem 0.35rem;
+      border-radius: var(--badge-radius);
+      font-weight: 600;
+    }
+    .syn-gap {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.85em;
+      font-weight: 700;
+      color: var(--error);
+      background: var(--error-container);
+      padding: 0.05rem 0.35rem;
+      border-radius: var(--badge-radius);
+      border: 1px dashed var(--error);
+    }
+    .syn-struck {
+      text-decoration: line-through;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      opacity: 0.65;
+    }
+
+    /* Tables */
+    .table-scroll {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    table.dossier-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      white-space: nowrap;
+    }
+    table.dossier-table tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    table.dossier-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .meaning-text {
+      display: block;
+      margin-top: var(--space-xs);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      font-style: italic;
+    }
+
+    /* Buttons & Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--button-border);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Lab panels */
+    .lab-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .lab-eyebrow {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .sentence-stage {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      font-family: var(--font-headline);
+      font-size: clamp(1.15rem, 1.02rem + 0.5vw, 1.4rem);
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+    .diagnosis-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-left: 4px solid var(--secondary);
+      background: var(--surface-container);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .diagnosis-box.is-error {
+      border-left-color: var(--error);
+      background: var(--error-container);
+    }
+    .diagnosis-box.is-positive {
+      border-left-color: var(--positive);
+      background: var(--positive-container);
+    }
+
+    /* SVG Attachment Diagram */
+    .svg-stage {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .attachment-tokens {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .token-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--button-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .token-btn:hover {
+      background: var(--surface-container);
+    }
+    .token-btn.is-selected {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 2px var(--secondary-container);
+    }
+    .token-static {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      padding: var(--space-xs) var(--space-xs);
+    }
+    .token-head-mark {
+      border-bottom: 3px solid var(--primary-container);
+      font-weight: 700;
+    }
+
+    /* Toggle layer switches in IELTS builder */
+    .layer-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .layer-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--button-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .layer-btn:hover {
+      background: var(--surface-container);
+    }
+    .layer-btn.is-on {
+      background: var(--secondary-container);
+      border-color: var(--secondary);
+      color: var(--on-surface);
+    }
+    .layer-btn .layer-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      text-transform: uppercase;
+    }
+
+    /* Band score readout */
+    .band-meter {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+    }
+    .band-value {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--secondary);
+      line-height: 1;
+    }
+
+    /* Quiz styles */
+    .quiz-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-option-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--button-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.98rem;
+      line-height: 1.45;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .quiz-option-btn:disabled {
+      cursor: default;
+    }
+    .quiz-option-btn.opt-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-option-btn.opt-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .opt-key {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+
+    /* Checklist */
+    .checklist-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-item.is-checked {
+      background: var(--positive-container);
+      border-color: var(--positive);
+    }
+
+    /* Collapsible details */
+    details.inline-drawer {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.inline-drawer summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--secondary);
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.inline-drawer .drawer-body {
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* List styling */
+    ul.dossier-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      max-width: 66ch;
+    }
+    ul.dossier-list li {
+      line-height: 1.55;
+    }
+
+    /* Scroll reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .two-col-split,
+      .equal-split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .figure-card,
+      .lab-panel {
+        padding: var(--space-md);
+      }
+      .sentence-stage {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO / RINGKASAN EKSEKUTIF -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Rangkuman Sintaksis</span>
+          <span class="dossier-meta">Tata Bahasa Akademik &amp; Strategi IELTS</span>
+        </div>
+        <span class="dossier-meta">Target Band 7.0–8.5</span>
+      </div>
+
+      <h1 class="title">Anatomi Complement, Modifier, Klausa Nomina, dan Peran Semantik</h1>
+      <p class="standfirst">
+        Mengapa frasa preposisi dan kata <em>that</em> sering menjebak penulis maupun pembaca IELTS? Panduan ini memetakan pembeda struktural antara pelengkap wajib dan keterangan opsional, uji ruang kosong (<em>gap test</em>) pada klausa, hingga penentuan tautan semantik yang fleksibel untuk Writing dan Reading.
+      </p>
+
+      <nav class="roadmap-strip" aria-label="Peta Bagian Materi">
+        <a class="roadmap-link" href="#bagian-01">
+          <span class="index-num">01 / FRASA PREPOSISI</span>
+          <strong>Complement vs. Modifier</strong>
+        </a>
+        <a class="roadmap-link" href="#bagian-02">
+          <span class="index-num">02 / UJI GAP KLAUSA</span>
+          <strong>Noun Complement vs. Relative</strong>
+        </a>
+        <a class="roadmap-link" href="#bagian-03">
+          <span class="index-num">03 / TAUTAN LOGIS</span>
+          <strong>Attachment &amp; Semantic Role</strong>
+        </a>
+        <a class="roadmap-link" href="#bagian-04">
+          <span class="index-num">04 / APLIKASI IELTS</span>
+          <strong>Task 1, Task 2 &amp; Reading</strong>
+        </a>
+        <a class="roadmap-link" href="#bagian-05">
+          <span class="index-num">05 / DIAGNOSTIK</span>
+          <strong>Latihan &amp; Audit Mandiri</strong>
+        </a>
+      </nav>
+    </header>
+
+    <!-- 3 PILAR RINGKASAN -->
+    <section aria-label="Tiga Konsep Inti">
+      <div class="card-grid">
+        <article class="figure-card">
+          <span class="index-num">01 · PREPOSITIONAL PHRASE</span>
+          <h2 class="subhead" style="margin-top: var(--space-xs);">Complement Wajib vs. Modifier Bebas</h2>
+          <p style="margin-top: var(--space-sm); font-size: 0.96rem;">
+            <strong>Complement</strong> diminta langsung oleh makna kata intinya (<em>the lack <strong>of evidence</strong></em>). <strong>Modifier/Adjunct</strong> bersifat tambahan dan opsional (<em>the report <strong>in Paris</strong></em>).
+          </p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">02 · THAT-CLAUSE</span>
+          <h2 class="subhead" style="margin-top: var(--space-xs);">Klausa Lengkap vs. Ruang Kosong (<em>Gap</em>)</h2>
+          <p style="margin-top: var(--space-sm); font-size: 0.96rem;">
+            Pada <strong>Noun Complement Clause</strong>, klausa setelah <em>that</em> sudah utuh. Pada <strong>Relative Clause</strong>, <em>that/which</em> menggantikan nomina di depan sehingga menyisakan <em>gap</em> (__).
+          </p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">03 · ATTACHMENT</span>
+          <h2 class="subhead" style="margin-top: var(--space-xs);">Logika Semantik Melampaui Kedekatan</h2>
+          <p style="margin-top: var(--space-sm); font-size: 0.96rem;">
+            Frasa preposisi tidak selalu menempel pada kata benda terdekat. Uji <strong>peran semantik</strong> (<em>Agent, Patient, Beneficiary, Instrument, Topic</em>) untuk menemukan kata yang menuntutnya.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- BAGIAN 01: COMPLEMENT VS MODIFIER (PP) -->
+    <section id="bagian-01" class="narrative-section reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Bagian 01</span>
+          <span class="dossier-meta">Prepositional Phrase · Wajib vs. Opsional</span>
+        </div>
+        <span class="dossier-meta">Noun, Verb &amp; Adjective Dependency</span>
+      </div>
+
+      <div class="section-header-block">
+        <h2 class="section-title">Prepositional Complement Diminta oleh Kata Inti; Modifier Hanyalah Keterangan Tambahan</h2>
+      </div>
+
+      <div class="two-col-split">
+        <div>
+          <p>
+            Dalam tata bahasa Inggris, frasa preposisi (<em>prepositional phrase</em>, disingkat <strong>PP</strong> — terbentuk dari preposisi + objek preposisi seperti kata benda, pronomina, frasa nomina, atau <em>gerund</em>) dapat menjalankan dua peran yang sangat berbeda setelah kata inti (<em>head</em>).
+          </p>
+          <p>
+            <strong>Prepositional Complement (Pelengkap Wajib)</strong> hadir karena dituntut oleh makna leksikal kata intinya. Apabila pelengkap ini dihilangkan, makna kata inti terasa menggantung, janggal, atau memicu pertanyaan <em>“tentang apa?”</em> atau <em>“bergantung pada apa?”</em>. Contohnya: <em>depend <strong>on X</strong></em> (bergantung pada X), <em>awareness <strong>of Y</strong></em> (kesadaran akan Y), <em>link <strong>between A and B</strong></em> (keterkaitan antara A dan B), atau <em>the lack <strong>of evidence</strong></em> (kurangnya bukti).
+          </p>
+          <p>
+            Sebaliknya, <strong>Modifier / Adjunct (Penjelas Opsional)</strong> hanya menambahkan konteks tempat, waktu, cara, atau ciri pengenal yang bebas disisipkan atau dihapus tanpa merusak keutuhan makna kata intinya: <em>in 2019</em> (pada tahun 2019), <em>on the rooftop</em> (di atas atap), <em>with great care</em> (dengan sangat hati-hati), atau <em>the report <strong>in Paris</strong></em> (laporan di Paris).
+          </p>
+        </div>
+
+        <aside class="aside-box">
+          <span class="lab-eyebrow">Aturan Urutan Emas (Word Order)</span>
+          <p style="font-size: 0.95rem;">
+            Jika sebuah frasa nomina (<em>Noun Phrase</em>) memiliki pelengkap wajib dan penjelas tambahan sekaligus, <strong>complement selalu berada lebih dekat dengan <em>head noun</em></strong> sebelum <em>postmodifier</em>:
+          </p>
+          <div style="margin-top: var(--space-sm); padding: var(--space-sm) var(--space-md); background: var(--surface-container-low); border-radius: var(--rounded); border: var(--card-border);">
+            <span class="syn-head">a feeling</span>
+            <span class="syn-comp">of hope</span>
+            <span class="syn-mod">that everyone shared</span>
+            <span class="meaning-text">Artinya: “perasaan penuh harapan [wajib] yang dirasakan bersama [tambahan].”</span>
+          </div>
+          <p style="margin-top: var(--space-md); font-size: 0.92rem; color: var(--on-surface-variant);">
+            <strong>Catatan Pembeda Fungsi:</strong> PP sebagai <em>modifier</em> bisa berfungsi layaknya kata sifat jika menerangkan nomina (<em>the scarf <strong>with dots</strong></em> = syal berbintik), atau layaknya kata keterangan jika menerangkan kata kerja untuk menjawab <em>How, Where, When, Why</em> (<em>raised it <strong>with utmost pride</strong></em> = mengangkatnya dengan bangga).
+          </p>
+        </aside>
+      </div>
+
+      <!-- Tabel Kontrastif PP -->
+      <div class="table-scroll">
+        <table class="dossier-table">
+          <thead>
+            <tr>
+              <th>Kategori &amp; Kata Inti</th>
+              <th>Prepositional Complement (Wajib)</th>
+              <th>Modifier / Adjunct (Opsional)</th>
+              <th>Mengapa Berbeda?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tag tag-complement">Noun + PP</span><br><strong>lack / report</strong></td>
+              <td>
+                <span class="syn-head">the lack</span> <span class="syn-comp">of evidence</span>
+                <span class="meaning-text">“kurangnya bukti”</span>
+              </td>
+              <td>
+                <span class="syn-head">the report</span> <span class="syn-mod">in Paris</span>
+                <span class="meaning-text">“laporan (yang berada/dibuat) di Paris”</span>
+              </td>
+              <td><em>Lack</em> menuntut informasi kekurangan <em>apa</em>. <em>Report</em> sudah utuh maknanya walau lokasi <em>in Paris</em> dihapus.</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-complement">Noun + PP</span><br><strong>sense / woman</strong></td>
+              <td>
+                <span class="syn-head">a sense</span> <span class="syn-comp">of despair</span>
+                <span class="meaning-text">“rasa putus asa”</span>
+              </td>
+              <td>
+                <span class="syn-head">the woman</span> <span class="syn-mod">in the red skirt</span>
+                <span class="meaning-text">“wanita berrok merah”</span>
+              </td>
+              <td>Kalimat <em>“We felt a sense”</em> tidak tuntas tanpa <em>of despair</em>. Kalimat <em>“The woman is my colleague”</em> tetap lengkap tanpa <em>in the red skirt</em>.</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-complement">Noun + PP</span><br><strong>rise / argument</strong></td>
+              <td>
+                <span class="syn-head">a rise</span> <span class="syn-comp">in inflation</span>
+                <span class="meaning-text">“kenaikan inflasi”</span>
+              </td>
+              <td>
+                <span class="syn-head">a rise</span> <span class="syn-mod">in 2019</span>
+                <span class="meaning-text">“kenaikan pada tahun 2019”</span>
+              </td>
+              <td><em>In inflation</em> melengkapi entitas yang naik. <em>In 2019</em> hanya menerangkan waktu terjadinya kenaikan (<em>adjunct of time</em>).</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-complement">Verb + PP</span><br><strong>depend / work</strong></td>
+              <td>
+                <span class="syn-head">depend</span> <span class="syn-comp">on renewable energy</span>
+                <span class="meaning-text">“bergantung pada energi terbarukan”</span>
+              </td>
+              <td>
+                <span class="syn-head">worked</span> <span class="syn-mod">with great care</span>
+                <span class="meaning-text">“bekerja dengan sangat hati-hati”</span>
+              </td>
+              <td><em>Depend</em> mewajibkan <em>dependent preposition</em> <strong>on</strong>. <em>With great care</em> adalah keterangan cara (<em>manner</em>) yang bebas diganti atau dihapus.</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-complement">Adj + PP</span><br><strong>aware / excited</strong></td>
+              <td>
+                <span class="syn-head">awareness</span> <span class="syn-comp">of climate risks</span>
+                <span class="meaning-text">“kesadaran akan risiko iklim”</span>
+              </td>
+              <td>
+                <span class="syn-head">a meeting</span> <span class="syn-mod">on the rooftop</span>
+                <span class="meaning-text">“pertemuan di atas atap”</span>
+              </td>
+              <td><em>Awareness</em> / <em>aware</em> membutuhkan objek kesadaran (<em>of</em>). <em>On the rooftop</em> sekadar penunjuk lokasi kejadian.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INTERACTIVE LAB 1: Uji Hapus PP -->
+      <div class="lab-panel">
+        <div class="lab-header">
+          <div>
+            <span class="lab-eyebrow">Lab Interaktif 01 · Uji Penghapusan (Omit Test)</span>
+            <h3 class="subhead">Bandingkan Dampak Menghapus Frasa Preposisi</h3>
+          </div>
+          <button type="button" id="btn-omit-toggle" class="btn btn-primary" onclick="toggleOmitTest()">
+            Aktifkan Uji Hapus Frasa PP
+          </button>
+        </div>
+
+        <div class="btn-group" id="pp-case-buttons" role="group" aria-label="Pilih Pasangan Kalimat PP"></div>
+
+        <div class="equal-split">
+          <div class="figure-card" style="background: var(--background);">
+            <span class="tag tag-complement" style="margin-bottom: var(--space-sm);">Kasus A · Complement</span>
+            <div id="pp-comp-sentence" class="sentence-stage" style="border: none; padding: 0; background: transparent;"></div>
+            <p id="pp-comp-meaning" class="meaning-text" style="margin-top: var(--space-sm);"></p>
+            <div id="pp-comp-diagnosis" class="diagnosis-box" style="margin-top: var(--space-md);"></div>
+          </div>
+
+          <div class="figure-card" style="background: var(--background);">
+            <span class="tag tag-modifier" style="margin-bottom: var(--space-sm);">Kasus B · Modifier / Adjunct</span>
+            <div id="pp-mod-sentence" class="sentence-stage" style="border: none; padding: 0; background: transparent;"></div>
+            <p id="pp-mod-meaning" class="meaning-text" style="margin-top: var(--space-sm);"></p>
+            <div id="pp-mod-diagnosis" class="diagnosis-box" style="margin-top: var(--space-md);"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 02: NOUN COMPLEMENT CLAUSE VS RELATIVE CLAUSE -->
+    <section id="bagian-02" class="narrative-section reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Bagian 02</span>
+          <span class="dossier-meta">That-Clause · Lengkap vs. Ada Gap</span>
+        </div>
+        <span class="dossier-meta">Complementizer vs. Relative Pronoun</span>
+      </div>
+
+      <div class="section-header-block">
+        <h2 class="section-title">Uji Ruang Kosong (<em>Gap Test</em>): Membedah <em>That</em> sebagai Pembuka Isi atau Pengganti Nomina</h2>
+      </div>
+
+      <p class="prose-wide">
+        Di permukaan, dua konstruksi berikut tampak identik karena sama-sama berbentuk <strong>Nomina + <em>that</em> + Klausa</strong>. Namun secara sintaksis, fungsi kata <em>that</em> di dalamnya bertolak belakang. Cara tercepat untuk membedakannya dalam menulis maupun membaca teks IELTS adalah memeriksa apakah klausa setelah <em>that</em> masih menyisakan <strong>ruang kosong (<em>gap</em>)</strong>.
+      </p>
+
+      <div class="equal-split">
+        <!-- Card Noun Complement Clause -->
+        <article class="figure-card" style="border-top: 3px solid var(--secondary);">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <span class="tag tag-complement">Noun Complement Clause</span>
+            <span class="index-num">KLAUSA LENGKAP</span>
+          </div>
+          <h3 class="subhead" style="margin-top: var(--space-sm);"><em>That</em> = Complementizer (“bahwa”)</h3>
+          <p style="margin-top: var(--space-sm); font-size: 0.96rem;">
+            Kata <strong>that</strong> sekadar menjadi jembatan penjelas isi dari nomina abstrak/pelaporan di depannya (seperti <em>idea, belief, fact, claim, argument, suggestion, rumor, hope, evidence</em>). Klausa sesudahnya <strong>sudah lengkap</strong> tanpa ada subjek atau objek yang hilang.
+          </p>
+          <ul class="dossier-list" style="margin-top: var(--space-md); font-size: 0.93rem;">
+            <li><strong>Tidak bisa diganti <em>which</em>:</strong> <span class="tag tag-error">Salah</span> <em>the belief which climate is changing</em>.</li>
+            <li><strong>Jangan hilangkan <em>that</em>:</strong> Pada posisi <em>noun complement</em>, kata <em>that</em> wajib dipertahankan (<em>the claim <strong>that</strong> the session was useful</em>).</li>
+            <li><strong>Setelah preposisi:</strong> Wajib sisipkan <em>the fact</em> sebelum <em>that</em> (<em>interested in <strong>the fact that</strong>…</em>).</li>
+          </ul>
+        </article>
+
+        <!-- Card Relative Clause -->
+        <article class="figure-card" style="border-top: 3px solid var(--positive);">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <span class="tag tag-valid">Relative Clause</span>
+            <span class="index-num">ADA GAP [ __ ]</span>
+          </div>
+          <h3 class="subhead" style="margin-top: var(--space-sm);"><em>That / Which</em> = Relative Pronoun (“yang”)</h3>
+          <p style="margin-top: var(--space-sm); font-size: 0.96rem;">
+            Kata <strong>that</strong> atau <strong>which</strong> menggantikan nomina (<em>antecedent</em>) di depannya. Karena nomina tersebut berpindah fungsi menjadi kata ganti di awal klausa, terdapat <strong>posisi kosong (<em>gap</em>)</strong> di slot Subjek atau Objek dalam klausa relatif tersebut.
+          </p>
+          <ul class="dossier-list" style="margin-top: var(--space-md); font-size: 0.93rem;">
+            <li><strong>Bisa pakai <em>which</em> (untuk benda):</strong> Pada <em>defining clause</em> (tanpa koma), <em>that</em> dan <em>which</em> dapat saling menggantikan.</li>
+            <li><strong>Bisa dihilangkan jika Objek (RPO):</strong> <em>the idea [that/which] the team proposed __</em>.</li>
+            <li><strong>Non-defining (dengan koma):</strong> Wajib <em>which/who</em>, <strong>dilarang</strong> memakai <em>that</em> (<em>Pollution, which harms health, is rising</em>).</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- INTERACTIVE LAB 2: Contrastive X-Ray Inspector -->
+      <div class="lab-panel">
+        <div class="lab-header">
+          <div>
+            <span class="lab-eyebrow">Lab Interaktif 02 · Perbandingan Kontrastif &amp; X-Ray Gap</span>
+            <h3 class="subhead">Bedah Langsung: Klausa Utuh vs. Posisi Kosong [__]</h3>
+          </div>
+          <button type="button" id="btn-xray-toggle" class="btn btn-primary" onclick="toggleXrayMode()">
+            Tampilkan X-Ray Gap &amp; Uji Substitusi
+          </button>
+        </div>
+
+        <div class="btn-group" id="clause-pair-buttons" role="group" aria-label="Pilih Pasangan Klausa Kontrastif"></div>
+
+        <div class="equal-split">
+          <div class="figure-card" style="background: var(--background);">
+            <span class="tag tag-complement" style="margin-bottom: var(--space-sm);">Noun Complement Clause (Tanpa Gap)</span>
+            <div id="clause-comp-stage" class="sentence-stage" style="border: none; padding: 0; background: transparent;"></div>
+            <p id="clause-comp-meaning" class="meaning-text" style="margin-top: var(--space-sm);"></p>
+            <div id="clause-comp-xray" class="diagnosis-box" style="margin-top: var(--space-md);"></div>
+          </div>
+
+          <div class="figure-card" style="background: var(--background);">
+            <span class="tag tag-valid" style="margin-bottom: var(--space-sm);">Relative Clause (Ada Gap __)</span>
+            <div id="clause-rel-stage" class="sentence-stage" style="border: none; padding: 0; background: transparent;"></div>
+            <p id="clause-rel-meaning" class="meaning-text" style="margin-top: var(--space-sm);"></p>
+            <div id="clause-rel-xray" class="diagnosis-box is-positive" style="margin-top: var(--space-md);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsible: Jebakan Umum Relative & Noun Clause di IELTS -->
+      <details class="inline-drawer">
+        <summary>
+          <span>Jebakan Umum Klausa yang Menurunkan Skor IELTS Writing ke Band 6.0</span>
+          <span class="index-num">LIHAT 5 KOREKSI</span>
+        </summary>
+        <div class="drawer-body">
+          <div class="table-scroll">
+            <table class="dossier-table">
+              <thead>
+                <tr>
+                  <th>Bentuk Keliru (Tidak Alami)</th>
+                  <th>Perbaikan Akurat (Band 7.5+)</th>
+                  <th>Penjelasan Gramatikal</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="tag tag-error">✗</span> The belief <em>which</em> climate is changing…</td>
+                  <td><span class="tag tag-valid">✓</span> The belief <strong>that</strong> climate is changing…</td>
+                  <td><em>Climate is changing</em> sudah lengkap; ini <em>Noun Complement Clause</em> sehingga tidak boleh memakai <em>which</em>.</td>
+                </tr>
+                <tr>
+                  <td><span class="tag tag-error">✗</span> The man <em>who he</em> works here is my uncle.</td>
+                  <td><span class="tag tag-valid">✓</span> The man <strong>who</strong> works here is my uncle.</td>
+                  <td>Kata <em>who</em> sudah mengisi posisi subjek di dalam klausa; jangan mengulanginya dengan <em>he/she/it</em>.</td>
+                </tr>
+                <tr>
+                  <td><span class="tag tag-error">✗</span> The things <em>what</em> we love are important.</td>
+                  <td><span class="tag tag-valid">✓</span> The things <strong>that</strong> we love are important.</td>
+                  <td><em>What</em> bermakna “the thing(s) that”, sehingga tidak boleh digunakan setelah nomina (<em>the things</em>).</td>
+                </tr>
+                <tr>
+                  <td><span class="tag tag-error">✗</span> The reason is <em>because</em> prices are high.</td>
+                  <td><span class="tag tag-valid">✓</span> The reason is <strong>that</strong> prices are high.</td>
+                  <td>Setelah struktur <em>the reason is</em>, gunakan <em>noun clause</em> dengan <strong>that</strong> (bukan klausa adverbia <em>because</em>).</td>
+                </tr>
+                <tr>
+                  <td><span class="tag tag-error">✗</span> A country <em>where its</em> economy is growing…</td>
+                  <td><span class="tag tag-valid">✓</span> A country <strong>whose</strong> economy is growing…</td>
+                  <td>Gunakan <strong>whose</strong> untuk menyatakan kepemilikan pada benda, negara, institusi, maupun orang.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- BAGIAN 03: ATTACHMENT & SEMANTIC ROLE -->
+    <section id="bagian-03" class="narrative-section reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Bagian 03</span>
+          <span class="dossier-meta">Attachment &amp; Semantic Role</span>
+        </div>
+        <span class="dossier-meta">Menghindari Jebakan Kedekatan Linear</span>
+      </div>
+
+      <div class="section-header-block">
+        <h2 class="section-title">Frasa Preposisi Tidak Selalu Menempel pada Nomina Terdekat: Uji Peran Semantiknya</h2>
+      </div>
+
+      <p class="prose-wide">
+        Saat menghadapi kalimat panjang dengan dua atau lebih frasa preposisi yang berderet, kesalahan paling sering terjadi adalah menganggap setiap PP otomatis menerangkan nomina tepat di sebelah kirinya (<em>linear proximity</em>). Padahal dalam sintaksis, tautan (<em>attachment</em>) ditentukan oleh <strong>logika peran semantik</strong>: kata kerja atau nomina mana yang secara makna menuntut argumen tersebut?
+      </p>
+
+      <!-- 5 Peran Semantik Grid -->
+      <div class="card-grid">
+        <div class="figure-card">
+          <span class="index-num">PERAN 01 · AGENT</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Pelaku Aksi</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.93rem;">
+            Menunjukkan siapa yang melakukan atau menghasilkan tindakan. Umumnya ditandai preposisi <strong>by</strong>: <em>proposed <strong>by researchers</strong></em> (diusulkan oleh para peneliti).
+          </p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">PERAN 02 · PATIENT / THEME</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Sasaran / Entitas Terdampak</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.93rem;">
+            Menunjukkan entitas yang dikenai proses atau perubahan. Sering memakai <strong>of</strong>, <strong>in</strong>, atau <strong>on</strong>: <em>reduction <strong>of emissions</strong></em> (penurunan emisi).
+          </p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">PERAN 03 · BENEFICIARY / RECIPIENT</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Penerima / Pihak Dituju</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.93rem;">
+            Menunjukkan pihak yang menerima pesan, manfaat, atau dampak. Ditandai <strong>to</strong> atau <strong>for</strong>: <em>a warning <strong>to local residents</strong></em> (peringatan bagi warga lokal).
+          </p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">PERAN 04 · INSTRUMENT</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Alat atau Metode</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.93rem;">
+            Menunjukkan sarana untuk melakukan aksi. Ditandai <strong>with</strong>, <strong>via</strong>, atau <strong>through</strong>: <em>measured <strong>with satellite sensors</strong></em> (diukur dengan sensor satelit).
+          </p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">PERAN 05 · TOPIC / CONTENT</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Topik / Pokok Bahasan</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.93rem;">
+            Menunjukkan isi atau subjek pembahasan dari nomina komunikasi/kognisi. Ditandai <strong>about</strong>, <strong>on</strong>, <strong>regarding</strong>: <em>a warning <strong>about flooding</strong></em> (peringatan tentang banjir).
+          </p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 3: Attachment & Semantic Role SVG Switchboard -->
+      <div class="lab-panel">
+        <div class="lab-header">
+          <div>
+            <span class="lab-eyebrow">Lab Interaktif 03 · Peta Attachment &amp; Peran Semantik</span>
+            <h3 class="subhead">Klik Setiap Frasa [PP] untuk Melacak Kata Inti yang Menuntutnya</h3>
+          </div>
+        </div>
+
+        <div class="btn-group" id="attach-case-buttons" role="group" aria-label="Pilih Kalimat Uji Attachment"></div>
+
+        <div class="attachment-tokens" id="attach-token-row" aria-label="Elemen Kalimat Interaktif"></div>
+
+        <div class="svg-stage">
+          <svg id="attach-svg" viewBox="0 0 820 150" width="100%" height="150" role="img" aria-label="Diagram tautan sintaksis antara kata inti dan frasa preposisi"></svg>
+        </div>
+
+        <div id="attach-detail-box" class="diagnosis-box"></div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 04: APLIKASI FLEKSIBEL UNTUK IELTS -->
+    <section id="bagian-04" class="narrative-section reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Bagian 04</span>
+          <span class="dossier-meta">Penerapan Fleksibel · IELTS Writing &amp; Reading</span>
+        </div>
+        <span class="dossier-meta">Band 6.0 → Band 8.5</span>
+      </div>
+
+      <div class="section-header-block">
+        <h2 class="section-title">Dari Teori ke Skor IELTS: Nominalisasi, Klausa Kompleks, dan Bedah Kalimat Panjang</h2>
+      </div>
+
+      <p class="prose-wide">
+        Penguji IELTS menilai <em>Grammatical Range and Accuracy</em> bukan dari seberapa panjang kalimat Anda, melainkan dari ketepatan merangkai struktur tingkat lanjut tanpa kesalahan tanda baca atau kesesuaian subjek-kata kerja (<em>subject-verb agreement</em>). Berikut tiga strategi praktis memadukan seluruh materi di atas.
+      </p>
+
+      <div class="card-grid">
+        <article class="figure-card">
+          <span class="tag tag-gold">Writing Task 1 · Tren &amp; Data</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Nominalisasi + PP Complement</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.94rem;">
+            Ubah kata kerja menjadi <em>head noun</em> yang dipasangkan dengan PP complement + modifier waktu yang presisi:
+          </p>
+          <p style="margin-top: var(--space-sm); font-size: 0.94rem;">
+            <span class="tag tag-error">Band 6</span> <em>Factories pollute the air, and prices rose fast.</em><br>
+            <span class="tag tag-valid" style="margin-top: var(--space-xs);">Band 8</span> <em>There was <strong>a sharp rise [in industrial pollution]</strong> [over the past decade].</em>
+          </p>
+          <span class="meaning-text">“Terjadi kenaikan tajam pada polusi industri selama satu dekade terakhir.” (Gunakan <strong>over</strong> untuk tren, <strong>to</strong> untuk titik akhir, dan <strong>by</strong> untuk besaran selisih).</span>
+        </article>
+
+        <article class="figure-card">
+          <span class="tag tag-gold">Writing Task 2 · Argumentasi</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Noun Complement + Evaluasi <em>Which</em></h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.94rem;">
+            Gunakan <em>noun complement clause</em> untuk merangkum klaim lawan secara padat di posisi subjek, lalu evaluasi dampaknya:
+          </p>
+          <p style="margin-top: var(--space-sm); font-size: 0.94rem;">
+            <em>The assumption <strong>that remote work reduces productivity</strong> lacks evidence, <strong>which</strong> undermines rigid office mandates.</em>
+          </p>
+          <span class="meaning-text">“Asumsi bahwa kerja jarak jauh menurunkan produktivitas kurang memiliki bukti, yang mana melemahkan kewajiban masuk kantor yang kaku.”</span>
+        </article>
+
+        <article class="figure-card">
+          <span class="tag tag-gold">IELTS Reading · Decoding</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Aturan Emas Objek Preposisi</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.94rem;">
+            <strong>Objek preposisi tidak pernah menjadi subjek kata kerja utama.</strong> Kupas seluruh PP complement dan modifier agar <em>Core Subject</em> terlihat:
+          </p>
+          <p style="margin-top: var(--space-sm); font-size: 0.94rem;">
+            <em><span class="syn-head">The rapid growth</span> [of renewable energy] [in developing countries] <strong>has</strong> (bukan have!) lowered costs.</em>
+          </p>
+          <span class="meaning-text">Inti subjeknya adalah <em>growth</em> (tunggal), bukan <em>countries</em> (jamak di dalam modifier PP).</span>
+        </article>
+      </div>
+
+      <!-- INTERACTIVE LAB 4: IELTS Sentence Architecture Builder -->
+      <div class="lab-panel">
+        <div class="lab-header">
+          <div>
+            <span class="lab-eyebrow">Lab Interaktif 04 · IELTS Sentence Architecture Builder</span>
+            <h3 class="subhead">Rakit Lapisan Sintaksis dari Band 6.0 Menuju Band 8.5</h3>
+          </div>
+          <div class="band-meter" aria-live="polite">
+            <span class="dossier-meta">Estimasi Kompleksitas</span>
+            <span id="builder-band-score" class="band-value">6.0</span>
+          </div>
+        </div>
+
+        <div class="btn-group" id="builder-topic-buttons" role="group" aria-label="Pilih Konteks IELTS"></div>
+
+        <div class="layer-controls" id="builder-layer-buttons"></div>
+
+        <div id="builder-sentence-stage" class="sentence-stage"></div>
+        <p id="builder-meaning" class="meaning-text"></p>
+        <div id="builder-examiner-note" class="diagnosis-box is-positive"></div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 05: LATIHAN DIAGNOSTIK & CHECKLIST -->
+    <section id="bagian-05" class="narrative-section reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Bagian 05</span>
+          <span class="dossier-meta">Uji Pemahaman Kontrastif · 8 Soal</span>
+        </div>
+        <span class="dossier-meta">Skor &amp; Progres Tersimpan Otomatis</span>
+      </div>
+
+      <div class="section-header-block">
+        <h2 class="section-title">Uji Diagnostik Sintaksis &amp; Audit Mandiri IELTS</h2>
+      </div>
+
+      <!-- Interactive Quiz -->
+      <div class="lab-panel" id="quiz-container">
+        <div class="quiz-meta-row">
+          <div>
+            <span class="lab-eyebrow" id="quiz-progress-label">Soal 1 dari 8</span>
+            <strong id="quiz-score-label" style="font-size: 0.95rem;">Skor Benar: 0 / 0 dijawab</strong>
+          </div>
+          <div class="btn-group">
+            <button type="button" id="btn-quiz-reset" class="btn btn-secondary" onclick="handleResetQuiz(this)">
+              Reset Latihan
+            </button>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div id="quiz-progress-bar" class="progress-fill" style="width: 12.5%;"></div>
+        </div>
+
+        <div id="quiz-question-text" class="sentence-stage" style="font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);"></div>
+
+        <div id="quiz-options-list" class="quiz-options"></div>
+
+        <div id="quiz-feedback-box" class="diagnosis-box" style="display: none;"></div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); margin-top: var(--space-xs);">
+          <button type="button" id="btn-quiz-prev" class="btn btn-secondary" onclick="navigateQuiz(-1)">Sebelumnya</button>
+          <button type="button" id="btn-quiz-next" class="btn btn-primary" onclick="navigateQuiz(1)">Soal Berikutnya</button>
+        </div>
+      </div>
+
+      <!-- Checklist Audit IELTS Writing -->
+      <div class="figure-card">
+        <div class="lab-header" style="border-bottom: none; padding-bottom: 0;">
+          <div>
+            <span class="lab-eyebrow">Audit Mandiri · 5 Menit Terakhir Sebelum Mengumpulkan Esai</span>
+            <h3 class="subhead">Daftar Periksa Ketepatan Sintaksis IELTS</h3>
+          </div>
+          <span id="checklist-counter" class="dossier-meta">0 / 5 SELESAI</span>
+        </div>
+
+        <div class="checklist-grid" id="ielts-checklist" style="margin-top: var(--space-md);"></div>
+      </div>
+    </section>
+
+    <!-- FOOTER / SUMBER -->
+    <footer class="aside-box" style="margin-top: var(--space-lg);">
+      <span class="dossier-meta">Catatan Sumber Materi</span>
+      <p style="margin-top: var(--space-xs); font-size: 0.9rem; color: var(--on-surface-variant); max-width: 78ch;">
+        Disusun dan disintesis dari sumber catatan tata bahasa Inggris dan persiapan IELTS: ulasan frasa nomina, pelengkap nomina, serta klausa relatif (<em>Grammar Monster</em>, <em>LanGeek</em>, <em>LemonGrad</em>, <em>Test-English</em>), lembar kerja kolokasi, preposisi, dan nominalisasi (<em>IELTS Grammar Sheets</em>), serta panduan <em>From Grammar to Band 7 Plus</em> dan <em>IELTS Academic: From Accurate to Natural</em>.
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       DATA DEFINITIONS (Backtick literals to safely handle apostrophes & quotes)
+       ========================================================================= */
+
+    var ppCases = [
+      {
+        id: `lack_report`,
+        label: `Lack of evidence vs. Report in Paris`,
+        compHead: `The lack`,
+        compPP: `of evidence`,
+        compTail: `delayed the policy.`,
+        compMeaning: `Arti: “Kurangnya bukti menunda kebijakan tersebut.”`,
+        compReason: `Jika “of evidence” dihapus, “The lack delayed the policy” terasa terpotong karena “lack” secara semantik menuntut pelengkap (kurang apa?).`,
+        modHead: `The report`,
+        modPP: `in Paris`,
+        modTail: `attracted wide attention.`,
+        modMeaning: `Arti: “Laporan (yang dirilis) di Paris itu menarik perhatian luas.”`,
+        modReason: `Jika “in Paris” dihapus, “The report attracted wide attention” tetap utuh secara gramatikal dan makna inti. “In Paris” hanyalah modifier lokasi opsional.`
+      },
+      {
+        id: `sense_woman`,
+        label: `Sense of despair vs. Woman in red skirt`,
+        compHead: `We all felt a sense`,
+        compPP: `of despair`,
+        compTail: `after the announcement.`,
+        compMeaning: `Arti: “Kami semua merasakan keputusasaan setelah pengumuman itu.”`,
+        compReason: `Kata “sense” membutuhkan komplemen “of despair” untuk menjelaskan rasa apa yang dimaksud. Tanpa PP ini, kalimat tidak tuntas.`,
+        modHead: `The tall woman`,
+        modPP: `in the red skirt`,
+        modTail: `is a colleague of mine.`,
+        modMeaning: `Arti: “Wanita tinggi berrok merah itu adalah rekan kerja saya.”`,
+        modReason: `PP “in the red skirt” sekadar membantu mengidentifikasi wanita yang mana. Kalimat “The tall woman is a colleague of mine” sudah lengkap tanpa PP tersebut.`
+      },
+      {
+        id: `rise_time`,
+        label: `Rise in inflation vs. Rise in 2019`,
+        compHead: `A sharp rise`,
+        compPP: `in inflation`,
+        compTail: `reduced household purchasing power.`,
+        compMeaning: `Arti: “Kenaikan tajam pada inflasi menurunkan daya beli rumah tangga.”`,
+        compReason: `Dalam IELTS Task 1 & 2, “rise in X” adalah pasangan komplemen yang menjelaskan entitas yang meningkat. Tanpa “in inflation”, kita tidak tahu apa yang naik.`,
+        modHead: `A sharp rise`,
+        modPP: `in 2019`,
+        modTail: `surprised many market analysts.`,
+        modMeaning: `Arti: “Kenaikan tajam pada tahun 2019 mengejutkan banyak analis pasar.”`,
+        modReason: `“In 2019” merupakan adjunct waktu (ketika kapan kenaikan terjadi). Ia bebas dipindahkan ke awal kalimat (“In 2019, a sharp rise…”) atau dihapus.`
+      },
+      {
+        id: `depend_care`,
+        label: `Depend on X vs. With great care`,
+        compHead: `Rural clinics depend`,
+        compPP: `on government funding`,
+        compTail: `every year.`,
+        compMeaning: `Arti: “Klinik pedesaan bergantung pada pendanaan pemerintah setiap tahun.”`,
+        compReason: `Kata kerja “depend” memiliki dependent preposition wajib “on”. Menghapus “on government funding” membuat kalimat cacat secara makna maupun struktur.`,
+        modHead: `The researchers handled the samples`,
+        modPP: `with great care`,
+        modTail: `.`,
+        modMeaning: `Arti: “Para peneliti menangani sampel tersebut dengan sangat hati-hati.”`,
+        modReason: `“With great care” berfungsi sebagai adverbial of manner (menjawab “How?”). Tanpa frasa ini, “The researchers handled the samples” tetap kalimat utuh.`
+      },
+      {
+        id: `aware_rooftop`,
+        label: `Awareness of Y vs. On the rooftop`,
+        compHead: `Public awareness`,
+        compPP: `of mental health`,
+        compTail: `has grown steadily.`,
+        compMeaning: `Arti: “Kesadaran masyarakat akan kesehatan mental telah tumbuh secara stabil.”`,
+        compReason: `Nomina abstrak “awareness” menuntut komplemen “of + topik”. Jika dihapus, “Public awareness has grown steadily” menyisakan pertanyaan: kesadaran tentang apa?`,
+        modHead: `The solar panels`,
+        modPP: `on the rooftop`,
+        modTail: `generate clean electricity.`,
+        modMeaning: `Arti: “Panel surya di atas atap menghasilkan listrik bersih.”`,
+        modReason: `“On the rooftop” adalah modifier lokasi. Jika dihapus, “The solar panels generate clean electricity” tetap logis dan sempurna secara gramatikal.`
+      }
+    ];
+
+    var clausePairs = [
+      {
+        id: `idea_team`,
+        label: `The idea (Intelligence vs. Team proposed)`,
+        compBefore: `The idea`,
+        compThat: `that`,
+        compInner: [
+          { text: `intelligence`, role: `S` },
+          { text: `is`, role: `LV` },
+          { text: `not fixed`, role: `SC` }
+        ],
+        compAfter: `gained support.`,
+        compMeaning: `Arti: “Gagasan bahwa kecerdasan tidak bersifat tetap memperoleh dukungan.”`,
+        compWhichTest: `Dilarang memakai “which” (*The idea which intelligence is not fixed) karena tidak ada slot kosong untuk ditempati “which”.`,
+        compOmitTest: `Kata “that” tidak boleh dihilangkan saat menjadi Noun Complement formal.`,
+        relBefore: `The idea`,
+        relThat: `that / which`,
+        relInner: [
+          { text: `the team`, role: `S` },
+          { text: `proposed`, role: `V-trans` },
+          { text: `__ (idea)`, role: `GAP` }
+        ],
+        relAfter: `gained support.`,
+        relMeaning: `Arti: “Gagasan yang diajukan oleh tim tersebut memperoleh dukungan.”`,
+        relGapTest: `Kata kerja transitif “proposed” kehilangan objeknya! Posisi kosong [__] di belakang “proposed” merujuk kembali ke “the idea” (the team proposed [the idea]).`,
+        relOmitTest: `Karena berfungsi sebagai Relative Pronoun Object (RPO), “that/which” boleh dipakai bergantian atau dihilangkan dalam gaya natural.`
+      },
+      {
+        id: `belief_climate`,
+        label: `The belief (Climate vs. Scientists tested)`,
+        compBefore: `The belief`,
+        compThat: `that`,
+        compInner: [
+          { text: `climate`, role: `S` },
+          { text: `is changing`, role: `V` }
+        ],
+        compAfter: `shapes global policy.`,
+        compMeaning: `Arti: “Keyakinan bahwa iklim sedang berubah membentuk kebijakan global.”`,
+        compWhichTest: `Klausa “climate is changing” sudah lengkap (Subjek + Intransitive Verb). Tidak ada slot kosong, sehingga “that” adalah complementizer (“bahwa”).`,
+        compOmitTest: `Bisa diuji: “The belief is that climate is changing” — maknanya ekuivalen karena klausa itu adalah isi dari “belief”.`,
+        relBefore: `The belief`,
+        relThat: `which / that`,
+        relInner: [
+          { text: `scientists`, role: `S` },
+          { text: `tested`, role: `V-trans` },
+          { text: `__ (belief)`, role: `GAP` }
+        ],
+        relAfter: `proved accurate.`,
+        relMeaning: `Arti: “Keyakinan yang diuji oleh para ilmuwan itu terbukti akurat.”`,
+        relGapTest: `Kata kerja “tested” membutuhkan objek langsung (menguji apa? → menguji keyakinan itu). Gap [__] diisi oleh kata ganti “which/that”.`,
+        relOmitTest: `Jika menggunakan koma (non-defining): “The belief, which scientists tested,…” — kata “that” dilarang di posisi ini.`
+      },
+      {
+        id: `claim_report`,
+        label: `The claim (Remote work vs. Critic challenged)`,
+        compBefore: `The claim`,
+        compThat: `that`,
+        compInner: [
+          { text: `remote work`, role: `S` },
+          { text: `boosts`, role: `V` },
+          { text: `output`, role: `O` }
+        ],
+        compAfter: `remains debated.`,
+        compMeaning: `Arti: “Klaim bahwa kerja jarak jauh meningkatkan produktivitas masih diperdebatkan.”`,
+        compWhichTest: `Klausa memiliki Subjek (remote work), Verb (boosts), dan Objek (output). Penuh 100%! Tidak ada ruang kosong untuk “which”.`,
+        compOmitTest: `Dalam IELTS Writing, hindari menulis *“The claim remote work boosts output…” — pertahankan “that”.`,
+        relBefore: `The claim`,
+        relThat: `that / which`,
+        relInner: [
+          { text: `the report`, role: `S` },
+          { text: `challenged`, role: `V-trans` },
+          { text: `__ (claim)`, role: `GAP` }
+        ],
+        relAfter: `lacked data.`,
+        relMeaning: `Arti: “Klaim yang dibantah oleh laporan itu kekurangan data.”`,
+        relGapTest: `Kata kerja “challenged” tidak diikuti objek langsung setelahnya; objeknya adalah “the claim” yang diwakili oleh “that/which” di depan klausa.`,
+        relOmitTest: `Uji balik: masukkan “the claim” ke posisi gap → “the report challenged [the claim]” — kalimat menjadi utuh!`
+      },
+      {
+        id: `fact_subject_gap`,
+        label: `The policy (Fact vs. Subject Gap)`,
+        compBefore: `The fact`,
+        compThat: `that`,
+        compInner: [
+          { text: `the planet`, role: `S` },
+          { text: `is getting`, role: `LV` },
+          { text: `warmer`, role: `SC` }
+        ],
+        compAfter: `is no longer disputed.`,
+        compMeaning: `Arti: “Fakta bahwa planet ini semakin menghangat tidak lagi diperdebatkan.”`,
+        compWhichTest: `Seluruh argumen klausa lengkap. Ingat pula jika berada setelah preposisi: “aware of THE FACT that the planet is getting warmer”.`,
+        compOmitTest: `“That” berfungsi menyatukan klausa isi menjadi pelengkap wajib bagi kata “fact”.`,
+        relBefore: `The policy`,
+        relThat: `that / which`,
+        relInner: [
+          { text: `__ (policy)`, role: `GAP-SUBJ` },
+          { text: `was introduced`, role: `V-pass` },
+          { text: `in 2015`, role: `MOD` }
+        ],
+        relAfter: `reduced waste.`,
+        relMeaning: `Arti: “Kebijakan yang diperkenalkan pada tahun 2015 itu mengurangi limbah.”`,
+        relGapTest: `Gap di sini berada di posisi SUBJEK (RPS) tepat sebelum “was introduced”! Kata “that/which” tidak boleh dihilangkan bila gap ada di posisi subjek.`,
+        relOmitTest: `Dapat diringkas (reduced relative clause) menjadi: “The policy introduced in 2015 reduced waste.”`
+      }
+    ];
+
+    var attachmentCases = [
+      {
+        id: `warning_flooding`,
+        label: `Warning [to residents] [about flooding]`,
+        translation: `Arti: “Komite tersebut mengeluarkan peringatan kepada warga setempat mengenai banjir.”`,
+        tokens: [
+          { id: `t0`, text: `The committee`, kind: `static` },
+          { id: `t1`, text: `issued`, kind: `head` },
+          { id: `t2`, text: `a warning`, kind: `head` },
+          { id: `t3`, text: `[to local residents]`, kind: `pp`, role: `Beneficiary / Recipient`, targetId: `t2`, relation: `Complement (Wajib secara semantik)`, question: `Peringatan ditujukan kepada siapa?`, explanation: `Meskipun “issued” juga berhubungan dengan penerimanya, nomina abstrak “warning” secara logis membuka slot penerima (a warning to X).` },
+          { id: `t4`, text: `[about flooding]`, kind: `pp`, role: `Topic / Content`, targetId: `t2`, relation: `Complement (Melompati “local residents”)`, question: `Peringatan mengenai apa?`, explanation: `Frasa “about flooding” TIDAK menempel pada “local residents” yang berada tepat di sebelahnya. Secara semantik, “warning”-lah yang menuntut topik bahasan (a warning about Y).` }
+        ]
+      },
+      {
+        id: `report_who`,
+        label: `Report [on air quality] [by WHO] [in 2024]`,
+        translation: `Arti: “Kementerian menerbitkan laporan mengenai kualitas udara oleh WHO pada tahun 2024.”`,
+        tokens: [
+          { id: `t0`, text: `The ministry`, kind: `static` },
+          { id: `t1`, text: `published`, kind: `head` },
+          { id: `t2`, text: `a report`, kind: `head` },
+          { id: `t3`, text: `[on urban air quality]`, kind: `pp`, role: `Topic / Content`, targetId: `t2`, relation: `Complement dari “report”`, question: `Laporan membahas tentang apa?`, explanation: `“On urban air quality” menerangkan isi/topik dari “report”, sehingga menempel erat pada nomina “report”.` },
+          { id: `t4`, text: `[by the WHO]`, kind: `pp`, role: `Agent (Penyusun)`, targetId: `t2`, relation: `Postmodifier Agentive untuk “report”`, question: `Laporan disusun oleh siapa?`, explanation: `Preposisi “by” menandai pelaku/penyusun laporan. Ia melompati frasa “urban air quality” dan merujuk kembali ke “a report”.` },
+          { id: `t5`, text: `[in 2024]`, kind: `pp`, role: `Time (Adjunct Waktu)`, targetId: `t1`, relation: `Modifier dari kata kerja “published”`, question: `Kapan penerbitan berlangsung?`, explanation: `“In 2024” melompati seluruh objek dan menempel pada kata kerja utama “published” untuk menyatakan waktu aksi penerbitan.` }
+        ]
+      },
+      {
+        id: `decline_satellite`,
+        label: `Decline [in biodiversity] [with satellite imagery]`,
+        translation: `Arti: “Para ahli mengamati penurunan keanekaragaman hayati di lahan basah pesisir dengan citra satelit.”`,
+        tokens: [
+          { id: `t0`, text: `Experts`, kind: `static` },
+          { id: `t1`, text: `observed`, kind: `head` },
+          { id: `t2`, text: `a sharp decline`, kind: `head` },
+          { id: `t3`, text: `[in biodiversity]`, kind: `pp`, role: `Patient / Theme`, targetId: `t2`, relation: `Complement dari “decline”`, question: `Penurunan pada aspek apa?`, explanation: `Nomina “decline” menuntut informasi bidang apa yang menurun. Jadi “in biodiversity” wajib menempel pada “decline”.` },
+          { id: `t4`, text: `[across coastal wetlands]`, kind: `pp`, role: `Location (Modifier Tempat)`, targetId: `t2`, relation: `Postmodifier Lokasi untuk “decline”`, question: `Penurunan tersebut terjadi di mana?`, explanation: `Menambahkan batas geografis terjadinya penurunan keanekaragaman hayati. Ia bersifat opsional (adjunct/modifier).` },
+          { id: `t5`, text: `[with satellite imagery]`, kind: `pp`, role: `Instrument (Alat/Cara)`, targetId: `t1`, relation: `Modifier dari kata kerja “observed”`, question: `Bagaimana para ahli mengamatinya?`, explanation: `Lahan basah maupun keanekaragaman hayati tidak memiliki citra satelit; kata kerja “observed”-lah yang membutuhkan instrumen/alat pengamatan.` }
+        ]
+      },
+      {
+        id: `proposal_agency`,
+        label: `Proposal [for a highway] [from the agency]`,
+        translation: `Arti: “Dewan menolak usulan pembangunan jalan tol dari badan transportasi tersebut.”`,
+        tokens: [
+          { id: `t0`, text: `The council`, kind: `static` },
+          { id: `t1`, text: `rejected`, kind: `head` },
+          { id: `t2`, text: `the proposal`, kind: `head` },
+          { id: `t3`, text: `[for a new highway]`, kind: `pp`, role: `Topic / Purpose`, targetId: `t2`, relation: `Complement dari “proposal”`, question: `Usulan mengenai apa?`, explanation: `Nomina “proposal” membuka slot tujuan/isi usulan (a proposal for X).` },
+          { id: `t4`, text: `[from the transport agency]`, kind: `pp`, role: `Source / Agent`, targetId: `t2`, relation: `Postmodifier Sumber untuk “proposal”`, question: `Usulan tersebut berasal dari siapa?`, explanation: `Frasa “from the transport agency” bukan menjelaskan asal jalan tolnya, melainkan asal dari “the proposal” (usulan dari badan transportasi).` }
+        ]
+      }
+    ];
+
+    var builderTopics = [
+      {
+        id: `ielts_task2_edu`,
+        label: `Task 2 · Pendidikan & Kecerdasan`,
+        base: {
+          html: `<span class="syn-head">Many people</span> believe this idea.`,
+          meaning: `“Banyak orang memercayai gagasan ini.”`,
+          band: `6.0`,
+          note: `Struktur masih sangat sederhana (S + V + O) dan memakai kata ganti umum “this idea” tanpa isi yang spesifik.`
+        },
+        layers: [
+          {
+            code: `Lapisan 1 · PP Complement`,
+            title: `Tambahkan Prepositional Complement`,
+            addBand: 0.5,
+            desc: `Mengubah klausa generik menjadi nomina abstrak + komplemen wajib.`
+          },
+          {
+            code: `Lapisan 2 · Noun Complement Clause`,
+            title: `Sisipkan That-Clause Utuh (Tanpa Gap)`,
+            addBand: 1.0,
+            desc: `Menjelaskan isi dari “the belief” secara lengkap dengan complementizer “that”.`
+          },
+          {
+            code: `Lapisan 3 · Relative / Modifier`,
+            title: `Tambahkan Relative Clause + Evaluasi`,
+            addBand: 1.0,
+            desc: `Memperkaya presisi lewat klausa relatif bergap atau evaluasi “which”.`
+          }
+        ],
+        states: {
+          '000': {
+            html: `<span class="syn-head">Many educators</span> reject <span class="syn-head">the idea</span>.`,
+            meaning: `“Banyak pendidik menolak gagasan tersebut.”`,
+            band: `6.0`,
+            note: `Kalimat tunggal dasar. Akurat, tetapi belum menunjukkan kedalaman sintaksis IELTS Band 7+.`
+          },
+          '100': {
+            html: `<span class="syn-head">Many educators</span> reject <span class="syn-head">the idea</span> <span class="syn-comp">of fixed intelligence</span>.`,
+            meaning: `“Banyak pendidik menolak gagasan mengenai kecerdasan yang tetap.”`,
+            band: `6.5`,
+            note: `Penambahan Prepositional Complement “of fixed intelligence” memadatkan makna dan menaikkan Lexical Resource.`
+          },
+          '010': {
+            html: `<span class="syn-head">The belief</span> <span class="syn-comp">that intelligence is not fixed</span> has gained support.`,
+            meaning: `“Keyakinan bahwa kecerdasan tidak bersifat tetap telah memperoleh dukungan.”`,
+            band: `7.5`,
+            note: `Menggunakan Noun Complement Clause yang utuh (tanpa gap) di posisi subjek. Ini penanda kuat Band 7.5+ pada Grammatical Range.`
+          },
+          '001': {
+            html: `<span class="syn-head">The idea</span> <span class="syn-rel">that researchers proposed <span class="syn-gap">__</span></span> has gained support <span class="syn-mod">in recent years</span>.`,
+            meaning: `“Gagasan yang diajukan para peneliti telah memperoleh dukungan dalam beberapa tahun terakhir.”`,
+            band: `7.5`,
+            note: `Menggabungkan Relative Clause dengan gap objek setelah “proposed” serta modifier waktu “in recent years”.`
+          },
+          '110': {
+            html: `<span class="syn-head">Growing awareness</span> <span class="syn-comp">of cognitive flexibility</span> supports <span class="syn-head">the view</span> <span class="syn-comp">that intelligence is not fixed</span>.`,
+            meaning: `“Meningkatnya kesadaran akan fleksibilitas kognitif mendukung pandangan bahwa kecerdasan tidak bersifat tetap.”`,
+            band: `8.0`,
+            note: `Kombinasi nominalisasi (“growing awareness of…”) dengan Noun Complement Clause (“the view that…”). Sangat alami dan akademik.`
+          },
+          '101': {
+            html: `<span class="syn-head">The reliance</span> <span class="syn-comp">on test scores</span> <span class="syn-rel">that schools adopted <span class="syn-gap">__</span></span> <span class="syn-mod">in previous decades</span> is declining.`,
+            meaning: `“Ketergantungan pada nilai ujian yang diadopsi sekolah pada dekade-dekade sebelumnya mulai menurun.”`,
+            band: `8.0`,
+            note: `Perhatikan Subject-Verb Agreement: Head Subject adalah “reliance” (tunggal) → “is declining”, walau ada nomina jamak “scores” dan “decades” di dalam PP.`
+          },
+          '011': {
+            html: `<span class="syn-head">The belief</span> <span class="syn-comp">that intelligence is not fixed</span>, <span class="syn-rel">which <span class="syn-gap">__</span> encourages lifelong learning</span>, has reshaped curricula.`,
+            meaning: `“Keyakinan bahwa kecerdasan tidak bersifat tetap, yang mendorong pembelajaran sepanjang hayat, telah membentuk ulang kurikulum.”`,
+            band: `8.5`,
+            note: `Perpaduan sempurna: Noun Complement Clause (wajib, tanpa koma) diikuti Non-Defining Relative Clause (dengan koma, wajib “which”) untuk efek evaluatif.`
+          },
+          '111': {
+            html: `<span class="syn-head">Growing awareness</span> <span class="syn-comp">of neuroplasticity</span> reinforces <span class="syn-head">the argument</span> <span class="syn-comp">that intelligence is not fixed</span>, <span class="syn-rel">which <span class="syn-gap">__</span> challenges rigid grading</span> <span class="syn-mod">across modern schools</span>.`,
+            meaning: `“Meningkatnya kesadaran akan neuroplastisitas memperkuat argumen bahwa kecerdasan tidak tetap, yang menantang sistem penilaian kaku di sekolah-sekolah modern.”`,
+            band: `8.5`,
+            note: `Puncak sintaksis IELTS Band 8.5: PP Complement + Noun Complement Clause (tanpa gap) + Evaluative Relative Clause (“which”) + Modifier Lokasi tanpa ambiguitas attachment.`
+          }
+        }
+      },
+      {
+        id: `ielts_task1_trend`,
+        label: `Task 1 · Tren Energi & Data`,
+        layers: [
+          {
+            code: `Lapisan 1 · Nominalisasi + PP`,
+            title: `Ubah Kata Kerja ke Head Noun + PP Complement`,
+            addBand: 0.5,
+            desc: `Menggunakan pola “a sharp rise in X” sebagai ganti “X rose sharply”.`
+          },
+          {
+            code: `Lapisan 2 · Relative Clause`,
+            title: `Sisipkan Relative Clause (Subjek/Objek Gap)`,
+            addBand: 1.0,
+            desc: `Memperjelas data pembanding atau kondisi wilayah tanpa kalimat terputus.`
+          },
+          {
+            code: `Lapisan 3 · Adjunct Waktu/Lokasi`,
+            title: `Tambahkan Postmodifier Waktu & Tempat`,
+            addBand: 1.0,
+            desc: `Menggunakan preposisi tren IELTS yang akurat (over, between…and, across).`
+          }
+        ],
+        states: {
+          '000': {
+            html: `<span class="syn-head">Solar energy use</span> increased.`,
+            meaning: `“Penggunaan energi surya meningkat.”`,
+            band: `6.0`,
+            note: `Terlalu singkat untuk IELTS Academic Task 1. Belum ada rincian kategori, perbandingan, atau rentang waktu.`
+          },
+          '100': {
+            html: `There was <span class="syn-head">a substantial rise</span> <span class="syn-comp">in solar energy consumption</span>.`,
+            meaning: `“Terjadi peningkatan substansial pada konsumsi energi surya.”`,
+            band: `6.5`,
+            note: `Nominalisasi (“a substantial rise in…”) memberikan variasi struktur di samping kalimat aktif biasa.`
+          },
+          '010': {
+            html: `<span class="syn-head">Solar energy use</span>, <span class="syn-rel">which <span class="syn-gap">__</span> remained low initially</span>, expanded rapidly.`,
+            meaning: `“Penggunaan energi surya, yang awalnya tetap rendah, berkembang pesat.”`,
+            band: `7.0`,
+            note: `Non-defining relative clause (diapit koma, wajib “which”) efektif untuk menyelipkan data awal di tengah kalimat tren.`
+          },
+          '001': {
+            html: `<span class="syn-head">Solar energy use</span> increased <span class="syn-mod">across three European nations</span> <span class="syn-mod">between 2010 and 2020</span>.`,
+            meaning: `“Penggunaan energi surya meningkat di tiga negara Eropa antara tahun 2010 dan 2020.”`,
+            band: `6.5`,
+            note: `Perhatikan pasangan preposisi Task 1 yang benar: “between 2010 and 2020” (bukan *between 2010 to 2020).`
+          },
+          '110': {
+            html: `There was <span class="syn-head">a substantial rise</span> <span class="syn-comp">in the proportion of households</span> <span class="syn-rel">that <span class="syn-gap">__</span> relied on solar power</span>.`,
+            meaning: `“Terjadi kenaikan besar pada proporsi rumah tangga yang bergantung pada tenaga surya.”`,
+            band: `7.5`,
+            note: `Memadukan PP Complement berantai (“rise in the proportion of households”) dengan Defining Relative Clause (“that relied on…”).`
+          },
+          '101': {
+            html: `There was <span class="syn-head">a substantial rise</span> <span class="syn-comp">in solar energy consumption</span> <span class="syn-mod">across three nations</span> <span class="syn-mod">over the ten-year period</span>.`,
+            meaning: `“Terjadi kenaikan substansial pada konsumsi energi surya di tiga negara selama periode sepuluh tahun tersebut.”`,
+            band: `7.5`,
+            note: `Urutan ideal: Head Noun (“rise”) → Complement wajib (“in consumption”) → Modifier Lokasi → Modifier Waktu (“over the ten-year period”).`
+          },
+          '011': {
+            html: `<span class="syn-head">Solar energy use</span>, <span class="syn-rel">which governments subsidised <span class="syn-gap">__</span></span>, expanded sharply <span class="syn-mod">over the decade</span>.`,
+            meaning: `“Penggunaan energi surya, yang disubsidi oleh pemerintah, berkembang tajam selama dekade tersebut.”`,
+            band: `8.0`,
+            note: `Relative Clause dengan gap objek setelah “subsidised” + koma non-defining. Catatan Task 1: pastikan klausa ini sesuai fakta pada grafik (jangan berasumsi sebab jika tidak ada di grafik!).`
+          },
+          '111': {
+            html: `There was <span class="syn-head">a sharp rise</span> <span class="syn-comp">in the share of electricity</span> <span class="syn-rel">which <span class="syn-gap">__</span> came from solar panels</span> <span class="syn-mod">across coastal cities</span> <span class="syn-mod">between 2010 and 2020</span>.`,
+            meaning: `“Terjadi lonjakan pada pangsa listrik yang berasal dari panel surya di kota-kota pesisir antara tahun 2010 dan 2020.”`,
+            band: `8.5`,
+            note: `Kalimat deskripsi data Band 8.5 yang jernih, tanpa pengulangan kata kerja dasar, dengan urutan complement lalu postmodifier yang tertata.`
+          }
+        }
+      },
+      {
+        id: `ielts_task2_policy`,
+        label: `Task 2 · Kebijakan & Urbanisasi`,
+        layers: [
+          {
+            code: `Lapisan 1 · PP Complement + Semantic Role`,
+            title: `Tambahkan Komplemen Penerima & Topik`,
+            addBand: 0.5,
+            desc: `Menerapkan pola “warning to X about Y” atau “impact on X”.`
+          },
+          {
+            code: `Lapisan 2 · Noun Complement Clause`,
+            title: `Sisipkan Fakta/Klaim dengan “That” Lengkap`,
+            addBand: 1.0,
+            desc: `Menyatakan argumen kebijakan secara utuh dengan “the fact/claim that…”.`
+          },
+          {
+            code: `Lapisan 3 · Relative / Modifier`,
+            title: `Tambahkan Relative Clause & Keterangan`,
+            addBand: 1.0,
+            desc: `Menautkan syarat atau pihak terkait secara presisi.`
+          }
+        ],
+        states: {
+          '000': {
+            html: `<span class="syn-head">Experts</span> issued <span class="syn-head">a warning</span>.`,
+            meaning: `“Para ahli mengeluarkan peringatan.”`,
+            band: `6.0`,
+            note: `Kalimat terlalu umum; pembaca belum tahu siapa yang diperingatkan dan mengenai ancaman apa.`
+          },
+          '100': {
+            html: `<span class="syn-head">Urban planners</span> issued <span class="syn-head">a warning</span> <span class="syn-comp">to municipal leaders</span> <span class="syn-comp">about severe flooding</span>.`,
+            meaning: `“Para perencana kota mengeluarkan peringatan kepada pimpinan kota mengenai banjir parah.”`,
+            band: `7.0`,
+            note: `Dua PP Complement sekaligus (“to municipal leaders” [Recipient] + “about severe flooding” [Topic]) menempel logis pada “warning”.`
+          },
+          '010': {
+            html: `<span class="syn-head">Experts</span> highlighted <span class="syn-head">the fact</span> <span class="syn-comp">that rapid urbanisation strains infrastructure</span>.`,
+            meaning: `“Para ahli menyoroti fakta bahwa urbanisasi cepat membebani infrastruktur.”`,
+            band: `7.5`,
+            note: `Noun Complement Clause (“the fact that…”) merangkum hubungan sebab-akibat menjadi objek kalimat yang padat.`
+          },
+          '001': {
+            html: `<span class="syn-head">Experts</span> issued <span class="syn-head">a warning</span> <span class="syn-rel">which city councils ignored <span class="syn-gap">__</span></span> <span class="syn-mod">for years</span>.`,
+            meaning: `“Para ahli mengeluarkan peringatan yang diabaikan dewan kota selama bertahun-tahun.”`,
+            band: `7.0`,
+            note: `Relative Clause dengan gap objek setelah “ignored” dan adjunct durasi “for years” (ingat: gunakan “for” untuk durasi, bukan “since”).`
+          },
+          '110': {
+            html: `Despite <span class="syn-head">clear evidence</span> <span class="syn-comp">of infrastructure strain</span>, <span class="syn-head">the claim</span> <span class="syn-comp">that expansion has no cost</span> persists.`,
+            meaning: `“Meskipun ada bukti jelas beban infrastruktur, klaim bahwa perluasan kota tanpa biaya tetap bertahan.”`,
+            band: `8.0`,
+            note: `Memanfaatkan konsesi “Despite + Noun Phrase” (tanpa “of” setelah despite!) dan Noun Complement Clause utuh.`
+          },
+          '101': {
+            html: `<span class="syn-head">Urban planners</span> issued <span class="syn-head">a warning</span> <span class="syn-comp">to residents</span> <span class="syn-comp">about flooding</span> <span class="syn-rel">that <span class="syn-gap">__</span> threatens coastal districts</span>.`,
+            meaning: `“Para perencana kota mengeluarkan peringatan kepada warga tentang banjir yang mengancam distrik pesisir.”`,
+            band: `8.0`,
+            note: `Di sini, “that threatens coastal districts” menempel pada “flooding” secara semantik karena banjir-lah yang mengancam distrik pesisir.`
+          },
+          '011': {
+            html: `<span class="syn-head">The argument</span> <span class="syn-comp">that cities always create prosperity</span>, <span class="syn-rel">which many policymakers accept <span class="syn-gap">__</span></span>, overlooks rural decline.`,
+            meaning: `“Argumen bahwa kota selalu menciptakan kemakmuran, yang diterima banyak pembuat kebijakan, mengabaikan kemunduran pedesaan.”`,
+            band: `8.5`,
+            note: `Menumpuk Noun Complement Clause + Non-Defining Relative Clause (dengan gap objek setelah “accept”) tanpa kesalahan koma.`
+          },
+          '111': {
+            html: `Despite <span class="syn-head">warnings</span> <span class="syn-comp">to local councils</span> <span class="syn-comp">about flooding</span>, <span class="syn-head">the assumption</span> <span class="syn-comp">that concrete barriers suffice</span>, <span class="syn-rel">which experts questioned <span class="syn-gap">__</span></span> <span class="syn-mod">in 2022</span>, still dominates policy.`,
+            meaning: `“Meskipun ada peringatan kepada dewan lokal tentang banjir, asumsi bahwa tanggul beton sudah memadai, yang dipertanyakan para ahli pada 2022, masih mendominasi kebijakan.”`,
+            band: `8.5`,
+            note: `Kalimat esai tingkat tinggi yang menyatukan Attachment ganda, Noun Complement Clause, Relative Clause ber-gap, dan Modifier waktu secara akurat.`
+          }
+        }
+      }
+    ];
+
+    var quizQuestions = [
+      {
+        prompt: `Perhatikan frasa: <strong>“the lack of reliable data”</strong> vs. <strong>“the conference in Jakarta”</strong>. Pernyataan mana yang paling tepat?`,
+        options: [
+          `Keduanya adalah Prepositional Complement karena berada tepat setelah kata benda.`,
+          `“of reliable data” adalah Complement wajib bagi “lack”; “in Jakarta” adalah Modifier lokasi opsional bagi “conference”.`,
+          `“in Jakarta” adalah Complement wajib karena tanpa kota, makna “conference” tidak dapat dipahami.`,
+          `Keduanya merupakan Modifier/Adjunct bebas yang dapat dihapus tanpa memengaruhi keutuhan makna.`
+        ],
+        correct: 1,
+        explanation: `Nomina “lack” menuntut informasi kekurangan apa (complement). Sebaliknya, “conference” sudah bermakna utuh walaupun lokasi “in Jakarta” dihilangkan (modifier).`
+      },
+      {
+        prompt: `Manakah kalimat yang mengandung <strong>Noun Complement Clause</strong> (klausa lengkap tanpa ruang kosong/gap)?`,
+        options: [
+          `The hypothesis that the researcher tested proved accurate.`,
+          `The hypothesis which explains the anomaly is gaining attention.`,
+          `The hypothesis that sleep deprivation impairs memory is widely accepted.`,
+          `The hypothesis they proposed during the seminar lacked evidence.`
+        ],
+        correct: 2,
+        explanation: `Pada “sleep deprivation impairs memory”, Subjek (sleep deprivation), Verb (impairs), dan Objek (memory) terisi penuh. Kata “that” adalah complementizer (“bahwa”). Pilihan lain memiliki gap subjek atau objek.`
+      },
+      {
+        prompt: `Mengapa kalimat <em>“The claim which artificial intelligence will replace all teachers is exaggerated”</em> dianggap <strong>tidak gramatikal</strong>?`,
+        options: [
+          `Karena kata “claim” tidak boleh diikuti klausa apa pun.`,
+          `Karena “artificial intelligence will replace all teachers” sudah lengkap tanpa gap, sehingga tidak boleh memakai relative pronoun “which”; harus memakai “that”.`,
+          `Karena klausa tersebut wajib menggunakan tanda koma sebelum “which”.`,
+          `Karena “exaggerated” harus diganti dengan kata keterangan (adverb).`
+        ],
+        correct: 1,
+        explanation: `“Which” adalah relative pronoun yang membutuhkan ruang kosong (gap) di dalam klausa. Karena klausa isi di belakang “claim” sudah lengkap, kita wajib memakai complementizer “that”.`
+      },
+      {
+        prompt: `Dalam kalimat <em>“The committee issued a warning <strong>to local residents</strong> <strong>about flooding</strong>”</em>, mengapa frasa <em>“about flooding”</em> tidak menempel pada <em>“local residents”</em>?`,
+        options: [
+          `Karena frasa preposisi selalu menempel pada kata kerja utama kalimat (“issued”).`,
+          `Karena “about” hanya boleh mengikuti kata benda tunggal.`,
+          `Karena secara peran semantik, “warning”-lah yang menuntut argumen Topik (peringatan tentang apa?), bukan “local residents”.`,
+          `Karena “to local residents” adalah modifier waktu yang tidak boleh menerima penjelas tambahan.`
+        ],
+        correct: 2,
+        explanation: `Uji peran semantik menunjukkan bahwa “warning” membuka dua slot argumen: Recipient (kepada siapa: to local residents) dan Topic (tentang apa: about flooding).`
+      },
+      {
+        prompt: `Manakah urutan penulisan yang paling tepat ketika sebuah <em>Head Noun</em> diikuti oleh <strong>Complement</strong> dan <strong>Postmodifier</strong> sekaligus?`,
+        options: [
+          `the claim [which appeared in several newspapers] [that he was innocent]`,
+          `the claim [that he was innocent] [which appeared in several newspapers]`,
+          `the claim [in several newspapers appeared] [that he was innocent]`,
+          `Urutan keduanya bebas dan tidak memengaruhi kejelasan kalimat akademik.`
+        ],
+        correct: 1,
+        explanation: `Aturan urutan dalam Noun Phrase: Complement wajib (“that he was innocent”) harus menempel lebih dekat dengan head noun (“claim”), baru diikuti postmodifier tambahan (“which appeared in several newspapers”).`
+      },
+      {
+        prompt: `Pilih kalimat yang paling akurat untuk penulisan <strong>IELTS Writing Task 2</strong> saat meletakkan klausa setelah preposisi:`,
+        options: [
+          `Many citizens are concerned about that housing prices are rising.`,
+          `Many citizens are concerned about which housing prices are rising.`,
+          `Many citizens are concerned about the fact that housing prices are rising.`,
+          `Many citizens are concerned about housing prices that are rising fact.`
+        ],
+        correct: 2,
+        explanation: `Dalam bahasa Inggris akademik, that-clause tidak boleh muncul langsung setelah preposisi (*concerned about that…). Sisipkan “the fact” di antaranya menjadi “about the fact that…”.`
+      },
+      {
+        prompt: `Periksa kesesuaian subjek dan kata kerja (<em>Subject-Verb Agreement</em>) untuk kalimat bergaya <strong>IELTS Reading</strong> berikut: <br><em>“The rapid growth of electric vehicles in major cities ___ reducing urban emissions.”</em>`,
+        options: [
+          `are`,
+          `were`,
+          `is`,
+          `have been`
+        ],
+        correct: 2,
+        explanation: `Aturan emas: objek preposisi tidak pernah menjadi subjek kata kerja. “of electric vehicles” dan “in major cities” adalah PP. Inti subjeknya adalah “The rapid growth” (tunggal), sehingga kata kerjanya wajib “is”.`
+      },
+      {
+        prompt: `Pada kalimat: <em>“Remote work, ___ has become common since 2020, offers greater flexibility.”</em> Kata mana yang tepat mengisi bagian kosong?`,
+        options: [
+          `that`,
+          `which`,
+          `what`,
+          `kosongkan (hilangkan kata ganti)`
+        ],
+        correct: 1,
+        explanation: `Adanya tanda koma menandakan Non-Defining Relative Clause (informasi tambahan). Dalam non-defining clause, “that” dilarang dan kata ganti tidak boleh dihilangkan; wajib memakai “which” untuk benda/konsep.`
+      }
+    ];
+
+    var checklistItems = [
+      { id: `chk1`, text: `Apakah setiap kata inti yang menuntut pelengkap (lack of, awareness of, depend on) sudah memakai preposisi pasangannya yang tepat?` },
+      { id: `chk2`, text: `Saat menulis Noun + that-clause (the fact/idea/belief that…), apakah klausa di belakangnya sudah lengkap tanpa ada objek/subjek yang hilang?` },
+      { id: `chk3`, text: `Jika memakai Non-Defining Relative Clause yang diapit koma, apakah saya sudah menggunakan which/who (dan TIDAK memakai that)?` },
+      { id: `chk4`, text: `Jika menaruh that-clause setelah preposisi (despite, aware of, interested in), apakah saya sudah menyisipkan “the fact” (despite the fact that…)?` },
+      { id: `chk5`, text: `Apakah kata kerja utama saya sudah cocok jumlahnya (tunggal/jamak) dengan Head Noun subjek, bukan terkecoh oleh nomina di dalam PP?` }
+    ];
+
+    /* =========================================================================
+       STATE MANAGEMENT
+       ========================================================================= */
+
+    var appState = {
+      ppCaseIdx: 0,
+      omitActive: false,
+      clausePairIdx: 0,
+      xrayActive: false,
+      attachCaseIdx: 0,
+      attachSelectedTokenId: `t4`,
+      builderTopicIdx: 0,
+      builderLayers: [true, true, false],
+      quizIdx: 0,
+      quizAnswers: {},
+      checkedItems: {}
+    };
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        /* Fail silently in standalone viewer */
+      }
+    }
+
+    /* =========================================================================
+       LAB 1: PP COMPLEMENT VS MODIFIER
+       ========================================================================= */
+
+    function renderPPLab() {
+      var btnGroup = document.getElementById(`pp-case-buttons`);
+      var compSentenceEl = document.getElementById(`pp-comp-sentence`);
+      var compMeaningEl = document.getElementById(`pp-comp-meaning`);
+      var compDiagEl = document.getElementById(`pp-comp-diagnosis`);
+      var modSentenceEl = document.getElementById(`pp-mod-sentence`);
+      var modMeaningEl = document.getElementById(`pp-mod-meaning`);
+      var modDiagEl = document.getElementById(`pp-mod-diagnosis`);
+      var toggleBtn = document.getElementById(`btn-omit-toggle`);
+
+      if (!btnGroup || !compSentenceEl || !compDiagEl || !modSentenceEl || !modDiagEl) return;
+
+      btnGroup.innerHTML = ppCases.map(function (c, i) {
+        var activeClass = i === appState.ppCaseIdx ? `btn-active` : `btn-secondary`;
+        return `<button type="button" class="btn ${activeClass}" onclick="selectPPCase(${i})">${c.label}</button>`;
+      }).join(``);
+
+      var item = ppCases[appState.ppCaseIdx] || ppCases[0];
+      if (toggleBtn) {
+        toggleBtn.textContent = appState.omitActive ? `Kembalikan Frasa PP` : `Aktifkan Uji Hapus Frasa PP`;
+      }
+
+      if (appState.omitActive) {
+        compSentenceEl.innerHTML = `<span class="syn-head">${item.compHead}</span> <span class="syn-struck">${item.compPP}</span> ${item.compTail}`;
+        modSentenceEl.innerHTML = `<span class="syn-head">${item.modHead}</span> <span class="syn-struck">${item.modPP}</span> ${item.modTail}`;
+        compDiagEl.className = `diagnosis-box is-error`;
+        compDiagEl.innerHTML = `<strong>Hasil Uji Hapus: GAGAL / MENGGANTUNG</strong><span>${item.compReason}</span>`;
+        modDiagEl.className = `diagnosis-box is-positive`;
+        modDiagEl.innerHTML = `<strong>Hasil Uji Hapus: TETAP UTUH</strong><span>${item.modReason}</span>`;
+      } else {
+        compSentenceEl.innerHTML = `<span class="syn-head">${item.compHead}</span> <span class="syn-comp">${item.compPP}</span> ${item.compTail}`;
+        modSentenceEl.innerHTML = `<span class="syn-head">${item.modHead}</span> <span class="syn-mod">${item.modPP}</span> ${item.modTail}`;
+        compDiagEl.className = `diagnosis-box`;
+        compDiagEl.innerHTML = `<strong>Peran: Prepositional Complement (Wajib)</strong><span>Klik “Aktifkan Uji Hapus Frasa PP” untuk melihat apakah makna inti tetap utuh jika “${item.compPP}” dibuang.</span>`;
+        modDiagEl.className = `diagnosis-box`;
+        modDiagEl.innerHTML = `<strong>Peran: Modifier / Adjunct (Opsional)</strong><span>Klik “Aktifkan Uji Hapus Frasa PP” untuk melihat bahwa kalimat tetap lengkap meski “${item.modPP}” dibuang.</span>`;
+      }
+
+      if (compMeaningEl) compMeaningEl.textContent = item.compMeaning;
+      if (modMeaningEl) modMeaningEl.textContent = item.modMeaning;
+    }
+
+    function selectPPCase(idx) {
+      appState.ppCaseIdx = idx;
+      renderPPLab();
+      saveAppState();
+    }
+
+    function toggleOmitTest() {
+      appState.omitActive = !appState.omitActive;
+      renderPPLab();
+      saveAppState();
+    }
+
+    /* =========================================================================
+       LAB 2: NOUN COMPLEMENT CLAUSE VS RELATIVE CLAUSE
+       ========================================================================= */
+
+    function renderClauseLab() {
+      var btnGroup = document.getElementById(`clause-pair-buttons`);
+      var compStage = document.getElementById(`clause-comp-stage`);
+      var compMeaning = document.getElementById(`clause-comp-meaning`);
+      var compXray = document.getElementById(`clause-comp-xray`);
+      var relStage = document.getElementById(`clause-rel-stage`);
+      var relMeaning = document.getElementById(`clause-rel-meaning`);
+      var relXray = document.getElementById(`clause-rel-xray`);
+      var toggleBtn = document.getElementById(`btn-xray-toggle`);
+
+      if (!btnGroup || !compStage || !compXray || !relStage || !relXray) return;
+
+      btnGroup.innerHTML = clausePairs.map(function (c, i) {
+        var activeClass = i === appState.clausePairIdx ? `btn-active` : `btn-secondary`;
+        return `<button type="button" class="btn ${activeClass}" onclick="selectClausePair(${i})">${c.label}</button>`;
+      }).join(``);
+
+      var pair = clausePairs[appState.clausePairIdx] || clausePairs[0];
+      if (toggleBtn) {
+        toggleBtn.textContent = appState.xrayActive ? `Sembunyikan X-Ray Struktur` : `Tampilkan X-Ray Gap & Uji Substitusi`;
+      }
+
+      if (appState.xrayActive) {
+        var compTokens = pair.compInner.map(function (t) {
+          return `<span class="syn-comp" title="${t.role}">${t.text} <sub style="font-family:var(--font-label);font-size:0.65em;">[${t.role}]</sub></span>`;
+        }).join(` `);
+
+        var relTokens = pair.relInner.map(function (t) {
+          if (t.role.indexOf(`GAP`) === 0) {
+            return `<span class="syn-gap">${t.text} [${t.role}]</span>`;
+          }
+          return `<span class="syn-rel">${t.text} <sub style="font-family:var(--font-label);font-size:0.65em;">[${t.role}]</sub></span>`;
+        }).join(` `);
+
+        compStage.innerHTML = `<span class="syn-head">${pair.compBefore}</span> <span class="tag tag-complement">${pair.compThat} (COMP)</span> ${compTokens} ${pair.compAfter}`;
+        relStage.innerHTML = `<span class="syn-head">${pair.relBefore}</span> <span class="tag tag-valid">${pair.relThat} (RP)</span> ${relTokens} ${pair.relAfter}`;
+
+        compXray.innerHTML = `<strong>X-Ray: Klausa Utuh (0 Gap)</strong><span>${pair.compWhichTest}</span><span style="margin-top:var(--space-xs);">${pair.compOmitTest}</span>`;
+        relXray.innerHTML = `<strong>X-Ray: Ada Ruang Kosong [__]</strong><span>${pair.relGapTest}</span><span style="margin-top:var(--space-xs);">${pair.relOmitTest}</span>`;
+      } else {
+        var compPlain = pair.compInner.map(function (t) { return t.text; }).join(` `);
+        var relPlain = pair.relInner.map(function (t) {
+          return t.role.indexOf(`GAP`) === 0 ? `<span class="syn-gap">__</span>` : t.text;
+        }).join(` `);
+
+        compStage.innerHTML = `<span class="syn-head">${pair.compBefore}</span> <span class="syn-comp">${pair.compThat} ${compPlain}</span> ${pair.compAfter}`;
+        relStage.innerHTML = `<span class="syn-head">${pair.relBefore}</span> <span class="syn-rel">${pair.relThat} ${relPlain}</span> ${pair.relAfter}`;
+
+        compXray.innerHTML = `<strong>Diagnosis Ringkas:</strong><span>Klausa sesudah <em>that</em> sudah lengkap. Aktifkan mode X-Ray untuk melihat label [S], [V], dan alasan mengapa “which” ditolak.</span>`;
+        relXray.innerHTML = `<strong>Diagnosis Ringkas:</strong><span>Terdapat posisi kosong [__] yang diwakili oleh <em>that/which</em>. Aktifkan mode X-Ray untuk memetakan jejak gantinya.</span>`;
+      }
+
+      if (compMeaning) compMeaning.textContent = pair.compMeaning;
+      if (relMeaning) relMeaning.textContent = pair.relMeaning;
+    }
+
+    function selectClausePair(idx) {
+      appState.clausePairIdx = idx;
+      renderClauseLab();
+      saveAppState();
+    }
+
+    function toggleXrayMode() {
+      appState.xrayActive = !appState.xrayActive;
+      renderClauseLab();
+      saveAppState();
+    }
+
+    /* =========================================================================
+       LAB 3: ATTACHMENT & SEMANTIC ROLE SVG DIAGRAM
+       ========================================================================= */
+
+    function renderAttachmentLab() {
+      var btnGroup = document.getElementById(`attach-case-buttons`);
+      var tokenRow = document.getElementById(`attach-token-row`);
+      var svgEl = document.getElementById(`attach-svg`);
+      var detailBox = document.getElementById(`attach-detail-box`);
+
+      if (!btnGroup || !tokenRow || !svgEl || !detailBox) return;
+
+      btnGroup.innerHTML = attachmentCases.map(function (c, i) {
+        var activeClass = i === appState.attachCaseIdx ? `btn-active` : `btn-secondary`;
+        return `<button type="button" class="btn ${activeClass}" onclick="selectAttachCase(${i})">${c.label}</button>`;
+      }).join(``);
+
+      var currentCase = attachmentCases[appState.attachCaseIdx] || attachmentCases[0];
+      var ppTokens = currentCase.tokens.filter(function (t) { return t.kind === `pp`; });
+      var activePP = ppTokens.find(function (t) { return t.id === appState.attachSelectedTokenId; }) || ppTokens[ppTokens.length - 1];
+      if (activePP) {
+        appState.attachSelectedTokenId = activePP.id;
+      }
+
+      tokenRow.innerHTML = currentCase.tokens.map(function (t) {
+        if (t.kind === `pp`) {
+          var isSel = activePP && t.id === activePP.id ? `is-selected` : ``;
+          return `<button type="button" class="token-btn ${isSel}" onclick="selectAttachPP('${t.id}')">${t.text}</button>`;
+        }
+        var isTarget = activePP && t.id === activePP.targetId ? `token-head-mark` : ``;
+        return `<span class="token-static ${isTarget}">${t.text}</span>`;
+      }).join(``);
+
+      /* Draw SVG dependency arc diagram cleanly using CSS custom properties */
+      var count = currentCase.tokens.length;
+      var width = 820;
+      var paddingX = 20;
+      var colWidth = (width - paddingX * 2) / count;
+      var baselineY = 112;
+
+      var nodesSvg = currentCase.tokens.map(function (t, i) {
+        var cx = paddingX + colWidth * i + colWidth / 2;
+        var isPP = t.kind === `pp`;
+        var isSel = activePP && t.id === activePP.id;
+        var isTarget = activePP && t.id === activePP.targetId;
+
+        var rectFill = isSel ? `var(--secondary)` : (isTarget ? `var(--primary-container)` : `var(--surface-container-low)`);
+        var rectStroke = isSel ? `var(--secondary)` : (isTarget ? `var(--outline)` : `var(--outline-variant)`);
+        var textColor = isSel ? `var(--on-primary)` : `var(--on-surface)`;
+        var boxW = Math.max(115, colWidth - 14);
+        var boxX = cx - boxW / 2;
+
+        var shortLabel = t.text.length > 22 ? t.text.slice(0, 20) + `…` : t.text;
+        var subBadge = isTarget ? `HEAD TARGET` : (isPP ? `PP` : `KONTEKS`);
+
+        return `
+          <g>
+            <rect x="${boxX}" y="${baselineY - 18}" width="${boxW}" height="38" rx="4" fill="${rectFill}" stroke="${rectStroke}" stroke-width="1.5"></rect>
+            <text x="${cx}" y="${baselineY + 2}" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" fill="${textColor}">${shortLabel}</text>
+            <text x="${cx}" y="${baselineY + 33}" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" font-weight="600" fill="var(--on-surface-variant)">${subBadge}</text>
+          </g>
+        `;
+      }).join(``);
+
+      var arcSvg = ``;
+      if (activePP) {
+        var srcIdx = currentCase.tokens.findIndex(function (t) { return t.id === activePP.id; });
+        var tgtIdx = currentCase.tokens.findIndex(function (t) { return t.id === activePP.targetId; });
+        if (srcIdx >= 0 && tgtIdx >= 0) {
+          var x1 = paddingX + colWidth * srcIdx + colWidth / 2;
+          var x2 = paddingX + colWidth * tgtIdx + colWidth / 2;
+          var midX = (x1 + x2) / 2;
+          var span = Math.abs(srcIdx - tgtIdx);
+          var peakY = Math.max(24, baselineY - 36 - span * 16);
+          var targetToken = currentCase.tokens[tgtIdx];
+
+          arcSvg = `
+            <defs>
+              <marker id="arrow-head" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--secondary)"></path>
+              </marker>
+            </defs>
+            <path d="M ${x1} ${baselineY - 20} Q ${midX} ${peakY} ${x2} ${baselineY - 22}" fill="none" stroke="var(--secondary)" stroke-width="2.5" marker-end="url(#arrow-head)"></path>
+            <rect x="${midX - 95}" y="${Math.max(4, peakY - 12)}" width="190" height="22" rx="3" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="1"></rect>
+            <text x="${midX}" y="${Math.max(19, peakY + 3)}" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600" fill="var(--secondary)">${activePP.role}</text>
+          `;
+
+          detailBox.className = `diagnosis-box`;
+          detailBox.innerHTML = `
+            <div style="display:flex;flex-wrap:wrap;gap:var(--space-sm);align-items:center;">
+              <span class="tag tag-complement">${activePP.role}</span>
+              <span class="tag tag-gold">Menempel ke: “${targetToken.text}”</span>
+              <span class="dossier-meta">${activePP.relation}</span>
+            </div>
+            <p style="margin-top:var(--space-xs);font-size:0.96rem;"><strong>Uji Pertanyaan Logis:</strong> <em>${activePP.question}</em></p>
+            <p style="font-size:0.95rem;">${activePP.explanation}</p>
+            <p class="meaning-text" style="margin-top:var(--space-xs);">${currentCase.translation}</p>
+          `;
+        }
+      }
+
+      svgEl.innerHTML = arcSvg + nodesSvg;
+    }
+
+    function selectAttachCase(idx) {
+      appState.attachCaseIdx = idx;
+      var c = attachmentCases[idx] || attachmentCases[0];
+      var pps = c.tokens.filter(function (t) { return t.kind === `pp`; });
+      appState.attachSelectedTokenId = pps.length ? pps[pps.length - 1].id : ``;
+      renderAttachmentLab();
+      saveAppState();
+    }
+
+    function selectAttachPP(tokenId) {
+      appState.attachSelectedTokenId = tokenId;
+      renderAttachmentLab();
+      saveAppState();
+    }
+
+    /* =========================================================================
+       LAB 4: IELTS SENTENCE ARCHITECTURE BUILDER
+       ========================================================================= */
+
+    function renderBuilderLab() {
+      var topicBtns = document.getElementById(`builder-topic-buttons`);
+      var layerBtns = document.getElementById(`builder-layer-buttons`);
+      var stage = document.getElementById(`builder-sentence-stage`);
+      var meaning = document.getElementById(`builder-meaning`);
+      var note = document.getElementById(`builder-examiner-note`);
+      var bandEl = document.getElementById(`builder-band-score`);
+
+      if (!topicBtns || !layerBtns || !stage || !meaning || !note || !bandEl) return;
+
+      topicBtns.innerHTML = builderTopics.map(function (t, i) {
+        var activeClass = i === appState.builderTopicIdx ? `btn-active` : `btn-secondary`;
+        return `<button type="button" class="btn ${activeClass}" onclick="selectBuilderTopic(${i})">${t.label}</button>`;
+      }).join(``);
+
+      var topic = builderTopics[appState.builderTopicIdx] || builderTopics[0];
+      layerBtns.innerHTML = topic.layers.map(function (layer, i) {
+        var isOn = Boolean(appState.builderLayers[i]);
+        var cls = isOn ? `layer-btn is-on` : `layer-btn`;
+        var statusWord = isOn ? `AKTIF` : `NONAKTIF`;
+        return `
+          <button type="button" class="${cls}" onclick="toggleBuilderLayer(${i})" aria-pressed="${isOn}">
+            <span class="layer-code">${layer.code} · ${statusWord}</span>
+            <strong>${layer.title}</strong>
+            <span style="font-size:0.86rem;color:var(--on-surface-variant);">${layer.desc}</span>
+          </button>
+        `;
+      }).join(``);
+
+      var key = appState.builderLayers.map(function (v) { return v ? `1` : `0`; }).join(``);
+      var out = topic.states[key] || topic.states[`000`];
+
+      bandEl.textContent = out.band;
+      stage.innerHTML = out.html;
+      meaning.textContent = out.meaning;
+      note.innerHTML = `<strong>Catatan Penguji IELTS (Band ${out.band}):</strong><span>${out.note}</span>`;
+    }
+
+    function selectBuilderTopic(idx) {
+      appState.builderTopicIdx = idx;
+      renderBuilderLab();
+      saveAppState();
+    }
+
+    function toggleBuilderLayer(layerIdx) {
+      appState.builderLayers[layerIdx] = !appState.builderLayers[layerIdx];
+      renderBuilderLab();
+      saveAppState();
+    }
+
+    /* =========================================================================
+       SECTION 05: INTERACTIVE QUIZ & CHECKLIST
+       ========================================================================= */
+
+    function renderQuiz() {
+      var progressLbl = document.getElementById(`quiz-progress-label`);
+      var scoreLbl = document.getElementById(`quiz-score-label`);
+      var progressBar = document.getElementById(`quiz-progress-bar`);
+      var qText = document.getElementById(`quiz-question-text`);
+      var optList = document.getElementById(`quiz-options-list`);
+      var feedbackBox = document.getElementById(`quiz-feedback-box`);
+      var prevBtn = document.getElementById(`btn-quiz-prev`);
+      var nextBtn = document.getElementById(`btn-quiz-next`);
+
+      if (!qText || !optList || !feedbackBox) return;
+
+      var total = quizQuestions.length;
+      var qIdx = Math.max(0, Math.min(appState.quizIdx, total - 1));
+      appState.quizIdx = qIdx;
+      var q = quizQuestions[qIdx];
+
+      var answeredKeys = Object.keys(appState.quizAnswers);
+      var correctCount = answeredKeys.filter(function (k) {
+        var qi = Number(k);
+        return quizQuestions[qi] && appState.quizAnswers[k] === quizQuestions[qi].correct;
+      }).length;
+
+      if (progressLbl) progressLbl.textContent = `Soal ${qIdx + 1} dari ${total}`;
+      if (scoreLbl) scoreLbl.textContent = `Skor Benar: ${correctCount} / ${answeredKeys.length} dijawab`;
+      if (progressBar) progressBar.style.width = `${((qIdx + 1) / total) * 100}%`;
+
+      qText.innerHTML = q.prompt;
+
+      var chosen = appState.quizAnswers[String(qIdx)];
+      var hasAnswered = typeof chosen === `number`;
+      var letters = [`A`, `B`, `C`, `D`];
+
+      optList.innerHTML = q.options.map(function (opt, i) {
+        var cls = `quiz-option-btn`;
+        if (hasAnswered) {
+          if (i === q.correct) cls += ` opt-correct`;
+          else if (i === chosen) cls += ` opt-wrong`;
+        }
+        var disabledAttr = hasAnswered ? `disabled` : ``;
+        return `
+          <button type="button" class="${cls}" ${disabledAttr} onclick="answerQuiz(${i})">
+            <span class="opt-key">${letters[i]}.</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join(``);
+
+      if (hasAnswered) {
+        var isRight = chosen === q.correct;
+        feedbackBox.style.display = `flex`;
+        feedbackBox.className = isRight ? `diagnosis-box is-positive` : `diagnosis-box is-error`;
+        feedbackBox.innerHTML = `
+          <strong>${isRight ? `Tepat! Jawaban Anda Benar.` : `Kurang Tepat — Jawaban yang Benar adalah ${letters[q.correct]}.`}</strong>
+          <span>${q.explanation}</span>
+        `;
+      } else {
+        feedbackBox.style.display = `none`;
+        feedbackBox.innerHTML = ``;
+      }
+
+      if (prevBtn) prevBtn.disabled = qIdx === 0;
+      if (nextBtn) {
+        nextBtn.disabled = qIdx === total - 1;
+        nextBtn.textContent = qIdx === total - 1 ? `Soal Terakhir` : `Soal Berikutnya`;
+      }
+    }
+
+    function answerQuiz(optionIdx) {
+      var key = String(appState.quizIdx);
+      if (typeof appState.quizAnswers[key] === `number`) return;
+      appState.quizAnswers[key] = optionIdx;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function navigateQuiz(delta) {
+      var next = appState.quizIdx + delta;
+      if (next < 0 || next >= quizQuestions.length) return;
+      appState.quizIdx = next;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik lagi untuk reset`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reset Latihan`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Latihan`;
+      appState.quizAnswers = {};
+      appState.quizIdx = 0;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function renderChecklist() {
+      var container = document.getElementById(`ielts-checklist`);
+      var counter = document.getElementById(`checklist-counter`);
+      if (!container) return;
+
+      var doneCount = 0;
+      container.innerHTML = checklistItems.map(function (item) {
+        var checked = Boolean(appState.checkedItems[item.id]);
+        if (checked) doneCount += 1;
+        return `
+          <label class="check-item ${checked ? `is-checked` : ``}">
+            <input type="checkbox" ${checked ? `checked` : ``} onchange="toggleChecklistItem('${item.id}', this.checked)">
+            <span style="font-size:0.95rem;">${item.text}</span>
+          </label>
+        `;
+      }).join(``);
+
+      if (counter) counter.textContent = `${doneCount} / ${checklistItems.length} SELESAI`;
+    }
+
+    function toggleChecklistItem(id, isChecked) {
+      appState.checkedItems[id] = isChecked;
+      renderChecklist();
+      saveAppState();
+    }
+
+    /* =========================================================================
+       SCROLL REVEAL & INITIALIZATION
+       ========================================================================= */
+
+    function initScrollReveal() {
+      var items = document.querySelectorAll(`.reveal-item`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach(function (el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      items.forEach(function (el) { observer.observe(el); });
+    }
+
+    async function initArtifact() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.ppCaseIdx === `number`) appState.ppCaseIdx = saved.ppCaseIdx;
+            if (typeof saved.omitActive === `boolean`) appState.omitActive = saved.omitActive;
+            if (typeof saved.clausePairIdx === `number`) appState.clausePairIdx = saved.clausePairIdx;
+            if (typeof saved.xrayActive === `boolean`) appState.xrayActive = saved.xrayActive;
+            if (typeof saved.attachCaseIdx === `number`) appState.attachCaseIdx = saved.attachCaseIdx;
+            if (typeof saved.attachSelectedTokenId === `string`) appState.attachSelectedTokenId = saved.attachSelectedTokenId;
+            if (typeof saved.builderTopicIdx === `number`) appState.builderTopicIdx = saved.builderTopicIdx;
+            if (Array.isArray(saved.builderLayers)) appState.builderLayers = saved.builderLayers;
+            if (typeof saved.quizIdx === `number`) appState.quizIdx = saved.quizIdx;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+            if (saved.checkedItems && typeof saved.checkedItems === `object`) appState.checkedItems = saved.checkedItems;
+          }
+        }
+      } catch (err) {
+        /* Fallback to defaults */
+      }
+
+      renderPPLab();
+      renderClauseLab();
+      renderAttachmentLab();
+      renderBuilderLab();
+      renderQuiz();
+      renderChecklist();
+      initScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initArtifact);
+  </script>
+</body>
+</html>

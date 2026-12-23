@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Gerund Phrase vs. Participle Clause — Panduan Anatomi, Kembaran Struktur &amp; Urutan Waktu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing Style Tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-control: #c8c4b8;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e6eff2;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fbeae8;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --control-border: 1px solid var(--outline-control);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 2. Shared Tokens */
+      --positive: #2b6e52;
+      --positive-soft: #e6f2ec;
+      --warning: #785008;
+      --warning-soft: #f5e6c4;
+      --focus: #1f4e5f;
+
+      /* 3. Narrative Type Scale */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.6rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus Accessibility */
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Briefing Defining Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 24ch;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin-top: var(--space-md);
+      margin-bottom: 0;
+      max-width: 62ch;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+      max-width: 34ch;
+    }
+    .section-lead {
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg);
+      max-width: 65ch;
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+      letter-spacing: 0.05em;
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    /* Quick Nav Strip */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .toc-btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: var(--control-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    /* Triad Overview Grid */
+    .triad-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .triad-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .triad-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .role-tag {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+      display: inline-block;
+    }
+    .tag-gerund { background: var(--secondary-soft); color: var(--secondary); }
+    .tag-adj { background: var(--tertiary-soft); color: var(--tertiary); }
+    .tag-adv { background: var(--positive-soft); color: var(--positive); }
+    .tag-trap { background: var(--error-soft); color: var(--error); }
+
+    .triad-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin: 0;
+      line-height: 1.25;
+    }
+    .triad-rule {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+    }
+    .example-en {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 3px solid var(--secondary);
+      margin-top: auto;
+    }
+    .example-en--adj { border-left-color: var(--data-2); }
+    .example-en--adv { border-left-color: var(--positive); }
+    .example-en--err { border-left-color: var(--error); background: var(--error-soft); }
+
+    /* Section 1: Interactive Dissector */
+    .dissector-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .sentence-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .sentence-choice {
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      min-height: 44px;
+      font-family: var(--font-body);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .sentence-choice:hover {
+      background: var(--surface-container);
+    }
+    .sentence-choice.is-active {
+      background: var(--surface-container-low);
+      box-shadow: inset 4px 0 0 var(--primary-container), 0 0 0 1.5px var(--outline);
+    }
+    .sentence-choice-meta {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--secondary);
+      letter-spacing: 0.05em;
+    }
+    .sentence-choice-text {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .dissector-stage {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .token-canvas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: flex-end;
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+    .syntax-token {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 0.35rem 0.6rem;
+      border-radius: var(--rounded);
+      border-bottom: 3px solid var(--outline-variant);
+      background: var(--surface-container-low);
+    }
+    .syntax-token--gerund { background: var(--secondary-soft); border-bottom-color: var(--secondary); }
+    .syntax-token--adj { background: var(--tertiary-soft); border-bottom-color: var(--data-2); }
+    .syntax-token--adv { background: var(--positive-soft); border-bottom-color: var(--positive); }
+    .syntax-token--subj { background: var(--surface-container); border-bottom-color: var(--primary); }
+    .syntax-token--verb { background: var(--surface-container-high); border-bottom-color: var(--on-surface); }
+    .syntax-token--punct { background: var(--primary-container); border-bottom-color: var(--on-primary-container); }
+
+    .token-word {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.15rem;
+      line-height: 1.2;
+    }
+    .token-label {
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+    }
+
+    .dissector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .dissector-fact {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .dissector-fact-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .dissector-fact-val {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Section 2: Being Deep Dive */
+    .being-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .being-tab {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: var(--control-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .being-tab:hover {
+      background: var(--surface-container-high);
+    }
+    .being-tab.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .being-compare {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .being-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .verdict-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .verdict-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+    }
+    .verdict-box--ok {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+    }
+    .verdict-box--bad {
+      background: var(--error-soft);
+      border-color: var(--error);
+    }
+    .verdict-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .verdict-label--ok { color: var(--positive); }
+    .verdict-label--bad { color: var(--error); }
+
+    /* Table styling */
+    .editorial-table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      margin-top: var(--space-lg);
+    }
+    table.editorial-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+    .editorial-table th {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    .editorial-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .editorial-table tr:last-child td { border-bottom: none; }
+    .mono-formula {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      background: var(--surface-container);
+      padding: 0.15rem 0.4rem;
+      border-radius: var(--rounded);
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+
+    /* Section 3: Lookalike Grid */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .filter-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: var(--control-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .filter-pill.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+      font-weight: 600;
+    }
+
+    .lookalike-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .lookalike-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .lookalike-card.is-hidden { display: none; }
+    .pair-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .pair-item {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border-radius: var(--rounded);
+      border-left: 3px solid var(--secondary);
+    }
+    .pair-item--alt { border-left-color: var(--data-2); }
+    .pair-item--bad { border-left-color: var(--error); background: var(--error-soft); }
+    .pair-item-label {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+    .pair-item-sentence {
+      font-family: var(--font-headline);
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    .pair-item-note {
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      margin: 0.25rem 0 0;
+    }
+
+    /* Section 4: Chronology SVG + Sequencer */
+    .timeline-svg-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .timeline-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-axis { stroke: var(--outline); stroke-width: 1.5; }
+    .svg-grid { stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: 4 4; }
+    .svg-bar-prior { fill: var(--data-1); }
+    .svg-bar-simul { fill: var(--data-3); }
+    .svg-bar-main { fill: var(--data-2); }
+    .svg-bar-result { fill: var(--data-4); }
+    .svg-text-title {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 600;
+      fill: var(--on-surface);
+    }
+    .svg-text-sub {
+      font-family: var(--font-body);
+      font-size: 11px;
+      fill: var(--on-surface-variant);
+    }
+    .svg-text-inv {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 600;
+      fill: var(--on-primary);
+    }
+
+    .sequencer-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .sequencer-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-lg);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .control-select {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border: var(--control-border);
+      border-radius: var(--rounded);
+      padding: 0.55rem 2.2rem 0.55rem 0.75rem;
+      min-height: 44px;
+      width: 100%;
+    }
+    .sequencer-output {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .seq-formula-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .seq-sentence {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .seq-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .seq-step {
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+    }
+
+    /* Section 5: Diagnostic Quiz */
+    .quiz-container {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .quiz-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .quiz-score-num {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--secondary);
+    }
+    .btn-secondary {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--control-border);
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: var(--surface-container-high); }
+
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-prompt {
+      font-family: var(--font-headline);
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.38;
+      margin: 0;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      padding: 0.65rem 0.85rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: var(--control-border);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) { background: var(--surface-container-high); }
+    .quiz-opt.is-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      font-size: 0.9rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      display: none;
+    }
+    .quiz-feedback.is-visible { display: block; }
+
+    /* Footer Sources */
+    .sources-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 780px) {
+      .dissector-layout,
+      .being-compare {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .figure-card,
+      .being-panel,
+      .sequencer-box,
+      .quiz-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO / BRIEFING HEADER -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Dossier Tata Bahasa</span>
+          <span class="dossier-meta">Gerund Phrase vs. Participle Clause &bull; Reduced Clauses &bull; Kronologi</span>
+        </div>
+        <span class="dossier-meta">Level B2&ndash;C1 / IELTS &amp; TOEFL</span>
+      </div>
+
+      <h1 class="hero-title">Gerund Phrase vs. Participle Clause: Beda Fungsi, Jebakan Kembar &amp; Urutan Waktu</h1>
+      <p class="standfirst">
+        Bentuknya sama-sama berakhiran <em>-ing</em> atau diawali <em>Being&hellip;</em>, tetapi satu berfungsi sebagai kata benda (subjek/objek), sementara lainnya adalah penyingkatan klausa sifat atau klausa keterangan. Kesalahan membedakannya merusak tanda koma, subjek, dan urutan waktu kalimat.
+      </p>
+
+      <nav class="toc-strip" aria-label="Navigasi bagian">
+        <button type="button" class="toc-btn" onclick="scrollToSection('sec-anatomi')">01. Bedah Anatomi</button>
+        <button type="button" class="toc-btn" onclick="scrollToSection('sec-being')">02. Kasus Spesial &ldquo;Being&rdquo;</button>
+        <button type="button" class="toc-btn" onclick="scrollToSection('sec-kembar')">03. Enam Pasangan Kembar</button>
+        <button type="button" class="toc-btn" onclick="scrollToSection('sec-kronologi')">04. Menyusun Urutan Waktu</button>
+        <button type="button" class="toc-btn" onclick="scrollToSection('sec-latihan')">05. Uji Deteksi Jebakan</button>
+      </nav>
+
+      <!-- 3 Core Distinction Cards -->
+      <div class="triad-grid">
+        <article class="triad-card">
+          <div class="triad-card-head">
+            <span class="index-num">01</span>
+            <span class="role-tag tag-gerund">Fungsi: Kata Benda (Noun)</span>
+          </div>
+          <h2 class="triad-title">Gerund Phrase</h2>
+          <p class="triad-rule">
+            Bukan hasil penyingkatan klausa. Ia menduduki jabatan <strong>Subjek, Objek Kata Kerja, Objek Preposisi,</strong> atau <strong>Pelengkap Subjek</strong>. Bila menjadi subjek, <strong>tidak boleh ada koma</strong> sebelum verb utama.
+          </p>
+          <div class="example-en">
+            <strong>Eating a banana an hour before</strong> can help.<br>
+            <span class="dossier-meta">Subjek tunggal &rarr; verb: can help</span>
+          </div>
+        </article>
+
+        <article class="triad-card">
+          <div class="triad-card-head">
+            <span class="index-num">02</span>
+            <span class="role-tag tag-adj">Fungsi: Kata Sifat (Adjective)</span>
+          </div>
+          <h2 class="triad-title">Reduced Adjective Clause</h2>
+          <p class="triad-rule">
+            Meringkas klausa relatif (<em>who/which/that</em>). <strong>Menempel tepat di belakang kata benda</strong> yang dijelaskan dan tidak bebas dipindah ke awal (kecuali klausa non-defining pasif). Syarat mutlak: kata hubung harus berposisi sebagai <strong>subjek</strong>.
+          </p>
+          <div class="example-en example-en--adj">
+            The woman <strong>standing over there</strong> is my teacher.<br>
+            <span class="dossier-meta">Asal: &hellip;who is standing over there</span>
+          </div>
+        </article>
+
+        <article class="triad-card">
+          <div class="triad-card-head">
+            <span class="index-num">03</span>
+            <span class="role-tag tag-adv">Fungsi: Keterangan (Adverbial)</span>
+          </div>
+          <h2 class="triad-title">Reduced Adverb Clause</h2>
+          <p class="triad-rule">
+            Meringkas klausa waktu, sebab-akibat, syarat, atau hasil (<em>because, while, after, if</em>). Bisa diletakkan di awal atau akhir kalimat <strong>dengan tanda koma</strong>, dan subjeknya <strong>wajib sama</strong> dengan subjek klausa utama.
+          </p>
+          <div class="example-en example-en--adv">
+            <strong>Being an ex-convict,</strong> he had no hope.<br>
+            <span class="dossier-meta">Asal: Because he was an ex-convict&hellip;</span>
+          </div>
+        </article>
+      </div>
+    </header>
+
+    <!-- SECTION 01: INTERACTIVE SENTENCE DISSECTOR -->
+    <section id="sec-anatomi">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Bagian 01</span>
+          <span class="dossier-meta">Bedah Struktur Kalimat</span>
+        </div>
+        <span class="dossier-meta">Klik contoh untuk membedah</span>
+      </div>
+
+      <h2 class="section-heading">Satu Wajah, Tiga Jabatan: Cara Membedakan dari Posisi, Koma, dan Subjek</h2>
+      <p class="section-lead">
+        Jangan menebak dari akhiran <em>-ing</em> atau kata <em>Being</em> semata. Periksa apakah frasa tersebut <strong>menjadi pelaku/sasaran kata kerja utama</strong> (Gerund), <strong>menempel pada sebuah kata benda</strong> (Reduced Adjective Clause), atau <strong>menjelaskan kondisi/alasan/waktu</strong> sebelum koma (Reduced Adverb Clause).
+      </p>
+
+      <div class="dissector-layout">
+        <div class="sentence-list" role="listbox" aria-label="Pilih kalimat untuk dibedah">
+          <button type="button" class="sentence-choice is-active" onclick="selectDissector(0, this)">
+            <span class="sentence-choice-meta">Gerund Phrase (Subjek)</span>
+            <span class="sentence-choice-text">Eating a banana an hour before can help.</span>
+          </button>
+          <button type="button" class="sentence-choice" onclick="selectDissector(1, this)">
+            <span class="sentence-choice-meta">Reduced Adverb Clause (Simultan)</span>
+            <span class="sentence-choice-text">Eating a banana with one hand, Jack suddenly looked up.</span>
+          </button>
+          <button type="button" class="sentence-choice" onclick="selectDissector(2, this)">
+            <span class="sentence-choice-meta">Reduced Adverb Clause (Status Nominal)</span>
+            <span class="sentence-choice-text">Being an ex-convict, he had no hope of finding a job.</span>
+          </button>
+          <button type="button" class="sentence-choice" onclick="selectDissector(3, this)">
+            <span class="sentence-choice-meta">Reduced Adverb Clause (Pasif Simultan)</span>
+            <span class="sentence-choice-text">Being interviewed by the press, he stayed calm.</span>
+          </button>
+          <button type="button" class="sentence-choice" onclick="selectDissector(4, this)">
+            <span class="sentence-choice-meta">Reduced Adjective Clause (Aktif)</span>
+            <span class="sentence-choice-text">The woman standing over there is my teacher.</span>
+          </button>
+          <button type="button" class="sentence-choice" onclick="selectDissector(5, this)">
+            <span class="sentence-choice-meta">Reduced Adverb Clause (Urutan Lampau)</span>
+            <span class="sentence-choice-text">Having finished his homework, Harry played games.</span>
+          </button>
+        </div>
+
+        <div class="dissector-stage" id="dissector-stage" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: SPECIAL CASE "BEING" -->
+    <section id="sec-being">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Bagian 02</span>
+          <span class="dossier-meta">Aturan Khusus &ldquo;Being&rdquo; vs. V3</span>
+        </div>
+        <span class="dossier-meta">Pertanyaan Kunci</span>
+      </div>
+
+      <h2 class="section-heading">Mengapa &ldquo;Being an ex-convict&rdquo; dan &ldquo;Being interviewed&rdquo; Benar, Tetapi &ldquo;Being lost&rdquo; Salah?</h2>
+      <p class="section-lead">
+        Kata <em>Being</em> dalam kalimat pembuka bukan sekadar pemanis. Dalam reduksi klausa, penggunaan <em>Being</em> bergantung ketat pada apakah Anda sedang menyatakan <strong>identitas kata benda</strong>, <strong>proses pasif yang sedang berlangsung</strong>, atau <strong>keadaan/sifat V3</strong>.
+      </p>
+
+      <div class="being-switcher" role="tablist" aria-label="Pilih skenario penggunaan Being">
+        <button type="button" class="being-tab is-active" onclick="selectBeingCase(0, this)">1. Status / Identitas (Noun)</button>
+        <button type="button" class="being-tab" onclick="selectBeingCase(1, this)">2. Proses Pasif Simultan</button>
+        <button type="button" class="being-tab" onclick="selectBeingCase(2, this)">3. Kondisi / Keadaan (V3)</button>
+        <button type="button" class="being-tab" onclick="selectBeingCase(3, this)">4. Status/Pasif Lebih Dulu</button>
+      </div>
+
+      <div class="being-compare" id="being-compare" aria-live="polite">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="aside-box" style="margin-top: var(--space-lg);">
+        <strong>Catatan Penting Tentang Gerund &ldquo;Being&rdquo;:</strong> Jangan tertukar dengan <em>Being</em> yang berdiri sebagai <strong>Gerund</strong> (subjek atau objek preposisi). Contoh: <em>&ldquo;Despite <strong>being tired</strong>, she kept working&rdquo;</em> (<em>being tired</em> adalah objek preposisi <em>despite</em>, bukan participle pembuka) atau <em>&ldquo;<strong>Being</strong> a student requires discipline&rdquo;</em> (<em>being a student</em> = subjek kalimat, tanpa koma!).
+      </div>
+    </section>
+
+    <!-- SECTION 03: LOOKALIKE STRUCTURES -->
+    <section id="sec-kembar">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Bagian 03</span>
+          <span class="dossier-meta">Peta Jebakan Kembar</span>
+        </div>
+        <span class="dossier-meta">Susunan &amp; Pengaturan Berbeda</span>
+      </div>
+
+      <h2 class="section-heading">Enam Pasangan yang Terlihat Mirip, Padahal Susunan dan Aturannya Berlawanan</h2>
+      <p class="section-lead">
+        Banyak kesalahan di IELTS dan TOEFL muncul karena dua konstruksi berbagi kata yang sama (<em>-ing</em>, <em>V3</em>, atau kata hubung), padahal aturan koma, posisi, kata kerja bantu, dan syarat subjeknya bertolak belakang.
+      </p>
+
+      <div class="filter-row" role="group" aria-label="Saring pasangan kembar">
+        <button type="button" class="filter-pill is-active" onclick="filterLookalikes('all', this)">Semua (6)</button>
+        <button type="button" class="filter-pill" onclick="filterLookalikes('koma', this)">Koma &amp; Posisi</button>
+        <button type="button" class="filter-pill" onclick="filterLookalikes('reduksi', this)">Syarat Reduksi</button>
+        <button type="button" class="filter-pill" onclick="filterLookalikes('subjek', this)">Jebakan Subjek &amp; Kata</button>
+      </div>
+
+      <div class="lookalike-grid" id="lookalike-grid">
+        <!-- Pair 1 -->
+        <article class="lookalike-card" data-cat="koma">
+          <div class="triad-card-head">
+            <span class="index-num">KEMBAR 01</span>
+            <span class="role-tag tag-gerund">Koma &amp; Verb</span>
+          </div>
+          <h3 class="triad-title">Gerund Subject vs. Participle Opener</h3>
+          <div class="pair-block">
+            <div class="pair-item">
+              <span class="pair-item-label">Gerund Phrase (Subjek) &mdash; Tanpa Koma</span>
+              <p class="pair-item-sentence">Conducting lab experiments is, surprisingly, fun.</p>
+              <p class="pair-item-note">Seluruh frasa <em>Conducting lab experiments</em> adalah subjek. Jangan pernah menaruh koma antara frasa gerund dan verb <em>is</em> (menggunakan verb tunggal).</p>
+            </div>
+            <div class="pair-item pair-item--alt">
+              <span class="pair-item-label">Participle Opener &mdash; Wajib Koma</span>
+              <p class="pair-item-sentence">Walking home from school, Chrissy thought about her dilemma.</p>
+              <p class="pair-item-note">Frasa pembuka hanya menerangkan siapa yang berjalan; subjek aslinya adalah <em>Chrissy</em>, sehingga wajib dipisahkan koma.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Pair 2 -->
+        <article class="lookalike-card" data-cat="reduksi">
+          <div class="triad-card-head">
+            <span class="index-num">KEMBAR 02</span>
+            <span class="role-tag tag-adj">Asal Klausa</span>
+          </div>
+          <h3 class="triad-title">Reduced Adjective vs. Reduced Adverb</h3>
+          <div class="pair-block">
+            <div class="pair-item pair-item--alt">
+              <span class="pair-item-label">Reduced Adjective (Nempel di Noun)</span>
+              <p class="pair-item-sentence">The woman standing over there is my teacher.</p>
+              <p class="pair-item-note">Tidak bisa dipindah ke depan kalimat. Hanya sah jika kata hubungnya adalah <strong>subjek</strong>. Kalimat objek seperti <em>&ldquo;The man that I just met&rdquo;</em> <strong>tidak bisa</strong> diringkas.</p>
+            </div>
+            <div class="pair-item">
+              <span class="pair-item-label">Reduced Adverb (Bebas Pindah)</span>
+              <p class="pair-item-sentence">Sally, being the daughter of a bookshop owner, spent her childhood surrounded by books.</p>
+              <p class="pair-item-note">Menjelaskan alasan/konteks; bisa dipindah ke awal menjadi <em>&ldquo;Being the daughter&hellip;, Sally spent&hellip;&rdquo;</em>.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Pair 3 -->
+        <article class="lookalike-card" data-cat="reduksi">
+          <div class="triad-card-head">
+            <span class="index-num">KEMBAR 03</span>
+            <span class="role-tag tag-adv">Konektor vs. Preposisi</span>
+          </div>
+          <h3 class="triad-title">Although + Clause vs. Despite + Gerund/Noun</h3>
+          <div class="pair-block">
+            <div class="pair-item">
+              <span class="pair-item-label">Preposisi + Gerund/Noun (Benar)</span>
+              <p class="pair-item-sentence">Despite being tired, she kept working.</p>
+              <p class="pair-item-note"><em>Despite</em>, <em>in spite of</em>, <em>because of</em>, <em>instead of</em>, dan <em>after</em> diikuti <strong>noun atau gerund (-ing)</strong>. Ingat: jangan menulis <em>Despite of</em> atau <em>Despite it rained</em>.</p>
+            </div>
+            <div class="pair-item pair-item--alt">
+              <span class="pair-item-label">Konektor + Klausa Utuh atau Pasif</span>
+              <p class="pair-item-sentence">Although it rained, we went out. / Once submitted, the application will be reviewed.</p>
+              <p class="pair-item-note">Pakai <strong>satu</strong> konektor saja (jangan <em>Although&hellip; but</em>). Untuk <em>once</em>, reduksi hanya berlaku jika bermakna pasif (<em>Once submitted</em>), bukan aktif.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Pair 4 -->
+        <article class="lookalike-card" data-cat="subjek">
+          <div class="triad-card-head">
+            <span class="index-num">KEMBAR 04</span>
+            <span class="role-tag tag-trap">Dangling Modifier</span>
+          </div>
+          <h3 class="triad-title">Subjek Sama vs. Subjek Nyasar (Dangling)</h3>
+          <div class="pair-block">
+            <div class="pair-item pair-item--bad">
+              <span class="pair-item-label">Salah &mdash; Subjek Tidak Nyambung</span>
+              <p class="pair-item-sentence">Mixing it with soda, the cocktail tastes even better.</p>
+              <p class="pair-item-note">Seolah-olah <em>the cocktail</em> yang mencampur dirinya sendiri. Begitu juga <em>&ldquo;Walking down the street, the buildings looked old&rdquo;</em> (gedung tidak bisa berjalan).</p>
+            </div>
+            <div class="pair-item">
+              <span class="pair-item-label">Benar &mdash; Subjek Disamakan (V3 / Pelaku)</span>
+              <p class="pair-item-sentence">Mixed with soda, the cocktail tastes even better.</p>
+              <p class="pair-item-note">Gunakan pasif <em>Mixed</em> agar subjek sama-sama <em>the cocktail</em>. Pengecualian tetap: <em>Judging by, Considering, Generally speaking</em>.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Pair 5 -->
+        <article class="lookalike-card" data-cat="koma">
+          <div class="triad-card-head">
+            <span class="index-num">KEMBAR 05</span>
+            <span class="role-tag tag-adj">3 Peran -ing</span>
+          </div>
+          <h3 class="triad-title">Participle Adjective vs. Progressive vs. Gerund</h3>
+          <div class="pair-block">
+            <div class="pair-item pair-item--alt">
+              <span class="pair-item-label">Participle Adjective &amp; Verb Tense</span>
+              <p class="pair-item-sentence">There is no running water. / The gorilla was eating a banana.</p>
+              <p class="pair-item-note"><em>Running water</em> = kata sifat yang menerangkan noun <em>water</em>. <em>Was eating</em> = pembentuk past progressive tense (ada auxiliary <em>was</em>).</p>
+            </div>
+            <div class="pair-item">
+              <span class="pair-item-label">Gerund (Noun)</span>
+              <p class="pair-item-sentence">Running was tough on my knees. / I hate moving house.</p>
+              <p class="pair-item-note">Berfungsi penuh sebagai benda (subjek atau objek langsung dari kata kerja transitif <em>hate</em>).</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Pair 6 -->
+        <article class="lookalike-card" data-cat="subjek">
+          <div class="triad-card-head">
+            <span class="index-num">KEMBAR 06</span>
+            <span class="role-tag tag-gerund">Bentuk Perfect</span>
+          </div>
+          <h3 class="triad-title">Perfect Gerund vs. Perfect Participle Clause</h3>
+          <div class="pair-block">
+            <div class="pair-item">
+              <span class="pair-item-label">Perfect Gerund (Di dalam Slot Noun)</span>
+              <p class="pair-item-sentence">She apologized for having broken the vase.</p>
+              <p class="pair-item-note"><em>Having broken the vase</em> duduk sebagai objek preposisi <em>for</em> (tidak dipisahkan koma, bukan klausa keterangan bebas).</p>
+            </div>
+            <div class="pair-item pair-item--alt">
+              <span class="pair-item-label">Perfect Participle Clause (Adverbial)</span>
+              <p class="pair-item-sentence">Having lost the map, George got confused.</p>
+              <p class="pair-item-note">Berdiri sebagai anak kalimat sebab/urutan waktu sebelum koma, setara dengan <em>Because he had lost the map&hellip;</em>.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Summary Reference Matrix -->
+      <div class="editorial-table-wrap">
+        <table class="editorial-table">
+          <thead>
+            <tr>
+              <th>Struktur</th>
+              <th>Jabatan / Fungsi</th>
+              <th>Aturan Koma</th>
+              <th>Bisa Pindah Posisi?</th>
+              <th>Contoh Penanda</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Gerund Phrase</strong></td>
+              <td>Kata benda (Subjek / Objek / O-Prep)</td>
+              <td><strong>Tanpa koma</strong> sebelum verb utama</td>
+              <td>Tidak (terikat posisi Subjek/Objek)</td>
+              <td><span class="mono-formula">Eating blackberries quickly is&hellip;</span></td>
+            </tr>
+            <tr>
+              <td><strong>Reduced Adj. Clause</strong></td>
+              <td>Penjelas Noun (Attributive)</td>
+              <td>Tanpa koma (Defining); Pakai koma (Non-defining)</td>
+              <td>Menempel di kanan Noun (kecuali non-defining pasif)</td>
+              <td><span class="mono-formula">The woman standing over there&hellip;</span></td>
+            </tr>
+            <tr>
+              <td><strong>Reduced Adv. Clause</strong></td>
+              <td>Keterangan Waktu / Sebab / Hasil</td>
+              <td><strong>Wajib koma</strong> saat di awal/akhir</td>
+              <td>Ya (awal, tengah, atau akhir kalimat)</td>
+              <td><span class="mono-formula">Having finished&hellip;, he&hellip;</span></td>
+            </tr>
+            <tr>
+              <td><strong>Preposition + Gerund</strong></td>
+              <td>Frasa Preposisi (Adverbial)</td>
+              <td>Wajib koma jika di awal kalimat</td>
+              <td>Ya (awal atau akhir kalimat)</td>
+              <td><span class="mono-formula">Despite being tired, she&hellip;</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 04: CHRONOLOGICAL TIME ORDERING -->
+    <section id="sec-kronologi">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Bagian 04</span>
+          <span class="dossier-meta">Kronologi &amp; Urutan Kejadian</span>
+        </div>
+        <span class="dossier-meta">Non-Finite Time Map</span>
+      </div>
+
+      <h2 class="section-heading">Cara Menyusun Urutan Waktu Agar Urut: Participle Tidak Punya Tense, Hanya Urutan Relatif</h2>
+      <p class="section-lead">
+        Aturan emasnya: <strong>Participle Clause bersifat non-finite</strong>&mdash;ia tidak punya penanda waktu (past/present/future) sendiri. Penentu apakah kejadian itu terjadi kemarin, hari ini, atau besok adalah <strong>Verb di Main Clause</strong>. Tugas bentuk participle hanyalah mengatur <strong>siapa duluan, siapa bersamaan, dan siapa hasilnya</strong>.
+      </p>
+
+      <!-- Vector Timeline SVG -->
+      <div class="timeline-svg-wrap">
+        <svg class="timeline-svg" viewBox="0 0 860 290" role="img" aria-label="Diagram urutan waktu empat bentuk participle terhadap main clause">
+          <!-- Vertical gridlines representing relative time -->
+          <line x1="210" y1="24" x2="210" y2="255" class="svg-grid" />
+          <line x1="450" y1="24" x2="450" y2="255" class="svg-axis" />
+          <line x1="690" y1="24" x2="690" y2="255" class="svg-grid" />
+
+          <text x="210" y="16" text-anchor="middle" class="svg-text-title">SEBELUM MAIN CLAUSE (K1)</text>
+          <text x="450" y="16" text-anchor="middle" class="svg-text-title">TITIK AKSI UTAMA (K2 / TENSE)</text>
+          <text x="690" y="16" text-anchor="middle" class="svg-text-title">AKIBAT LANJUTAN (HASIL)</text>
+
+          <!-- Row 1: Having + V3 -->
+          <text x="12" y="64" class="svg-text-title">1. Lebih Dulu (K1 &rarr; K2)</text>
+          <text x="12" y="80" class="svg-text-sub">Having + V3 / Having been + V3</text>
+          <rect x="210" y="48" width="215" height="32" rx="4" class="svg-bar-prior" />
+          <text x="317" y="68" text-anchor="middle" class="svg-text-inv">Having finished the exam</text>
+          <rect x="450" y="48" width="160" height="32" rx="4" class="svg-bar-main" />
+          <text x="530" y="68" text-anchor="middle" class="svg-text-inv">she felt happy</text>
+
+          <!-- Row 2: V-ing / Being + V3 -->
+          <text x="12" y="124" class="svg-text-title">2. Bersamaan (K1 = K2)</text>
+          <text x="12" y="140" class="svg-text-sub">V-ing / Being + Noun / Being + V3</text>
+          <rect x="360" y="108" width="180" height="32" rx="4" class="svg-bar-simul" />
+          <text x="450" y="128" text-anchor="middle" class="svg-text-inv">Waiting for her (atau Being interviewed)</text>
+          <rect x="552" y="108" width="145" height="32" rx="4" class="svg-bar-main" />
+          <text x="624" y="128" text-anchor="middle" class="svg-text-inv">he lost patience</text>
+
+          <!-- Row 3: V3 Passive State -->
+          <text x="12" y="184" class="svg-text-title">3. Kondisi / Syarat Pasif</text>
+          <text x="12" y="200" class="svg-text-sub">V3 langsung (tanpa Being)</text>
+          <rect x="260" y="168" width="180" height="32" rx="4" class="svg-bar-prior" />
+          <text x="350" y="188" text-anchor="middle" class="svg-text-inv">Washed at right temp</text>
+          <rect x="450" y="168" width="215" height="32" rx="4" class="svg-bar-main" />
+          <text x="557" y="188" text-anchor="middle" class="svg-text-inv">it will never shrink (Future)</text>
+
+          <!-- Row 4: Result Clause -->
+          <text x="12" y="244" class="svg-text-title">4. Memicu Hasil (K1 &rarr; Efek)</text>
+          <text x="12" y="260" class="svg-text-sub">Main Clause + koma + V-ing</text>
+          <rect x="330" y="228" width="190" height="32" rx="4" class="svg-bar-main" />
+          <text x="425" y="248" text-anchor="middle" class="svg-text-inv">Prices rose sharply,</text>
+          <rect x="530" y="228" width="230" height="32" rx="4" class="svg-bar-result" />
+          <text x="645" y="248" text-anchor="middle" class="svg-text-inv">making it difficult to save</text>
+        </svg>
+      </div>
+
+      <!-- Interactive Chronology Sequencer -->
+      <div class="sequencer-box">
+        <h3 class="triad-title" style="margin-bottom: var(--space-md);">Penyusun Urutan Waktu Interaktif</h3>
+        <div class="sequencer-controls">
+          <div class="control-group">
+            <label for="seq-order" class="control-label">1. Urutan Kejadian</label>
+            <select id="seq-order" class="control-select" onchange="updateSequencer()">
+              <option value="prior">Aksi 1 selesai lebih dulu (K1 &rarr; K2)</option>
+              <option value="simul">Dua aksi berlangsung bersamaan (K1 = K2)</option>
+              <option value="result">Aksi utama memicu hasil/titik akhir (K1 &rarr; Efek)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="seq-voice" class="control-label">2. Sudut Subjek (Aktif / Pasif)</label>
+            <select id="seq-voice" class="control-select" onchange="updateSequencer()">
+              <option value="active">Aktif (Subjek melakukan aksi)</option>
+              <option value="passive">Pasif (Subjek dikenai aksi)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="seq-tense" class="control-label">3. Waktu Kalimat Utama (Main Clause)</label>
+            <select id="seq-tense" class="control-select" onchange="updateSequencer()">
+              <option value="past">Past (Masa Lampau)</option>
+              <option value="present">Present (Kebiasaan / Saat Ini)</option>
+              <option value="future">Future (Masa Depan)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sequencer-output" id="sequencer-output" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="aside-box" style="margin-top: var(--space-lg);">
+        <strong>Jebakan Urutan Waktu Paling Sering:</strong> Jangan memakai <em>Having + V3</em> jika kedua aksi terjadi <strong>bersamaan</strong>. Pada kalimat <em>&ldquo;While he was waiting for her, he lost his patience&rdquo;</em>, kesabarannya habis <em>saat sedang menunggu</em>&mdash;jadi bentuk yang tepat adalah <strong>Waiting for her, he lost his patience</strong>, bukan <em>Having waited</em>. Sebaliknya, gunakan <em>Having + V3</em> ketika selesainya aksi pertama menjadi sebab atau prasyarat aksi kedua (setara dengan Past Perfect K1 sebelum Past Simple K2).
+      </div>
+    </section>
+
+    <!-- SECTION 05: DIAGNOSTIC QUIZ -->
+    <section id="sec-latihan">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Bagian 05</span>
+          <span class="dossier-meta">Lab Diagnostik</span>
+        </div>
+        <span class="dossier-meta">6 Jebakan Klasik</span>
+      </div>
+
+      <h2 class="section-heading">Uji Intuisi: Tentukan Bentuk, Koma, dan Urutan Waktu yang Tepat</h2>
+      <p class="section-lead">
+        Setiap soal di bawah ini mengangkat jebakan nyata dari materi IELTS dan TOEFL: membedakan gerund vs. participle, menentukan kapan memakai <em>Being</em>, menghindari dangling modifier, hingga mengurutkan kejadian.
+      </p>
+
+      <div class="quiz-container">
+        <div class="quiz-header-bar">
+          <div>
+            <span class="dossier-meta" style="display: block;">Skor Diagnostik Anda</span>
+            <span class="quiz-score-num" id="quiz-score">0 / 6 terjawab</span>
+          </div>
+          <button type="button" class="btn-secondary" onclick="resetQuiz(this)">Ulangi Latihan</button>
+        </div>
+
+        <div class="quiz-grid" id="quiz-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SOURCES FOOTER -->
+    <footer class="sources-footer">
+      <strong>Sumber Materi:</strong> Disusun dari rangkuman tata bahasa <em>Review Grammar Test English</em> (Subject Identification, Gerunds vs. Present Participles, Reduced Adjective &amp; Adverb Clauses), <em>Review Grammar Khusus Tenses</em> (Past Perfect &amp; Urutan Kejadian), <em>From Grammar to Band 7 Plus</em>, <em>IELTS Academic: From Accurate to Natural</em>, <em>IELTS Writing 1 &amp; 2</em> (Participle Clauses untuk Tren &amp; Hasil), serta modul <em>TOEFL &amp; IELTS Structure Skill 13&ndash;14</em>.
+    </footer>
+
+  </main>
+
+  <script>
+    const DISSECTOR_DATA = [
+      {
+        tag: `Gerund Phrase (Berfungsi sebagai Subjek)`,
+        tokens: [
+          { word: `Eating a banana an hour before`, label: `Gerund Phrase = Subjek Tunggal`, cls: `syntax-token--gerund` },
+          { word: `can help.`, label: `Main Verb`, cls: `syntax-token--verb` }
+        ],
+        origin: `Bukan hasil reduksi klausa. Dibentuk langsung dari Gerund (Eating) + Direct Object (a banana) + Modifier (an hour before).`,
+        commaRule: `Dilarang memakai koma sebelum verb utama "can help". Karena frasa ini satu kesatuan subjek, tidak boleh diputus koma.`,
+        mobility: `Tidak bisa dipindah ke belakang begitu saja karena ia mengisi slot Subjek di depan kata kerja.`
+      },
+      {
+        tag: `Reduced Adverb Clause (Aksi Bersamaan)`,
+        tokens: [
+          { word: `Eating a banana with one hand`, label: `Participle Clause (While he was eating...)`, cls: `syntax-token--adv` },
+          { word: `,`, label: `Koma Wajib`, cls: `syntax-token--punct` },
+          { word: `Jack`, label: `Main Subject (Pelaku sama)`, cls: `syntax-token--subj` },
+          { word: `suddenly looked up.`, label: `Main Verb (Past)`, cls: `syntax-token--verb` }
+        ],
+        origin: `Meringkas Adverb Clause waktu: "While Jack was eating a banana with one hand, Jack suddenly looked up."`,
+        commaRule: `Wajib memakai koma karena frasa pembuka adalah keterangan tambahan yang mendahului subjek utama "Jack".`,
+        mobility: `Dapat dipindah ke belakang: "Jack suddenly looked up, eating a banana with one hand."`
+      },
+      {
+        tag: `Reduced Adverb Clause (Status / Identitas Noun)`,
+        tokens: [
+          { word: `Being`, label: `Wajib Being (Nominal)`, cls: `syntax-token--adv` },
+          { word: `an ex-convict`, label: `Status / Noun`, cls: `syntax-token--subj` },
+          { word: `,`, label: `Koma Wajib`, cls: `syntax-token--punct` },
+          { word: `he`, label: `Subjek Sama`, cls: `syntax-token--subj` },
+          { word: `had no hope of finding a job.`, label: `Main Clause (Akibat)`, cls: `syntax-token--verb` }
+        ],
+        origin: `Meringkas Adverb Clause alasan: "Because he was an ex-convict, he had no hope of finding a job."`,
+        commaRule: `Wajib dipisahkan koma. Wajib memakai "Being" karena yang diterangkan adalah status/identitas kata benda ("an ex-convict"), bukan V3.`,
+        mobility: `Dapat diletakkan setelah subjek dengan apit koma: "He, being an ex-convict, had no hope..."`
+      },
+      {
+        tag: `Reduced Adverb Clause (Proses Pasif Simultan)`,
+        tokens: [
+          { word: `Being interviewed`, label: `Passive Participle (Sedang diwawancarai)`, cls: `syntax-token--adv` },
+          { word: `by the press`, label: `Pelaku Pasif (Agent)`, cls: `syntax-token--gerund` },
+          { word: `,`, label: `Koma Wajib`, cls: `syntax-token--punct` },
+          { word: `he`, label: `Subjek Sama`, cls: `syntax-token--subj` },
+          { word: `stayed calm.`, label: `Main Verb`, cls: `syntax-token--verb` }
+        ],
+        origin: `Meringkas Adverb Clause pasif berkelanjutan: "While he was being interviewed by the press, he stayed calm."`,
+        commaRule: `Wajib koma. Memakai "Being + V3" (bukan V3 saja) untuk menekankan bahwa proses pasif itu sedang berlangsung bersamaan saat ia tetap tenang.`,
+        mobility: `Dapat dipindah ke akhir dengan koma jika ingin menonjolkan ketenangannya terlebih dahulu.`
+      },
+      {
+        tag: `Reduced Adjective Clause (Menjelaskan Noun)`,
+        tokens: [
+          { word: `The woman`, label: `Noun Utama (Head)`, cls: `syntax-token--subj` },
+          { word: `standing over there`, label: `Reduced Adj. Clause (who is standing...)`, cls: `syntax-token--adj` },
+          { word: `is my teacher.`, label: `Main Verb + Complement`, cls: `syntax-token--verb` }
+        ],
+        origin: `Meringkas Adjective Clause aktif: "The woman who is standing over there is my teacher." Syarat terpenuhi karena "who" adalah subjek.`,
+        commaRule: `Tanpa koma karena informasinya penting (Defining) untuk mengidentifikasi wanita yang mana.`,
+        mobility: `Tidak bisa dipindah ke depan kalimat (*Standing over there, the woman is my teacher mengubahnya menjadi adverbial).`
+      },
+      {
+        tag: `Reduced Adverb Clause (Urutan Selesai Lebih Dulu)`,
+        tokens: [
+          { word: `Having finished`, label: `Perfect Participle (Kejadian 1)`, cls: `syntax-token--adv` },
+          { word: `his homework`, label: `Objek Participle`, cls: `syntax-token--gerund` },
+          { word: `,`, label: `Koma Wajib`, cls: `syntax-token--punct` },
+          { word: `Harry`, label: `Subjek Sama`, cls: `syntax-token--subj` },
+          { word: `played games.`, label: `Main Verb (Kejadian 2)`, cls: `syntax-token--verb` }
+        ],
+        origin: `Meringkas Adverb Clause urutan waktu: "After he had finished his homework, Harry played games."`,
+        commaRule: `Wajib koma setelah frasa perfect participle. "Having + V3" memastikan PR selesai tuntas sebelum ia bermain game.`,
+        mobility: `Bisa dipindah ke akhir kalimat: "Harry played games, having finished his homework."`
+      }
+    ];
+
+    const BEING_CASES = [
+      {
+        title: `1. Status atau Identitas (Diikuti Kata Benda / Noun)`,
+        rule: `Ketika klausa asal menggunakan "to be + Noun" untuk menyebut profesi, status, atau identitas subjek, bentuk V3 tidak tersedia. Oleh karena itu Anda WAJIB mempertahankan "Being" (atau menyingkatnya sebagai apositif kata benda).`,
+        origin: `Asal: "Because he was an ex-convict..." / "As she was such a great singer..."`,
+        okTitle: `Benar (Pakai Being + Noun)`,
+        okSentence: `Being an ex-convict, he had no hope of finding a job.`,
+        okNote: `Contoh lain: "Being such a great singer, she had no problems finding a job." / "Sally, being the daughter of a bookshop owner, spent..."`,
+        badTitle: `Salah (Menghilangkan Being Tanpa Apositif Jelas)`,
+        badSentence: `An ex-convict, he had no hope... (hanya bisa sebagai apositif, tidak menonjolkan sebab sebaik "Being").`,
+        badNote: `Aturan utama: untuk identitas/status nominal, "Being" adalah penanda hubungan sebab-akibat yang eksplisit.`
+      },
+      {
+        title: `2. Proses Pasif yang Sedang Berlangsung Bersamaan`,
+        rule: `Jika Anda ingin menekankan bahwa subjek sedang mengalami suatu tindakan pasif tepat pada waktu yang sama dengan aksi utama (setara "while he/she is/was being + V3"), gunakan "Being + V3".`,
+        origin: `Asal: "While he was being interviewed by the press, he stayed calm."`,
+        okTitle: `Benar (Being + V3 untuk Proses Bersamaan)`,
+        okSentence: `Being interviewed by the press, he stayed calm.`,
+        okNote: `Kata "Being" menjaga nuansa "sedang diwawancarai saat itu juga", bukan sekadar kondisi setelah wawancara selesai.`,
+        badTitle: `Kurang Tepat Jika Konteksnya Proses Aktif Berlangsung`,
+        badSentence: `Interviewed by the press, he stayed calm (bergeser menjadi "Setelah/Karena diwawancarai").`,
+        badNote: `Memakai V3 saja menghilangkan nuansa progresif ("sedang berlangsung") dari kejadian pasif tersebut.`
+      },
+      {
+        title: `3. Kondisi, Keadaan, atau Pasif Umum (V3 / Adjective)`,
+        rule: `Ketika klausa asal berpola "be + Past Participle (V3)" yang menyatakan kondisi yang menimpa subjek atau alasan pasif (seperti lost, exhausted, shocked, persuaded, built, washed), JANGAN memakai "Being". Langsung pakai V3-nya saja.`,
+        origin: `Asal: "Because George was lost in the jungle..." / "Because he was shocked by the news..."`,
+        okTitle: `Benar (Langsung V3 Tanpa Being)`,
+        okSentence: `Lost in the jungle, George tried to find a river. / Exhausted by the work, she slept.`,
+        okNote: `Contoh lain: "Persuaded by their optimism, he invested..." / "Washed at the right temperature, the cardigan will never shrink."`,
+        badTitle: `Salah / Berlebihan (Memakai Being + V3 Kondisi)`,
+        badSentence: `Being lost in the jungle... / Being exhausted by the work...`,
+        badNote: `Dalam reduced clause standar IELTS/TOEFL, status kondisi yang sudah terwakili oleh V3 tidak perlu ditambahi "Being".`
+      },
+      {
+        title: `4. Status atau Pasif yang Terjadi Lebih Dulu / Berdurasi`,
+        rule: `Jika status atau kejadian pasif tersebut sudah berlangsung selama beberapa waktu sebelum kejadian utama, atau terjadi lebih awal, ganti "Being" menjadi "Having been + ...".`,
+        origin: `Asal: "Since he had been unemployed for so long..." / "Since she had been offered a promotion..."`,
+        okTitle: `Benar (Having been + Status/V3)`,
+        okSentence: `Having been unemployed for so long, he felt he would never find a job.`,
+        okNote: `Juga dipakai untuk pasif lebih dulu: "Having been offered a promotion, she decided to stay in the company."`,
+        badTitle: `Salah Urutan Waktu (Memakai Being Saja)`,
+        badSentence: `Being unemployed for so long, he felt... (tidak menunjukkan durasi lampau sebelum rasa putus asa itu muncul).`,
+        badNote: `Penanda "for so long" menuntut "Having been" agar kedalaman waktunya sesuai.`
+      }
+    ];
+
+    const SEQUENCER_DATA = {
+      'prior|active|past': {
+        formula: `Having + V3, S + V2 (Past Simple)`,
+        sentence: `Having finished the exam, she felt very happy.`,
+        k1: `Kejadian 1 (Lebih Dulu): "She had finished the exam." Dirangkum menjadi "Having finished the exam".`,
+        k2: `Kejadian 2 (Penentu Tense): "She felt very happy" menggunakan Past Simple sehingga seluruh konteks waktu otomatis berada di masa lampau.`
+      },
+      'prior|active|present': {
+        formula: `Having + V3, S + V1/s (Present Simple)`,
+        sentence: `Having spent his childhood in Denmark, he speaks Danish perfectly well.`,
+        k1: `Kejadian 1 (Lebih Dulu): Masa kecilnya di Denmark sudah selesai sebelumnya ("Having spent...").`,
+        k2: `Kejadian 2 (Penentu Tense): Kemampuan berbahasanya berlaku sekarang ("speaks"), sehingga hasil lampau terhubung ke masa kini.`
+      },
+      'prior|active|future': {
+        formula: `Having + V3, S + will + V1 (Future)`,
+        sentence: `Having completed the training, all staff will receive a certificate.`,
+        k1: `Kejadian 1 (Syarat Selesai Duluan): Pelatihan diselesaikan terlebih dahulu ("Having completed...").`,
+        k2: `Kejadian 2 (Penentu Tense): "will receive" menempatkan seluruh urutan pada rencana masa depan.`
+      },
+      'prior|passive|past': {
+        formula: `Having been + V3, S + V2 (Past Simple)`,
+        sentence: `Having been offered a promotion, she decided to stay in the company.`,
+        k1: `Kejadian 1 (Pasif Lebih Dulu): Tawaran promosi diterima lebih dulu ("Since she had been offered...").`,
+        k2: `Kejadian 2 (Penentu Tense): Keputusan bertahan diambil sesudahnya ("decided" — Past Simple).`
+      },
+      'prior|passive|present': {
+        formula: `Having been + V3, S + V1/be (Present)`,
+        sentence: `Having been repaired twice, the machine now runs smoothly.`,
+        k1: `Kejadian 1 (Pasif Lebih Dulu): Perbaikan sudah selesai dilakukan sebelumnya ("Having been repaired...").`,
+        k2: `Kejadian 2 (Penentu Tense): Kondisi sekarang ditunjukkan oleh "now runs".`
+      },
+      'prior|passive|future': {
+        formula: `Having been + V3, S + will + V1 (Future)`,
+        sentence: `Having been approved by the board, the policy will take effect next month.`,
+        k1: `Kejadian 1 (Pasif Lebih Dulu): Persetujuan dewan harus selesai sebelum penerapan.`,
+        k2: `Kejadian 2 (Penentu Tense): "will take effect" mengunci waktu pelaksanaan di masa depan.`
+      },
+      'simul|active|past': {
+        formula: `V-ing ..., S + V2 (Past Simple)`,
+        sentence: `Waiting for her, he lost his patience.`,
+        k1: `Kejadian 1 (Bersamaan): "While he was waiting for her". Pakai V-ing, JANGAN pakai "Having waited".`,
+        k2: `Kejadian 2 (Penentu Tense): "lost" menandakan dua kejadian berlangsung bersamaan di masa lampau.`
+      },
+      'simul|active|present': {
+        formula: `V-ing ..., S + V1/s (Present Simple)`,
+        sentence: `Talking to you, I always feel better.`,
+        k1: `Kejadian 1 (Bersamaan): "When I talk to you" diringkas menjadi "Talking to you".`,
+        k2: `Kejadian 2 (Penentu Tense): "always feel" menyatakan kebenaran umum / kebiasaan saat ini.`
+      },
+      'simul|active|future': {
+        formula: `V-ing ..., S + will + V1 (Future)`,
+        sentence: `Walking along the coast tomorrow, we will see the lighthouse.`,
+        k1: `Kejadian 1 (Bersamaan): Aktivitas berjalan berlangsung beriringan dengan melihat mercusuar.`,
+        k2: `Kejadian 2 (Penentu Tense): "will see" membawa kedua kejadian ke waktu besok.`
+      },
+      'simul|passive|past': {
+        formula: `Being + V3 / V3 ..., S + V2 (Past Simple)`,
+        sentence: `Being interviewed by the press, he stayed calm.`,
+        k1: `Kejadian 1 (Pasif Bersamaan): Proses wawancara sedang terjadi ("While he was being interviewed..."). Untuk kondisi pasif umum gunakan V3 saja: "Shocked by the news, he couldn't speak."`,
+        k2: `Kejadian 2 (Penentu Tense): "stayed" menetapkan waktu lampau.`
+      },
+      'simul|passive|present': {
+        formula: `V3 ..., S + V1/be (Present Simple)`,
+        sentence: `Faced with rising costs, many families cut their spending.`,
+        k1: `Kejadian 1 (Kondisi Pasif Saat Ini): Dihadapkan pada kenaikan biaya (berlangsung sekarang).`,
+        k2: `Kejadian 2 (Penentu Tense): "cut" menunjukkan fakta masa kini.`
+      },
+      'simul|passive|future': {
+        formula: `V3 ..., S + will + V1 (Future)`,
+        sentence: `Washed at the right temperature, the cardigan will never shrink.`,
+        k1: `Kejadian 1 (Syarat Pasif): "When it is washed at the right temperature" &rarr; langsung V3.`,
+        k2: `Kejadian 2 (Penentu Tense): "will never shrink" menetapkan efek di masa depan.`
+      },
+      'result|active|past': {
+        formula: `S + V2 ..., + koma + V-ing (Hasil)`,
+        sentence: `Prices rose sharply, making it difficult for families to save.`,
+        k1: `Kejadian 1 (Pemicu di Main Clause): "Prices rose sharply" terjadi dan memicu efek langsung.`,
+        k2: `Kejadian 2 (Efek Lanjutan): ", making it difficult..." menjelaskan hasil yang mengikuti aksi utama (setara "which made it difficult...").`
+      },
+      'result|active|present': {
+        formula: `S + V1/Present Perf ..., + koma + V-ing (Hasil)`,
+        sentence: `Many countries are investing in solar power, reducing their dependence on oil.`,
+        k1: `Kejadian 1 (Pemicu Saat Ini): Investasi energi surya sedang berlangsung ("are investing").`,
+        k2: `Kejadian 2 (Efek Lanjutan): ", reducing their dependence..." menunjukkan dampak langsungnya.`
+      },
+      'result|active|future': {
+        formula: `S + will/be expected ..., + koma + V-ing (Hasil)`,
+        sentence: `Even greater numbers are expected by 2035, resulting in I.T. becoming the second most popular sector.`,
+        k1: `Kejadian 1 (Proyeksi Masa Depan): Angka diperkirakan naik pada 2035.`,
+        k2: `Kejadian 2 (Efek Lanjutan): ", resulting in..." merangkum konsekuensi masa depan tersebut.`
+      },
+      'result|passive|past': {
+        formula: `S + was/were V3 ..., + koma + V-ing (Hasil)`,
+        sentence: `A new tax was introduced in 2015, forcing many firms to cut costs.`,
+        k1: `Kejadian 1 (Pemicu Pasif): Kebijakan pajak diberlakukan ("was introduced").`,
+        k2: `Kejadian 2 (Efek Lanjutan): ", forcing many firms..." menggunakan V-ing aktif karena seluruh peristiwa itu yang memaksa perusahaan.`
+      },
+      'result|passive|present': {
+        formula: `S + is/are V3 ..., + koma + V-ing (Hasil)`,
+        sentence: `Plastic waste is dumped into rivers, causing severe damage to marine life.`,
+        k1: `Kejadian 1 (Pemicu Pasif Sekarang): Sampah plastik dibuang ke sungai ("is dumped").`,
+        k2: `Kejadian 2 (Efek Lanjutan): ", causing severe damage..." menerangkan akibat yang ditimbulkan.`
+      },
+      'result|passive|future': {
+        formula: `S + will be V3 ..., + koma + V-ing (Hasil)`,
+        sentence: `Three offices will be closed next year, leaving fifty employees without local jobs.`,
+        k1: `Kejadian 1 (Pemicu Pasif Mendatang): Penutupan kantor akan dilakukan tahun depan.`,
+        k2: `Kejadian 2 (Efek Lanjutan): ", leaving fifty employees..." menyatakan dampak akhir dari tindakan pasif tersebut.`
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        prompt: `Pilih kalimat pembuka yang paling tepat dan alami:`,
+        options: [
+          `Being lost in the jungle, George tried to find a river.`,
+          `Lost in the jungle, George tried to find a river.`,
+          `Losing in the jungle, George tried to find a river.`
+        ],
+        answer: 1,
+        explanation: `Untuk kondisi/keadaan yang dinyatakan oleh Past Participle (lost, exhausted, shocked), jangan memakai "Being". Langsung gunakan V3: "Lost in the jungle...".`
+      },
+      {
+        prompt: `Manakah struktur kalimat dengan Gerund Phrase yang benar?`,
+        options: [
+          `Conducting lab experiments, is surprisingly fun.`,
+          `Conducting lab experiments are, surprisingly, fun.`,
+          `Conducting lab experiments is, surprisingly, fun.`
+        ],
+        answer: 2,
+        explanation: `Gerund phrase tunggal ("Conducting lab experiments") berfungsi sebagai Subjek tunggal sehingga memakai verb "is", dan TIDAK boleh ada koma memisahkan subjek dari verb-nya.`
+      },
+      {
+        prompt: `Perbaiki kalimat jebakan ini agar tidak mengalami dangling modifier: "___ with soda, the cocktail tastes even better."`,
+        options: [
+          `Mixing it`,
+          `Mixed`,
+          `Having mixed`
+        ],
+        answer: 1,
+        explanation: `Subjek klausa utama adalah "the cocktail" (benda pasif yang dicampur, bukan pelaku). Maka participle pembuka harus berbentuk pasif V3 ("Mixed with soda").`
+      },
+      {
+        prompt: `Manakah klausa relatif di bawah ini yang TIDAK BISA diringkas menjadi participle phrase?`,
+        options: [
+          `The woman who is standing over there is my teacher.`,
+          `The house which was built in 1920 is for sale.`,
+          `The man that I just met is the tour guide.`
+        ],
+        answer: 2,
+        explanation: `Pada "The man that I just met", kata hubung "that" berfungsi sebagai OBJEK dari kata kerja "met" (subjeknya adalah "I"). Adjective clause hanya bisa diringkas jika relative pronoun berfungsi sebagai SUBJEK.`
+      },
+      {
+        prompt: `Pilih bentuk yang paling tepat untuk dua kejadian yang berlangsung BERSAMAAN: "___ for her, he lost his patience."`,
+        options: [
+          `Waiting`,
+          `Having waited`,
+          `Waited`
+        ],
+        answer: 0,
+        explanation: `Kesabarannya habis saat ia sedang menunggu (aksi bersamaan: While he was waiting...). Jangan memakai "Having waited" karena bukan aksi yang sudah selesai lebih dulu.`
+      },
+      {
+        prompt: `Pilih struktur yang benar untuk kalimat pembuka dengan preposisi:`,
+        options: [
+          `Despite it was raining, we went out.`,
+          `Despite of being tired, she kept working.`,
+          `Despite being tired, she kept working.`
+        ],
+        answer: 2,
+        explanation: `"Despite" adalah preposisi (tanpa "of") yang wajib diikuti Noun atau Gerund (-ing), bukan klausa lengkap S+V.`
+      }
+    ];
+
+    const quizState = {};
+
+    function scrollToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function selectDissector(idx, btnEl) {
+      const stage = document.getElementById(`dissector-stage`);
+      const data = DISSECTOR_DATA[idx];
+      if (!stage || !data) return;
+
+      const allBtns = document.querySelectorAll(`.sentence-choice`);
+      allBtns.forEach(function (b) { b.classList.remove(`is-active`); });
+      if (btnEl) btnEl.classList.add(`is-active`);
+
+      let tokensHtml = ``;
+      data.tokens.forEach(function (t) {
+        tokensHtml += `
+          <div class="syntax-token ${t.cls}">
+            <span class="token-word">${t.word}</span>
+            <span class="token-label">${t.label}</span>
+          </div>
+        `;
+      });
+
+      stage.innerHTML = `
+        <div>
+          <span class="role-tag tag-gerund" style="margin-bottom: var(--space-xs);">${data.tag}</span>
+          <div class="token-canvas">${tokensHtml}</div>
+        </div>
+        <div class="dissector-grid">
+          <div class="dissector-fact">
+            <div class="dissector-fact-label">Asal &amp; Pembentukan</div>
+            <p class="dissector-fact-val">${data.origin}</p>
+          </div>
+          <div class="dissector-fact">
+            <div class="dissector-fact-label">Aturan Koma</div>
+            <p class="dissector-fact-val">${data.commaRule}</p>
+          </div>
+          <div class="dissector-fact">
+            <div class="dissector-fact-label">Pengaturan Posisi</div>
+            <p class="dissector-fact-val">${data.mobility}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectBeingCase(idx, btnEl) {
+      const container = document.getElementById(`being-compare`);
+      const data = BEING_CASES[idx];
+      if (!container || !data) return;
+
+      const tabs = document.querySelectorAll(`.being-tab`);
+      tabs.forEach(function (t) { t.classList.remove(`is-active`); });
+      if (btnEl) btnEl.classList.add(`is-active`);
+
+      container.innerHTML = `
+        <div class="being-panel">
+          <span class="index-num" style="margin-bottom: var(--space-sm);">ATURAN KASUS 0${idx + 1}</span>
+          <h3 class="triad-title" style="margin-bottom: var(--space-sm);">${data.title}</h3>
+          <p style="margin: 0 0 var(--space-md);">${data.rule}</p>
+          <div class="aside-box">
+            <strong>Klausa Utuh Asal:</strong><br>
+            <span>${data.origin}</span>
+          </div>
+        </div>
+        <div class="being-panel">
+          <div class="verdict-row" style="margin-top: 0;">
+            <div class="verdict-box verdict-box--ok">
+              <span class="verdict-label verdict-label--ok">${data.okTitle}</span>
+              <p class="pair-item-sentence">${data.okSentence}</p>
+              <p class="pair-item-note">${data.okNote}</p>
+            </div>
+            <div class="verdict-box verdict-box--bad">
+              <span class="verdict-label verdict-label--bad">${data.badTitle}</span>
+              <p class="pair-item-sentence">${data.badSentence}</p>
+              <p class="pair-item-note">${data.badNote}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function filterLookalikes(category, btnEl) {
+      const pills = document.querySelectorAll(`.filter-pill`);
+      pills.forEach(function (p) { p.classList.remove(`is-active`); });
+      if (btnEl) btnEl.classList.add(`is-active`);
+
+      const cards = document.querySelectorAll(`.lookalike-card`);
+      cards.forEach(function (card) {
+        const cardCat = card.getAttribute(`data-cat`);
+        if (category === `all` || cardCat === category) {
+          card.classList.remove(`is-hidden`);
+        } else {
+          card.classList.add(`is-hidden`);
+        }
+      });
+    }
+
+    function updateSequencer() {
+      const orderEl = document.getElementById(`seq-order`);
+      const voiceEl = document.getElementById(`seq-voice`);
+      const tenseEl = document.getElementById(`seq-tense`);
+      const outEl = document.getElementById(`sequencer-output`);
+      if (!orderEl || !voiceEl || !tenseEl || !outEl) return;
+
+      const key = `${orderEl.value}|${voiceEl.value}|${tenseEl.value}`;
+      const item = SEQUENCER_DATA[key];
+      if (!item) return;
+
+      outEl.innerHTML = `
+        <div class="seq-formula-row">
+          <span class="dossier-pill">Pola Urutan</span>
+          <span class="mono-formula">${item.formula}</span>
+        </div>
+        <p class="seq-sentence">&ldquo;${item.sentence}&rdquo;</p>
+        <div class="seq-breakdown">
+          <div class="seq-step">
+            <div class="dissector-fact-label">Peran Participle (Urutan Relatif)</div>
+            <p style="margin: 0; font-size: 0.94rem;">${item.k1}</p>
+          </div>
+          <div class="seq-step">
+            <div class="dissector-fact-label">Peran Main Clause (Penentu Waktu)</div>
+            <p style="margin: 0; font-size: 0.94rem;">${item.k2}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuiz() {
+      const grid = document.getElementById(`quiz-grid`);
+      if (!grid) return;
+
+      let html = ``;
+      QUIZ_QUESTIONS.forEach(function (q, qIdx) {
+        let optsHtml = ``;
+        q.options.forEach(function (opt, oIdx) {
+          optsHtml += `
+            <button type="button" class="quiz-opt" id="q-${qIdx}-opt-${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})">
+              ${opt}
+            </button>
+          `;
+        });
+        html += `
+          <article class="quiz-card">
+            <div class="triad-card-head">
+              <span class="index-num">SOAL 0${qIdx + 1}</span>
+            </div>
+            <p class="quiz-prompt">${q.prompt}</p>
+            <div class="quiz-options">${optsHtml}</div>
+            <div class="quiz-feedback" id="q-fb-${qIdx}"></div>
+          </article>
+        `;
+      });
+      grid.innerHTML = html;
+      updateQuizScore();
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      const q = QUIZ_QUESTIONS[qIdx];
+      const fb = document.getElementById(`q-fb-${qIdx}`);
+      if (!q || !fb) return;
+
+      const isCorrect = (oIdx === q.answer);
+      quizState[qIdx] = isCorrect;
+
+      q.options.forEach(function (_, idx) {
+        const btn = document.getElementById(`q-${qIdx}-opt-${idx}`);
+        if (!btn) return;
+        btn.disabled = true;
+        if (idx === q.answer) {
+          btn.classList.add(`is-correct`);
+        } else if (idx === oIdx && !isCorrect) {
+          btn.classList.add(`is-wrong`);
+        }
+      });
+
+      fb.classList.add(`is-visible`);
+      fb.innerHTML = `<strong>${isCorrect ? `Tepat!` : `Kurang tepat.`}</strong> ${q.explanation}`;
+      updateQuizScore();
+    }
+
+    function updateQuizScore() {
+      const scoreEl = document.getElementById(`quiz-score`);
+      if (!scoreEl) return;
+      const answeredCount = Object.keys(quizState).length;
+      const correctCount = Object.values(quizState).filter(function (v) { return v === true; }).length;
+      scoreEl.textContent = `${correctCount} benar dari ${answeredCount} / ${QUIZ_QUESTIONS.length} soal`;
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik sekali lagi untuk ulangi`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Ulangi Latihan`;
+      }
+      Object.keys(quizState).forEach(function (k) { delete quizState[k]; });
+      renderQuiz();
+    }
+
+    // Initialize interactive sections on load
+    document.addEventListener(`DOMContentLoaded`, function () {
+      const firstChoice = document.querySelector(`.sentence-choice`);
+      selectDissector(0, firstChoice);
+
+      const firstTab = document.querySelector(`.being-tab`);
+      selectBeingCase(0, firstTab);
+
+      updateSequencer();
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>

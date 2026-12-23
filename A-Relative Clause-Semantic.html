@@ -1,0 +1,2268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Dossier Gramatika Lengkap: Relative Clause, Semantik, IELTS 4-Skill & Subject–Verb Agreement</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e6f0f3;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fdeceb;
+      --on-error: #ffffff;
+
+      /* Semantic tokens */
+      --positive: #2b6e52;
+      --positive-soft: #e6f2ec;
+      --warning: #b86e00;
+      --warning-soft: #fdf2db;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p { margin: 0 0 var(--space-md) 0; max-width: 68ch; }
+    p:last-child { margin-bottom: 0; }
+    ul, ol { margin: 0 0 var(--space-md) 0; padding-left: var(--space-lg); max-width: 68ch; }
+    li { margin-bottom: var(--space-xs); }
+    code, .mono {
+      font-family: var(--font-label);
+      font-size: 0.9em;
+      background: var(--surface-container);
+      padding: 0.1em 0.35em;
+      border-radius: var(--badge-radius);
+    }
+
+    /* Briefing Defining Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-title {
+      font-size: var(--display-size);
+      line-height: 1.08;
+      margin-bottom: var(--space-sm);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.45;
+      color: var(--secondary);
+      max-width: 66ch;
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-heading {
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      margin-bottom: var(--space-xs);
+    }
+    .section-deck {
+      font-family: var(--font-body);
+      font-weight: 600;
+      color: var(--secondary);
+      font-size: 1.05rem;
+      max-width: 68ch;
+      margin-bottom: var(--space-lg);
+    }
+    .sub-heading {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin-bottom: var(--space-sm);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card--compact {
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-size: 2rem;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+      font-variant-numeric: tabular-nums;
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    /* Tags & Chips */
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.18rem 0.5rem;
+      border-radius: var(--rounded);
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+    }
+    .tag--slate {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag--positive {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    .tag--error {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      line-height: 1.25;
+      padding: 0.55rem 0.95rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn--primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn--primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Navigation Index Grid */
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .toc-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      text-decoration: none;
+      color: var(--on-surface);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-item:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .toc-item-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.3;
+    }
+    .toc-item-sub {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    /* Key Summary KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Two-column asymmetric splits */
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-balanced {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 600;
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Example & Syntax Highlights */
+    .ex-block {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      margin-bottom: var(--space-sm);
+    }
+    .ex-block--positive {
+      border-left-color: var(--positive);
+      background: var(--positive-soft);
+    }
+    .ex-block--error {
+      border-left-color: var(--error);
+      background: var(--error-soft);
+    }
+    .ex-block--warning {
+      border-left-color: var(--warning);
+      background: var(--warning-soft);
+    }
+    .ex-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .hl-rp {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      padding: 0 0.25rem;
+      border-radius: 2px;
+    }
+    .hl-clause {
+      border-bottom: 2px solid var(--secondary);
+      font-weight: 600;
+    }
+    .hl-omit {
+      text-decoration: line-through;
+      color: var(--error);
+      opacity: 0.75;
+    }
+
+    /* Interactive Diagram & SVG styling */
+    .svg-panel {
+      width: 100%;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .svg-panel svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .svg-node:hover rect,
+    .svg-node:hover circle {
+      stroke-width: 2.2;
+    }
+
+    /* Form Controls */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .text-input, .select-input {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      padding: 0.55rem 0.75rem;
+      min-height: 44px;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .select-input {
+      padding-right: 2rem;
+    }
+
+    /* Quiz Options */
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
+      padding: 0.65rem var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .quiz-option.is-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-option.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    /* Collapsible Details */
+    details.dossier-details {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.dossier-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--secondary);
+      padding: var(--space-xs) 0;
+      list-style-position: inside;
+      min-height: 36px;
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.will-animate {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container queries for cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 460px) {
+      .inner-two-col { grid-template-columns: 1fr !important; }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 780px) {
+      .split-asymmetric, .split-balanced {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-xl);
+        gap: var(--space-lg);
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD / HERO -->
+    <header id="top">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Briefing Gramatika</span>
+          <span class="dossier-meta">Peta Relative Clause · Semantik · IELTS 4-Skill · Subject–Verb Agreement</span>
+        </div>
+        <span class="dossier-meta">Edisi Referensi Lengkap</span>
+      </div>
+
+      <h1 class="hero-title">Arsitektur Relative Clause, Semantik Makna &amp; Subject–Verb Agreement</h1>
+      <p class="standfirst">Panduan analitis lengkap dalam bahasa Indonesia: dari klasifikasi <em>relative pronoun</em> dan <em>relative adverb</em>, logika himpunan <em>defining vs. non-defining</em>, kasus khusus <em>sentential relative clause</em>, aturan <em>omission &amp; reduction</em>, hingga integrasi strategis untuk IELTS Reading, Writing, Listening, Speaking, dan anomali SVA.</p>
+
+      <!-- KPI / Framing Strip -->
+      <div class="kpi-grid">
+        <div class="figure-card figure-card--compact">
+          <div class="dossier-meta">Cakupan Penghubung</div>
+          <div class="value">8 + 1</div>
+          <p class="toc-item-sub">5 <em>Relative Pronoun</em> (who, whom, whose, which, that) + 3 <em>Relative Adverb</em> (where, when, why) + 1 <em>Nominal</em> (what).</p>
+        </div>
+        <div class="figure-card figure-card--compact">
+          <div class="dossier-meta">Hukum Koma &amp; Reduksi</div>
+          <div class="value">2 Kutub</div>
+          <p class="toc-item-sub"><strong>Omission</strong> hanya jika RPO + tanpa koma; <strong>Reduction</strong> hanya jika RPS (diikuti verb).</p>
+        </div>
+        <div class="figure-card figure-card--compact">
+          <div class="dossier-meta">Target IELTS Band 7–8+</div>
+          <div class="value">4 Skill</div>
+          <p class="toc-item-sub">Ketajaman logika TFNG Reading, variasi kalimat Writing, deteksi elipsis Listening, dan kefasihan Speaking.</p>
+        </div>
+        <div class="figure-card figure-card--compact">
+          <div class="dossier-meta">Peta SVA &amp; Anomali</div>
+          <div class="value">10 Klaster</div>
+          <p class="toc-item-sub">Mencakup <em>true subject</em>, <em>one of the vs. the only one of the</em>, uncountable, hingga inversi bersyarat.</p>
+        </div>
+      </div>
+
+      <!-- Navigation Index -->
+      <nav aria-label="Daftar Isi Dossier">
+        <div class="toc-grid">
+          <a class="toc-item" href="#sec-peta">
+            <span class="index-num">01</span>
+            <div>
+              <div class="toc-item-title">Peta Pola &amp; Infografik Klasifikasi</div>
+              <div class="toc-item-sub">Pronoun, Adverb sebagai Adj. Clause, &amp; fungsi RPS/RPO</div>
+            </div>
+          </a>
+          <a class="toc-item" href="#sec-semantik">
+            <span class="index-num">02</span>
+            <div>
+              <div class="toc-item-title">Defining vs. Non-Defining &amp; Semantik Pilot</div>
+              <div class="toc-item-sub">Implikasi logis himpunan (A) vs (B) dengan diagram SVG</div>
+            </div>
+          </a>
+          <a class="toc-item" href="#sec-sentential">
+            <span class="index-num">03</span>
+            <div>
+              <div class="toc-item-title">Sentential Relative Clause (Kasus Khusus)</div>
+              <div class="toc-item-sub">Kapan klausa relatif menjelaskan seluruh klausa di depan</div>
+            </div>
+          </a>
+          <a class="toc-item" href="#sec-omission">
+            <span class="index-num">04</span>
+            <div>
+              <div class="toc-item-title">Omission, Reduction &amp; Lab Transformasi</div>
+              <div class="toc-item-sub">Syarat mutlak penghapusan, 4 pola reduksi, &amp; dangling modifier</div>
+            </div>
+          </a>
+          <a class="toc-item" href="#sec-errors">
+            <span class="index-num">05</span>
+            <div>
+              <div class="toc-item-title">Pemilihan Pemakaian &amp; Frequent Errors</div>
+              <div class="toc-item-sub">Double subject, that setelah koma, where vs that, &amp; preposisi</div>
+            </div>
+          </a>
+          <a class="toc-item" href="#sec-ielts">
+            <span class="index-num">06</span>
+            <div>
+              <div class="toc-item-title">Korelasi 4 Skill IELTS &amp; Exception</div>
+              <div class="toc-item-sub">Reading, Writing Task 1–2, Listening, &amp; Speaking Part 1–3</div>
+            </div>
+          </a>
+          <a class="toc-item" href="#sec-sva">
+            <span class="index-num">07</span>
+            <div>
+              <div class="toc-item-title">Subject–Verb Agreement Super Lengkap</div>
+              <div class="toc-item-sub">10 klaster aturan, pola sering salah &amp; anomali langka C1–C2</div>
+            </div>
+          </a>
+          <a class="toc-item" href="#sec-quiz">
+            <span class="index-num">08</span>
+            <div>
+              <div class="toc-item-title">Uji Diagnostik Terpadu (10 Kasus)</div>
+              <div class="toc-item-sub">Latihan interaktif dengan analisis aturan per soal</div>
+            </div>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- SECTION 01: PETA POLA & INFOGRAFIK KLASIFIKASI -->
+    <section id="sec-peta" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">01 · Klasifikasi &amp; Peta Pola</span>
+          <span class="dossier-meta">Adjective Clause · Relative Pronoun · Relative Adverb</span>
+        </div>
+      </div>
+
+      <h2 class="section-heading">Peta Pola Relative Pronoun &amp; Relative Adverb: Mengapa Keduanya Satu Keluarga?</h2>
+      <p class="section-deck">Baik <em>relative pronoun</em> maupun <em>relative adverb</em> adalah "pintu masuk" ke dalam <strong>Adjective Clause</strong> (klausa relatif) yang berfungsi sebagai <em>post-modifier</em> di dalam sebuah <em>Noun Phrase</em>—yakni membatasi, mengidentifikasi, atau menambah informasi tentang kata benda (<em>antecedent</em>) tepat di depannya.</p>
+
+      <div class="split-asymmetric">
+        <!-- Interactive SVG Infographic -->
+        <div class="svg-panel">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+            <div>
+              <strong style="font-family:var(--font-headline); font-size:1.1rem;">Infografik Pohon Keputusan &amp; Hubungan Makna</strong>
+              <div class="dossier-meta">Klik salah satu jalur di bawah atau node pada bagan</div>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-bottom:var(--space-md);" role="group" aria-label="Pilih kategori antecedent">
+            <button type="button" class="btn is-active" id="map-btn-person" onclick="selectMapBranch('person')">Orang (Who/Whom/That)</button>
+            <button type="button" class="btn" id="map-btn-thing" onclick="selectMapBranch('thing')">Benda (Which/That)</button>
+            <button type="button" class="btn" id="map-btn-poss" onclick="selectMapBranch('poss')">Milik (Whose)</button>
+            <button type="button" class="btn" id="map-btn-adv" onclick="selectMapBranch('adv')">Tempat/Waktu/Alasan</button>
+            <button type="button" class="btn" id="map-btn-sent" onclick="selectMapBranch('sent')">Seluruh Klausa (, Which)</button>
+            <button type="button" class="btn" id="map-btn-what" onclick="selectMapBranch('what')">Nominal (What)</button>
+          </div>
+
+          <svg viewBox="0 0 680 420" role="img" aria-label="Infografik Klasifikasi Relative Pronoun dan Relative Adverb">
+            <!-- Root Node -->
+            <rect x="20" y="175" width="145" height="70" rx="6" fill="var(--primary)" stroke="var(--outline)" stroke-width="1.5"></rect>
+            <text x="92" y="203" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-body)" font-size="13" font-weight="700">ADJECTIVE CLAUSE</text>
+            <text x="92" y="222" text-anchor="middle" fill="var(--primary-container)" font-family="var(--font-label)" font-size="10">Post-modifier Noun</text>
+
+            <!-- Connectors from Root -->
+            <path d="M165 210 C205 210, 200 45, 240 45" fill="none" stroke="var(--data-context)" stroke-width="2" id="path-person"></path>
+            <path d="M165 210 C205 210, 200 112, 240 112" fill="none" stroke="var(--data-context)" stroke-width="2" id="path-thing"></path>
+            <path d="M165 210 C205 210, 200 178, 240 178" fill="none" stroke="var(--data-context)" stroke-width="2" id="path-poss"></path>
+            <path d="M165 210 C205 210, 200 245, 240 245" fill="none" stroke="var(--data-context)" stroke-width="2" id="path-adv"></path>
+            <path d="M165 210 C205 210, 200 312, 240 312" fill="none" stroke="var(--data-context)" stroke-width="2" id="path-sent"></path>
+            <path d="M165 210 C205 210, 200 378, 240 378" fill="none" stroke="var(--data-context)" stroke-width="2" id="path-what"></path>
+
+            <!-- Branch 1: Person -->
+            <g class="svg-node" id="node-person" role="button" aria-label="1. Orang (People)" onclick="selectMapBranch('person')" onkeydown="handleMapKey(event, 'person')" tabindex="0">
+              <rect x="240" y="18" width="190" height="54" rx="5" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="2"></rect>
+              <text x="252" y="39" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="700">1. Orang (People)</text>
+              <text x="252" y="57" fill="var(--secondary)" font-family="var(--font-label)" font-size="11">who · whom · that</text>
+
+              <line x1="430" y1="45" x2="460" y2="45" stroke="var(--secondary)" stroke-width="1.5"></line>
+              <rect x="460" y="18" width="205" height="54" rx="5" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.2"></rect>
+              <text x="472" y="38" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11" font-weight="600">RPS (Subjek): who / that</text>
+              <text x="472" y="56" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">RPO (Objek): who(m) / that / Ø</text>
+            </g>
+
+            <!-- Branch 2: Thing -->
+            <g class="svg-node" id="node-thing" role="button" aria-label="2. Benda atau Konsep" onclick="selectMapBranch('thing')" onkeydown="handleMapKey(event, 'thing')" tabindex="0">
+              <rect x="240" y="85" width="190" height="54" rx="5" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+              <text x="252" y="106" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="700">2. Benda / Konsep</text>
+              <text x="252" y="124" fill="var(--secondary)" font-family="var(--font-label)" font-size="11">which · that</text>
+
+              <line x1="430" y1="112" x2="460" y2="112" stroke="var(--outline-variant)" stroke-width="1.5"></line>
+              <rect x="460" y="85" width="205" height="54" rx="5" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.2"></rect>
+              <text x="472" y="105" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11" font-weight="600">Defining: which / that / Ø(obj)</text>
+              <text x="472" y="123" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">Non-def: , which (tanpa that/Ø)</text>
+            </g>
+
+            <!-- Branch 3: Possession -->
+            <g class="svg-node" id="node-poss" role="button" aria-label="3. Kepemilikan (Whose)" onclick="selectMapBranch('poss')" onkeydown="handleMapKey(event, 'poss')" tabindex="0">
+              <rect x="240" y="151" width="190" height="54" rx="5" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+              <text x="252" y="172" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="700">3. Kepemilikan (Orang/Benda)</text>
+              <text x="252" y="190" fill="var(--secondary)" font-family="var(--font-label)" font-size="11">whose + Noun</text>
+
+              <line x1="430" y1="178" x2="460" y2="178" stroke="var(--outline-variant)" stroke-width="1.5"></line>
+              <rect x="460" y="151" width="205" height="54" rx="5" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.2"></rect>
+              <text x="472" y="171" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11" font-weight="600">Determiner posesif (tak bisa Ø)</text>
+              <text x="472" y="189" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">Artinya: "yang [noun]-nya..."</text>
+            </g>
+
+            <!-- Branch 4: Relative Adverbs -->
+            <g class="svg-node" id="node-adv" role="button" aria-label="4. Relative Adverb" onclick="selectMapBranch('adv')" onkeydown="handleMapKey(event, 'adv')" tabindex="0">
+              <rect x="240" y="218" width="190" height="54" rx="5" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+              <text x="252" y="239" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="700">4. Relative Adverb</text>
+              <text x="252" y="257" fill="var(--secondary)" font-family="var(--font-label)" font-size="11">where · when · why</text>
+
+              <line x1="430" y1="245" x2="460" y2="245" stroke="var(--outline-variant)" stroke-width="1.5"></line>
+              <rect x="460" y="218" width="205" height="54" rx="5" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.2"></rect>
+              <text x="472" y="238" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11" font-weight="600">Setara: Prep + which</text>
+              <text x="472" y="256" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">Tempat / Waktu / Alasan</text>
+            </g>
+
+            <!-- Branch 5: Sentential -->
+            <g class="svg-node" id="node-sent" role="button" aria-label="5. Sentential Clause" onclick="selectMapBranch('sent')" onkeydown="handleMapKey(event, 'sent')" tabindex="0">
+              <rect x="240" y="285" width="190" height="54" rx="5" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+              <text x="252" y="306" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="700">5. Sentential Clause</text>
+              <text x="252" y="324" fill="var(--secondary)" font-family="var(--font-label)" font-size="11">, which + Verb (Singular)</text>
+
+              <line x1="430" y1="312" x2="460" y2="312" stroke="var(--outline-variant)" stroke-width="1.5"></line>
+              <rect x="460" y="285" width="205" height="54" rx="5" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.2"></rect>
+              <text x="472" y="305" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11" font-weight="600">Merujuk 1 KLAUSA utuh</text>
+              <text x="472" y="323" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">Wajib koma; makna evaluasi/hasil</text>
+            </g>
+
+            <!-- Branch 6: Nominal What -->
+            <g class="svg-node" id="node-what" role="button" aria-label="6. Nominal Relative Pronoun What" onclick="selectMapBranch('what')" onkeydown="handleMapKey(event, 'what')" tabindex="0">
+              <rect x="240" y="351" width="190" height="54" rx="5" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+              <text x="252" y="372" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="700">6. Nominal (Tanpa Antecedent)</text>
+              <text x="252" y="390" fill="var(--secondary)" font-family="var(--font-label)" font-size="11">what = the thing(s) that</text>
+
+              <line x1="430" y1="378" x2="460" y2="378" stroke="var(--outline-variant)" stroke-width="1.5"></line>
+              <rect x="460" y="351" width="205" height="54" rx="5" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.2"></rect>
+              <text x="472" y="371" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11" font-weight="600">Bukan Adjective Clause murni</text>
+              <text x="472" y="389" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">Menjadi Noun Clause (S / O)</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Detail Panel beside Infographic (Spatial Contiguity) -->
+        <div class="figure-card" id="map-detail-card" aria-live="polite">
+          <!-- Populated by JS on load -->
+        </div>
+      </div>
+
+      <!-- Relative Adverb Deep Dive -->
+      <div class="figure-card" style="margin-top:var(--space-lg);">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+          <span class="tag tag--slate">Posisi Sintaksis</span>
+          <h3 class="sub-heading" style="margin:0;">Mengapa Relative Adverb (<em>where, when, why</em>) Adalah Bagian dari Adjective Clause?</h3>
+        </div>
+        <p>Banyak pembelajar keliru mengira kata <em>where</em> dan <em>when</em> otomatis membentuk <em>Adverb Clause</em>. Kuncinya ada pada <strong>apa yang diterangkan di depannya</strong>. Jika didahului <strong>Kata Benda (Noun)</strong> seperti <em>the place, the hotel, the day, the year, the reason</em>, maka klausa tersebut adalah <strong>Adjective Clause</strong> yang bertugas memodifikasi noun itu—bukan memodifikasi kata kerja utama.</p>
+
+        <div class="table-wrap" style="margin-top:var(--space-md);">
+          <table>
+            <thead>
+              <tr>
+                <th>Relative Adverb</th>
+                <th>Antecedent Wajib</th>
+                <th>Ekuivalen Formal (Prep + Which)</th>
+                <th>Contoh Kalimat &amp; Uji Makna</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>where</strong></td>
+                <td>Tempat (<em>place, city, bench, shop, hotel</em>)</td>
+                <td><code>in / at / on + which</code></td>
+                <td><em>The bench <strong>where</strong> they were sitting was dirty.</em><br><span style="color:var(--on-surface-variant); font-size:0.88rem;">= The bench <strong>on which</strong> they were seated was dirty.</span></td>
+              </tr>
+              <tr>
+                <td><strong>when</strong></td>
+                <td>Waktu (<em>day, year, summer, time, moment</em>)</td>
+                <td><code>on / in / at + which</code></td>
+                <td><em>The coach changed the time <strong>when</strong> the players had to get up.</em><br><span style="color:var(--on-surface-variant); font-size:0.88rem;">= ...the time <strong>at which</strong> the players had to get up.</span></td>
+              </tr>
+              <tr>
+                <td><strong>why</strong></td>
+                <td>Alasan (khususnya <em>the reason</em>)</td>
+                <td><code>for which</code></td>
+                <td><em>The main reason <strong>why</strong> people leave is low pay.</em><br><span style="color:var(--on-surface-variant); font-size:0.88rem;">Bisa di-omit atau diganti <em>that</em>: "The reason (that) he left..."</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ex-block ex-block--warning" style="margin-top:var(--space-md);">
+          <span class="ex-label">Jebakan Klasik: Tempat sebagai Objek vs. Tempat sebagai Keterangan</span>
+          <p style="margin-bottom:var(--space-xs);">Jangan gunakan <em>where</em> hanya karena melihat kata benda tempat di depannya. Uji apakah tempat itu berfungsi sebagai <strong>Objek Langsung</strong> dari verb di dalam klausa atau sebagai <strong>Keterangan Tempat (Adverbial)</strong>:</p>
+          <p style="margin-bottom:4px;"><strong>Objek Langsung (Wajib <code>that / which / Ø</code>):</strong> <em>I love the beach</em> &rarr; <em>The place <strong>that</strong> I love is the beach.</em> <span style="color:var(--error);">(Salah: *The place where I love*)</span></p>
+          <p><strong>Keterangan Tempat (Wajib <code>where</code>):</strong> <em>I met her <strong>at</strong> the beach</em> &rarr; <em>The place <strong>where</strong> I met her was the beach.</em></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: DEFINING VS NON-DEFINING & SEMANTIK PILOT -->
+    <section id="sec-semantik" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">02 · Semantik &amp; Implikasi Logis</span>
+          <span class="dossier-meta">Defining (Restrictive) vs. Non-Defining (Non-Restrictive)</span>
+        </div>
+      </div>
+
+      <h2 class="section-heading">Koma Mengubah Kebenaran Logis: Studi Kasus Kalimat Pilot</h2>
+      <p class="section-deck">Perbedaan antara <em>Defining</em> (tanpa koma) dan <em>Non-Defining</em> (diapit koma) bukan sekadar gaya penulisan tanda baca—melainkan perbedaan <strong>semantik himpunan (set-theory implication)</strong> yang menentukan siapa yang dimaksud oleh kalimat.</p>
+
+      <!-- Interactive Semantic Pilot Lab -->
+      <div class="figure-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md); margin-bottom:var(--space-md);">
+          <div>
+            <span class="tag">Laboratorium Semantik Interaktif</span>
+            <h3 class="sub-heading" style="margin-top:var(--space-xs); margin-bottom:0;">Bandingkan Kalimat (A) vs. Kalimat (B)</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="Pilih versi kalimat pilot">
+            <button type="button" class="btn is-active" id="pilot-btn-a" onclick="setPilotMode('A')">Mode (A): Defining (Tanpa Koma)</button>
+            <button type="button" class="btn" id="pilot-btn-b" onclick="setPilotMode('B')">Mode (B): Non-Defining (Dengan Koma)</button>
+          </div>
+        </div>
+
+        <div class="split-balanced" style="margin-bottom:var(--space-lg);">
+          <div class="ex-block" id="pilot-box-a" style="border-left-width:4px;">
+            <span class="ex-label">Kalimat (A) — Defining / Restrictive</span>
+            <p style="font-family:var(--font-headline); font-size:1.15rem;">The pilots <span class="hl-clause">who had completed simulator training</span> passed the inspection.</p>
+          </div>
+          <div class="ex-block" id="pilot-box-b" style="border-left-width:4px; opacity:0.65;">
+            <span class="ex-label">Kalimat (B) — Non-Defining / Non-Restrictive</span>
+            <p style="font-family:var(--font-headline); font-size:1.15rem;">The pilots<span class="hl-rp">,</span> <span class="hl-clause">who had completed simulator training</span><span class="hl-rp">,</span> passed the inspection.</p>
+          </div>
+        </div>
+
+        <div class="split-asymmetric">
+          <!-- Dynamic Venn / Set Diagram SVG -->
+          <div class="svg-panel" style="background:var(--background);">
+            <svg id="pilot-svg" viewBox="0 0 540 270" role="img" aria-label="Diagram himpunan perbandingan semantik kalimat A dan B"></svg>
+          </div>
+
+          <!-- Semantic Breakdown Text -->
+          <div id="pilot-analysis" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- Structural Comparison Table -->
+      <div class="table-wrap" style="margin-top:var(--space-lg);">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimensi Analisis</th>
+              <th>Defining (Restrictive)</th>
+              <th>Non-Defining (Non-Restrictive)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Fungsi Semantik</strong></td>
+              <td><strong>Membatasi / Mendefinisikan</strong> (<em>Which one?</em>). Tanpa klausa ini, rujukan kata benda menjadi kabur/ambigu.</td>
+              <td><strong>Menambah Detail Ekstra</strong> (<em>By the way...</em>). Identitas kata benda sudah jelas (nama diri, <em>my sister</em>, atau satu-satunya objek).</td>
+            </tr>
+            <tr>
+              <td><strong>Tanda Baca Koma</strong></td>
+              <td><strong>Tidak ada koma</strong> di sekeliling klausa.</td>
+              <td><strong>Wajib diapit koma</strong> (atau koma di depan jika di akhir kalimat).</td>
+            </tr>
+            <tr>
+              <td><strong>Penggunaan <code>that</code></strong></td>
+              <td><strong>Diperbolehkan</strong> menggantikan <em>who / which</em> (sangat umum dalam tulisan dan lisan).</td>
+              <td><strong>Dilarang keras</strong> (<code>*My brother, that lives in London...</code> adalah kesalahan fatal).</td>
+            </tr>
+            <tr>
+              <td><strong>Omission (Penghilangan RP)</strong></td>
+              <td><strong>Boleh dihilangkan</strong> jika RP berfungsi sebagai Objek (RPO): <em>The book (that) I read...</em></td>
+              <td><strong>Tidak pernah boleh dihilangkan</strong>, bahkan ketika RP berfungsi sebagai Objek: <em>The decision, which nobody liked, ...</em></td>
+            </tr>
+            <tr>
+              <td><strong>Uji Hapus Klausa</strong></td>
+              <td>Jika dihapus, makna berubah total atau menjadi terlalu luas/salah secara faktual.</td>
+              <td>Jika dihapus, proposisi inti kalimat utama tetap utuh dan akurat.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 03: SENTENTIAL RELATIVE CLAUSE -->
+    <section id="sec-sentential" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">03 · Kasus Khusus</span>
+          <span class="dossier-meta">Sentential Relative Clause · Referensi Seluruh Klausa</span>
+        </div>
+      </div>
+
+      <h2 class="section-heading">Kapan Relative Clause Menjelaskan SELURUH KLAUSA di Depannya?</h2>
+      <p class="section-deck">Dalam pola standar, relative pronoun menempel pada satu <em>noun</em>. Namun pada <strong>Sentential Relative Clause</strong>, kata penghubung <code>, which</code> tidak menunjuk satu kata benda pun—melainkan merangkul <strong>seluruh peristiwa atau proposisi klausa sebelumnya</strong>.</p>
+
+      <div class="svg-panel" style="margin-bottom:var(--space-lg);">
+        <div class="dossier-meta" style="margin-bottom:var(--space-sm);">Anatomi Perbandingan Scope Rujukan (Antecedent)</div>
+        <svg viewBox="0 0 760 220" role="img" aria-label="Diagram perbandingan Nominal Which vs Sentential Which">
+          <!-- Case 1: Nominal Which -->
+          <text x="20" y="28" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="600">POLA A · NOMINAL NON-DEFINING (MERUJUK 1 KATA BENDA)</text>
+          <rect x="20" y="42" width="720" height="54" rx="5" fill="var(--surface-container)"></rect>
+          <text x="36" y="74" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="17">The new</text>
+          <rect x="108" y="51" width="70" height="32" rx="4" fill="var(--tertiary-soft)" stroke="var(--tertiary)" stroke-width="1.5"></rect>
+          <text x="143" y="73" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="17" font-weight="700">library</text>
+          <text x="184" y="74" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="17">,</text>
+          <rect x="196" y="51" width="60" height="32" rx="4" fill="var(--primary-container)"></rect>
+          <text x="226" y="73" text-anchor="middle" fill="var(--on-primary-container)" font-family="var(--font-headline)" font-size="17" font-weight="700">which</text>
+          <text x="264" y="74" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="17">opened last year, attracts hundreds of visitors.</text>
+          <!-- Arrow back to library -->
+          <path d="M226 51 C226 35, 143 35, 143 51" fill="none" stroke="var(--tertiary)" stroke-width="2"></path>
+          <polygon points="143,51 139,44 147,44" fill="var(--tertiary)"></polygon>
+
+          <!-- Case 2: Sentential Which -->
+          <text x="20" y="132" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="600">POLA B · SENTENTIAL RELATIVE CLAUSE (MERUJUK SELURUH KLAUSA / PROPOSISI)</text>
+          <rect x="20" y="146" width="720" height="60" rx="5" fill="var(--secondary-soft)"></rect>
+          <rect x="30" y="156" width="320" height="38" rx="4" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="4 3"></rect>
+          <text x="42" y="181" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="17" font-weight="600">Many people now work from home</text>
+          <text x="355" y="181" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="17">,</text>
+          <rect x="366" y="159" width="60" height="32" rx="4" fill="var(--primary-container)"></rect>
+          <text x="396" y="181" text-anchor="middle" fill="var(--on-primary-container)" font-family="var(--font-headline)" font-size="17" font-weight="700">which</text>
+          <text x="434" y="181" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="17">reduces traffic <tspan font-family="var(--font-label)" font-size="12" fill="var(--secondary)">[Verb Singular!]</tspan></text>
+          <!-- Arrow spanning whole clause -->
+          <path d="M396 159 C396 138, 190 138, 190 156" fill="none" stroke="var(--secondary)" stroke-width="2.2"></path>
+          <polygon points="190,156 186,149 194,149" fill="var(--secondary)"></polygon>
+        </svg>
+      </div>
+
+      <div class="card-grid">
+        <div class="figure-card">
+          <span class="index-num">Aturan 01</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-sm);">Wajib Koma + <code>which</code> (Bukan <code>that/what</code>)</h3>
+          <p>Hanya kata <strong>which</strong> yang diizinkan merujuk pada keseluruhan klausa. Anda tidak boleh menulis <code>, that</code> maupun <code>, what</code>.</p>
+          <div class="ex-block ex-block--positive">
+            <span class="ex-label">Contoh Autentik</span>
+            <em>Joe was carrying a gun, <strong>which</strong> was fortunate, because it saved our lives.</em><br>
+            <span style="font-size:0.88rem; color:var(--on-surface-variant);">Which = fakta bahwa Joe membawa senjata.</span>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <span class="index-num">Aturan 02</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-sm);">Verb Setelah <code>, which</code> Selalu Singular</h3>
+          <p>Sekalipun klausa sebelumnya memiliki subjek jamak (<em>many people</em>, <em>prices</em>), satu proposisi utuh diperlakukan sebagai <strong>1 fakta tunggal</strong>, sehingga verb wajib singular (<code>reduces</code>, <code>was</code>, <code>makes</code>).</p>
+          <div class="ex-block">
+            <span class="ex-label">IELTS Writing Task 1 &amp; 2</span>
+            <em>Prices rose sharply, <strong>which caused</strong> many families to cut spending.</em><br>
+            <em>House prices have doubled, <strong>which makes</strong> it hard for young people to buy a home.</em>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <span class="index-num">Aturan 03</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-sm);">Versi Reduksi &amp; Quantifier C1–C2</h3>
+          <p>Dalam IELTS Writing Task 1, <code>, which + V</code> sering diringkas menjadi <strong>Present Participle Phrase</strong>: <em>", which makes it..." &rarr; ", making it..."</em>. Variasi C1 lain memakai <strong>Quantifier + of which/whom</strong>.</p>
+          <div class="ex-block">
+            <span class="ex-label">Pola Reduksi &amp; Kuantor</span>
+            <em>A further increase is anticipated, <strong>making it</strong> the most popular sector.</em><br>
+            <em>They interviewed ten candidates, <strong>none of whom</strong> met the criteria.</em>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: OMISSION & REDUCTION LAB -->
+    <section id="sec-omission" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">04 · Omission &amp; Reduction</span>
+          <span class="dossier-meta">Penghilangan Pronoun vs. Peringkasan Participle Phrase</span>
+        </div>
+      </div>
+
+      <h2 class="section-heading">Hukum Dua Kutub: Kapan Boleh Menghapus Pronoun vs. Meringkas Klausa?</h2>
+      <p class="section-deck">Kesalahan terbesar pelajar adalah mencampuradukkan <strong>Omission</strong> (menghapus kata ganti saja) dan <strong>Reduction</strong> (menghapus kata ganti + mengubah kata kerja menjadi frasa partisip). Keduanya memiliki syarat posisi yang <strong>saling bertolak belakang</strong>.</p>
+
+      <div class="split-balanced" style="margin-bottom:var(--space-lg);">
+        <div class="figure-card">
+          <span class="tag tag--positive">Omission (Penghilangan RP)</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-sm);">Syarat: Objek (RPO) + Defining</h3>
+          <ul>
+            <li>Relative pronoun <strong>wajib berfungsi sebagai Objek</strong> (ditandai pola: <code>RP + Subject + Verb</code>).</li>
+            <li>Klausa wajib bertipe <strong>Defining</strong> (tidak ada koma).</li>
+            <li>Jika ada preposisi, preposisi harus berada di akhir klausa (<em>the person I told you about</em>), bukan di depan RP (<em>*the person to I spoke*</em> salah).</li>
+            <li><strong>Terlarang jika:</strong> RP berfungsi sebagai Subjek (langsung diikuti verb), pada Non-defining (ada koma), atau memakai <code>whose</code>.</li>
+          </ul>
+          <div class="ex-block ex-block--positive">
+            <span class="ex-label">Valid</span>
+            <em>The book <span class="hl-omit">that</span> I borrowed was fascinating.</em> &rarr; <strong>The book I borrowed...</strong>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <span class="tag tag--slate">Reduction (Peringkasan Klausa)</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-sm);">Syarat: Subjek (RPS) + Verb / Be</h3>
+          <ul>
+            <li>Relative pronoun <strong>wajib berfungsi sebagai Subjek</strong> (langsung diikuti kata kerja: <code>RP + Verb</code>).</li>
+            <li><strong>Aktif:</strong> Hapus RP (+ <em>be</em>), ubah verb menjadi <strong>V-ing</strong> (<em>Students studying abroad...</em>).</li>
+            <li><strong>Pasif:</strong> Hapus RP + <em>be</em>, sisakan <strong>V3</strong> (<em>A policy introduced in 2015...</em>).</li>
+            <li><strong>Be + Preposition/Adj:</strong> Hapus RP + <em>be</em> (<em>The book on the table...</em>).</li>
+            <li><strong>Infinitive Reduction:</strong> Setelah <em>first/second/superlative</em> (<em>the first person to arrive</em>).</li>
+          </ul>
+          <div class="ex-block ex-block--error">
+            <span class="ex-label">Terlarang (Jika RPO)</span>
+            <em>The man that I met...</em> &rarr; <span style="text-decoration:line-through;">The man meeting...</span> (Subjek di klausa adalah <em>I</em>, bukan <em>the man</em>!)
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Omission & Reduction Transformer -->
+      <div class="figure-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md); margin-bottom:var(--space-md);">
+          <div>
+            <span class="tag">Laboratorium Transformasi Kalimat</span>
+            <h3 class="sub-heading" style="margin-top:var(--space-xs); margin-bottom:0;">Uji Omission &amp; Reduction pada 6 Kasus Nyata</h3>
+          </div>
+          <div class="control-group" style="min-width:260px;">
+            <label for="lab-sentence-select" class="control-label">Pilih Kalimat Uji</label>
+            <select id="lab-sentence-select" class="select-input" onchange="loadLabSentence(this.value)">
+              <option value="0">1. The student who is studying in the library is my friend.</option>
+              <option value="1">2. The bread that you bought yesterday has gone mouldy.</option>
+              <option value="2">3. The report which was published last year shows a decline.</option>
+              <option value="3">4. The final decision, which not everybody likes, will be announced.</option>
+              <option value="4">5. Sao Paulo is a city which is getting bigger very quickly.</option>
+              <option value="5">6. The book which is on the table belongs to Dina.</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="lab-original-box" class="aside-box" style="margin-bottom:var(--space-md); border-radius:var(--rounded);"></div>
+
+        <div class="btn-row" style="margin-bottom:var(--space-md);">
+          <button type="button" class="btn btn--primary" onclick="testLabAction('omit')">Uji Omission (Hapus Pronoun Saja)</button>
+          <button type="button" class="btn" onclick="testLabAction('reduce')">Uji Reduction (Ringkas Menjadi Frasa)</button>
+        </div>
+
+        <div id="lab-result-box" aria-live="polite"></div>
+      </div>
+
+      <!-- Dangling Participle Warning -->
+      <div class="aside-box" style="margin-top:var(--space-lg);">
+        <div class="dossier-meta" style="color:var(--error); margin-bottom:var(--space-xs);">Peringatan Kritis Reduksi di Awal Kalimat (Dangling Participle)</div>
+        <p>Jika sebuah <em>Non-defining / Adverbial reduced clause</em> dipindahkan ke awal kalimat (misal: <em>Built in 1920, the house is for sale</em>), <strong>subjek di balik participle phrase tersebut WAJIB sama dengan subjek klausa utama</strong>.</p>
+        <div class="split-balanced" style="margin-top:var(--space-sm);">
+          <div class="ex-block ex-block--error" style="margin-bottom:0;">
+            <span class="ex-label">Salah (Dangling Modifier)</span>
+            <em>Walking down the street, <strong>the buildings</strong> looked old.</em><br>
+            <span style="font-size:0.88rem;">Secara gramatikal artinya "gedung-gedung itu berjalan di jalan".</span>
+          </div>
+          <div class="ex-block ex-block--positive" style="margin-bottom:0;">
+            <span class="ex-label">Benar (Subjek Selaras)</span>
+            <em>Walking down the street, <strong>I</strong> noticed that the buildings looked old.</em><br>
+            <span style="font-size:0.88rem;">Pelaku aksi berjalan (<em>I</em>) sama dengan subjek klausa utama.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: FREQUENT ERRORS & PEMILIHAN PEMAKAIAN -->
+    <section id="sec-errors" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">05 · Audit Kesalahan</span>
+          <span class="dossier-meta">Frequent Errors · Panduan Pemilihan Penghubung</span>
+        </div>
+      </div>
+
+      <h2 class="section-heading">7 Kesalahan Paling Sering Terjadi &amp; Cara Memperbaikinya</h2>
+      <p class="section-deck">Berdasarkan analisis kesalahan pelajar Indonesia dan peserta IELTS Band 5.5–6.5, tujuh pola di bawah ini menyumbang porsi terbesar penurunan skor <em>Grammatical Range and Accuracy</em>.</p>
+
+      <div class="btn-row" style="margin-bottom:var(--space-md);" role="group" aria-label="Filter kategori kesalahan">
+        <button type="button" class="btn is-active" id="err-btn-all" onclick="filterErrors('all')">Semua (7)</button>
+        <button type="button" class="btn" id="err-btn-pronoun" onclick="filterErrors('pronoun')">Pronoun &amp; Duplikasi</button>
+        <button type="button" class="btn" id="err-btn-comma" onclick="filterErrors('comma')">Koma &amp; Preposisi</button>
+        <button type="button" class="btn" id="err-btn-meaning" onclick="filterErrors('meaning')">Makna &amp; Agreement</button>
+      </div>
+
+      <div class="card-grid" id="error-cards-grid"></div>
+    </section>
+
+    <!-- SECTION 06: KORELASI 4 SKILL IELTS -->
+    <section id="sec-ielts" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">06 · Strategi IELTS 4-Skill</span>
+          <span class="dossier-meta">Reading · Writing · Listening · Speaking · Kegunaan &amp; Exception</span>
+        </div>
+      </div>
+
+      <h2 class="section-heading">Kegunaan Nyata &amp; <em>Exception</em> di Seluruh 4 Skill IELTS</h2>
+      <p class="section-deck">Di Writing dan Speaking, tata bahasa dinilai langsung. Di Reading dan Listening, tata bahasa bekerja diam-diam menentukan apakah Anda menangkap batasan makna dan parafrasa soal—atau masuk ke dalam jebakan penguji.</p>
+
+      <div class="card-grid">
+        <!-- Reading -->
+        <article class="figure-card card-wrapper">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+            <span class="index-num">Skill 01 · Reading</span>
+            <span class="tag tag--slate">Dekode &amp; TFNG</span>
+          </div>
+          <h3 class="sub-heading">IELTS Reading: Membongkar Parafrasa &amp; Soal True/False/Not Given</h3>
+          <p><strong>Kegunaan Utama:</strong></p>
+          <ul>
+            <li>Membedakan <strong>Defining vs. Non-Defining</strong> mencegah jebakan TFNG. Jika teks memakai <em>defining</em> ("<em>Researchers who received funding published early</em>"), klaim soal bahwa "<em>All researchers published early</em>" berstatus <strong>False / Not Given</strong>.</li>
+            <li>Memahami <strong>Reduced Relative Clause</strong> (<em>The policy introduced in 2015...</em>) agar tidak salah mengira <em>introduced</em> sebagai kata kerja utama kalimat.</li>
+            <li>Memisahkan klausa relatif penyela untuk menemukan <em>True Subject + Main Verb</em> dalam kalimat sepanjang 40 kata.</li>
+          </ul>
+          <div class="ex-block ex-block--warning" style="margin-bottom:0;">
+            <span class="ex-label">Exception / Jebakan Kritis</span>
+            Hati-hati dengan bentuk pasif tereduksi (<em>Garden Path Sentence</em>): pada <em>"The candidates selected for the trial underwent screening"</em>, kata <strong>selected</strong> bukan verb utama (kandidat tidak "memilih"), melainkan reduced passive dari <em>who were selected</em>. Verb utamanya adalah <strong>underwent</strong>!
+          </div>
+        </article>
+
+        <!-- Writing -->
+        <article class="figure-card card-wrapper">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+            <span class="index-num">Skill 02 · Writing</span>
+            <span class="tag tag--positive">Band 7–8+ Range</span>
+          </div>
+          <h3 class="sub-heading">IELTS Writing Task 1 &amp; Task 2: Kepadatan Akademik &amp; Kohesi</h3>
+          <p><strong>Kegunaan Utama:</strong></p>
+          <ul>
+            <li><strong>Task 1 (Data &amp; Tren):</strong> Gunakan <em>Sentential <code>, which</code></em> dan reduksi partisip untuk menghubungkan tren dan dampaknya dalam satu alur: <em>"The IT sector doubled, <strong>making it</strong> the fastest-growing field"</em>; dan <em>defining reduced clause</em>: <em>"graduates <strong>applying</strong> for retail jobs"</em>.</li>
+            <li><strong>Task 2 (Esai):</strong> Bangun kalimat kompleks yang akurat tanpa bertele-tele, gunakan <code>whose</code> (<em>countries whose economies are growing</em>), serta <code>Preposition + which</code> (<em>the extent to which</em>, <em>the process by which</em>).</li>
+          </ul>
+          <div class="ex-block ex-block--warning" style="margin-bottom:0;">
+            <span class="ex-label">Exception / Batas Pemakaian</span>
+            <strong>Complex does not mean crowded:</strong> menumpuk 3–4 relative clause dalam 1 kalimat justru merusak koherensi. Juga hindari <em>comma splice</em> yang menyaru: setelah titik/koma baru tidak boleh berdiri klausa <code>Which caused...</code> tanpa induk kalimat!
+          </div>
+        </article>
+
+        <!-- Listening -->
+        <article class="figure-card card-wrapper">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+            <span class="index-num">Skill 03 · Listening</span>
+            <span class="tag">Deteksi Batasan &amp; Elipsis</span>
+          </div>
+          <h3 class="sub-heading">IELTS Listening: Menangkap Kualifikasi Cepat &amp; Preposisi Akhir</h3>
+          <p><strong>Kegunaan Utama:</strong></p>
+          <ul>
+            <li>Dalam Section 1–4, pembicara sering menyaring opsi jawaban dengan <strong>Defining Clause</strong>: <em>"We only accept forms <strong>that have been signed by a tutor</strong>."</em> Jika fokus Anda hanya pada kata <em>forms</em>, Anda terjebak distraktor.</li>
+            <li>Percakapan natural menempatkan preposisi di ujung klausa: <em>"The hotel we stayed <strong>at</strong>"</em> atau <em>"The colleague I was talking <strong>to</strong>"</em>—wajib didengar utuh sampai akhir klausa.</li>
+          </ul>
+          <div class="ex-block ex-block--warning" style="margin-bottom:0;">
+            <span class="ex-label">Exception / Jebakan Audio Cepat</span>
+            Dalam ujaran spontan bahasa Inggris, <em>object relative pronoun</em> (RPO) hampir selalu <strong>di-omit (lenyap)</strong>: <em>"The lab [Ø] Dr. Patel runs..."</em>. Jangan menunggu bunyi kata <em>that/which</em> sebagai penanda batas; latih telinga mendeteksi pola <code>[Noun 1] + [Noun 2 + Verb]</code>!
+          </div>
+        </article>
+
+        <!-- Speaking -->
+        <article class="figure-card card-wrapper">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+            <span class="index-num">Skill 04 · Speaking</span>
+            <span class="tag tag--positive">Fluency + Grammar</span>
+          </div>
+          <h3 class="sub-heading">IELTS Speaking Part 1–3: Ekspansi Spontan &amp; Refleksi</h3>
+          <p><strong>Kegunaan Utama:</strong></p>
+          <ul>
+            <li><strong>Part 1 &amp; Part 2 (Storytelling):</strong> Teknik paling efektif memanjangkan jawaban tanpa menghafal adalah menambahkan <strong>Sentential <code>, which</code></strong> sebagai refleksi/perasaan: <em>"I try new recipes every weekend, <strong>which has improved</strong> my cooking a lot."</em></li>
+            <li><strong>Part 3 (Diskusi Abstrak):</strong> Memakai <em>defining clauses</em> untuk mengklasifikasi kelompok masyarakat: <em>"People who commute long distances often experience..."</em></li>
+          </ul>
+          <div class="ex-block ex-block--warning" style="margin-bottom:0;">
+            <span class="ex-label">Exception / Register Lisan</span>
+            Di Speaking, hindari struktur terlalu kaku seperti <code>the person to whom I spoke</code> (terdengar seperti membaca teks tulis) kecuali dalam idiom formal; gunakan versi natural <code>the person I spoke to</code>, dan pastikan memberi <strong>jeda intonasi singkat</strong> sebelum <code>, which</code> pada non-defining clause.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 07: SUBJECT-VERB AGREEMENT SUPER LENGKAP -->
+    <section id="sec-sva" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">07 · Ensiklopedia SVA</span>
+          <span class="dossier-meta">Aturan Lengkap · Jebakan Frequent · Anomali Langka C1–C2</span>
+        </div>
+      </div>
+
+      <h2 class="section-heading">Subject–Verb Agreement (SVA) Super Lengkap: Fondasi hingga Anomali Langka</h2>
+      <p class="section-deck">Prinsip dasar SVA hanya satu: <strong>temukan Subjek Sejati (<em>Head Noun</em>)</strong> sebelum menentukan kata kerja tunggal atau jamak. Namun dalam kalimat kompleks akademik, kata benda penyela, klausa relatif, dan pengecualian klasik sering menyembunyikan subjek sejati tersebut.</p>
+
+      <div class="figure-card" style="margin-bottom:var(--space-lg);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:end; gap:var(--space-md); margin-bottom:var(--space-md);">
+          <div class="btn-row" role="group" aria-label="Filter klaster SVA">
+            <button type="button" class="btn is-active" id="sva-btn-all" onclick="filterSVA('all')">Semua (10 Klaster)</button>
+            <button type="button" class="btn" id="sva-btn-core" onclick="filterSVA('core')">Fondasi &amp; Head Noun</button>
+            <button type="button" class="btn" id="sva-btn-rc" onclick="filterSVA('rc')">Relative Clause &amp; Klausa</button>
+            <button type="button" class="btn" id="sva-btn-trap" onclick="filterSVA('trap')">Frequent Traps</button>
+            <button type="button" class="btn" id="sva-btn-anomaly" onclick="filterSVA('anomaly')">Anomali Langka (C1–C2)</button>
+          </div>
+          <div class="control-group" style="min-width:220px;">
+            <label for="sva-search" class="control-label">Cari Aturan atau Kata Kunci</label>
+            <input type="text" id="sva-search" class="text-input" placeholder="Misal: one of, neither, news..." oninput="searchSVA(this.value)">
+          </div>
+        </div>
+
+        <div id="sva-cards-container" class="card-grid"></div>
+        <div id="sva-empty-state" style="display:none; padding:var(--space-lg); text-align:center; background:var(--surface-container); border-radius:var(--rounded);">
+          <p style="margin:0 auto var(--space-sm);">Tidak ada klaster SVA yang cocok dengan kata kunci pencarian Anda.</p>
+          <button type="button" class="btn" onclick="resetSVAFilter()">Tampilkan Semua 10 Klaster</button>
+        </div>
+      </div>
+
+      <!-- Quick Reference Table for Quantifiers & Countability -->
+      <div class="figure-card">
+        <span class="tag tag--slate">Tabel Acuan Cepat</span>
+        <h3 class="sub-heading" style="margin-top:var(--space-xs);">Kuantor Penentu SVA &amp; Nuansa Makna (<em>Few/Little</em>, <em>Number/Amount</em>)</h3>
+        <div class="table-wrap" style="margin-top:var(--space-sm);">
+          <table>
+            <thead>
+              <tr>
+                <th>Struktur Kuantor</th>
+                <th>Pasangan Noun</th>
+                <th>Verb SVA</th>
+                <th>Nuansa Makna &amp; Contoh</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Few / A few</strong></td>
+                <td>Countable Plural</td>
+                <td><strong>Plural</strong></td>
+                <td><em>Few students understand</em> (hampir tidak ada — makna negatif) vs. <em>A few students attend</em> (beberapa — makna positif).</td>
+              </tr>
+              <tr>
+                <td><strong>Little / A little</strong></td>
+                <td>Uncountable</td>
+                <td><strong>Singular</strong></td>
+                <td><em>There is little evidence</em> (hampir tak ada) vs. <em>A little money is left</em> (sedikit, masih cukup ada).</td>
+              </tr>
+              <tr>
+                <td><strong>A number of</strong> vs. <strong>The number of</strong></td>
+                <td>Countable Plural</td>
+                <td><strong>A</strong> = Plural<br><strong>The</strong> = Singular</td>
+                <td><em>A number of people <strong>are</strong> moving</em> (banyak orang) vs. <em>The number of people <strong>is</strong> growing</em> (angka jumlahnya).</td>
+              </tr>
+              <tr>
+                <td><strong>All / Most / Some / Half / None + of</strong></td>
+                <td>Countable / Uncountable</td>
+                <td><strong>Mengikuti Noun setelah <code>of</code></strong></td>
+                <td><em>Most of the research <strong>is</strong> valid</em> vs. <em>Most of the students <strong>are</strong> ready</em>. (Catatan formal: <em>None of</em> bisa singular atau plural tergantung noun).</td>
+              </tr>
+              <tr>
+                <td><strong>Each / Every / Everyone / Neither of</strong></td>
+                <td>Singular / <code>of + Plural</code></td>
+                <td><strong>Singular</strong></td>
+                <td><em>Each of the students <strong>has</strong> a laptop.</em> / <em>Neither of the answers <strong>is</strong> correct</em> (formal).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 08: UJI DIAGNOSTIK INTERAKTIF -->
+    <section id="sec-quiz" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">08 · Uji Diagnostik Terpadu</span>
+          <span class="dossier-meta">10 Soal Evaluasi · Relative Clause · Semantik · SVA Anomali</span>
+        </div>
+      </div>
+
+      <h2 class="section-heading">Laboratorium Diagnostik: Uji Ketajaman Analisis Anda</h2>
+      <p class="section-deck">Sepuluh soal di bawah ini merangkum seluruh topik: pemilihan relative pronoun/adverb, implikasi logis defining vs. non-defining, sentential clause, syarat omission/reduction, serta anomali Subject–Verb Agreement.</p>
+
+      <div class="figure-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md); padding-bottom:var(--space-md); border-bottom:1px solid var(--outline-variant); margin-bottom:var(--space-lg);">
+          <div>
+            <div class="dossier-meta">Skor Diagnostik Saat Ini</div>
+            <div style="font-family:var(--font-headline); font-size:1.75rem; font-weight:600; font-variant-numeric:tabular-nums;" id="quiz-score-display">0 / 10 Terjawab (0 Benar)</div>
+          </div>
+          <button type="button" class="btn" id="quiz-reset-btn" onclick="resetQuiz(this)">Ulangi Semua Soal</button>
+        </div>
+
+        <div id="quiz-container" style="display:flex; flex-direction:column; gap:var(--space-lg);"></div>
+      </div>
+    </section>
+
+    <!-- FOOTER / SOURCES -->
+    <footer class="aside-box" style="margin-top:var(--space-lg);">
+      <div class="dossier-meta" style="margin-bottom:var(--space-xs);">Catatan Sumber &amp; Metodologi</div>
+      <p style="font-size:0.9rem; color:var(--on-surface-variant);">Disusun dan disintesis dari materi tinjauan gramatika IELTS &amp; referensi tata bahasa tingkat lanjut: catatan review gramatika <em>Test-English</em> (level A2–B2), <em>Grammar Monster</em> (Adjective Clauses, Participles, Prepositions), modul <em>From Grammar to Band 7+</em>, <em>IELTS Academic: From Accurate to Natural</em>, panduan strategi <em>IELTS Writing 1 &amp; 2</em>, <em>Oxford Practice Grammar Advanced Tests</em>, serta modul reduksi klausa <em>TOEFL &amp; IELTS Buddy</em>.</p>
+    </footer>
+
+  </div>
+
+  <script>
+    /* ============================================================
+       DATA SECTION 01: MAP BRANCHES
+    ============================================================ */
+    const mapBranchData = {
+      person: {
+        badge: `Cabang 01 · Antecedent Orang (People)`,
+        title: `Who, Whom & That`,
+        syntax: `RPS (Subjek): who / that + Verb\nRPO (Objek): who / whom / that / Ø + Subject + Verb`,
+        meaning: `Menerangkan manusia/aktor. Pilih "who" atau "that" saat menjadi pelaku aksi (subjek di dalam klausa). Gunakan "whom" secara formal saat menjadi sasaran aksi atau tepat setelah preposisi ("for whom", "to whom").`,
+        rules: [
+          `Defining: boleh pakai "who", "whom", atau "that". Boleh di-omit jika objek.`,
+          `Non-defining (ada koma): WAJIB "who" atau "whom". Terlarang memakai "that" atau menghapusnya.`,
+          `Setelah preposisi di depan: WAJIB "whom" (bukan *who* atau *that*).`
+        ],
+        examples: [
+          { type: `positive`, label: `RPS (Subjek)`, text: `The musician <strong>who/that</strong> is playing the guitar is my cousin.` },
+          { type: `positive`, label: `RPO (Objek & Preposisi)`, text: `The teacher <strong>with whom</strong> I discussed my essay was helpful. (Formal) / The teacher (<strong>who</strong>) I discussed it <strong>with</strong>... (Natural)` }
+        ]
+      },
+      thing: {
+        badge: `Cabang 02 · Antecedent Benda / Konsep (Things)`,
+        title: `Which & That`,
+        syntax: `RPS (Subjek): which / that + Verb\nRPO (Objek): which / that / Ø + Subject + Verb`,
+        meaning: `Menerangkan benda mati, hewan, lembaga, gagasan, atau fenomena abstrak. Di bahasa Inggris akademik (IELTS), "which" sering dipakai baik di defining maupun non-defining, sedangkan "that" terbatas hanya pada defining.`,
+        rules: [
+          `Defining: "which" atau "that" sama-sama benar. Boleh di-omit jika menjadi objek.`,
+          `Non-defining (ada koma): HANYA "which". Terlarang memakai "that" atau Ø.`,
+          `Setelah preposisi di depan: WAJIB "which" (misal: "the process by which", "the report on which").`
+        ],
+        examples: [
+          { type: `positive`, label: `Defining`, text: `The policy <strong>that/which</strong> was introduced in 2015 reduced waste.` },
+          { type: `positive`, label: `Non-defining`, text: `The Amazon, <strong>which</strong> is the largest rainforest, is under threat.` }
+        ]
+      },
+      poss: {
+        badge: `Cabang 03 · Kepemilikan (Possession)`,
+        title: `Whose (+ Noun)`,
+        syntax: `Antecedent (Orang/Benda) + whose + Noun + Verb`,
+        meaning: `Menunjukkan hubungan kepemilikan atau atribut milik ("yang ...-nya"). Penting: "whose" berlaku bukan hanya untuk manusia, melainkan juga benda mati, negara, perusahaan, atau teori.`,
+        rules: [
+          `Langsung diikuti Kata Benda (tanpa artikel a/the di antaranya: "whose daughter", bukan *whose the daughter*).`,
+          `Tidak pernah bisa digantikan oleh *where its* atau *which its*.`,
+          `Tidak bisa di-omit dan tidak bisa di-reduce secara langsung menjadi V-ing/V3.`
+        ],
+        examples: [
+          { type: `positive`, label: `Orang`, text: `This is the story of a man <strong>whose ideas</strong> saved lots of lives.` },
+          { type: `positive`, label: `Benda / Institusi (IELTS)`, text: `Countries <strong>whose economies</strong> are growing attract foreign investment.` }
+        ]
+      },
+      adv: {
+        badge: `Cabang 04 · Keterangan Tempat, Waktu, Alasan`,
+        title: `Relative Adverb: Where, When, Why`,
+        syntax: `Noun (Tempat/Waktu/Reason) + where/when/why + Subject + Verb`,
+        meaning: `Bagian sah dari Adjective Clause karena memodifikasi kata benda di depannya (tempat, waktu, alasan), sekaligus berfungsi sebagai kata keterangan di dalam anak kalimat. Selalu setara dengan "Preposition + which".`,
+        rules: [
+          `where = in/at/on which (untuk tempat beraktivitas, bukan tempat sebagai objek langsung!).`,
+          `when = on/in/at which (untuk waktu: day, year, summer, time).`,
+          `why = for which (khusus setelah kata "the reason"; sering bisa diganti "that" atau Ø).`
+        ],
+        examples: [
+          { type: `positive`, label: `Relative Adverb`, text: `This is the city <strong>where</strong> I grew up. (= in which I grew up)` },
+          { type: `warning`, label: `Jebakan Objek Tempat`, text: `The city <strong>that/which</strong> I visited was huge. (Bukan *where*, karena "visited" butuh objek langsung!)` }
+        ]
+      },
+      sent: {
+        badge: `Cabang 05 · Kasus Khusus Seluruh Klausa`,
+        title: `Sentential Relative Clause (, which)`,
+        syntax: `[Klausa Induk Lengkap] + , + which + Verb (Singular)`,
+        meaning: `Tidak menjelaskan satu kata benda di depannya, melainkan mengevaluasi, menyimpulkan akibat, atau mengomentari SELURUH peristiwa pada klausa utama sebelumnya.`,
+        rules: [
+          `WAJIB didahului tanda koma (non-defining).`,
+          `HANYA boleh menggunakan "which". Terlarang "that" maupun "what".`,
+          `Verb setelah "which" wajib berbentuk TUNGGAL (singular) karena merujuk pada 1 proposisi utuh.`
+        ],
+        examples: [
+          { type: `positive`, label: `IELTS Writing & Speaking`, text: `Many people work from home, <strong>which reduces</strong> traffic congestion.` },
+          { type: `positive`, label: `Evaluasi`, text: `He gave us food and shelter, <strong>which was</strong> really generous of him.` }
+        ]
+      },
+      what: {
+        badge: `Cabang 06 · Nominal Relative Pronoun`,
+        title: `What (= The Thing(s) That)`,
+        syntax: `what + Verb / Subject + Verb (berdiri tanpa Antecedent!)`,
+        meaning: `Secara teknis membentuk Noun Clause (Nominal Relative Clause), bukan Adjective Clause biasa—karena kata "what" sudah mengandung kata bendanya sendiri ("the thing that").`,
+        rules: [
+          `JANGAN pernah meletakkan kata benda sebelum "what" (*the things what we love* adalah SALAH; gunakan "the things that").`,
+          `Bisa berfungsi sebagai Subjek kalimat ("What I don't understand is...") atau Objek ("I didn't like what he did").`
+        ],
+        examples: [
+          { type: `positive`, label: `Benar (Tanpa Antecedent)`, text: `<strong>What I don't understand</strong> is why we are here. (= The thing that I don't understand...)` },
+          { type: `error`, label: `Salah (Ada Antecedent)`, text: `The things <span style="text-decoration:line-through;">what</span> he said were true. &rarr; Gunakan <strong>that / which / Ø</strong>.` }
+        ]
+      }
+    };
+
+    function handleMapKey(e, key) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectMapBranch(key);
+      }
+    }
+
+    function selectMapBranch(key) {
+      const data = mapBranchData[key];
+      if (!data) return;
+
+      const keys = Object.keys(mapBranchData);
+      keys.forEach(function(k) {
+        const btn = document.getElementById('map-btn-' + k);
+        if (btn) btn.classList.toggle('is-active', k === key);
+
+        const path = document.getElementById('path-' + k);
+        const node = document.getElementById('node-' + k);
+        if (path) {
+          path.setAttribute('stroke', k === key ? 'var(--secondary)' : 'var(--data-context)');
+          path.setAttribute('stroke-width', k === key ? '3' : '1.75');
+        }
+        if (node) {
+          const rect = node.querySelector('rect');
+          if (rect) {
+            rect.setAttribute('fill', k === key ? 'var(--secondary-soft)' : 'var(--surface-container-low)');
+            rect.setAttribute('stroke', k === key ? 'var(--secondary)' : 'var(--outline-variant)');
+            rect.setAttribute('stroke-width', k === key ? '2.2' : '1.5');
+          }
+        }
+      });
+
+      const card = document.getElementById('map-detail-card');
+      if (!card) return;
+
+      let rulesHtml = '';
+      data.rules.forEach(function(r) {
+        rulesHtml += `<li>${r}</li>`;
+      });
+
+      let exHtml = '';
+      data.examples.forEach(function(ex) {
+        exHtml += `<div class="ex-block ex-block--${ex.type}"><span class="ex-label">${ex.label}</span>${ex.text}</div>`;
+      });
+
+      card.innerHTML = `
+        <span class="tag">${data.badge}</span>
+        <h3 class="sub-heading" style="margin-top:var(--space-sm);">${data.title}</h3>
+        <div class="aside-box" style="margin-bottom:var(--space-md); padding:var(--space-sm) var(--space-md); border-radius:var(--rounded);">
+          <div class="dossier-meta" style="margin-bottom:4px;">Formula Sintaksis</div>
+          <pre style="margin:0; font-family:var(--font-label); font-size:0.82rem; white-space:pre-wrap; color:var(--secondary);">${data.syntax}</pre>
+        </div>
+        <p style="font-size:0.95rem;">${data.meaning}</p>
+        <div class="dossier-meta" style="margin-bottom:var(--space-xs);">Aturan Kunci &amp; Pembatasan</div>
+        <ul style="font-size:0.92rem;">${rulesHtml}</ul>
+        ${exHtml}
+      `;
+    }
+
+    /* ============================================================
+       DATA & LOGIC SECTION 02: PILOT SEMANTIC COMPARATOR
+    ============================================================ */
+    function setPilotMode(mode) {
+      const btnA = document.getElementById('pilot-btn-a');
+      const btnB = document.getElementById('pilot-btn-b');
+      const boxA = document.getElementById('pilot-box-a');
+      const boxB = document.getElementById('pilot-box-b');
+      const svg = document.getElementById('pilot-svg');
+      const analysis = document.getElementById('pilot-analysis');
+
+      if (!svg || !analysis) return;
+
+      if (btnA) btnA.classList.toggle('is-active', mode === 'A');
+      if (btnB) btnB.classList.toggle('is-active', mode === 'B');
+      if (boxA) {
+        boxA.style.opacity = mode === 'A' ? '1' : '0.6';
+        boxA.style.borderLeftColor = mode === 'A' ? 'var(--secondary)' : 'var(--outline-variant)';
+      }
+      if (boxB) {
+        boxB.style.opacity = mode === 'B' ? '1' : '0.6';
+        boxB.style.borderLeftColor = mode === 'B' ? 'var(--tertiary)' : 'var(--outline-variant)';
+      }
+
+      if (mode === 'A') {
+        svg.innerHTML = `
+          <text x="16" y="24" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="600">DIAGRAM HIMPUNAN (A) · RESTRICTIVE SUBSET</text>
+          <rect x="16" y="38" width="508" height="214" rx="8" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"></rect>
+          <text x="30" y="60" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="700">Total Populasi: The Pilots (Semua Pilot yang Ada)</text>
+
+          <!-- Subset 1: Completed Simulator (Passed) -->
+          <rect x="34" y="76" width="235" height="156" rx="6" fill="var(--positive-soft)" stroke="var(--positive)" stroke-width="2"></rect>
+          <text x="48" y="102" fill="var(--positive)" font-family="var(--font-body)" font-size="12" font-weight="700">Sub-himpunan 1 (Didefinisikan)</text>
+          <text x="48" y="124" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12">Menyelesaikan Simulator</text>
+          <text x="48" y="142" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12">Training</text>
+          <rect x="48" y="164" width="205" height="48" rx="4" fill="var(--surface-container-low)" stroke="var(--positive)" stroke-width="1.2"></rect>
+          <text x="150" y="193" text-anchor="middle" fill="var(--positive)" font-family="var(--font-label)" font-size="12" font-weight="600">LULUS INSPEKSI</text>
+
+          <!-- Subset 2: Did NOT complete Simulator -->
+          <rect x="285" y="76" width="222" height="156" rx="6" fill="var(--error-soft)" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="5 4"></rect>
+          <text x="299" y="102" fill="var(--error)" font-family="var(--font-body)" font-size="12" font-weight="700">Sub-himpunan 2 (Tersirat Ada)</text>
+          <text x="299" y="124" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12">TIDAK menyelesaikan</text>
+          <text x="299" y="142" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12">simulator training</text>
+          <rect x="299" y="164" width="194" height="48" rx="4" fill="var(--surface-container-low)" stroke="var(--error)" stroke-width="1.2"></rect>
+          <text x="396" y="193" text-anchor="middle" fill="var(--error)" font-family="var(--font-label)" font-size="11" font-weight="600">TIDAK LULUS / DI LUAR PERNYATAAN</text>
+        `;
+        analysis.innerHTML = `
+          <span class="tag tag--slate">Implikasi Logis Kalimat (A)</span>
+          <h4 class="sub-heading" style="margin-top:var(--space-xs);">Kualifikasi Pembatas (<em>Subset Implication</em>)</h4>
+          <p style="font-size:0.95rem;">Klausa <em>"who had completed simulator training"</em> bertindak sebagai <strong>penyaring identitas</strong>.</p>
+          <ul style="font-size:0.93rem;">
+            <li><strong>Makna Tepat:</strong> Dari seluruh pilot yang ada, <strong>HANYA kelompok pilot yang menyelesaikan simulator</strong> yang dinyatakan lulus inspeksi.</li>
+            <li><strong>Implikasi Kontras:</strong> Kalimat ini secara pragmatis menyiratkan <strong>ada pilot lain yang TIDAK menyelesaikan simulator training</strong> (dan kemungkinan besar tidak lulus).</li>
+            <li><strong>Jika Klausa Dihapus:</strong> Menjadi <em>"The pilots passed the inspection"</em> &rarr; makna berubah drastis menjadi semua pilot lulus!</li>
+            <li><strong>Dampak IELTS Reading:</strong> Jika soal bertanya <em>"All the pilots passed the inspection"</em> berdasarkan kalimat (A), jawabannya adalah <strong>FALSE</strong>.</li>
+          </ul>
+        `;
+      } else {
+        svg.innerHTML = `
+          <text x="16" y="24" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11" font-weight="600">DIAGRAM HIMPUNAN (B) · UNIVERSAL APPOSITIVE</text>
+          <rect x="16" y="38" width="508" height="214" rx="8" fill="var(--positive-soft)" stroke="var(--positive)" stroke-width="2"></rect>
+          <text x="34" y="64" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="700">100% Himpunan: The Pilots (Identitas Sudah Spesifik dari Konteks)</text>
+
+          <rect x="34" y="84" width="472" height="68" rx="6" fill="var(--tertiary-soft)" stroke="var(--tertiary)" stroke-width="1.5"></rect>
+          <text x="50" y="112" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11" font-weight="600">INFORMASI TAMBAHAN (NON-DEFINING · DIAPIT KOMA)</text>
+          <text x="50" y="134" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="600">SEMUA dari mereka sudah menyelesaikan simulator training (bukan penyaring).</text>
+
+          <rect x="34" y="168" width="472" height="64" rx="6" fill="var(--surface-container-low)" stroke="var(--positive)" stroke-width="1.5"></rect>
+          <text x="270" y="196" text-anchor="middle" fill="var(--positive)" font-family="var(--font-body)" font-size="13" font-weight="700">KESELURUHAN "THE PILOTS" LULUS INSPEKSI</text>
+          <text x="270" y="216" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">Tidak ada sub-himpunan pilot lain yang dikecualikan</text>
+        `;
+        analysis.innerHTML = `
+          <span class="tag">Implikasi Logis Kalimat (B)</span>
+          <h4 class="sub-heading" style="margin-top:var(--space-xs);">Deskripsi Menyeluruh (<em>Universal / Parenthetical</em>)</h4>
+          <p style="font-size:0.95rem;">Tanda koma memisahkan klausa menjadi <strong>catatan sampingan (parenthetical remark)</strong>.</p>
+          <ul style="font-size:0.93rem;">
+            <li><strong>Makna Tepat:</strong> Para pilot yang sedang kita bicarakan (semuanya) lulus inspeksi—dan sebagai informasi tambahan, <strong>semuanya memang telah menyelesaikan pelatihan simulator</strong>.</li>
+            <li><strong>Tidak Ada Kontras:</strong> Tidak ada implikasi bahwa ada pilot lain yang belum ikut simulator.</li>
+            <li><strong>Jika Klausa Dihapus:</strong> Menjadi <em>"The pilots passed the inspection"</em> &rarr; kebenaran logis inti tetap 100% identik!</li>
+            <li><strong>Dampak IELTS Reading:</strong> Berdasarkan kalimat (B), pernyataan <em>"All the pilots in question passed the inspection and completed simulator training"</em> bernilai <strong>TRUE</strong>.</li>
+          </ul>
+        `;
+      }
+    }
+
+    /* ============================================================
+       DATA & LOGIC SECTION 04: OMISSION & REDUCTION LAB
+    ============================================================ */
+    const labCases = [
+      {
+        sentence: `The student <strong>who is studying</strong> in the library is my friend.`,
+        type: `Defining · Active Continuous`,
+        role: `RPS (Relative Pronoun = Subjek dari "is studying")`,
+        omitAllowed: false,
+        omitResult: `Tidak Boleh Di-omit!`,
+        omitReason: `Kata "who" berfungsi sebagai SUBJEK di dalam anak kalimat (langsung diikuti verb "is studying"). Jika "who" dihapus sendirian tanpa meringkas verb, hasilnya menjadi kalimat rusak: *"The student is studying in the library is my friend"* (dua kata kerja utama bertabrakan).`,
+        reduceAllowed: true,
+        reduceResult: `The student <strong>studying</strong> in the library is my friend.`,
+        reduceSteps: `Langkah: (1) Pastikan RP = Subjek. (2) Hapus RP "who" dan auxiliary "is". (3) Sisakan Present Participle <strong>studying</strong> (V-ing) karena maknanya aktif.`
+      },
+      {
+        sentence: `The bread <strong>that</strong> you bought yesterday has gone mouldy.`,
+        type: `Defining · RPO of Verb`,
+        role: `RPO (Relative Pronoun = Objek dari "bought"; Subjeknya adalah "you")`,
+        omitAllowed: true,
+        omitResult: `The bread <strong>you bought yesterday</strong> has gone mouldy.`,
+        omitReason: `Omission VALID! Karena klausa bersifat Defining (tanpa koma) dan "that" diikuti oleh Subject + Verb ("you bought"), "that" berfungsi sebagai objek sehingga boleh langsung dihapus.`,
+        reduceAllowed: false,
+        reduceResult: `Tidak Bisa Di-reduce menjadi Participle!`,
+        reduceReason: `Syarat mutlak Reduction adalah RP harus menjadi SUBJEK klausa. Di sini subjek klausa adalah "you", bukan "the bread". Jika dipaksa diringkas menjadi *"The bread buying..."* maknanya menjadi roti yang sedang berbelanja!`
+      },
+      {
+        sentence: `The report <strong>which was published</strong> last year shows a decline.`,
+        type: `Defining · Passive Voice`,
+        role: `RPS (Relative Pronoun = Subjek dari "was published")`,
+        omitAllowed: false,
+        omitResult: `Tidak Boleh Di-omit!`,
+        omitReason: `RP "which" adalah SUBJEK klausa pasif. Menghapus "which" saja menghasilkan fragmen bertabrakan: *"The report was published last year shows a decline"*.`,
+        reduceAllowed: true,
+        reduceResult: `The report <strong>published</strong> last year shows a decline.`,
+        reduceSteps: `Langkah: (1) RP = Subjek. (2) Klausa bermakna pasif (was + V3). (3) Hapus RP "which" + be "was", sisakan Past Participle <strong>published</strong> (V3).`
+      },
+      {
+        sentence: `The final decision<strong>, which</strong> not everybody likes<strong>,</strong> will be announced.`,
+        type: `Non-Defining (Diapit Koma) · RPO`,
+        role: `RPO (Objek dari "likes"; Subjeknya "not everybody")`,
+        omitAllowed: false,
+        omitResult: `Terlarang Di-omit!`,
+        omitReason: `Walaupun "which" berfungsi sebagai Objek (diikuti Subject + Verb "not everybody likes"), klausa ini diapit koma (<strong>Non-defining</strong>). Dalam Non-defining relative clause, pronoun TIDAK PERNAH boleh dihapus!`,
+        reduceAllowed: false,
+        reduceResult: `Tidak Bisa Di-reduce!`,
+        reduceReason: `Selain karena non-defining dengan subjek berbeda ("not everybody"), RP tidak berfungsi sebagai subjek klausa tersebut.`
+      },
+      {
+        sentence: `Sao Paulo is a city <strong>which is getting bigger very quickly</strong>.`,
+        type: `Defining · Active + Adverb`,
+        role: `RPS (Subjek dari "is getting bigger")`,
+        omitAllowed: false,
+        omitResult: `Tidak Boleh Di-omit!`,
+        omitReason: `"which" berfungsi sebagai Subjek klausa.`,
+        reduceAllowed: true,
+        reduceResult: `Sao Paulo is a <strong>rapidly-expanding</strong> city.`,
+        reduceSteps: `Langkah Compound Pre-modifier (Level Band 8): (1) Hapus RP "which" + "is". (2) Padatkan "very quickly" menjadi adverb <strong>rapidly</strong>. (3) Ubah "getting bigger" menjadi V-ing <strong>expanding</strong>. (4) Gabung dengan tanda hubung di depan noun: <em>rapidly-expanding city</em>.`
+      },
+      {
+        sentence: `The book <strong>which is</strong> on the table belongs to Dina.`,
+        type: `Defining · To Be + Prepositional Phrase`,
+        role: `RPS (Subjek dari "is")`,
+        omitAllowed: false,
+        omitResult: `Tidak Boleh Di-omit!`,
+        omitReason: `Menghapus "which" saja menyisakan *"The book is on the table belongs to Dina"* (salah).`,
+        reduceAllowed: true,
+        reduceResult: `The book <strong>on the table</strong> belongs to Dina.`,
+        reduceSteps: `Langkah: Jika setelah RP hanya ada <em>to be</em> + frasa preposisi (atau kata sifat), hapus RP "which" dan "is" sekaligus, sisakan frasa preposisi <strong>on the table</strong>.`
+      }
+    ];
+
+    let currentLabIdx = 0;
+
+    function loadLabSentence(idx) {
+      currentLabIdx = parseInt(idx, 10) || 0;
+      const item = labCases[currentLabIdx];
+      const origBox = document.getElementById('lab-original-box');
+      const resBox = document.getElementById('lab-result-box');
+      if (!origBox || !resBox || !item) return;
+
+      origBox.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-xs);">
+          <span class="tag">${item.type}</span>
+          <span class="tag tag--slate">${item.role}</span>
+        </div>
+        <div style="font-family:var(--font-headline); font-size:1.18rem;">${item.sentence}</div>
+      `;
+      resBox.innerHTML = `<p style="color:var(--on-surface-variant); font-size:0.93rem;">Pilih salah satu tombol di atas untuk menguji apakah kalimat ini valid untuk <strong>Omission</strong> atau <strong>Reduction</strong>.</p>`;
+    }
+
+    function testLabAction(action) {
+      const item = labCases[currentLabIdx];
+      const resBox = document.getElementById('lab-result-box');
+      if (!item || !resBox) return;
+
+      if (action === 'omit') {
+        const cls = item.omitAllowed ? 'ex-block--positive' : 'ex-block--error';
+        const status = item.omitAllowed ? 'Omission Diizinkan' : 'Omission Ditolak';
+        resBox.innerHTML = `
+          <div class="ex-block ${cls}" style="margin-bottom:0;">
+            <span class="ex-label">${status}</span>
+            <p style="font-family:var(--font-headline); font-size:1.1rem; margin-bottom:var(--space-xs);">${item.omitResult}</p>
+            <p style="font-size:0.93rem;">${item.omitReason}</p>
+          </div>
+        `;
+      } else {
+        const cls = item.reduceAllowed ? 'ex-block--positive' : 'ex-block--error';
+        const status = item.reduceAllowed ? 'Reduction Diizinkan' : 'Reduction Ditolak';
+        const detail = item.reduceAllowed ? item.reduceSteps : item.reduceReason;
+        resBox.innerHTML = `
+          <div class="ex-block ${cls}" style="margin-bottom:0;">
+            <span class="ex-label">${status}</span>
+            <p style="font-family:var(--font-headline); font-size:1.1rem; margin-bottom:var(--space-xs);">${item.reduceResult}</p>
+            <p style="font-size:0.93rem;">${detail}</p>
+          </div>
+        `;
+      }
+    }
+
+    /* ============================================================
+       DATA & LOGIC SECTION 05: FREQUENT ERRORS
+    ============================================================ */
+    const frequentErrors = [
+      {
+        cat: `pronoun`,
+        title: `1. Double Subject / Double Object (Subjek/Objek Ganda)`,
+        wrong: `The man <strong>who he</strong> lives next door is my uncle. / The film <strong>which</strong> I saw <strong>it</strong> was good.`,
+        right: `The man <strong>who</strong> lives next door is my uncle. / The film <strong>which</strong> I saw was good.`,
+        why: `Relative pronoun (who, which, that) SUDAH menggantikan subjek atau objek di dalam anak kalimat. Menambahkan he/she/it kembali menciptakan duplikasi sintaksis.`
+      },
+      {
+        cat: `comma`,
+        title: `2. Memakai "that" Setelah Tanda Koma (Non-Defining)`,
+        wrong: `The Amazon<strong>, that</strong> is the largest rainforest in the world<strong>,</strong> is under threat.`,
+        right: `The Amazon<strong>, which</strong> is the largest rainforest in the world<strong>,</strong> is under threat.`,
+        why: `Kata "that" hanya valid dalam Defining Clause (tanpa koma). Dalam Non-Defining Clause, wajib pakai "who", "which", "whose", atau "where".`
+      },
+      {
+        cat: `pronoun`,
+        title: `3. Memakai "what" Sebagai Pengganti "that/which" Setelah Noun`,
+        wrong: `The things <strong>what</strong> we love are important.`,
+        right: `The things <strong>that / which</strong> we love are important. (Atau: <strong>What</strong> we love is important.)`,
+        why: `"What" berarti "the thing(s) that", jadi ia tidak boleh memiliki kata benda di depannya.`
+      },
+      {
+        cat: `comma`,
+        title: `4. Preposisi + "who" atau Preposisi + "that"`,
+        wrong: `He was a man <strong>for who</strong> everybody had respect. / The car <strong>for that</strong> he paid a fortune.`,
+        right: `He was a man <strong>for whom</strong> everybody had respect. / The car <strong>for which</strong> he paid a fortune.`,
+        why: `Tepat setelah preposisi, hanya pronoun objek <strong>whom</strong> (orang), <strong>which</strong> (benda), atau posesif <strong>whose</strong> yang diizinkan.`
+      },
+      {
+        cat: `meaning`,
+        title: `5. Salah Memakai "where" untuk Tempat yang Berperan sebagai Objek`,
+        wrong: `The hotel <strong>where</strong> I booked yesterday was expensive.`,
+        right: `The hotel <strong>that / which / Ø</strong> I booked yesterday was expensive.`,
+        why: `Kata kerja "book" membutuhkan objek langsung (saya memesan hotel itu, bukan "memesan di hotel"). Jadi hotel itu adalah Objek Langsung (pakai that/which/Ø), bukan keterangan tempat (where).`
+      },
+      {
+        cat: `meaning`,
+        title: `6. Mengganti "whose" dengan "where its" atau "who his"`,
+        wrong: `A country <strong>where its</strong> economy is growing attracts investment.`,
+        right: `A country <strong>whose</strong> economy is growing attracts investment.`,
+        why: `Kepemilikan benda maupun negara tetap memakai <strong>whose</strong>, bukan *where its*.`
+      },
+      {
+        cat: `meaning`,
+        title: `7. "The reason is because..." & Kesalahan SVA pada "One of the + Plural"`,
+        wrong: `The reason is <strong>because</strong> prices are high. / She is one of those researchers who <strong>works</strong> on climate.`,
+        right: `The reason is <strong>that</strong> prices are high. / She is one of those researchers who <strong>work</strong> on climate.`,
+        why: `"Reason" sudah bermakna sebab, sehingga hindari pleonasme "because" setelah "is". Pada pola "one of the + plural noun + who", antecedent dari "who" adalah "researchers" (jamak), maka verb wajib jamak ("work").`
+      }
+    ];
+
+    function filterErrors(cat) {
+      const cats = [`all`, `pronoun`, `comma`, `meaning`];
+      cats.forEach(function(c) {
+        const b = document.getElementById('err-btn-' + c);
+        if (b) b.classList.toggle('is-active', c === cat);
+      });
+
+      const grid = document.getElementById('error-cards-grid');
+      if (!grid) return;
+
+      const list = cat === `all` ? frequentErrors : frequentErrors.filter(function(e) { return e.cat === cat; });
+      let html = '';
+      list.forEach(function(item) {
+        html += `
+          <article class="figure-card">
+            <h3 class="sub-heading" style="font-size:1.1rem;">${item.title}</h3>
+            <div class="ex-block ex-block--error">
+              <span class="ex-label">Salah (Frequent Error)</span>
+              ${item.wrong}
+            </div>
+            <div class="ex-block ex-block--positive">
+              <span class="ex-label">Koreksi Akurat</span>
+              ${item.right}
+            </div>
+            <p style="font-size:0.9rem; color:var(--on-surface-variant); margin-bottom:0;"><strong>Mengapa:</strong> ${item.why}</p>
+          </article>
+        `;
+      });
+      grid.innerHTML = html;
+    }
+
+    /* ============================================================
+       DATA & LOGIC SECTION 07: SUBJECT-VERB AGREEMENT (10 CLUSTERS)
+    ============================================================ */
+    const svaClusters = [
+      {
+        id: 1,
+        group: `core`,
+        badge: `Fondasi 01 · True Subject Rule`,
+        title: `Abaikan Frasa Penyela (Prepositional & Relative Phrases)`,
+        rule: `Sebelum menentukan verb tunggal atau jamak, temukan <strong>Head Noun (Inti Subjek)</strong> di depan preposisi pertama (of, in, on, with, who). Frasa setelah preposisi TIDAK PERNAH menentukan jumlah verb utama.`,
+        examples: [
+          { ok: true, text: `<strong>The price</strong> of basic food <strong>rose</strong> / <strong>is</strong> high. (Subjek: The price)` },
+          { ok: true, text: `<strong>The number</strong> of students who study abroad <strong>has</strong> risen. (Subjek: The number, bukan students!)` },
+          { ok: false, text: `The quality of these three reports <span style="text-decoration:line-through;">are</span> poor. &rarr; <strong>is</strong>` }
+        ]
+      },
+      {
+        id: 2,
+        group: `trap`,
+        badge: `Frequent Trap 02 · Uncountable`,
+        title: `Uncountable Nouns Wajib Verb Tunggal (IELTS Top Traps)`,
+        rule: `Kata benda tak terhitung dalam bahasa Inggris tidak memiliki bentuk jamak (-s), tidak boleh memakai <em>a/an</em>, dan <strong>selalu memakai verb tunggal</strong>—sekalipun maknanya di bahasa Indonesia terasa banyak.`,
+        examples: [
+          { ok: true, text: `<strong>Information, advice, research, equipment, traffic, news, evidence, knowledge, progress, luggage, furniture, homework</strong> + Verb Singular.` },
+          { ok: true, text: `The information <strong>is</strong> useful. / Traffic <strong>has</strong> increased.` },
+          { ok: false, text: `<span style="text-decoration:line-through;">Informations / advices / researches</span> are... &rarr; Salah total!` }
+        ]
+      },
+      {
+        id: 3,
+        group: `core`,
+        badge: `Fondasi 03 · Additive Phrases`,
+        title: `With, Along With, Together With, As Well As, In Addition To`,
+        rule: `Frasa penyambung tambahan seperti <em>along with</em>, <em>as well as</em>, atau <em>together with</em> <strong>TIDAK mengubah subjek menjadi jamak</strong> (berbeda dengan kata <em>and</em>). Verb tetap mengikuti subjek pertama di depan.`,
+        examples: [
+          { ok: true, text: `<strong>The mayor</strong>, along with his advisers, <strong>has</strong> resigned.` },
+          { ok: true, text: `<strong>The manager</strong> as well as the staff <strong>was</strong> surprised.` },
+          { ok: false, text: `The government, together with charities, <span style="text-decoration:line-through;">are</span> launching... &rarr; <strong>is</strong>` }
+        ]
+      },
+      {
+        id: 4,
+        group: `trap`,
+        badge: `Frequent Trap 04 · Joining & Proximity`,
+        title: `Aturan "And" vs. Aturan Kedekatan (Either...Or / Neither...Nor)`,
+        rule: `Subjek yang digabung <strong>and</strong> umumnya <strong>Jamak</strong>. Namun untuk <strong>or / nor / either...or / neither...nor</strong>, berlaku <strong>Proximity Rule</strong>: verb mengikuti subjek yang letaknya paling dekat dengannya.`,
+        examples: [
+          { ok: true, text: `Poverty and unemployment <strong>are</strong> closely linked.` },
+          { ok: true, text: `Neither the teachers nor <strong>the principal was</strong> informed. (Terdekat: principal = tunggal)` },
+          { ok: true, text: `Neither the principal nor <strong>the teachers were</strong> informed. (Terdekat: teachers = jamak)` }
+        ]
+      },
+      {
+        id: 5,
+        group: `anomaly`,
+        badge: `Anomali Langka 05 · Single Entity "And"`,
+        title: `Anomali "A and B" yang Tetap Tunggal (1 Orang / 1 Konsep)`,
+        rule: `Jika kata penghubung <em>and</em> menggabungkan dua jabatan/benda yang merujuk pada <strong>satu orang atau satu paket gagasan tunggal</strong> (ditandai hanya ada SATU artikel <em>the</em> di depan), maka verb wajib <strong>Tunggal</strong>!`,
+        examples: [
+          { ok: true, text: `<strong>The director and founder</strong> of the company <strong>is</strong> retiring. (1 orang merangkap 2 jabatan)` },
+          { ok: true, text: `<strong>The director and the founder</strong> of the company <strong>are</strong> retiring. (2 artikel "the" = 2 orang berbeda!)` },
+          { ok: true, text: `<strong>Bread and butter is</strong> my daily breakfast. (1 kesatuan hidangan)` }
+        ]
+      },
+      {
+        id: 6,
+        group: `rc`,
+        badge: `Relative Clause SVA 06 · Anomali Klasik`,
+        title: `"One of the + Plural + Who" vs. "The ONLY One of the + Plural + Who"`,
+        rule: `Dalam relative clause, verb mengikuti <strong>antecedent</strong>-nya. Pada pola normal <em>one of the [plural noun] who...</em>, yang dirujuk oleh <em>who</em> adalah benda jamak tersebut. Namun jika ada kata <strong>ONLY</strong> (<em>the only one of...</em>), rujukannya berbalik ke <strong>one</strong> (Tunggal)!`,
+        examples: [
+          { ok: true, text: `She is one of those <strong>researchers who work</strong> on climate adaptation. (Jamak: dari banyak peneliti yang meneliti iklim, dia salah satunya)` },
+          { ok: true, text: `She is <strong>the only one</strong> of the researchers who <strong>works</strong> late. (Anomali Tunggal: hanya dia satu-satunya yang lembur)` },
+          { ok: true, text: `<strong>One</strong> of my friends <strong>lives</strong> in London. (Di luar relative clause, subjeknya tetap "One" = Tunggal!)` }
+        ]
+      },
+      {
+        id: 7,
+        group: `rc`,
+        badge: `Klausa & Gerund 07 · Verbal Subjects`,
+        title: `Gerund, To-Infinitive, That-Clause, What-Clause & Sentential Which`,
+        rule: `Apabila posisi Subjek kalimat diisi oleh satu tindakan (<em>Gerund / To-infinitive</em>) atau satu proposisi utuh (<em>That-clause / What-clause</em>), atau rujukan <em>Sentential ", which"</em>, maka verb-nya <strong>selalu Tunggal</strong>.`,
+        examples: [
+          { ok: true, text: `<strong>That he is only 17 was</strong> shocking to me. (Note: "that" tidak boleh di-omit saat jadi Subjek!)` },
+          { ok: true, text: `<strong>Swimming</strong> in the lake <strong>is</strong> permitted.` },
+          { ok: true, text: `<strong>What</strong> we need <strong>is</strong> more time. (Namun jika komplemennya jamak secara eksplisit, misal "What we need <strong>are</strong> new ideas", dalam gaya modern jamak diterima; tunggal tetap paling aman di tes.)` }
+        ]
+      },
+      {
+        id: 8,
+        group: `anomaly`,
+        badge: `Anomali Langka 08 · The + Adjective`,
+        title: `Pola "The + Adjective" & Kata Bangsa Sebagai Subjek Jamak`,
+        rule: `Ketika kita menggunakan <strong>the + kata sifat tanpa noun</strong> untuk merujuk pada kelompok sosial manusia secara umum (<em>the needy, the deaf, the elderly, the unemployed, the rich</em>), bentuk ini <strong>selalu bermakna JAMAK</strong> (tidak boleh ditambah -s, verb harus jamak).`,
+        examples: [
+          { ok: true, text: `<strong>The needy deserve</strong> better financial support from taxes. (Bukan *The needies* dan bukan *deserves*)` },
+          { ok: true, text: `<strong>The elderly are</strong> particularly vulnerable during winter.` },
+          { ok: true, text: `<strong>The Germans</strong> / <strong>German people have</strong> strong engineering traditions.` }
+        ]
+      },
+      {
+        id: 9,
+        group: `trap`,
+        badge: `Frequent Trap 09 · Indefinite & Number`,
+        title: `Everyone/Each vs. A Number of/The Number of vs. Many A`,
+        rule: `Kata ganti tak tentu (<em>everyone, everybody, someone, anyone, nobody, each, neither</em>) secara tata bahasa <strong>wajib Tunggal</strong> meskipun mengacu pada banyak orang. Demikian pula anomali sastrawi/formal <strong>Many a + Singular Noun</strong> tetap Tunggal!`,
+        examples: [
+          { ok: true, text: `<strong>Everyone needs</strong> food and water. / <strong>Each</strong> of the students <strong>has</strong> a laptop.` },
+          { ok: true, text: `<strong>A number of</strong> people <strong>are</strong> moving (banyak orang) vs. <strong>The number of</strong> people <strong>is</strong> rising (angka jumlahnya).` },
+          { ok: true, text: `<em>Anomali C1:</em> <strong>Many a student has</strong> struggled with this rule. ("Many a" + noun tunggal = verb tunggal!)` }
+        ]
+      },
+      {
+        id: 10,
+        group: `anomaly`,
+        badge: `Anomali Langka 10 · Inversi, Unit & Jamak Semu`,
+        title: `Kalimat Inversi, Dummy "There", Unit Ukuran & Plural-in-Form`,
+        rule: `(a) Pada <em>There is/are</em> dan kalimat inversi, subjek terletak <strong>di belakang verb</strong>. (b) Pada inversi negatif (<em>Only when..., Not until...</em>), inversi terjadi di <strong>klausa utama</strong>, bukan sub-clause! (c) Nominal uang, waktu, jarak, dan nama ilmu berakhiran <em>-ics</em> diperlakukan <strong>Tunggal</strong>.`,
+        examples: [
+          { ok: true, text: `<em>Inversi Bersyarat:</em> Only when I sleep <strong>can I</strong> forget it. (Salah: *Only when do I sleep...*)` },
+          { ok: true, text: `<em>Unit & Ilmu:</em> <strong>Ten years is</strong> a long time. / <strong>Economics is</strong> fascinating. / <strong>The news was</strong> shocking.` },
+          { ok: true, text: `<em>Anomali Benda Berpasangan:</em> <strong>Scissors / trousers / glasses are</strong> on the table (Jamak), tetapi <strong>A pair of scissors is</strong> on the table (Tunggal!).` }
+        ]
+      }
+    ];
+
+    let activeSVAGroup = `all`;
+    let svaQuery = ``;
+
+    function renderSVACards() {
+      const container = document.getElementById('sva-cards-container');
+      const emptyEl = document.getElementById('sva-empty-state');
+      if (!container || !emptyEl) return;
+
+      const filtered = svaClusters.filter(function(c) {
+        const matchGroup = activeSVAGroup === `all` || c.group === activeSVAGroup;
+        const q = svaQuery.trim().toLowerCase();
+        if (!q) return matchGroup;
+        const blob = (c.title + ' ' + c.rule + ' ' + c.examples.map(function(e) { return e.text; }).join(' ')).toLowerCase();
+        return matchGroup && blob.indexOf(q) !== -1;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyEl.style.display = 'block';
+        return;
+      }
+
+      emptyEl.style.display = 'none';
+      let html = '';
+      filtered.forEach(function(c) {
+        let exHtml = '';
+        c.examples.forEach(function(ex) {
+          const cls = ex.ok ? 'ex-block--positive' : 'ex-block--error';
+          const lbl = ex.ok ? 'Benar / Pola' : 'Hindari';
+          exHtml += `<div class="ex-block ${cls}"><span class="ex-label">${lbl}</span>${ex.text}</div>`;
+        });
+        html += `
+          <article class="figure-card" style="background:var(--background);">
+            <span class="tag ${c.group === 'anomaly' ? '' : 'tag--slate'}">${c.badge}</span>
+            <h3 class="sub-heading" style="margin-top:var(--space-xs); font-size:1.12rem;">${c.title}</h3>
+            <p style="font-size:0.93rem;">${c.rule}</p>
+            ${exHtml}
+          </article>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function filterSVA(group) {
+      activeSVAGroup = group;
+      [`all`, `core`, `rc`, `trap`, `anomaly`].forEach(function(g) {
+        const b = document.getElementById('sva-btn-' + g);
+        if (b) b.classList.toggle('is-active', g === group);
+      });
+      renderSVACards();
+    }
+
+    function searchSVA(val) {
+      svaQuery = val || ``;
+      renderSVACards();
+    }
+
+    function resetSVAFilter() {
+      const inp = document.getElementById('sva-search');
+      if (inp) inp.value = '';
+      svaQuery = '';
+      filterSVA('all');
+    }
+
+    /* ============================================================
+       DATA & LOGIC SECTION 08: DIAGNOSTIC QUIZ (10 QUESTIONS)
+    ============================================================ */
+    const quizData = [
+      {
+        tag: `Semantik Defining vs. Non-Defining`,
+        q: `Dalam laporan audit tertulis: "The pilots, who had completed simulator training, passed the inspection." Manakah implikasi logis yang paling tepat?`,
+        options: [
+          `Hanya sebagian pilot yang menyelesaikan simulator training, dan hanya mereka yang lulus.`,
+          `Ada kelompok pilot lain yang tidak ikut simulator training dan gagal inspeksi.`,
+          `Semua pilot yang dibicarakan telah menyelesaikan simulator training dan semuanya lulus inspeksi.`,
+          `Koma di dalam kalimat tersebut melanggar aturan grammatical range IELTS.`
+        ],
+        correct: 2,
+        why: `Karena diapit koma (Non-defining), klausa "who had completed simulator training" mendeskripsikan SELURUH himpunan "the pilots" secara apositif—bukan membatasinya.`
+      },
+      {
+        tag: `Relative Adverb vs. Relative Pronoun`,
+        q: `Pilih kalimat yang paling akurat secara gramatika:`,
+        options: [
+          `The coastal town where we visited last summer was crowded.`,
+          `The coastal town that we visited last summer was crowded.`,
+          `The coastal town in where we stayed last summer was crowded.`,
+          `The coastal town which we stayed last summer was crowded.`
+        ],
+        correct: 1,
+        why: `Kata kerja "visited" bersifat transitif dan butuh objek langsung (visited the town). Oleh karena itu wajib memakai "that / which / Ø", BUKAN "where". (Opsi D salah karena "stayed" butuh preposisi "at/in" jika memakai "which").`
+      },
+      {
+        tag: `Sentential Relative Clause`,
+        q: `IELTS Writing Task 2: "Public transport fares rose sharply last month, _____ made commuting unaffordable for low-income workers."`,
+        options: [
+          `that`,
+          `what`,
+          `which`,
+          `which it`
+        ],
+        correct: 2,
+        why: `Sentential relative clause yang merujuk ke keseluruhan klausa di depannya WAJIB diawali koma dan HANYA boleh memakai "which" (tidak boleh "that", "what", atau "which it").`
+      },
+      {
+        tag: `Omission & Reduction`,
+        q: `Manakah kalimat yang mengalami reduksi atau penghilangan (omission) secara SALAH?`,
+        options: [
+          `The man sitting in the front row is the keynote speaker.`,
+          `The data collected during the survey revealed a clear trend.`,
+          `The policy introduced in 2018, has reduced emissions significantly.`,
+          `The book I lent you last week belongs to the library.`
+        ],
+        correct: 2,
+        why: `Pada opsi C terdapat koma tunggal antara subjek lengkap ("The policy introduced in 2018") dan kata kerjanya ("has reduced"). Defining reduced relative clause tidak boleh dipisahkan dari verb utamanya oleh koma!`
+      },
+      {
+        tag: `Preposition + Relative Pronoun`,
+        q: `Lengkapi kalimat formal berikut: "The researcher _____ Dr. Kim collaborated won the grant."`,
+        options: [
+          `with who`,
+          `with that`,
+          `with whom`,
+          `who`
+        ],
+        correct: 2,
+        why: `Jika preposisi ("with") diletakkan tepat sebelum relative pronoun, kata ganti orang wajib berbentuk objek "whom" (terlarang *with who* atau *with that*).`
+      },
+      {
+        tag: `SVA · Anomali "One of the" vs "The only one"`,
+        q: `Pilih pasangan verb yang tepat untuk kedua kalimat ini: (1) "She is one of those analysts who ___ data daily." (2) "She is the only one of the analysts who ___ overtime."`,
+        options: [
+          `(1) examines · (2) works`,
+          `(1) examine · (2) works`,
+          `(1) examine · (2) work`,
+          `(1) examines · (2) work`
+        ],
+        correct: 1,
+        why: `Pada kalimat (1), "who" merujuk ke "those analysts" (jamak) &rarr; "examine". Pada kalimat (2), kehadiran kata "the only one" membalik rujukan menjadi tunggal &rarr; "works".`
+      },
+      {
+        tag: `SVA · Additive & True Subject`,
+        q: `"The chief economist, together with three senior advisers, _____ scheduled to brief the parliament tomorrow."`,
+        options: [
+          `are`,
+          `were`,
+          `is`,
+          `have been`
+        ],
+        correct: 2,
+        why: `Frasa penyela "together with three senior advisers" tidak mengubah jumlah subjek utama ("The chief economist" = tunggal). Karena ada penanda waktu "tomorrow", verb yang tepat adalah "is".`
+      },
+      {
+        tag: `SVA · The + Adjective & Uncountable`,
+        q: `Manakah kalimat yang 100% akurat untuk IELTS Writing Task 2?`,
+        options: [
+          `More government funding should be allocated to the needy, who often lacks access to healthcare.`,
+          `The number of researches conducted on renewable energy have doubled.`,
+          `The elderly require specialised medical care, which puts pressure on public budgets.`,
+          `Everyone in the focus group were given clear advice.`
+        ],
+        correct: 2,
+        why: `"The elderly" (the + adjective) selalu bermakna jamak sehingga berpasangan dengan verb jamak "require", dan sentential ", which" merujuk seluruh klausa sehingga memakai verb tunggal "puts". (Opsi A salah di *lacks*; B salah di *researches* dan *have*; D salah di *were*).`
+      },
+      {
+        tag: `SVA · Inversi Bersyarat`,
+        q: `Pilih bentuk inversi formal yang benar untuk Writing / Advanced Grammar:`,
+        options: [
+          `Not until did the results arrive the team could publish the report.`,
+          `Not until the results arrived could the team publish the report.`,
+          `Only when do cities invest in rail will congestion decline.`,
+          `Never before I have seen such a rapid increase.`
+        ],
+        correct: 1,
+        why: `Dalam inversi dengan subordinator ("Not until", "Only when"), susunan inversi (Aux + Subject + Verb) terjadi di KLAUSA UTAMA ("could the team publish"), bukan di dalam anak kalimatnya.`
+      },
+      {
+        tag: `IELTS Reading Trap · Reduced Passive`,
+        q: `Baca kalimat Reading berikut: "The samples analysed in the Munich laboratory showed trace contamination." Apa peran tata bahasa kata "analysed"?`,
+        options: [
+          `Kata kerja utama (Simple Past) dengan subjek "The samples".`,
+          `Reduced Adjective Clause pasif (= which were analysed) yang menerangkan "The samples".`,
+          `Adverbial clause yang menandakan waktu lampau.`,
+          `Gerund yang berfungsi sebagai komplemen subjek.`
+        ],
+        correct: 1,
+        why: `Kata kerja utama kalimat ini adalah "showed". Kata "analysed" adalah Past Participle (V3) hasil reduksi dari "The samples [which were] analysed in the Munich laboratory..."—jebakan klasik IELTS Reading!`
+      }
+    ];
+
+    let quizAnswers = new Array(quizData.length).fill(null);
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      let html = '';
+      quizData.forEach(function(item, qIdx) {
+        const chosen = quizAnswers[qIdx];
+        let optionsHtml = '';
+
+        item.options.forEach(function(opt, oIdx) {
+          let cls = 'quiz-option';
+          if (chosen !== null) {
+            if (oIdx === item.correct) cls += ' is-correct';
+            else if (oIdx === chosen) cls += ' is-wrong';
+          }
+          const letter = String.fromCharCode(65 + oIdx);
+          const disabledAttr = chosen !== null ? 'disabled' : '';
+          optionsHtml += `
+            <button type="button" class="${cls}" ${disabledAttr} onclick="answerQuiz(${qIdx}, ${oIdx})">
+              <span class="index-num">${letter}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        });
+
+        let feedbackHtml = '';
+        if (chosen !== null) {
+          const isOk = chosen === item.correct;
+          feedbackHtml = `
+            <div class="ex-block ${isOk ? 'ex-block--positive' : 'ex-block--error'}" style="margin-top:var(--space-sm); margin-bottom:0;">
+              <span class="ex-label">${isOk ? 'Tepat!' : 'Kurang Tepat'}</span>
+              ${item.why}
+            </div>
+          `;
+        }
+
+        html += `
+          <div style="border-bottom:1px solid var(--outline-variant); padding-bottom:var(--space-lg);">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-xs);">
+              <span class="index-num">Soal ${qIdx + 1 < 10 ? '0' + (qIdx + 1) : qIdx + 1}</span>
+              <span class="tag tag--slate">${item.tag}</span>
+            </div>
+            <p style="font-weight:600; margin-bottom:var(--space-sm);">${item.q}</p>
+            <div style="display:flex; flex-direction:column; gap:var(--space-xs);">
+              ${optionsHtml}
+            </div>
+            ${feedbackHtml}
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      updateQuizScore();
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      if (quizAnswers[qIdx] !== null) return;
+      quizAnswers[qIdx] = oIdx;
+      renderQuiz();
+    }
+
+    function updateQuizScore() {
+      const scoreEl = document.getElementById('quiz-score-display');
+      if (!scoreEl) return;
+      let answered = 0;
+      let correctCount = 0;
+      quizAnswers.forEach(function(ans, idx) {
+        if (ans !== null) {
+          answered += 1;
+          if (ans === quizData[idx].correct) correctCount += 1;
+        }
+      });
+      scoreEl.textContent = `${answered} / ${quizData.length} Terjawab (${correctCount} Benar)`;
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Klik sekali lagi untuk mengulang';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Ulangi Semua Soal';
+      quizAnswers = new Array(quizData.length).fill(null);
+      renderQuiz();
+    }
+
+    /* ============================================================
+       INITIALIZATION & SCROLL REVEAL
+    ============================================================ */
+    document.addEventListener('DOMContentLoaded', function() {
+      selectMapBranch('person');
+      setPilotMode('A');
+      loadLabSentence(0);
+      filterErrors('all');
+      renderSVACards();
+      renderQuiz();
+
+      // Progressive scroll reveal
+      if ('IntersectionObserver' in window) {
+        const sections = document.querySelectorAll('.reveal-section');
+        const observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              entry.target.classList.remove('will-animate');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+
+        sections.forEach(function(sec) {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top > window.innerHeight * 0.95) {
+            sec.classList.add('will-animate');
+            observer.observe(sec);
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

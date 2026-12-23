@@ -1,0 +1,2114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Panduan Lengkap Cleft Sentences, Pola Band 7/8+ IELTS, Ellipsis, Substitution &amp; Cohesion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-button: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e7eff2;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fdf0ef;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-soft: #e9f3ee;
+      --warning: #8f4f07;
+      --warning-soft: #fcf3e1;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.48;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0;
+      max-width: 68ch;
+    }
+
+    h2.section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    h3.sub-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.01em;
+      line-height: 1.22;
+      color: var(--on-surface);
+      margin: var(--space-lg) 0 var(--space-sm);
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+    }
+
+    /* Navigation / Jump Index Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .nav-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+    }
+    .nav-card:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+      transform: translateY(-1px);
+    }
+    .nav-card-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.08rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .nav-card-desc {
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+    }
+
+    /* Figure cards & aside boxes */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-box-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    /* Tags & chips */
+    .tag-chip {
+      display: inline-block;
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+    }
+    .tag-chip.slate {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag-chip.positive {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    .tag-chip.error {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    /* Formula Block */
+    .formula-box {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0;
+      overflow-wrap: break-word;
+    }
+
+    /* Interactive Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--outline-button);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .btn.active,
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.active:hover,
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8125rem;
+    }
+
+    .control-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Cleft Dissector Display */
+    .dissector-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .sentence-stage {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .sentence-output {
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.65rem);
+      line-height: 1.38;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 var(--space-md);
+    }
+    .hl-focus {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0.05rem 0.35rem;
+      border-radius: var(--badge-radius);
+      font-weight: 600;
+    }
+    .hl-frame {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .meaning-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      border-top: var(--card-border);
+      padding-top: var(--space-md);
+    }
+    .meaning-block-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: 0.75rem 1rem;
+      vertical-align: bottom;
+    }
+    tbody td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .ex-en {
+      font-weight: 600;
+      color: var(--on-surface);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+    .ex-id {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    /* Two-column / Contrast layout */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .compare-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .compare-card.bad {
+      border-top: 3px solid var(--error);
+    }
+    .compare-card.good {
+      border-top: 3px solid var(--positive);
+    }
+    .compare-card.focus {
+      border-top: 3px solid var(--secondary);
+    }
+
+    /* Pattern Cards */
+    .pattern-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .pattern-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .pattern-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .pattern-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Ellipsis / Substitution interactive reveal */
+    .toggle-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .toggle-item {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .toggle-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .ghost-word {
+      display: inline-block;
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      font-weight: 600;
+      padding: 0 0.35rem;
+      border-radius: var(--badge-radius);
+      border: 1px dashed var(--secondary);
+    }
+    .ghost-word.hidden-ghost {
+      display: none;
+    }
+    .sub-marker {
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+      font-weight: 700;
+      padding: 0 0.3rem;
+      border-radius: var(--badge-radius);
+    }
+
+    /* Band score progression meter */
+    .band-meter {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin: var(--space-md) 0;
+    }
+    .band-step {
+      padding: 0.6rem 0.75rem;
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      text-align: left;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .band-step:hover {
+      background: var(--surface-container);
+    }
+    .band-step.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .band-step.active .band-step-sub {
+      color: var(--primary-container);
+    }
+    .band-step-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.85rem;
+      display: block;
+    }
+    .band-step-sub {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    /* Quiz styles */
+    .quiz-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quiz-opt {
+      text-align: left;
+      justify-content: flex-start;
+      padding: 0.75rem 1rem;
+      line-height: 1.45;
+      font-weight: 500;
+    }
+    .quiz-opt.is-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      display: none;
+    }
+    .quiz-feedback.show {
+      display: block;
+    }
+    .quiz-feedback.ok {
+      background: var(--positive-soft);
+      border-left: 3px solid var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-feedback.bad {
+      background: var(--error-soft);
+      border-left: 3px solid var(--error);
+      color: var(--on-surface);
+    }
+
+    /* Collapsible details */
+    details.inline-detail {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+      padding: var(--space-sm) var(--space-md);
+      margin-top: var(--space-md);
+    }
+    details.inline-detail summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--secondary);
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.inline-detail[open] summary {
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Footer */
+    .sources-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Responsive adjustments */
+    .container-box { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .band-meter {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+      .band-meter {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- MASTHEAD / HEADER -->
+    <header>
+      <div class="dossier-bar">
+        <span class="dossier-pill">Dossier Tata Bahasa IELTS</span>
+        <span class="dossier-meta">Band 7.0–8.5+ · Sintaksis, Penekanan &amp; Kohesi · Bahasa Indonesia</span>
+      </div>
+      <h1 class="title">Cleft Sentences, Pola Band 7/8+ IELTS, serta Ellipsis, Substitution &amp; Cohesion</h1>
+      <p class="standfirst">
+        Rangkuman lengkap rumus, fungsi penekanan, perubahan arti makna, dan teknik penyambungan kalimat agar tulisan maupun percakapan bahasa Inggris Anda presisi, bernilai tinggi, dan bebas salah tafsir.
+      </p>
+
+      <nav aria-label="Navigasi bagian utama" style="margin-top: var(--space-lg);">
+        <div class="card-grid">
+          <a class="nav-card" href="#sec-cleft">
+            <span class="index-num">01 / PENEKANAN</span>
+            <span class="nav-card-title">Cleft Sentences</span>
+            <span class="nav-card-desc">4 rumus pembelah kalimat, arti penekanan, serta aturan ketat <em>that</em> vs. <em>when</em>.</span>
+          </a>
+          <a class="nav-card" href="#sec-band78">
+            <span class="index-num">02 / SKOR TINGGI</span>
+            <span class="nav-card-title">Pola Band 7 &amp; 8+ IELTS</span>
+            <span class="nav-card-desc">Inversi, nominalisasi, konsesi, klausa partisipial, dan evolusi Band 5 hingga Band 8.</span>
+          </a>
+          <a class="nav-card" href="#sec-ellipsis">
+            <span class="index-num">03 / EFISIENSI</span>
+            <span class="nav-card-title">Ellipsis &amp; Substitution</span>
+            <span class="nav-card-desc">Beda lesap vs. ganti (<em>one, do so, guess so, hope not</em>) plus makna kata yang hilang.</span>
+          </a>
+          <a class="nav-card" href="#sec-cohesion">
+            <span class="index-num">04 / ALUR LOGIS</span>
+            <span class="nav-card-title">Cohesion &amp; Shell Nouns</span>
+            <span class="nav-card-desc">Menghindari konektor kaku dan ambiguitas <em>this/it/they</em> agar mengalir seperti Band 8–9.</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- =========================================================
+         BAGIAN 01: CLEFT SENTENCES
+         ========================================================= -->
+    <section id="sec-cleft" aria-labelledby="h-cleft">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Bagian 01</span>
+        <span class="dossier-meta">Cleft Sentences · Rumus &amp; Perubahan Arti Makna</span>
+      </div>
+      <h2 class="section-heading" id="h-cleft">Membelah kalimat untuk menyorot informasi yang paling penting</h2>
+      <p>
+        Kata <em>cleft</em> secara harfiah berarti <strong>terbelah</strong>. Dalam bahasa Inggris, <em>cleft sentence</em> membelah satu kalimat sederhana menjadi dua klausa—biasanya klausa pembuka dengan <em>It</em>, <em>What</em>, atau <em>All</em> diikuti klausa relatif—dengan satu tujuan: <strong>memberi lampu sorot (penekanan)</strong> pada bagian tertentu dan memperjelas pesan agar pendengar langsung tahu inti fokusnya.
+      </p>
+      <p>
+        Apa arti maknanya jika sebuah kalimat diubah menjadi <em>cleft sentence</em>? Kalimat tersebut tidak lagi netral. Ia membawa nuansa kontras atau penegasan—dalam bahasa Indonesia sepadan dengan partikel <strong>“-lah”</strong>, <strong>“justru…-lah yang…”</strong>, atau <strong>“satu-satunya yang…”</strong>—yang secara tersirat menolak kemungkinan lain.
+      </p>
+
+      <!-- Perbandingan Cepat Netral vs Cleft -->
+      <div class="two-col" style="margin-bottom: var(--space-lg);">
+        <div class="compare-card">
+          <span class="tag-chip slate">Kalimat Netral (Tanpa Cleft)</span>
+          <p style="margin-top: var(--space-sm); margin-bottom: var(--space-xs);">
+            <strong>“She bought the book yesterday.”</strong>
+          </p>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin: 0;">
+            <strong>Arti:</strong> “Dia membeli buku itu kemarin.” Semua unsur (pelaku, barang, waktu) memiliki bobot informasi yang datar dan sama rata.
+          </p>
+        </div>
+        <div class="compare-card focus">
+          <span class="tag-chip">Kalimat Cleft (Menekankan Waktu)</span>
+          <p style="margin-top: var(--space-sm); margin-bottom: var(--space-xs);">
+            <strong>“It was yesterday that she bought the book.”</strong>
+          </p>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin: 0;">
+            <strong>Arti &amp; Penekanan:</strong> “<strong>Kemarin-lah</strong> dia membeli buku itu.” (Artinya: bukan minggu lalu, bukan hari ini—fokusnya mengunci waktu pembelian).
+          </p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 1: SIMULATOR PENYOROT CLEFT -->
+      <div class="figure-card container-box" role="region" aria-labelledby="lab1-title">
+        <span class="index-num">SIMULASI INTERAKTIF 01</span>
+        <h3 class="sub-heading" id="lab1-title" style="margin-top: var(--space-xs);">Sorot Bagian Kalimat &amp; Lihat Perubahan Arti Maknanya</h3>
+        <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+          Pilih kalimat dasar di bawah, lalu klik jenis penekanan untuk melihat bagaimana struktur kalimat terbelah dan apa arti tersiratnya dalam bahasa Indonesia.
+        </p>
+
+        <div style="margin-bottom: var(--space-md);">
+          <span class="control-label">1. Pilih Skenario Kalimat Dasar</span>
+          <div class="btn-row" id="cleft-scenario-btns">
+            <button type="button" class="btn btn-sm active" onclick="selectCleftScenario(0, this)">Skenario A: Pertemuan di Taman</button>
+            <button type="button" class="btn btn-sm" onclick="selectCleftScenario(1, this)">Skenario B: Rekomendasi Buku &amp; Saudara</button>
+            <button type="button" class="btn btn-sm" onclick="selectCleftScenario(2, this)">Skenario C: Esai IELTS Pendidikan &amp; Kota</button>
+          </div>
+        </div>
+
+        <div>
+          <span class="control-label">2. Pilih Bagian yang Ingin Ditekankan (Fokus)</span>
+          <div class="btn-row" id="cleft-focus-btns"></div>
+        </div>
+
+        <div class="dissector-grid">
+          <div class="sentence-stage">
+            <span class="tag-chip slate" id="cleft-type-badge">It-Cleft</span>
+            <div class="formula-box" id="cleft-formula-text">Rumus: It + be + [Fokus] + that/who + [Klausa Relatif]</div>
+            <div class="sentence-output" id="cleft-sentence-output"></div>
+
+            <div class="meaning-split">
+              <div>
+                <span class="meaning-block-label">Arti Makna (Bahasa Indonesia)</span>
+                <p id="cleft-meaning-id" style="margin: 0; font-size: 0.95rem;"></p>
+              </div>
+              <div>
+                <span class="meaning-block-label">Makna Tersirat / Penekanan Kontras</span>
+                <p id="cleft-nuance" style="margin: 0; font-size: 0.95rem; color: var(--on-surface-variant);"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TABEL RUMUS LENGKAP 4 JENIS CLEFT + EMPHATIC AUXILIARY -->
+      <h3 class="sub-heading">Rumus Lengkap 4 Jenis Cleft Sentence &amp; Penekanan Verba</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 19%;">Jenis &amp; Fungsi</th>
+              <th style="width: 28%;">Rumus Baku</th>
+              <th style="width: 29%;">Contoh Kalimat</th>
+              <th style="width: 24%;">Arti &amp; Nuansa Penekanan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <strong>1. It-Cleft Sentence</strong><br>
+                <span class="ex-id">Paling umum untuk menyorot subjek, objek, atau keterangan.</span>
+              </td>
+              <td>
+                <code>It + be (is/was/will be) + [Frasa Fokus] + that / who / which / when + [Relative Clause]</code>
+              </td>
+              <td>
+                <span class="ex-en">It was <u>my brother</u> who called you.</span>
+                <span class="ex-id">It is <u>this book</u> that I recommend.</span>
+                <span class="ex-id">It was <u>in the park</u> that I met her.</span>
+              </td>
+              <td>
+                <strong>“Saudarakulah yang meneleponmu.”</strong><br>
+                Menunjuk tepat pada satu pelaku, benda, atau tempat—seolah menyanggah dugaan lain.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <strong>2. Wh-Cleft (Pseudo-Cleft)</strong><br>
+                <span class="ex-id">Menjelaskan kebutuhan, keinginan, atau inti informasi di akhir kalimat.</span>
+              </td>
+              <td>
+                <code>Wh-clause (What / Where / Why...) + S + V + be (is/was) + [Fokus di Akhir]</code>
+              </td>
+              <td>
+                <span class="ex-en">What I need is <u>a break</u>.</span>
+                <span class="ex-id">What worries experts most is <u>the speed of climate change</u>.</span>
+              </td>
+              <td>
+                <strong>“Yang aku butuhkan adalah istirahat.”</strong><br>
+                Membangun rasa ingin tahu di awal (“Yang paling membuat ahli khawatir adalah…”) lalu menjatuhkan fokus di akhir.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <strong>3. All-Cleft Sentence</strong><br>
+                <span class="ex-id">Penekanan eksklusif dan penyederhanaan inti pesan.</span>
+              </td>
+              <td>
+                <code>All + (that) + S + V + be (is/was) + [Fokus]</code>
+              </td>
+              <td>
+                <span class="ex-en">All I want is <u>your support</u>.</span>
+              </td>
+              <td>
+                <strong>“Satu-satunya hal yang aku inginkan hanyalah dukunganmu.”</strong><br>
+                Lebih kuat daripada <em>What</em>; bermakna <em>“hanya itu saja, tidak minta yang lain”</em>.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <strong>4. Noun-Head Cleft</strong><br>
+                <span class="ex-id">Menekankan alasan, orang, tempat, waktu, atau hal spesifik.</span>
+              </td>
+              <td>
+                <code>The reason why / The thing that / The person who / The place where / The day when + Clause + be + [Fokus]</code>
+              </td>
+              <td>
+                <span class="ex-en">The reason why many people move to cities is <u>that jobs are available there</u>.</span>
+                <span class="ex-id">The main reason why the plan failed was <u>a lack of funding</u>.</span>
+              </td>
+              <td>
+                <strong>“Alasan mengapa banyak orang pindah ke kota adalah karena pekerjaan tersedia di sana.”</strong><br>
+                Sangat alami dan berwibawa untuk argumen esai IELTS Task 2.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Bonus: Emphatic Do / Does / Did</strong><br>
+                <span class="ex-id">Menekankan aksi pada kalimat positif sederhana untuk membantah.</span>
+              </td>
+              <td>
+                <code>Subject + do / does / did + V1 (Base Verb)</code>
+              </td>
+              <td>
+                <span class="ex-en">A: Why didn’t you go to the party?<br>B: I <u>did</u> go to the party.</span>
+              </td>
+              <td>
+                <strong>“Aku benar-benar pergi ke pesta itu kok!”</strong><br>
+                Tidak membelah kalimat, tetapi menyisipkan <em>do/does/did</em> untuk mematahkan keraguan lawan bicara.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ATURAN KRUSIAL THAT VS WHEN/WHERE PADA IT-CLEFT -->
+      <div class="aside-box" style="margin-top: var(--space-lg);">
+        <span class="aside-box-title">Aturan Ketat It-Cleft: Kapan Wajib Pakai “That” dan Tidak Boleh “When”?</span>
+        <p style="margin-bottom: var(--space-sm);">
+          Banyak pembelajar keliru memakai <em>when</em> atau <em>where</em> setelah frasa preposisi dalam <em>It-cleft</em>. Perhatikan pembeda jenis frasa fokusnya:
+        </p>
+        <div class="two-col">
+          <div>
+            <span class="tag-chip positive">Fokus = Noun Phrase (Kata Benda)</span>
+            <p style="margin: var(--space-xs) 0 0; font-size: 0.9375rem;">
+              Boleh memakai <strong>who / which / that / when</strong>:<br>
+              <em>“It’s <strong>Monday</strong> when I have to call.”</em> (Monday = noun phrase).
+            </p>
+          </div>
+          <div>
+            <span class="tag-chip error">Fokus = Adverbial Phrase (Ada Preposisi)</span>
+            <p style="margin: var(--space-xs) 0 0; font-size: 0.9375rem;">
+              <strong>WAJIB memakai <em>that</em></strong>, bukan <em>when</em>:<br>
+              <em>“It’s <strong>on Monday</strong> that I have to call.”</em> (Salah jika: <em>on Monday when</em>).<br>
+              <em>“It’s <strong>where they are hiding</strong> that we want to find out.”</em>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 02: POLA-POLA BAND 7 & 8+ IELTS
+         ========================================================= -->
+    <section id="sec-band78" aria-labelledby="h-band78">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Bagian 02</span>
+        <span class="dossier-meta">Grammatical Range &amp; Accuracy · Pola Band 7.0 &amp; 8.0+ IELTS</span>
+      </div>
+      <h2 class="section-heading" id="h-band78">Bagaimana struktur kalimat menaikkan skor dari Band 6 ke Band 7 dan 8+</h2>
+      <p>
+        Dalam rubrik <em>Grammatical Range and Accuracy</em> IELTS, terdapat dua pilar yang harus berjalan beriringan: <strong>Range</strong> (keragaman struktur kalimat kompleks) dan <strong>Accuracy</strong> (kalimat yang bersih dari kesalahan tata bahasa dan tanda baca). Menulis kalimat pendek yang aman saja menahan skor di Band 5–6, sedangkan menulis kalimat super panjang tapi penuh error juga membuat skor macet.
+      </p>
+
+      <div class="table-wrap" style="margin-bottom: var(--space-lg);">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 14%;">Skor Band</th>
+              <th style="width: 48%;">Ciri Penilaian Penguji IELTS</th>
+              <th style="width: 38%;">Makna Praktis untuk Penulis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Band 5</strong></td>
+              <td>Jangkauan struktur terbatas. Mencoba kalimat kompleks tetapi sering rusak/error; pembaca harus bekerja keras memahami maksudnya.</td>
+              <td>Kalimat pendek terputus-putus atau klausa bertumpuk yang melanggar batas subjek-verba.</td>
+            </tr>
+            <tr>
+              <td><strong>Band 6</strong></td>
+              <td>Campuran kalimat simpel dan kompleks. Masih ada error tata bahasa &amp; tanda baca, namun jarang menghambat pemahaman.</td>
+              <td>Baru mengandalkan 1–2 pola favorit seperti <em>because</em> dan <em>which</em>, serta masih memakai tanda baca mekanis.</td>
+            </tr>
+            <tr>
+              <td><strong>Band 7</strong></td>
+              <td><strong>Variasi</strong> struktur kompleks. <strong>Sering menghasilkan kalimat bebas error (<em>frequent error-free sentences</em>).</strong> Kontrol tanda baca baik.</td>
+              <td>Menggunakan beragam struktur akrab secara akurat (konsesi + klausa relatif + koordinasi + tanda baca tepat).</td>
+            </tr>
+            <tr>
+              <td><strong>Band 8–9</strong></td>
+              <td><strong>Jangkauan luas</strong> dengan <strong>mayoritas kalimat bebas error</strong> (Band 9: fleksibilitas penuh).</td>
+              <td>Bahasa presisi, padat, dan natural. Satu kalimat pendek yang tepat lebih unggul daripada kalimat panjang yang berbelit.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INTERACTIVE LAB 2: EVOLUSI BAND 5 -> 8+ -->
+      <div class="figure-card container-box" role="region" aria-labelledby="lab2-title" style="margin-bottom: var(--space-xl);">
+        <span class="index-num">SIMULASI INTERAKTIF 02</span>
+        <h3 class="sub-heading" id="lab2-title" style="margin-top: var(--space-xs);">Lacak Evolusi Kalimat: Band 5 hingga Band 8+</h3>
+        <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+          Pilih topik esai, lalu klik tingkat Band untuk melihat bagaimana ide yang sama ditulis ulang menggunakan perangkat tata bahasa bernilai tinggi.
+        </p>
+
+        <div style="margin-bottom: var(--space-sm);">
+          <span class="control-label">Pilih Topik Ide</span>
+          <div class="btn-row" id="band-topic-btns">
+            <button type="button" class="btn btn-sm active" onclick="selectBandTopic(0, this)">Topik 1: Media Sosial &amp; Tidur</button>
+            <button type="button" class="btn btn-sm" onclick="selectBandTopic(1, this)">Topik 2: Mobil Pribadi &amp; Kemacetan</button>
+            <button type="button" class="btn btn-sm" onclick="selectBandTopic(2, this)">Topik 3: Jam Kerja &amp; Produktivitas</button>
+          </div>
+        </div>
+
+        <div class="band-meter" role="group" aria-label="Pilih level Band IELTS">
+          <button type="button" class="band-step active" data-band="0" onclick="selectBandLevel(0, this)">
+            <span class="band-step-num">Band 5</span>
+            <span class="band-step-sub">Simpel / Terputus</span>
+          </button>
+          <button type="button" class="band-step" data-band="1" onclick="selectBandLevel(1, this)">
+            <span class="band-step-num">Band 6</span>
+            <span class="band-step-sub">Kompleks Dasar</span>
+          </button>
+          <button type="button" class="band-step" data-band="2" onclick="selectBandLevel(2, this)">
+            <span class="band-step-num">Band 7</span>
+            <span class="band-step-sub">Beragam &amp; Bersih</span>
+          </button>
+          <button type="button" class="band-step" data-band="3" onclick="selectBandLevel(3, this)">
+            <span class="band-step-num">Band 8+</span>
+            <span class="band-step-sub">Padat &amp; Presisi</span>
+          </button>
+        </div>
+
+        <div class="sentence-stage">
+          <span class="tag-chip" id="band-badge">Band 5</span>
+          <div class="sentence-output" id="band-sentence-output" style="font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);"></div>
+          <div class="meaning-split">
+            <div>
+              <span class="meaning-block-label">Arti Makna</span>
+              <p id="band-meaning-id" style="margin: 0; font-size: 0.9375rem;"></p>
+            </div>
+            <div>
+              <span class="meaning-block-label">Mengapa Nilainya Segini? (Bedah Struktur)</span>
+              <p id="band-analysis" style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KATALOG 7 POLA EMAS BAND 7/8+ -->
+      <h3 class="sub-heading">7 Pola Kalimat Unggulan Band 7 &amp; 8+ (Beserta Arti &amp; Batas Pakai)</h3>
+      <div class="pattern-grid">
+
+        <!-- Pola 1 -->
+        <article class="pattern-card">
+          <div class="pattern-head">
+            <h4 class="pattern-title">1. Negative Inversion</h4>
+            <span class="tag-chip">Band 8+</span>
+          </div>
+          <div class="formula-box">[Negative / Limiting Adverbial] + Aux + Subject + Verb</div>
+          <p style="font-size: 0.9375rem; margin: 0;">
+            <span class="ex-en">Rarely do governments admit their mistakes.</span>
+            <span class="ex-id"><strong>Arti:</strong> Jarang sekali pemerintah mengakui kesalahan mereka.</span>
+          </p>
+          <p style="font-size: 0.9375rem; margin: 0;">
+            <span class="ex-en">Not only did the policy fail, but it also made the situation worse.</span>
+            <span class="ex-id"><strong>Arti:</strong> Kebijakan itu tidak hanya gagal, tetapi juga memperburuk situasi.</span>
+          </p>
+          <p style="font-size: 0.9375rem; margin: 0;">
+            <span class="ex-en">Only when governments act will conditions improve.</span>
+            <span class="ex-id"><strong>Arti:</strong> Hanya ketika pemerintah bertindak, barulah kondisi akan membaik (inversi pada klausa utama!).</span>
+          </p>
+          <div class="aside-box" style="margin-top: auto;">
+            <span class="aside-box-title">Peringatan Pemakaian</span>
+            <span style="font-size: 0.875rem;">Gunakan <strong>1–2 kali saja</strong> dalam satu esai (bersama <em>cleft sentence</em>). Terlalu sering membuat tulisan terdengar artifisial.</span>
+          </div>
+        </article>
+
+        <!-- Pola 2 -->
+        <article class="pattern-card">
+          <div class="pattern-head">
+            <h4 class="pattern-title">2. Formal Conditional Inversion &amp; Mixed 3/2</h4>
+            <span class="tag-chip">Band 7–8</span>
+          </div>
+          <div class="formula-box">Should + S + V1 / Were + S + to V1 / Had + S + V3</div>
+          <p style="font-size: 0.9375rem; margin: 0;">
+            <span class="ex-en">Should governments fail to act, the problem will worsen.</span>
+            <span class="ex-id"><strong>Arti:</strong> Apabila pemerintah gagal bertindak, masalah ini akan memburuk (= <em>If governments fail…</em>).</span>
+          </p>
+          <p style="font-size: 0.9375rem; margin: 0;">
+            <span class="ex-en">Were governments to invest more, emissions would fall.</span>
+            <span class="ex-id"><strong>Arti:</strong> Seandainya pemerintah berinvestasi lebih banyak, emisi akan turun (= <em>If governments invested…</em>).</span>
+          </p>
+          <p style="font-size: 0.9375rem; margin: 0;">
+            <span class="ex-en">Had the government acted sooner, the crisis could have been avoided.</span>
+            <span class="ex-id"><strong>Arti:</strong> Seandainya dulu pemerintah bertindak lebih cepat, krisis bisa dihindari.</span>
+          </p>
+          <div class="aside-box" style="margin-top: auto;">
+            <span class="aside-box-title">Mixed Conditional 3/2 (Masa Lalu → Sekarang)</span>
+            <span style="font-size: 0.875rem;"><strong>If + Past Perfect, S + would/might + V1.</strong> Contoh situasi sebab di masa lalu dengan akibat yang masih terasa di masa kini.</span>
+          </div>
+        </article>
+
+        <!-- Pola 3 -->
+        <article class="pattern-card">
+          <div class="pattern-head">
+            <h4 class="pattern-title">3. Nominalisation &amp; Noun Phrases</h4>
+            <span class="tag-chip positive">Kunci Band 7→8</span>
+          </div>
+          <div class="formula-box">[Adj + Nominalised Noun] + Precise Verb + [Noun Phrase]</div>
+          <p style="font-size: 0.9375rem; margin: 0;">
+            <span class="ex-en">Overcrowding in cities contributes to stress.</span>
+            <span class="ex-id"><strong>Arti:</strong> Kepadatan berlebih di kota berkontribusi terhadap stres (mengganti klausa Band 6: <em>Cities are crowded, so people feel stressed</em>).</span>
+          </p>
+          <p style="font-size: 0.9375rem; margin: 0;">
+            <span class="ex-en">A rise in student numbers puts pressure on schools.</span>
+            <span class="ex-id"><strong>Arti:</strong> Kenaikan jumlah siswa memberi tekanan pada sekolah (mengganti kata lemah <em>make</em>).</span>
+          </p>
+          <div class="aside-box" style="margin-top: auto;">
+            <span class="aside-box-title">Pola Data Writing Task 1</span>
+            <span style="font-size: 0.875rem;"><strong>S + V + Adv</strong> (<em>Sales rose sharply</em>) ↔ <strong>There + be + Adj + Noun</strong> (<em>There was a sharp rise in sales</em>). Tambahan: <em>Despite + [trend 1], [trend 2] has not…</em> &amp; <em>It is projected that… will rise by… by 2030.</em></span>
+          </div>
+        </article>
+
+        <!-- Pola 4 -->
+        <article class="pattern-card">
+          <div class="pattern-head">
+            <h4 class="pattern-title">4. Concession &amp; Contrast</h4>
+            <span class="tag-chip slate">Wajib Task 1 &amp; 2</span>
+          </div>
+          <div class="formula-box">Although / While + [Clause] vs. Despite + [Noun / V-ing]</div>
+          <p style="font-size: 0.9375rem; margin: 0;">
+            <span class="ex-en">While it is true that cars are convenient, they cause serious pollution.</span>
+            <span class="ex-id"><strong>Arti:</strong> Meskipun benar bahwa mobil itu praktis, kendaraan tersebut menyebabkan polusi serius.</span>
+          </p>
+          <p style="font-size: 0.9375rem; margin: 0;">
+            <span class="ex-en">Despite the cost, many people buy electric cars.</span>
+            <span class="ex-id"><strong>Arti:</strong> Terlepas dari biayanya, banyak orang membeli mobil listrik.</span>
+          </p>
+          <div class="aside-box" style="margin-top: auto;">
+            <span class="aside-box-title">Aturan Anti-Error</span>
+            <span style="font-size: 0.875rem;">Gunakan <strong>satu konektor per hubungan</strong>: jangan menulis <em>Although…, but…</em> atau <em>Because…, so…</em>. Jika ingin memakai <em>although</em> dengan <em>despite</em> + klausa, gunakan <em>Despite the fact that…</em>.</span>
+          </div>
+        </article>
+
+        <!-- Pola 5 -->
+        <article class="pattern-card">
+          <div class="pattern-head">
+            <h4 class="pattern-title">5. Sentential Relative “Which”</h4>
+            <span class="tag-chip slate">Band 7</span>
+          </div>
+          <div class="formula-box">[Klausa Lengkap], which + Verb (Singular) …</div>
+          <p style="font-size: 0.9375rem; margin: 0;">
+            <span class="ex-en">House prices have doubled in a decade, which makes it hard for young people to buy a home.</span>
+            <span class="ex-id"><strong>Arti:</strong> Harga rumah berlipat ganda dalam sedekade, <strong>yang mana hal tersebut</strong> menyulitkan anak muda membeli rumah.</span>
+          </p>
+          <p style="font-size: 0.9375rem; margin: 0;">
+            <span class="ex-en">A policy introduced in 2015 has reduced waste.</span>
+            <span class="ex-id"><strong>Reduced Relative:</strong> Meringkas <em>which was introduced</em> agar kalimat lebih ringkas dan tajam.</span>
+          </p>
+          <div class="aside-box" style="margin-top: auto;">
+            <span class="aside-box-title">Aturan Tanda Baca</span>
+            <span style="font-size: 0.875rem;">Koma sebelum <em>which</em> bersifat <strong>wajib</strong> saat <em>which</em> merujuk pada keseluruhan gagasan klausa sebelumnya—dan jangan pernah menggantinya dengan <em>that</em>.</span>
+          </div>
+        </article>
+
+        <!-- Pola 6 -->
+        <article class="pattern-card">
+          <div class="pattern-head">
+            <h4 class="pattern-title">6. Participle &amp; Absolute Phrases</h4>
+            <span class="tag-chip">Band 7–8</span>
+          </div>
+          <div class="formula-box">[V-ing / Having + V3], [Subjek yang Sama] + Verb</div>
+          <p style="font-size: 0.9375rem; margin: 0;">
+            <span class="ex-en">Having finished the exam, the students handed in their papers.</span>
+            <span class="ex-id"><strong>Arti:</strong> Setelah menyelesaikan ujian, para siswa mengumpulkan lembar jawaban mereka.</span>
+          </p>
+          <p style="font-size: 0.9375rem; margin: 0;">
+            <span class="ex-en">The concert finished, the audience dispersed.</span>
+            <span class="ex-id"><strong>Absolute Phrase (Noun + Participle):</strong> Setelah konser usai, para penonton bubar (boleh beda subjek karena subjeknya ditulis eksplisit: <em>The concert</em>).</span>
+          </p>
+          <div class="aside-box" style="margin-top: auto;">
+            <span class="aside-box-title">Hindari Dangling Participle</span>
+            <span style="font-size: 0.875rem;">Salah: <em>Walking along the road, the rain started</em> (hujan tidak berjalan!). Benar: <em>Walking along the road, <strong>she</strong> felt the rain start.</em></span>
+          </div>
+        </article>
+
+      </div>
+
+      <details class="inline-detail">
+        <summary>
+          <span>Pola Tambahan Band 8: Hedging, Passive Reporting &amp; Compound-Complex Sentence</span>
+          <span class="index-num">LIHAT DETAIL</span>
+        </summary>
+        <div style="padding-top: var(--space-sm);">
+          <p style="font-size: 0.9375rem;">
+            <strong>1. Hedging &amp; Passive Reporting:</strong> Esai akademis Band 7–9 menghindari klaim mutlak (<em>“All teenagers waste time”</em>). Gunakan struktur berhati-hati seperti: <em>“It is widely believed that…”</em>, <em>“is widely reported to have worked…”</em>, serta modal (<em>might, could, may</em>).<br>
+            <strong>2. Compound-Complex Sentence:</strong> Gabungan minimal 2 klausa independen + 1 klausa dependen. Contoh sumber: <em>“Although public transport is cheap, many people prefer cars, and this makes traffic worse.”</em> (Meskipun transportasi umum murah, banyak orang memilih mobil, dan hal ini memperparah kemacetan).
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 03: ELLIPSIS & SUBSTITUTION
+         ========================================================= -->
+    <section id="sec-ellipsis" aria-labelledby="h-ellipsis">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Bagian 03</span>
+        <span class="dossier-meta">Efisiensi Bahasa · Ellipsis vs. Substitution &amp; Arti Makna</span>
+      </div>
+      <h2 class="section-heading" id="h-ellipsis">Menghilangkan atau mengganti kata berulang tanpa mengaburkan arti</h2>
+      <p>
+        Kesalahan pemahaman paling umum terjadi saat pembaca menganggap <em>ellipsis</em> dan <em>substitution</em> itu sama, atau bingung menebak maksud kalimat pendek seperti <em>“I guess so”</em>, <em>“I hope not”</em>, dan <em>“if you don’t want to”</em>. Padahal keduanya memiliki mekanisme kerja yang berbeda tegas:
+      </p>
+
+      <div class="two-col" style="margin-bottom: var(--space-lg);">
+        <div class="compare-card focus">
+          <span class="tag-chip slate">Ellipsis (Pelesapan / Penghilangan)</span>
+          <h3 class="sub-heading" style="margin-top: var(--space-sm);">Menghapus kata yang sudah disebut</h3>
+          <p style="font-size: 0.9375rem;">
+            Kata atau frasa yang sama <strong>dihilangkan begitu saja</strong> (dibiarkan kosong) karena konteks kalimat sebelumnya sudah membuat maknanya jelas.
+          </p>
+          <div class="formula-box">
+            “She closed the door and <strong>[she]</strong> took off her shoes.”
+          </div>
+          <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin: 0;">
+            <strong>Arti:</strong> “Dia menutup pintu dan melepas sepatunya.” Kata <em>she</em> kedua tidak perlu diucapkan lagi.
+          </p>
+        </div>
+
+        <div class="compare-card">
+          <span class="tag-chip">Substitution (Substitusi / Penggantian)</span>
+          <h3 class="sub-heading" style="margin-top: var(--space-sm);">Mengganti kata dengan kata wakil</h3>
+          <p style="font-size: 0.9375rem;">
+            Kata, frasa, atau klausa tidak dihapus kosong, melainkan <strong>diganti oleh kata wakil khusus</strong> seperti <em>one, ones, so, not, do so, others</em>.
+          </p>
+          <div class="formula-box">
+            “Which car? I like the red <strong>one</strong>.”
+          </div>
+          <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin: 0;">
+            <strong>Arti:</strong> “Mobil yang mana? Aku suka <strong>yang</strong> merah.” Kata <em>one</em> menggantikan kata benda <em>car</em>.
+          </p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 3: REVEAL KATA YANG TERSEMBUNYI -->
+      <div class="figure-card" role="region" aria-labelledby="lab3-title" style="margin-bottom: var(--space-xl);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <span class="index-num">BEDAH MAKNA INTERAKTIF 03</span>
+            <h3 class="sub-heading" id="lab3-title" style="margin: var(--space-xs) 0 0;">Buka Kata yang Dihilangkan atau Diganti</h3>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="toggle-all-ghosts-btn" onclick="toggleAllGhosts()">
+            Tampilkan Semua Kata Asli
+          </button>
+        </div>
+        <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+          Klik tombol pada masing-masing contoh (atau tombol di atas) untuk melihat isi asli di balik bagian yang dilesapkan (<em>ellipsis</em>) atau diwakili kata ganti (<em>substitution</em>).
+        </p>
+
+        <div class="toggle-list" id="ellipsis-toggle-list"></div>
+      </div>
+
+      <!-- TABEL PANDUAN MAKNA SUBSTITUTION & ELLIPSIS (ANTI BINGUNG) -->
+      <h3 class="sub-heading">Peta Arti Makna Ellipsis &amp; Substitution Agar Tidak Tertukar</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 22%;">Bentuk &amp; Kategori</th>
+              <th style="width: 28%;">Fungsi &amp; Aturan</th>
+              <th style="width: 26%;">Contoh Akurat</th>
+              <th style="width: 24%;">Arti Makna &amp; Jebakan Umum</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>one / ones / others</strong><br><span class="ex-id">Nominal Substitution</span></td>
+              <td>Menggantikan kata benda terhitung tunggal (<em>one</em>) atau jamak (<em>ones / others</em>).</td>
+              <td>
+                <span class="ex-en">This approach is cheap, but that <u>one</u> is expensive.</span>
+                <span class="ex-id">Some people prefer cities; <u>others</u> prefer villages.</span>
+              </td>
+              <td>
+                <strong>“yang itu / yang lain”</strong>.<br>
+                <em>one</em> = <em>approach</em>; <em>others</em> = <em>other people</em>.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>do so / did so</strong><br><span class="ex-id">Verbal Substitution</span></td>
+              <td>Menggantikan seluruh frasa kata kerja (+ objek) dengan nada formal dan akademis.</td>
+              <td>
+                <span class="ex-en">Governments must act, and they must <u>do so</u> quickly.</span>
+                <span class="ex-id">…in order to <u>do so</u> (= win this game).</span>
+              </td>
+              <td>
+                <strong>“melakukannya / berbuat demikian”</strong>.<br>
+                Sangat dianjurkan untuk esai IELTS Task 2 agar tidak mengulang kata kerja yang sama.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>so</strong> (setelah verba berpikir/berkata)<br><span class="ex-id">Clausal Substitution (+)</span></td>
+              <td>Dipakai setelah <em>guess, think, hope, believe, suppose</em> untuk mengganti seluruh <strong>klausa positif</strong>.</td>
+              <td>
+                <span class="ex-en">A: Did they finally find the keys?<br>B: I <u>guess so</u>.</span>
+              </td>
+              <td>
+                <strong>“Kurasa begitu”</strong> (= Kurasa <em>mereka akhirnya menemukan kuncinya</em>).<br>
+                Menggantikan seluruh jawaban “ya”.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>not</strong> (setelah <em>hope, be afraid, suppose</em>)<br><span class="ex-id">Clausal Substitution (−)</span></td>
+              <td>Menggantikan <strong>klausa negatif</strong> tanpa harus mengulang kalimat lengkap.</td>
+              <td>
+                <span class="ex-en">A: Did she get hurt?<br>B: I <u>hope not</u>.</span>
+              </td>
+              <td>
+                <strong>“Kuharap tidak”</strong> (= Kuharap <em>dia tidak terluka</em>).<br>
+                <strong>Jebakan:</strong> Untuk <em>hope</em>, JANGAN katakan <em>“I don’t hope so”</em>—wajib <em>“I hope not”</em>!
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Reduced Infinitive (…to)</strong><br><span class="ex-id">Ellipsis setelah Infinitif</span></td>
+              <td>Menghapus frasa kata kerja setelah partikel <em>to</em> karena sudah jelas di klausa sebelumnya.</td>
+              <td>
+                <span class="ex-en">You don’t need to come if you don’t <u>want to</u>.</span>
+                <span class="ex-id">He wanted to leave, but she did <u>not</u>.</span>
+              </td>
+              <td>
+                <strong>“…jika kamu tidak ingin (datang)”</strong>.<br>
+                <strong>Jebakan:</strong> Jangan tertukar dengan <em>“if you don’t think so”</em> jika maksudnya kemauan/keinginan!
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Modal / Auxiliary Saja</strong><br><span class="ex-id">Verb Phrase Ellipsis</span></td>
+              <td>Mengulang <em>modal/auxiliary</em> yang berbeda di klausa kedua dan menghapus kata kerja utamanya.</td>
+              <td>
+                <span class="ex-en">A: Are you going to Warsaw?<br>B: We <u>might</u>, but we’re not sure.</span>
+              </td>
+              <td>
+                <strong>“Kami mungkin (pergi ke Warsawa)…”</strong>.<br>
+                <em>Might</em> di sini bukan kata kerja tak lengkap, melainkan penanda aksi yang sama.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 04: COHESION, REFERENCE & SHELL NOUNS
+         ========================================================= -->
+    <section id="sec-cohesion" aria-labelledby="h-cohesion">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Bagian 04</span>
+        <span class="dossier-meta">Kohesi &amp; Koherensi · Dari Mekanis ke Tak Terlihat (Band 8–9)</span>
+      </div>
+      <h2 class="section-heading" id="h-cohesion">Cohesion: Bukan sekadar menumpuk “Firstly” dan “Moreover”</h2>
+      <p>
+        Dalam IELTS, <strong>Coherence</strong> adalah alur logika gagasan Anda (mudah diikuti atau tidak), sedangkan <strong>Cohesion</strong> adalah lem bahasa yang menyatukan antarkalimat dan antarparagraf. Kelemahan klasik Band 6 adalah <strong>mechanical cohesion</strong>: memasang <em>Firstly, Secondly, Moreover, In conclusion</em> secara kaku di setiap awal kalimat. Pada Band 8–9, kohesi bekerja nyaris tak terlihat (<em>invisible cohesion</em>) melalui kombinasi 5 perangkat:
+      </p>
+
+      <div class="pattern-grid" style="margin-bottom: var(--space-lg);">
+        <div class="pattern-card">
+          <span class="index-num">PILAR 01</span>
+          <h3 class="pattern-title">Linking Words &amp; Tanda Baca</h3>
+          <p style="font-size: 0.9375rem; margin: 0;">
+            Konektor dibedakan fungsi dan tata tulisnya. <em>In addition,</em> dan <em>However,</em> berdiri di awal kalimat diikuti koma (atau setelah titik koma <code>; however,</code>). <strong>Jangan pernah menggabungkan dua klausa hanya dengan koma sebelum <em>however/therefore</em></strong> (<em>comma splice</em>).
+          </p>
+          <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin: 0;">
+            <strong>Aturan Uji:</strong> Hapus konektornya dan baca ulang. Jika alurnya sudah nyambung alami, berarti konektor itu tidak diperlukan.
+          </p>
+        </div>
+
+        <div class="pattern-card">
+          <span class="index-num">PILAR 02</span>
+          <h3 class="pattern-title">Reference Words Bebas Ambigu</h3>
+          <p style="font-size: 0.9375rem; margin: 0;">
+            Kata ganti (<em>it, they, this, these</em>) harus menunjuk ke satu acuan yang jelas. Kesalahan fatal: <em>“Parents and teachers want to help students, but <strong>they</strong> are too busy.”</em> (<em>They</em> siapa—orang tua atau guru?).
+          </p>
+          <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin: 0;">
+            <strong>Perbaikan presisi:</strong> <em>“…but <strong>the teachers</strong> are too busy.”</em> Selalu uji dengan mengganti kata ganti itu kembali ke kata bendanya.
+          </p>
+        </div>
+
+        <div class="pattern-card">
+          <span class="index-num">PILAR 03 &amp; 04</span>
+          <h3 class="pattern-title">Lexical Cohesion &amp; Paragraf T–E–E–L</h3>
+          <p style="font-size: 0.9375rem; margin: 0;">
+            Pertahankan istilah kunci topik (mis. <em>remote work</em>—jangan memaksakan sinonim aneh seperti <em>domestic labour</em>), gunakan sinonim wajar (<em>employees, staff, workers</em>), dan ubah kelas kata (<em>reduce emissions → a reduction in emissions</em>).
+          </p>
+          <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin: 0;">
+            <strong>Paragraf Band 8–9:</strong> Topic sentence → Explanation → Example → Link. Gunakan kalimat transisi antarparagraf seperti: <em>“Having explored individual benefits, the societal impact warrants scrutiny.”</em>
+          </p>
+        </div>
+      </div>
+
+      <!-- SHELL NOUNS TABLE -->
+      <h3 class="sub-heading">Jurus Utama Anti-Bingung: Shell Nouns (<code>This + Kata Benda Payung</code>)</h3>
+      <p>
+        Mengakhiri kalimat lalu langsung menulis <em>“This is a problem”</em> atau <em>“It makes them lonely”</em> sering membingungkan pembaca karena kata <em>this/it</em> tanpa kata benda tidak menjelaskan bagian mana yang dimaksud. Solusi Band 8 adalah memasangkan <strong><code>this / these / such</code> + <em>Shell Noun</em></strong> (kata benda yang langsung menamai jenis gagasan sebelumnya):
+      </p>
+
+      <div class="table-wrap" style="margin-bottom: var(--space-xl);">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">Frasa Shell Noun</th>
+              <th style="width: 24%;">Menamai Jenis Gagasan Apa?</th>
+              <th style="width: 29%;">Contoh Penggunaan Presisi</th>
+              <th style="width: 23%;">Arti &amp; Kesalahan yang Dihindari</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>this rise / increase / fall / decline</strong></td>
+              <td>Perubahan angka atau jumlah</td>
+              <td>
+                <span class="ex-en">Fees rose. <u>This rise</u> worried students.</span>
+              </td>
+              <td><strong>“Kenaikan ini…”</strong> (Hindari salah kelas kata: <em>This rose…</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>this trend / pattern</strong></td>
+              <td>Peristiwa atau kebiasaan berulang</td>
+              <td>
+                <span class="ex-en">Many students drop out. <u>This trend</u> is costly.</span>
+              </td>
+              <td><strong>“Tren ini…”</strong> (Lebih tajam daripada sekadar <em>It is costly</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>this decision / measure / policy / step</strong></td>
+              <td>Pilihan, tindakan, atau aturan</td>
+              <td>
+                <span class="ex-en">Cars were banned. <u>This measure</u> helped.</span>
+                <span class="ex-id"><u>Such measures</u> may reduce costs.</span>
+              </td>
+              <td><strong>“Kebijakan/langkah ini…”</strong>.<br><em>Such + plural</em> tanpa artikel; <em>Such a/an + singular</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>this practice / approach / arrangement</strong></td>
+              <td>Metode kerja atau kebiasaan</td>
+              <td>
+                <span class="ex-en">Companies track staff. <u>This practice</u> raises privacy concerns.</span>
+                <span class="ex-id">Many work from home. <u>This arrangement</u> can make them lonely.</span>
+              </td>
+              <td><strong>“Praktik / pengaturan ini…”</strong>.<br>Mengganti kata <em>This</em> yang kabur.</td>
+            </tr>
+            <tr>
+              <td><strong>this problem / issue / shortage / lack</strong></td>
+              <td>Hal negatif atau kekurangan</td>
+              <td>
+                <span class="ex-en">Few nurses are available. <u>This shortage</u> hurts care.</span>
+              </td>
+              <td><strong>“Kekurangan ini…”</strong> (Hindari bentuk kata sifat seperti <em>This short…</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>this view / argument / claim / findings</strong></td>
+              <td>Pendapat, argumen, atau data temuan</td>
+              <td>
+                <span class="ex-en">Some argue that…. <u>This view</u> overlooks….</span>
+              </td>
+              <td><strong>“Pandangan / temuan ini…”</strong> (Kunci kohesi esai diskusi Band 8).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INTERACTIVE LAB 4: KLINIK KOHESI BAND 6 -> BAND 8 -->
+      <div class="figure-card" role="region" aria-labelledby="lab4-title">
+        <span class="index-num">KLINIK KOHESI INTERAKTIF 04</span>
+        <h3 class="sub-heading" id="lab4-title" style="margin-top: var(--space-xs);">Bedah Kasus: Mengubah Kohesi Kaku &amp; Ambigu Menjadi Natural</h3>
+        <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+          Pilih salah satu dari 4 penyakit kohesi paling umum pada level Band 5.5–6 di bawah ini untuk melihat perbaikan presisi Band 8 dan penjelasan maknanya.
+        </p>
+
+        <div class="btn-row" id="cohesion-case-btns" style="margin-bottom: var(--space-md);">
+          <button type="button" class="btn btn-sm active" onclick="selectCohesionCase(0, this)">Kasus 1: Terlalu Banyak “Moreover”</button>
+          <button type="button" class="btn btn-sm" onclick="selectCohesionCase(1, this)">Kasus 2: Kata “This / They” Kabur</button>
+          <button type="button" class="btn btn-sm" onclick="selectCohesionCase(2, this)">Kasus 3: Comma Splice “However”</button>
+          <button type="button" class="btn btn-sm" onclick="selectCohesionCase(3, this)">Kasus 4: Repetisi Kata Kerja &amp; Benda</button>
+        </div>
+
+        <div class="two-col">
+          <div class="compare-card bad">
+            <span class="tag-chip error">Versi Bermasalah (Band 5.5–6)</span>
+            <p id="cohesion-bad-text" style="margin: var(--space-sm) 0; font-family: var(--font-headline); font-size: 1.08rem; line-height: 1.45;"></p>
+            <p id="cohesion-bad-why" style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);"></p>
+          </div>
+
+          <div class="compare-card good">
+            <span class="tag-chip positive">Versi Natural &amp; Presisi (Band 8)</span>
+            <p id="cohesion-good-text" style="margin: var(--space-sm) 0; font-family: var(--font-headline); font-size: 1.08rem; line-height: 1.45;"></p>
+            <p id="cohesion-good-why" style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 05: UJI PEMAHAMAN KONTEKSTUAL
+         ========================================================= -->
+    <section id="sec-quiz" aria-labelledby="h-quiz">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Bagian 05</span>
+        <span class="dossier-meta">Latihan Diagnostik · 6 Soal Jebakan Nyata</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-md); margin-bottom: var(--space-md);">
+        <div>
+          <h2 class="section-heading" id="h-quiz" style="margin-bottom: var(--space-xs);">Uji Ketepatan Rumus &amp; Arti Makna</h2>
+          <p style="margin: 0;">Pilih jawaban paling akurat untuk menguji apakah Anda sudah terbebas dari jebakan <em>cleft sentence</em>, <em>inversion</em>, <em>ellipsis/substitution</em>, dan <em>cohesion</em>.</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: var(--space-sm);">
+          <span class="tag-chip slate" id="quiz-score-badge">Skor: 0 / 6</span>
+          <button type="button" class="btn btn-sm" id="quiz-reset-btn" onclick="resetQuiz(this)">Ulangi Kuis</button>
+        </div>
+      </div>
+
+      <div id="quiz-container" style="display: grid; gap: var(--space-md);"></div>
+    </section>
+
+    <!-- SOURCES NOTE -->
+    <footer class="sources-footer">
+      <span class="index-num" style="display: block; margin-bottom: var(--space-xs);">CATATAN SUMBER MATERI</span>
+      <p style="margin: 0; max-width: 80ch;">
+        Seluruh kaidah, contoh kalimat, dan analisis rubrik pada panduan ini disarikan dari materi rujukan: <em>From Grammar to Band 7 Plus</em>, <em>IELTS Academic: From Accurate to Natural</em>, <em>IELTS Grammar Sheet 14: Nominalisation</em>, <em>Oxford Practice Grammar Advanced Tests</em>, serta modul kajian <em>Review Grammar Lanjutan</em>, <em>Review Grammar Khusus Tenses</em>, dan panduan <em>IELTS Writing Task 1 &amp; 2</em>.
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    /* =========================================================================
+       DATA: SIMULASI 01 — CLEFT SENTENCES
+       ========================================================================= */
+    const cleftScenarios = [
+      {
+        base: `I met her in the park yesterday.`,
+        options: [
+          {
+            label: `Fokus Subjek (I)`,
+            type: `It-Cleft (Subjek)`,
+            formula: `It + was + [Subjek] + who/that + [Klausa Relatif]`,
+            html: `<span class="hl-frame">It was</span> <span class="hl-focus">I</span> <span class="hl-frame">who</span> met her in the park yesterday.`,
+            meaning: `“Aku-lah yang bertemu dengannya di taman kemarin.”`,
+            nuance: `Menegaskan bahwa pelakunya adalah aku (bukan orang lain seperti temanmu).`
+          },
+          {
+            label: `Fokus Objek (her)`,
+            type: `It-Cleft (Objek)`,
+            formula: `It + was + [Objek] + whom/that + [Klausa Relatif]`,
+            html: `<span class="hl-frame">It was</span> <span class="hl-focus">her</span> <span class="hl-frame">that</span> I met in the park yesterday.`,
+            meaning: `“Dia-lah orang yang kutemui di taman kemarin.”`,
+            nuance: `Menegaskan identitas orang yang ditemui (bukan adiknya atau orang lain).`
+          },
+          {
+            label: `Fokus Tempat (in the park)`,
+            type: `It-Cleft (Adverbial Place — Wajib “that”)`,
+            formula: `It + was + [Prepositional Phrase] + that + [Klausa Relatif]`,
+            html: `<span class="hl-frame">It was</span> <span class="hl-focus">in the park</span> <span class="hl-frame">that</span> I met her yesterday.`,
+            meaning: `“Di taman itulah aku bertemu dengannya kemarin.”`,
+            nuance: `Memperjelas lokasi pertemuan (bukan di kafe atau kantor). Wajib pakai “that”, bukan “where”, karena “in the park” adalah frasa preposisi.`
+          },
+          {
+            label: `Fokus Tempat (Wh-Cleft)`,
+            type: `Wh-Cleft (Pseudo-Cleft)`,
+            formula: `Where + S + V + was + [Fokus di Akhir]`,
+            html: `<span class="hl-frame">Where I met her yesterday was</span> <span class="hl-focus">in the park</span>.`,
+            meaning: `“Tempat aku bertemu dengannya kemarin adalah di taman.”`,
+            nuance: `Menempatkan informasi kunci (“di taman”) di akhir kalimat sebagai klimaks jawaban.`
+          }
+        ]
+      },
+      {
+        base: `My brother recommended this book on Monday.`,
+        options: [
+          {
+            label: `Fokus Pelaku (My brother)`,
+            type: `It-Cleft (Noun Phrase Orang)`,
+            formula: `It + was + [Person] + who/that + [Klausa Relatif]`,
+            html: `<span class="hl-frame">It was</span> <span class="hl-focus">my brother</span> <span class="hl-frame">who</span> recommended this book.`,
+            meaning: `“Saudara laki-lakikulah yang merekomendasikan buku ini.”`,
+            nuance: `Menepis anggapan jika ada orang lain (mis. dosen) yang menyarankan buku tersebut.`
+          },
+          {
+            label: `Fokus Benda (this book)`,
+            type: `It-Cleft (Noun Phrase Benda)`,
+            formula: `It + is + [Thing] + that/which + [Klausa Relatif]`,
+            html: `<span class="hl-frame">It is</span> <span class="hl-focus">this book</span> <span class="hl-frame">that</span> I recommend.`,
+            meaning: `“Buku inilah yang aku rekomendasikan.”`,
+            nuance: `Menonjolkan pilihan spesifik di antara buku-buku lain.`
+          },
+          {
+            label: `Fokus Waktu (on Monday vs Monday)`,
+            type: `It-Cleft (Aturan Preposisi)`,
+            formula: `It + was + on Monday + that (BUKAN when!)`,
+            html: `<span class="hl-frame">It was</span> <span class="hl-focus">on Monday</span> <span class="hl-frame">that</span> he recommended it. <span style="font-size:0.75em;color:var(--on-surface-variant);">(atau: It was Monday when…)</span>`,
+            meaning: `“Pada hari Senin itulah dia merekomendasikannya.”`,
+            nuance: `Perhatikan: dengan preposisi “on”, wajib memakai “that”. Jika tanpa preposisi (“Monday”), barulah boleh memakai “when”.`
+          },
+          {
+            label: `Fokus Eksklusif (All-Cleft)`,
+            type: `All-Cleft (Hanya Itu Saja)`,
+            formula: `All + (that) + S + V + is + [Fokus]`,
+            html: `<span class="hl-frame">All I want is</span> <span class="hl-focus">your support</span>.`,
+            meaning: `“Satu-satunya hal yang aku inginkan hanyalah dukunganmu.”`,
+            nuance: `Memberi penekanan maksimal bahwa tidak ada tuntutan lain selain dukungan tersebut.`
+          }
+        ]
+      },
+      {
+        base: `Education drives social mobility, and jobs attract people to cities.`,
+        options: [
+          {
+            label: `Fokus Solusi (It-Cleft IELTS)`,
+            type: `It-Cleft Akademis (Kontras)`,
+            formula: `It + is + [X], not [Y], + that + [Verb Phrase]`,
+            html: `<span class="hl-frame">It is</span> <span class="hl-focus">education, not wealth</span>, <span class="hl-frame">that</span> drives social mobility.`,
+            meaning: `“Pendidikan-lah—bukan kekayaan—yang mendorong mobilitas sosial.”`,
+            nuance: `Sangat efektif untuk argumen IELTS Task 2 karena langsung membantah faktor pembanding (“not wealth”).`
+          },
+          {
+            label: `Fokus Kebutuhan (Wh-Cleft IELTS)`,
+            type: `Wh-Cleft (Pernyataan Opini)`,
+            formula: `What + [Subjek] + [Verb] + is + [Fokus]`,
+            html: `<span class="hl-frame">What many employees want is</span> <span class="hl-focus">flexibility</span>.`,
+            meaning: `“Yang diinginkan banyak pekerja adalah fleksibilitas.”`,
+            nuance: `Membuka kalimat secara elegan dengan merangkum kebutuhan sebelum memunculkan kata kunci inti.`
+          },
+          {
+            label: `Fokus Alasan (Noun-Head Cleft)`,
+            type: `The reason why…`,
+            formula: `The reason why + [Clause] + is + that + [Alasan]`,
+            html: `<span class="hl-frame">The reason why many people move to cities is</span> <span class="hl-focus">that jobs are available there</span>.`,
+            meaning: `“Alasan mengapa banyak orang pindah ke kota adalah karena lapangan kerja tersedia di sana.”`,
+            nuance: `Menekankan hubungan sebab-akibat secara formal dan terstruktur untuk esai Band 7–8.`
+          },
+          {
+            label: `Fokus Kekhawatiran (Wh-Cleft + That)`,
+            type: `Wh-Cleft Opini Task 2`,
+            formula: `What concerns me most + is + that + [Klausa]`,
+            html: `<span class="hl-frame">What worries experts most is</span> <span class="hl-focus">the speed of climate change</span>.`,
+            meaning: `“Hal yang paling mengkhawatirkan para ahli adalah laju perubahan iklim.”`,
+            nuance: `Mengarahkan perhatian pembaca langsung pada bahaya utama tanpa bertele-tele.`
+          }
+        ]
+      }
+    ];
+
+    let activeCleftScenario = 0;
+    let activeCleftOption = 0;
+
+    function renderCleftButtons() {
+      const container = document.getElementById('cleft-focus-btns');
+      if (!container) return;
+      const opts = cleftScenarios[activeCleftScenario].options;
+      container.innerHTML = opts.map((opt, idx) => {
+        const cls = idx === activeCleftOption ? `btn btn-sm active` : `btn btn-sm`;
+        return `<button type="button" class="${cls}" onclick="selectCleftOption(${idx})">${opt.label}</button>`;
+      }).join('');
+    }
+
+    function renderCleftOutput() {
+      const item = cleftScenarios[activeCleftScenario].options[activeCleftOption];
+      const badge = document.getElementById('cleft-type-badge');
+      const formula = document.getElementById('cleft-formula-text');
+      const output = document.getElementById('cleft-sentence-output');
+      const meaning = document.getElementById('cleft-meaning-id');
+      const nuance = document.getElementById('cleft-nuance');
+      if (!badge || !formula || !output || !meaning || !nuance) return;
+
+      badge.textContent = item.type;
+      formula.textContent = `Rumus: ` + item.formula;
+      output.innerHTML = item.html;
+      meaning.textContent = item.meaning;
+      nuance.textContent = item.nuance;
+    }
+
+    function selectCleftScenario(idx, btn) {
+      activeCleftScenario = idx;
+      activeCleftOption = 0;
+      const parent = document.getElementById('cleft-scenario-btns');
+      if (parent) {
+        parent.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+      }
+      if (btn) btn.classList.add('active');
+      renderCleftButtons();
+      renderCleftOutput();
+    }
+
+    function selectCleftOption(idx) {
+      activeCleftOption = idx;
+      renderCleftButtons();
+      renderCleftOutput();
+    }
+
+    /* =========================================================================
+       DATA: SIMULASI 02 — EVOLUSI BAND 5 -> 8+
+       ========================================================================= */
+    const bandTopics = [
+      {
+        levels: [
+          {
+            band: `Band 5 — Simpel & Terputus`,
+            sentence: `Social media is useful. Young people spend hours online. They neglect their studies. They do not get enough sleep.`,
+            meaning: `“Media sosial bermanfaat. Anak muda menghabiskan berjam-jam daring. Mereka mengabaikan pelajaran. Mereka kurang tidur.”`,
+            analysis: `Semua kalimat pendek dan benar secara tata bahasa, tetapi tidak ada variasi struktur kompleks (range nol) dan antar-ide berdiri sendiri tanpa hubungan logis.`
+          },
+          {
+            band: `Band 6 — Kompleks Dasar`,
+            sentence: `Social media can be useful, but young people spend hours online every day, which causes them to neglect their studies and lose sleep.`,
+            meaning: `“Media sosial bisa bermanfaat, tapi anak muda menghabiskan berjam-jam daring setiap hari, yang membuat mereka mengabaikan studi dan kurang tidur.”`,
+            analysis: `Mulai menggabungkan gagasan dengan “but” dan “which”, tetapi masih terbatas pada pola konektor dasar.`
+          },
+          {
+            band: `Band 7 — Beragam & Error-Free`,
+            sentence: `Although social media can be useful, young people who spend hours online every day often neglect their studies, and many of them struggle to get enough sleep.`,
+            meaning: `“Meskipun media sosial bisa berguna, anak muda yang menghabiskan waktu berjam-jam daring setiap hari sering mengabaikan studi mereka, dan banyak di antara mereka kesulitan tidur cukup.”`,
+            analysis: `Menggunakan tiga struktur akurat sekaligus: klausa konsesi (“Although…”), relative clause (“who spend…”), dan koordinasi (“and many of them…”). Koma ditempatkan tepat.`
+          },
+          {
+            band: `Band 8+ — Padat, Nominalisasi & Presisi`,
+            sentence: `While social media offers genuine benefits, the amount of time that young people devote to it is increasingly at the expense of both their academic progress and their sleep.`,
+            meaning: `“Meskipun media sosial menawarkan manfaat nyata, porsi waktu yang dicurahkan anak muda ke dalamnya kian mengorbankan kemajuan akademik sekaligus waktu tidur mereka.”`,
+            analysis: `Menggunakan frasa nomina padat (“the amount of time that…”) + struktur paralel (“both their academic progress and their sleep”) + idiom akademis presisi (“at the expense of”).`
+          }
+        ]
+      },
+      {
+        levels: [
+          {
+            band: `Band 5 — Simpel & Terbatas`,
+            sentence: `Many people buy private cars. The roads are crowded. This makes traffic jams and air pollution.`,
+            meaning: `“Banyak orang membeli mobil pribadi. Jalanan penuh. Ini membuat macet dan polusi udara.”`,
+            analysis: `Mengandalkan kata kerja umum yang lemah (“makes”) serta kata tunjuk “This” yang berdiri tanpa noun pendamping.`
+          },
+          {
+            band: `Band 6 — Klausa Sebab-Akibat Dasar`,
+            sentence: `Because people use more cars, the roads are more crowded, and this caused serious traffic problems.`,
+            meaning: `“Karena orang memakai lebih banyak mobil, jalanan lebih ramai, dan ini menyebabkan masalah lalu lintas yang serius.”`,
+            analysis: `Ada upaya membuat kalimat majemuk bertingkat, namun masih memakai struktur klausa lisan serta pencampuran tense (“are” vs “caused”).`
+          },
+          {
+            band: `Band 7 — Nominalisasi Tunggal Kuat`,
+            sentence: `The rapid increase in the number of private cars on urban roads has created serious traffic and pollution problems.`,
+            meaning: `“Peningkatan pesat jumlah mobil pribadi di jalanan perkotaan telah menimbulkan masalah lalu lintas dan polusi yang serius.”`,
+            analysis: `Tetap satu klausa (satu subjek panjang + satu verba “has created”), tetapi membawa informasi jauh lebih padat lewat nominalisasi (“The rapid increase in…”). Minim risiko error!`
+          },
+          {
+            band: `Band 8+ — Kombinasi Kontras & Nominalisasi`,
+            sentence: `Although public transport is affordable, the growing reliance on private vehicles has put considerable pressure on urban infrastructure and contributed to air pollution.`,
+            meaning: `“Meskipun transportasi umum terjangkau, ketergantungan yang meningkat pada kendaraan pribadi telah memberi tekanan besar pada infrastruktur kota dan berkontribusi terhadap polusi udara.”`,
+            analysis: `Memadukan konsesi (“Although…”), nominalisasi (“the growing reliance”), dan dua kolokasi verba presisi (“put pressure on” dan “contribute to”).`
+          }
+        ]
+      },
+      {
+        levels: [
+          {
+            band: `Band 5 — Terputus-putus`,
+            sentence: `Many people work eight hours a day. Their focus drops after a few hours. Shorter days could raise productivity.`,
+            meaning: `“Banyak orang bekerja delapan jam sehari. Fokus mereka turun setelah beberapa jam. Hari yang lebih pendek bisa menaikkan produktivitas.”`,
+            analysis: `Semua ide benar, tetapi terasa seperti daftar poin yang tidak dirangkai menjadi argumen yang mengalir.`
+          },
+          {
+            band: `Band 6 — Penghubung Standar`,
+            sentence: `Many people work eight hours a day, and their concentration drops after a few hours. Therefore, shorter days could raise productivity.`,
+            meaning: `“Banyak orang bekerja delapan jam sehari, dan konsentrasi mereka turun setelah beberapa jam. Oleh karena itu, jam kerja lebih pendek bisa menaikkan produktivitas.”`,
+            analysis: `Sudah menghubungkan kalimat, tetapi penggunaan “Therefore,” di awal kalimat berikutnya terasa mekanis.`
+          },
+          {
+            band: `Band 7 — Klausa Bertingkat Bersih`,
+            sentence: `Although many people work eight hours a day, their concentration usually drops after the first few hours, which suggests that longer days do not guarantee higher productivity.`,
+            meaning: `“Meskipun banyak orang bekerja delapan jam sehari, konsentrasi mereka biasanya turun setelah beberapa jam pertama, yang menunjukkan bahwa hari kerja lebih lama tidak menjamin produktivitas lebih tinggi.”`,
+            analysis: `Menyatukan konsesi (“Although”), hedging (“usually”), sentential “which” (merujuk klausa sebelumnya), dan noun clause (“that longer days…”).`
+          },
+          {
+            band: `Band 8+ — Kondisional + Reduced Relative`,
+            sentence: `Some managers having tried four-day weeks have reported positive results, and were more employers to follow their example, overall output might actually rise.`,
+            meaning: `“Sebagian manajer yang telah mencoba pekan kerja empat hari melaporkan hasil positif, dan seandainya lebih banyak pemberi kerja mengikuti langkah mereka, keluaran kerja secara keseluruhan mungkin justru meningkat.”`,
+            analysis: `Memadukan reduced participle clause, koordinasi, dan formal conditional inversion (“were more employers to follow…”) secara alami.`
+          }
+        ]
+      }
+    ];
+
+    let activeBandTopic = 0;
+    let activeBandLevel = 0;
+
+    function renderBandOutput() {
+      const data = bandTopics[activeBandTopic].levels[activeBandLevel];
+      const badge = document.getElementById('band-badge');
+      const sentence = document.getElementById('band-sentence-output');
+      const meaning = document.getElementById('band-meaning-id');
+      const analysis = document.getElementById('band-analysis');
+      if (!badge || !sentence || !meaning || !analysis) return;
+
+      badge.textContent = data.band;
+      sentence.textContent = data.sentence;
+      meaning.textContent = data.meaning;
+      analysis.textContent = data.analysis;
+    }
+
+    function selectBandTopic(idx, btn) {
+      activeBandTopic = idx;
+      const parent = document.getElementById('band-topic-btns');
+      if (parent) parent.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderBandOutput();
+    }
+
+    function selectBandLevel(lvl, btn) {
+      activeBandLevel = lvl;
+      document.querySelectorAll('.band-step').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderBandOutput();
+    }
+
+    /* =========================================================================
+       DATA: SIMULASI 03 — ELLIPSIS & SUBSTITUTION REVEAL
+       ========================================================================= */
+    const ellipsisItems = [
+      {
+        type: `Ellipsis (Subjek & Verba)`,
+        before: `Some students work in the morning and others `,
+        ghost: `work`,
+        after: ` in the evening.`,
+        meaning: `Sebagian siswa bekerja pada pagi hari dan sebagian lainnya [bekerja] pada malam hari.`
+      },
+      {
+        type: `Ellipsis (Reduced Infinitive)`,
+        before: `You don’t need to come if you don’t want to `,
+        ghost: `come`,
+        after: `.`,
+        meaning: `Kamu tidak perlu datang jika kamu memang tidak ingin [datang]. (Jangan pakai “think so” di sini!).`
+      },
+      {
+        type: `Ellipsis (Modal Berbeda)`,
+        before: `A: Are you going to Warsaw for your holiday? — B: We might `,
+        ghost: `go to Warsaw for our holiday`,
+        after: `, but we’re still not sure.`,
+        meaning: `Kami mungkin [pergi berlibur ke Warsawa], tetapi kami masih belum yakin.`
+      },
+      {
+        type: `Substitution (Verbal: do so)`,
+        before: `Governments must act, and they must <span class="sub-marker">do so</span> `,
+        ghost: `(= act)`,
+        after: ` quickly.`,
+        meaning: `Pemerintah harus bertindak, dan mereka harus melakukannya (= bertindak) dengan cepat.`
+      },
+      {
+        type: `Substitution (Clausal Positif: so)`,
+        before: `A: Did they finally find the keys? — B: I guess <span class="sub-marker">so</span> `,
+        ghost: `(= that they finally found the keys)`,
+        after: `.`,
+        meaning: `Kurasa begitu (= kurasa mereka akhirnya menemukan kunci-kunci itu).`
+      },
+      {
+        type: `Substitution (Clausal Negatif: not)`,
+        before: `A: Did she get hurt? — B: I hope <span class="sub-marker">not</span> `,
+        ghost: `(= that she did not get hurt)`,
+        after: `.`,
+        meaning: `Kuharap tidak (= kuharap dia tidak terluka).`
+      }
+    ];
+
+    let ghostsAllShown = false;
+
+    function renderEllipsisList() {
+      const container = document.getElementById('ellipsis-toggle-list');
+      if (!container) return;
+      container.innerHTML = ellipsisItems.map((item, idx) => {
+        const ghostCls = ghostsAllShown ? `ghost-word` : `ghost-word hidden-ghost`;
+        const btnText = ghostsAllShown ? `Sembunyikan` : `Buka Kata Asli`;
+        return `
+          <div class="toggle-item" id="e-item-${idx}">
+            <div class="toggle-top">
+              <span class="tag-chip slate">${item.type}</span>
+              <button type="button" class="btn btn-sm" onclick="toggleSingleGhost(${idx}, this)">${btnText}</button>
+            </div>
+            <p style="margin: var(--space-sm) 0 var(--space-xs); font-family: var(--font-headline); font-size: 1.08rem;">
+              ${item.before}<span class="${ghostCls}" id="ghost-${idx}">${item.ghost}</span>${item.after}
+            </p>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);">
+              <strong>Arti:</strong> ${item.meaning}
+            </p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleSingleGhost(idx, btn) {
+      const el = document.getElementById(`ghost-${idx}`);
+      if (!el || !btn) return;
+      const isHidden = el.classList.contains('hidden-ghost');
+      if (isHidden) {
+        el.classList.remove('hidden-ghost');
+        btn.textContent = `Sembunyikan`;
+      } else {
+        el.classList.add('hidden-ghost');
+        btn.textContent = `Buka Kata Asli`;
+      }
+    }
+
+    function toggleAllGhosts() {
+      ghostsAllShown = !ghostsAllShown;
+      const masterBtn = document.getElementById('toggle-all-ghosts-btn');
+      if (masterBtn) {
+        masterBtn.textContent = ghostsAllShown ? `Sembunyikan Semua Kata Asli` : `Tampilkan Semua Kata Asli`;
+      }
+      renderEllipsisList();
+    }
+
+    /* =========================================================================
+       DATA: SIMULASI 04 — KLINIK KOHESI
+       ========================================================================= */
+    const cohesionCases = [
+      {
+        badText: `Remote work saves time. Moreover, it saves money. Moreover, it reduces pollution. Moreover, it improves health.`,
+        badWhy: `<strong>Diagnosis (Band 6 Mechanical):</strong> Mengulang “Moreover” di setiap awal kalimat membuat esai terasa kaku seperti daftar belanja yang dibuat-buat.`,
+        goodText: `Remote work saves both time and money. It also reduces pollution, as well as improving overall health.`,
+        goodWhy: `<strong>Perbaikan Band 8:</strong> Menggabungkan dua ide sejenis dengan struktur paralel (“both time and money”), lalu menyambung gagasan tambahan secara halus dengan “also” dan “as well as”.`
+      },
+      {
+        badText: `Companies use data to track staff. This is a problem. Parents and teachers want to help students, but they are too busy.`,
+        badWhy: `<strong>Diagnosis (Vague Reference):</strong> “This” berdiri tanpa noun sehingga membingungkan; “they” bisa merujuk pada orang tua, guru, atau bahkan siswa!`,
+        goodText: `Companies use data to track staff. This practice raises privacy concerns. Parents and teachers want to help students, but the teachers are too busy.`,
+        goodWhy: `<strong>Perbaikan Band 8:</strong> Memakai Shell Noun (“This practice”) untuk mengunci makna pelacakan, dan mengulang noun spesifik (“the teachers”) agar rujukan tidak kabur.`
+      },
+      {
+        badText: `Many people use cars, however, public transport is cheaper.`,
+        badWhy: `<strong>Diagnosis (Comma Splice Error):</strong> “However” adalah kata keterangan penghubung (adverb), BUKAN konjungsi. Memakai koma saja untuk menyambung dua klausa dengan “however” menggagalkan kalimat menjadi bebas error.`,
+        goodText: `Many people use cars; however, public transport is cheaper. (atau: Many people use cars. However, public transport is cheaper.)`,
+        goodWhy: `<strong>Perbaikan Band 8:</strong> Menggunakan titik koma (;) atau titik penuh (.) sebelum “however”, diikuti tanda koma setelahnya.`
+      },
+      {
+        badText: `Governments should reduce emissions. If governments reduce emissions, it would improve air quality. Also, governments must act quickly.`,
+        badWhy: `<strong>Diagnosis (Repetisi Berlebihan):</strong> Mengulang frasa “reduce emissions” dan “governments” berulang kali membuat ritme kalimat berat.`,
+        goodText: `Governments should reduce emissions. A reduction in emissions would improve air quality, and authorities must do so without delay.`,
+        goodWhy: `<strong>Perbaikan Band 8:</strong> Memakai perubahan keluarga kata (“reduce” → “A reduction in”), sinonim presisi (“authorities”), serta verbal substitution (“do so”).`
+      }
+    ];
+
+    function selectCohesionCase(idx, btn) {
+      const parent = document.getElementById('cohesion-case-btns');
+      if (parent) parent.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      const c = cohesionCases[idx];
+      const badT = document.getElementById('cohesion-bad-text');
+      const badW = document.getElementById('cohesion-bad-why');
+      const goodT = document.getElementById('cohesion-good-text');
+      const goodW = document.getElementById('cohesion-good-why');
+      if (!badT || !badW || !goodT || !goodW) return;
+
+      badT.textContent = c.badText;
+      badW.innerHTML = c.badWhy;
+      goodT.textContent = c.goodText;
+      goodW.innerHTML = c.goodWhy;
+    }
+
+    /* =========================================================================
+       DATA: KUIS DIAGNOSTIK (6 SOAL)
+       ========================================================================= */
+    const quizQuestions = [
+      {
+        prompt: `1. Manakah kalimat It-Cleft yang benar secara tata bahasa untuk menekankan frasa preposisi “on Monday”?`,
+        options: [
+          `It’s on Monday when I have to call the client.`,
+          `It’s on Monday that I have to call the client.`,
+          `It’s on Monday who I have to call the client.`
+        ],
+        correct: 1,
+        explanation: `Setelah frasa adverbial yang memakai preposisi (“on Monday”, “in the park”), It-cleft WAJIB memakai “that”, bukan “when” atau “where”. Kata “when” hanya boleh jika tanpa preposisi (“It’s Monday when…”).`
+      },
+      {
+        prompt: `2. Dalam percakapan: “A: Did she get hurt in the accident?” — “B: _____, I’ll call her later to check.” Jawaban mana yang tepat dan bermakna “Kuharap tidak”?`,
+        options: [
+          `I don’t hope so.`,
+          `I hope not.`,
+          `I hope no.`
+        ],
+        correct: 1,
+        explanation: `Untuk mengganti klausa negatif setelah kata kerja “hope”, bahasa Inggris memakai “I hope not” (= I hope that she did not get hurt). Bentuk “I don’t hope so” tidak alami dan salah.`
+      },
+      {
+        prompt: `3. “You don’t need to come to the meeting if you don’t _____.” Kalimat ini menerapkan ellipsis (reduced infinitive). Pilihan mana yang benar?`,
+        options: [
+          `want to`,
+          `think so`,
+          `want`
+        ],
+        correct: 0,
+        explanation: `Reduced infinitive menghilangkan kata kerja berulang setelah partikel “to” (“if you don’t want to [come]”). Menulis “think so” berarti “jika kamu rasa tidak perlu datang” (berbeda makna) dan tanpa “to” terasa gantung.`
+      },
+      {
+        prompt: `4. Manakah kalimat dengan participle clause Band 7–8 yang BEBAS dari kesalahan “dangling participle”?`,
+        options: [
+          `Walking along the road, the rain suddenly started.`,
+          `Having finished the exam, the teacher collected all the papers.`,
+          `Walking along the road, she felt the rain start.`
+        ],
+        correct: 2,
+        explanation: `Subjek pada klausa utama HARUS pelaku yang melakukan aksi di participle phrase. Hujan tidak bisa berjalan (“the rain started”), dan yang selesai ujian bukan gurunya melainkan para siswa (“the students handed in their papers”).`
+      },
+      {
+        prompt: `5. Perbaiki kohesi kalimat berikut agar memenuhi standar Band 8: “Many people work from home nowadays. This makes them feel isolated.”`,
+        options: [
+          `Many people work from home nowadays. This arrangement can make them feel isolated.`,
+          `Many people work from home nowadays, however, it makes them feel isolated.`,
+          `Many people work from home nowadays. This thing makes them feel isolated.`
+        ],
+        correct: 0,
+        explanation: `Mengganti “This” yang kabur dengan Shell Noun yang presisi (“This arrangement”) langsung menjelaskan bahwa yang membuat terisolasi adalah pengaturan kerja dari rumah. Opsi B mengalami comma splice, sedangkan “this thing” terlalu informal.`
+      },
+      {
+        prompt: `6. Apa makna dan aturan struktur yang benar untuk kalimat inversi Band 8+: “Only when governments act will conditions improve”?`,
+        options: [
+          `Salah, karena seharusnya “Only when will governments act conditions improve”.`,
+          `Benar; inversi auxiliary “will” diletakkan pada klausa utama, bermakna kondisi baru akan membaik HANYA setelah pemerintah bertindak.`,
+          `Benar, dan sebaiknya dipakai di setiap kalimat pembuka paragraf IELTS.`
+        ],
+        correct: 1,
+        explanation: `Pada struktur “Only when + [Dependent Clause]”, pembalikan posisi auxiliary dan subjek (“will conditions improve”) terjadi di KLAUSA UTAMA, bukan di klausa “Only when”. Gunakan pola ini hemat (1–2 kali per esai).`
+      }
+    ];
+
+    let quizAnswers = [];
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+      container.innerHTML = quizQuestions.map((q, qIdx) => {
+        const chosen = quizAnswers[qIdx];
+        const isAnswered = chosen !== undefined && chosen !== null;
+        const isRight = isAnswered && chosen === q.correct;
+
+        const optsHtml = q.options.map((opt, oIdx) => {
+          let cls = `btn quiz-opt`;
+          if (isAnswered) {
+            if (oIdx === q.correct) cls += ` is-correct`;
+            else if (oIdx === chosen) cls += ` is-wrong`;
+          }
+          const disabledAttr = isAnswered ? `disabled` : ``;
+          return `<button type="button" class="${cls}" ${disabledAttr} onclick="answerQuiz(${qIdx}, ${oIdx})">${opt}</button>`;
+        }).join('');
+
+        let fbHtml = ``;
+        if (isAnswered) {
+          const fbCls = isRight ? `quiz-feedback show ok` : `quiz-feedback show bad`;
+          const prefix = isRight ? `Tepat! ` : `Belum tepat. `;
+          fbHtml = `<div class="${fbCls}"><strong>${prefix}</strong>${q.explanation}</div>`;
+        }
+
+        return `
+          <div class="quiz-item">
+            <p style="font-weight: 600; margin: 0;">${q.prompt}</p>
+            <div class="quiz-options">${optsHtml}</div>
+            ${fbHtml}
+          </div>
+        `;
+      }).join('');
+
+      updateQuizScore();
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      if (quizAnswers[qIdx] !== undefined) return;
+      quizAnswers[qIdx] = oIdx;
+      renderQuiz();
+    }
+
+    function updateQuizScore() {
+      const badge = document.getElementById('quiz-score-badge');
+      if (!badge) return;
+      let score = 0;
+      quizQuestions.forEach((q, idx) => {
+        if (quizAnswers[idx] === q.correct) score += 1;
+      });
+      badge.textContent = `Skor: ${score} / ${quizQuestions.length}`;
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Klik lagi untuk reset`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Ulangi Kuis`;
+      quizAnswers = [];
+      renderQuiz();
+    }
+
+    /* =========================================================================
+       INITIALIZATION
+       ========================================================================= */
+    document.addEventListener('DOMContentLoaded', function() {
+      renderCleftButtons();
+      renderCleftOutput();
+      renderBandOutput();
+      renderEllipsisList();
+      selectCohesionCase(0, document.querySelector('#cohesion-case-btns .btn'));
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>

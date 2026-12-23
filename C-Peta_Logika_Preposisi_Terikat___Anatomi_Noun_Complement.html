@@ -1,0 +1,2817 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Peta Logika Preposisi Terikat &amp; Anatomi Noun Complement</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --button-border-secondary: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-container: #e3eef2;
+      --tertiary: #785008;
+      --tertiary-container: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-container: #fbeae8;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic tokens */
+      --positive: #2b6e52;
+      --positive-container: #e3efe9;
+      --warning: #785008;
+      --warning-container: #f5e6c4;
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.15rem, 1.35rem + 3vw, 3.35rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+      max-width: 24ch;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      line-height: 1.45;
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 64ch;
+    }
+    .prose {
+      max-width: 66ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+
+    h2.section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    h3.sub-heading {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--secondary);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--button-border-secondary);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-secondary.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Hero metrics & Navigation Strip */
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .metric-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 2rem;
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .metric-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Jump index strip (in-flow landmark navigation, not sticky) */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-top: var(--space-lg);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0.35rem 0.75rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+    .toc-num {
+      font-family: var(--font-label);
+      color: var(--secondary);
+      font-size: 0.75rem;
+    }
+
+    /* Progress bar panel */
+    .progress-strip {
+      margin-top: var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .progress-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .progress-stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .progress-stat-val {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1.05rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--secondary);
+    }
+    .progress-bar-track {
+      width: 180px;
+      height: 8px;
+      background: var(--outline-variant);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Section spacing */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Section 1: Mental Models */
+    .prep-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .prep-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.15rem;
+      min-height: 52px;
+      padding: 0.6rem 0.8rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .prep-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .prep-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .prep-btn-word {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .prep-btn-sub {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .prep-btn.is-active .prep-btn-sub {
+      color: var(--primary-container);
+    }
+
+    .mental-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.55fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .svg-diagram-box {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .svg-diagram-box svg {
+      width: 100%;
+      height: auto;
+      min-height: 170px;
+      display: block;
+    }
+    .model-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .tag-amber {
+      background: var(--tertiary-container);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .tag-slate {
+      background: var(--secondary-container);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+
+    .example-groups {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .example-col {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .example-col-title {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      border-bottom: 1.5px solid var(--outline);
+      padding-bottom: var(--space-xs);
+      margin-bottom: var(--space-sm);
+      font-weight: 600;
+    }
+    .chunk-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .chunk-item {
+      font-size: 0.92rem;
+      line-height: 1.45;
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .chunk-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .prep-highlight {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--secondary);
+      background: var(--secondary-container);
+      padding: 0.05rem 0.35rem;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    .prep-highlight.is-masked {
+      background: var(--primary-container);
+      color: var(--primary-container);
+      user-select: none;
+      border-bottom: 2px solid var(--outline);
+    }
+    .prep-highlight.is-masked::after {
+      content: '___';
+      color: var(--on-primary-container);
+    }
+
+    /* Section 2: Word Family & Person vs Thing */
+    .two-col-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .family-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .family-chain {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .family-node {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .family-pos {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.06em;
+    }
+    .family-phrase {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+    .family-prep-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: 0.1rem 0.45rem;
+      border-radius: var(--badge-radius);
+      align-self: flex-start;
+    }
+    .family-example {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.925rem;
+    }
+    table.dossier-table th {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: 0.75rem 1rem;
+    }
+    table.dossier-table td {
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.dossier-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Section 3: Sentence Anatomy Lab */
+    .anatomy-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .sentence-stage {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .sentence-display {
+      font-family: var(--font-headline);
+      font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.75rem);
+      line-height: 1.45;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .tok-head {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0.1rem 0.4rem;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+    .tok-tail {
+      background: var(--secondary-container);
+      color: var(--secondary);
+      padding: 0.1rem 0.4rem;
+      border-radius: 3px;
+      border-bottom: 2px solid var(--secondary);
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .tok-tail.is-deleted {
+      opacity: 0.28;
+      text-decoration: line-through;
+      background: var(--error-container);
+      color: var(--error);
+      border-bottom-color: var(--error);
+    }
+    .deletion-verdict {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      margin-top: var(--space-md);
+      font-size: 0.95rem;
+    }
+    .verdict-broken {
+      background: var(--error-container);
+      color: var(--error);
+      border-left: 4px solid var(--error);
+    }
+    .verdict-intact {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-left: 4px solid var(--positive);
+    }
+    .verdict-neutral {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-left: 4px solid var(--secondary);
+    }
+    .anatomy-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .anatomy-meta-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Section 4: 5 Understanding Gaps */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .gaps-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .gap-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .gap-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .gap-title-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .gap-compare {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .compare-bad {
+      background: var(--error-container);
+      border-left: 4px solid var(--error);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .compare-good {
+      background: var(--positive-container);
+      border-left: 4px solid var(--positive);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .compare-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .compare-bad .compare-label { color: var(--error); }
+    .compare-good .compare-label { color: var(--positive); }
+
+    /* Section 5: Nominalisation Workbench & Chunk Bank */
+    .step-pipeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .pipe-step {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      opacity: 0.45;
+      transition: opacity var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .pipe-step.is-unlocked {
+      opacity: 1;
+      border-color: var(--secondary);
+    }
+    .pipe-step.is-final.is-unlocked {
+      background: var(--secondary-container);
+      border-color: var(--secondary);
+    }
+
+    .bank-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      flex: 1 1 240px;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .text-input, .select-input {
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      width: 100%;
+    }
+    .select-input {
+      padding-right: 2rem;
+    }
+    .chunk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .chunk-card {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .chunk-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .chunk-pattern {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+    .chunk-sentence {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+    .chunk-trap {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--error);
+    }
+
+    /* Section 6: Diagnostic Quiz */
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quiz-opt-btn {
+      min-height: 48px;
+      padding: 0.65rem 0.9rem;
+      text-align: left;
+      background: var(--background);
+      border: 1px solid var(--button-border-secondary);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-weight: 500;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .quiz-opt-btn.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-opt-letter {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8rem;
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: 2px;
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+    }
+    .quiz-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .quiz-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .quiz-dot {
+      min-width: 44px;
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .quiz-dot.is-current {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .quiz-dot.is-done-ok {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .quiz-dot.is-done-err {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 780px) {
+      .mental-stage,
+      .two-col-asymmetric,
+      .family-chain {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .figure-card, .quiz-card, .gap-card {
+        padding: var(--space-md);
+      }
+      .progress-bar-track {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<main class="page-grid">
+
+  <!-- HERO & BRIEFING HEADER -->
+  <header>
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">DOSSIER TATA BAHASA</span>
+        <span class="dossier-meta">BOUND PREPOSITIONS &middot; NOUN COMPLEMENTS &middot; IELTS BAND 7–8+</span>
+      </div>
+      <span class="dossier-meta">EDISI INTERAKTIF BAHASA INDONESIA</span>
+    </div>
+
+    <h1 class="title">Peta Logika Preposisi Terikat &amp; Anatomi Noun Complement</h1>
+    <p class="standfirst">
+      Cara menguasai <em>Noun / Verb / Adjective + Bound Preposition</em> tanpa menghafal mati, membedah perbedaan strukturalnya dengan <em>that-clause</em>, dan menutup 5 celah pemahaman paling kritis dalam penulisan akademik.
+    </p>
+
+    <p class="prose">
+      Menghafal daftar kata kerja atau kata benda beserta preposisinya secara terisolasi sering terasa acak dan mudah lupa. Padahal, di balik pasangan kata seperti <em>solution to</em>, <em>rise in</em>, atau <em>dependent on</em>, terdapat pola logika ruang, konsistensi keluarga kata, serta aturan ketat tentang kapan sebuah kata benda membutuhkan frasa preposisi, kapan ia membutuhkan klausa utuh (<em>that-clause</em>), dan kapan preposisi justru terlarang dipakai.
+    </p>
+
+    <div class="hero-metrics">
+      <div class="metric-card">
+        <span class="metric-label">Pendekatan Logis</span>
+        <span class="metric-value">04</span>
+        <span class="metric-note">Mental models, keluarga kata, target orang vs. hal, dan chunking utuh.</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Bentuk Noun Complement</span>
+        <span class="metric-value">03</span>
+        <span class="metric-note">Prepositional Phrase, <em>That-Clause</em>, dan <em>To-Infinitive</em>.</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Celah Pemahaman Kritis</span>
+        <span class="metric-value">05</span>
+        <span class="metric-note">Jebakan <em>the fact that</em>, preposisi siluman, <em>to + V-ing</em>, hingga Task 1.</span>
+      </div>
+    </div>
+
+    <nav class="toc-strip" aria-label="Navigasi bagian panduan">
+      <a class="toc-link" href="#sec-mental"><span class="toc-num">01</span> Mental Models</a>
+      <a class="toc-link" href="#sec-family"><span class="toc-num">02</span> Keluarga Kata &amp; Objek</a>
+      <a class="toc-link" href="#sec-anatomy"><span class="toc-num">03</span> Bound Prep vs. That-Clause</a>
+      <a class="toc-link" href="#sec-gaps"><span class="toc-num">04</span> 5 Celah Pemahaman</a>
+      <a class="toc-link" href="#sec-workbench"><span class="toc-num">05</span> Lab Chunking &amp; Bank</a>
+      <a class="toc-link" href="#sec-quiz"><span class="toc-num">06</span> Uji Diagnostik</a>
+    </nav>
+
+    <div class="progress-strip" id="progress-panel">
+      <div class="progress-stats">
+        <div class="progress-stat-item">
+          <span class="metric-label">Progres Diagnostik</span>
+          <span class="progress-stat-val" id="stat-quiz-score">0 / 10 Soal Selesai</span>
+        </div>
+        <div class="progress-stat-item">
+          <span class="metric-label">Mental Model Dieksplorasi</span>
+          <span class="progress-stat-val" id="stat-models-seen">1 / 8 Preposisi</span>
+        </div>
+        <div class="progress-stat-item">
+          <span class="metric-label">Tingkat Penguasaan</span>
+          <div class="progress-bar-track" aria-hidden="true">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <button type="button" class="btn btn-secondary" id="btn-reset-progress" onclick="handleResetProgress(this)">
+          <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+          Reset Progres
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 01: MENTAL MODELS -->
+  <section class="section-block" id="sec-mental">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="index-num">01</span>
+        <span class="dossier-meta">PENDEKATAN 1 &middot; PEMETAAN LOGIKA SEMANTIS</span>
+      </div>
+      <span class="dossier-meta">VISUALISASI SPASIAL 8 PREPOSISI INTI</span>
+    </div>
+
+    <h2 class="section-heading">Berhenti menghafal daftar buta: gunakan 8 model mental ruang</h2>
+    <p class="prose">
+      Preposisi dasar dalam bahasa Inggris membawa citra visual-spasial yang konsisten bahkan saat berubah menjadi makna abstrak pada <em>noun</em>, <em>verb</em>, maupun <em>adjective</em>. Pilih salah satu dari 8 preposisi inti di bawah ini untuk melihat diagram logikanya dan uji ingatanmu dengan tombol tutup-buka preposisi.
+    </p>
+
+    <div class="figure-card">
+      <div class="prep-selector-grid" id="mental-selector" role="group" aria-label="Pilih preposisi untuk melihat model mental"></div>
+
+      <div class="mental-stage" style="margin-top: var(--space-lg);">
+        <div class="svg-diagram-box">
+          <div class="model-badge-row">
+            <span class="tag-amber" id="mm-badge-core">ARAH &amp; SASARAN</span>
+            <span class="tag-slate" id="mm-prep-tag">TO</span>
+          </div>
+          <div id="mm-svg-container" style="min-height: 175px;"></div>
+          <p id="mm-caption" style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);"></p>
+        </div>
+
+        <div>
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <h3 class="sub-heading" id="mm-title" style="margin: 0;">TO — Panah Menuju Target</h3>
+            <button type="button" class="btn btn-secondary" id="btn-mask-mm" onclick="toggleMaskMental()">
+              <i data-lucide="eye-off" width="16" height="16" aria-hidden="true"></i>
+              Sembunyikan Preposisi
+            </button>
+          </div>
+          <p id="mm-desc" style="margin: 0 0 var(--space-md) 0;"></p>
+          <div class="example-groups" id="mm-examples"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 02: WORD FAMILY CONSISTENCY & PERSON VS THING -->
+  <section class="section-block" id="sec-family">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="index-num">02</span>
+        <span class="dossier-meta">PENDEKATAN 2 &amp; 3 &middot; KELUARGA KATA &amp; TARGET OBJEK</span>
+      </div>
+      <span class="dossier-meta">EFISIENSI MEMORI 3-IN-1</span>
+    </div>
+
+    <h2 class="section-heading">Satu induk kata mengunci satu preposisi — kecuali saat kata kerja berubah dari tanpa preposisi menjadi nomina</h2>
+    <p class="prose">
+      Dua jalan pintas paling efektif agar kamu tidak perlu menghafal ratusan entri terpisah adalah <strong>konsistensi keluarga kata</strong> saat nominalisasi dan <strong>pembedaan jenis objek</strong> (apakah sasarannya manusia atau topik/benda).
+    </p>
+
+    <div class="two-col-asymmetric">
+      <!-- Left: Word Family Switcher -->
+      <div class="figure-card">
+        <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+          <span class="dossier-meta">A. KONSISTENSI KELUARGA KATA (WORD FAMILY)</span>
+        </div>
+        <p style="margin: 0 0 var(--space-md) 0; font-size: 0.94rem; color: var(--on-surface-variant);">
+          Pilih akar kata di bawah ini untuk melihat bagaimana preposisi terikatnya bertahan lintas kelas kata (<em>Verb &rarr; Noun &rarr; Adjective</em>).
+        </p>
+
+        <div class="family-pills" id="family-selector" role="group" aria-label="Pilih keluarga kata"></div>
+
+        <div class="family-chain" id="family-chain"></div>
+
+        <div class="aside-box" id="family-note-box"></div>
+      </div>
+
+      <!-- Right: Person vs Thing Matrix -->
+      <div class="figure-card">
+        <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+          <span class="dossier-meta">B. PEMBEDAAN OBJEK: ORANG VS. HAL / TOPIK</span>
+        </div>
+        <p style="margin: 0 0 var(--space-md) 0; font-size: 0.94rem; color: var(--on-surface-variant);">
+          Banyak kata sifat dan kata kerja mengubah preposisinya secara sistematis bergantung pada siapa atau apa yang berada di belakangnya.
+        </p>
+        <div class="table-wrap">
+          <table class="dossier-table">
+            <thead>
+              <tr>
+                <th>Kata Dasar</th>
+                <th>+ Orang (Person)</th>
+                <th>+ Hal / Situasi / Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="person-thing-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03: STRUCTURAL ANATOMY (BOUND PREP vs THAT-CLAUSE vs POSTMODIFIER) -->
+  <section class="section-block" id="sec-anatomy">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="index-num">03</span>
+        <span class="dossier-meta">KLARIFIKASI KONSEP INTI &middot; ANATOMI NOUN PHRASE</span>
+      </div>
+      <span class="dossier-meta">MENJAWAB PERBEDAAN BOUND PREP VS. THE IDEA THAT</span>
+    </div>
+
+    <h2 class="section-heading">Apakah <em>Noun + Bound Prep</em> berbeda dengan <em>the idea that…</em>? Ya — berbeda bentuk dan kedalaman isi, meski fungsinya sama</h2>
+    <p class="prose">
+      Secara fungsi tata bahasa, <em>a solution <strong>to the problem</strong></em> dan <em>the idea <strong>that schools should control their own finances</strong></em> sama-sama tergolong <strong>Noun Complement</strong> (pelengkap wajib kata benda abstrak). Namun, keduanya berbeda dalam <strong>bentuk konstruksi</strong> dan <strong>jenis informasi yang dibawa</strong>—dan keduanya sangat berbeda dari <strong>Postmodifier</strong> atau <strong>Relative Clause</strong>.
+    </p>
+
+    <!-- Comparison Table -->
+    <div class="table-wrap">
+      <table class="dossier-table">
+        <thead>
+          <tr>
+            <th>Jenis Konstruksi</th>
+            <th>Pola Struktural</th>
+            <th>Apa yang Dilengkapi?</th>
+            <th>Sifat &amp; Aturan Penghilangan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Noun + Bound Prep (PP)</strong></td>
+            <td><code>Head Noun + Prep + NP/Gerund</code><br><em>a rise <strong>in inflation</strong></em><br><em>fear <strong>of failure</strong></em></td>
+            <td>Relasi arah, ruang lingkup, atau topik berupa <strong>entitas/konsep statis</strong>.</td>
+            <td><strong>Wajib (Complement).</strong> Tanpa PP, makna benda terasa menggantung. Preposisi terikat oleh head noun.</td>
+          </tr>
+          <tr>
+            <td><strong>Noun + Content Clause (<em>that</em>)</strong></td>
+            <td><code>Head Noun + that + S + V</code><br><em>the fact <strong>that the planet is warming</strong></em><br><em>the rumor <strong>that layoffs are near</strong></em></td>
+            <td><strong>Isi proposisi lengkap</strong> (pernyataan utuh <code>S + V</code>) di balik kata benda abstrak/pelaporan.</td>
+            <td><strong>Wajib (Complement).</strong> Kata <code>that</code> adalah konjungsi penyambung isi, <strong>TIDAK boleh dihilangkan</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>Noun + To-Infinitive</strong></td>
+            <td><code>Head Noun + to + Verb 1</code><br><em>her ability <strong>to solve problems</strong></em><br><em>the decision <strong>to cut taxes</strong></em></td>
+            <td><strong>Tujuan, rencana, atau kapasitas aksi</strong> dari kata benda abstrak tersebut.</td>
+            <td><strong>Wajib (Complement).</strong> Menjelaskan niat atau potensi tindakan ke depan.</td>
+          </tr>
+          <tr>
+            <td><strong>Noun + Postmodifier</strong></td>
+            <td><code>Head Noun + PP / Participle / RC</code><br><em>the tall woman <strong>in the red skirt</strong></em><br><em>the car <strong>that is parked outside</strong></em></td>
+            <td><strong>Identifikasi atau detail tambahan</strong> (lokasi, ciri fisik, pemilik).</td>
+            <td><strong>Opsional (Modifier).</strong> Jika dihapus, kalimat inti tetap utuh secara makna dan gramatikal.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Interactive Sentence Deletion & Anatomy Lab -->
+    <div class="figure-card">
+      <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+        <span class="dossier-meta">LAB ANATOMI INTERAKTIF &middot; UJI HAPUS KOMPLEMEN VS. MODIFIER</span>
+      </div>
+      <p style="margin: 0 0 var(--space-md) 0; font-size: 0.94rem; color: var(--on-surface-variant);">
+        Pilih salah satu contoh kalimat, lalu klik <strong>&ldquo;Uji Hapus Bagian Belakang&rdquo;</strong> untuk menguji langsung apakah bagian setelah <em>head noun</em> itu wajib (<em>Complement</em>) atau opsional (<em>Postmodifier</em>).
+      </p>
+
+      <div class="anatomy-tabs" id="anatomy-selector" role="group" aria-label="Pilih contoh struktur kalimat"></div>
+
+      <div class="sentence-stage">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <span class="tag-amber" id="anat-type-badge">NOUN + BOUND PREP (PP)</span>
+          <button type="button" class="btn btn-primary" id="btn-delete-test" onclick="toggleDeletionTest()">
+            <i data-lucide="scissors" width="16" height="16" aria-hidden="true"></i>
+            Uji Hapus Bagian Belakang
+          </button>
+        </div>
+
+        <p class="sentence-display" id="anat-sentence-render"></p>
+
+        <div class="deletion-verdict verdict-neutral" id="anat-verdict"></div>
+
+        <div class="anatomy-meta-grid" id="anat-meta-grid"></div>
+      </div>
+    </div>
+
+    <div class="aside-box">
+      <h3 class="sub-heading" style="margin-bottom: var(--space-xs);">Jangan tertukar: <em>that</em> pada Content Clause vs. <em>that</em> pada Relative Clause</h3>
+      <p style="margin: 0; font-size: 0.95rem;">
+        Pada <em>the idea <strong>that</strong> schools should control their own finances</em>, kata <strong>that</strong> bukan kata ganti bagi <em>idea</em>—klausa di belakangnya sudah lengkap (Subjek: <em>schools</em>, Verb: <em>should control</em>, Objek: <em>finances</em>), sehingga <strong>that</strong> tidak bisa diganti menjadi <em>which</em>. Sebaliknya, pada <em>the car <strong>that</strong> is parked in front of the house</em>, kata <strong>that</strong> adalah subjek bagi <em>is parked</em> (menggantikan <em>the car</em>), sehingga ia adalah <strong>Defining Adjective/Relative Clause</strong> (Postmodifier) dan bisa diganti menjadi <em>which</em>.
+      </p>
+    </div>
+  </section>
+
+  <!-- SECTION 04: 5 UNDERSTANDING GAPS -->
+  <section class="section-block" id="sec-gaps">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="index-num">04</span>
+        <span class="dossier-meta">ANALISIS CELAH PEMAHAMAN &middot; BAND 6 KE BAND 8</span>
+      </div>
+      <span class="dossier-meta">5 KESALAHAN TERSEMBUNYI DARI CATATAN SUMBER</span>
+    </div>
+
+    <h2 class="section-heading">5 celah pemahaman kritis yang diam-diam menjatuhkan skor</h2>
+    <p class="prose">
+      Menghubungkan materi <em>Noun Complement</em>, <em>Bound Prepositions</em>, dan <em>Nominalisation</em> menyingkap 5 titik rawan yang sering terlewat saat pelajar belajar topik ini secara terpisah. Saring berdasarkan kategori atau pelajari kelimanya secara berurutan.
+    </p>
+
+    <div class="filter-row" role="group" aria-label="Filter kategori celah pemahaman">
+      <button type="button" class="btn btn-secondary is-active" data-gap-filter="all" onclick="filterGaps('all', this)">Semua (5)</button>
+      <button type="button" class="btn btn-secondary" data-gap-filter="structure" onclick="filterGaps('structure', this)">Struktur Klausa</button>
+      <button type="button" class="btn btn-secondary" data-gap-filter="trap" onclick="filterGaps('trap', this)">Jebakan Preposisi</button>
+      <button type="button" class="btn btn-secondary" data-gap-filter="academic" onclick="filterGaps('academic', this)">Agreement &amp; Task 1</button>
+    </div>
+
+    <div class="gaps-grid" id="gaps-container"></div>
+  </section>
+
+  <!-- SECTION 05: NOMINALISATION WORKBENCH & CHUNK BANK -->
+  <section class="section-block" id="sec-workbench">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="index-num">05</span>
+        <span class="dossier-meta">PENDEKATAN 4 &middot; LAB CHUNKING &amp; NOMINALISASI</span>
+      </div>
+      <span class="dossier-meta">TRANSFORMASI KLAUSA BAND 6 &rarr; FRASA NOMINA BAND 8</span>
+    </div>
+
+    <h2 class="section-heading">Berlatih dalam potongan utuh (<em>chunks</em>) dan ubah klausa sederhana menjadi gaya akademik</h2>
+    <p class="prose">
+      Penulis Band 6 cenderung menulis tentang orang melakukan aksi dengan klausa pendek (<em>factories pollute the air, so people get sick</em>). Penulis Band 8 memadatkan aksi menjadi <em>noun phrase</em>, menempelkan <em>bound preposition</em> yang tepat, lalu menyambungkannya dengan <em>joining verb</em> (<em>lead to, result in, contribute to, pose a threat to</em>).
+    </p>
+
+    <!-- 4-Step Transformer -->
+    <div class="figure-card">
+      <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+        <span class="dossier-meta">WORKBENCH 4 LANGKAH &middot; UPGRADE KALIMAT BAND 6 KE BAND 8</span>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);" id="nom-case-selector" role="group" aria-label="Pilih kalimat Band 6 untuk diupgrade"></div>
+
+      <div class="aside-box" style="margin-bottom: var(--space-md);">
+        <span class="metric-label">KALIMAT AWAL (GAYA BAND 6)</span>
+        <p id="nom-source-text" style="margin: 0.25rem 0 0 0; font-size: 1.1rem; font-weight: 600;"></p>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+        <button type="button" class="btn btn-primary" id="btn-nom-next" onclick="advanceNominalisation()">
+          <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i>
+          Buka Langkah Berikutnya
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="showAllNominalisation()">Tampilkan Semua 4 Langkah</button>
+      </div>
+
+      <div class="step-pipeline" id="nom-pipeline"></div>
+    </div>
+
+    <!-- Searchable Collocation & Bound Prep Bank -->
+    <div class="figure-card">
+      <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+        <span class="dossier-meta">BANK COLLOCATION CHUNKS &amp; MODE RECALL AKTIF</span>
+      </div>
+
+      <div class="bank-controls">
+        <div class="field-group">
+          <label class="field-label" for="chunk-search">Cari kata, topik, atau preposisi</label>
+          <input type="text" id="chunk-search" class="text-input" placeholder="Misal: pollution, solution, discuss, committed..." oninput="renderChunkBank()">
+        </div>
+        <div class="field-group" style="max-width: 240px;">
+          <label class="field-label" for="chunk-category">Kategori pola</label>
+          <select id="chunk-category" class="select-input" onchange="renderChunkBank()">
+            <option value="all">Semua Kategori</option>
+            <option value="noun">Noun + Bound Prep</option>
+            <option value="verb">Verb + Bound Prep</option>
+            <option value="adj">Adjective + Bound Prep</option>
+            <option value="noprep">Jebakan Tanpa Preposisi</option>
+            <option value="joining">Joining Verbs (Band 8)</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-secondary" id="btn-recall-bank" onclick="toggleRecallBank()">
+          <i data-lucide="eye-off" width="16" height="16" aria-hidden="true"></i>
+          Mode Recall: Tutup Preposisi
+        </button>
+      </div>
+
+      <p id="chunk-count-info" style="font-family: var(--font-label); font-size: 0.8rem; color: var(--on-surface-variant); margin: 0 0 var(--space-md) 0;"></p>
+      <div class="chunk-grid" id="chunk-grid"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 06: INTERACTIVE DIAGNOSTIC QUIZ -->
+  <section class="section-block" id="sec-quiz">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="index-num">06</span>
+        <span class="dossier-meta">EVALUASI PEMAHAMAN &middot; 10 SOAL DIAGNOSTIK TERPADU</span>
+      </div>
+      <span class="dossier-meta" id="quiz-score-badge">SKOR: 0 / 10</span>
+    </div>
+
+    <h2 class="section-heading">Uji cepat logika preposisi, struktur komplemen, dan jebakan tata bahasa</h2>
+    <p class="prose">
+      Terapkan keempat pendekatan dan lima celah pemahaman di atas pada 10 soal pilihan ganda. Setiap jawaban langsung menampilkan bedah alasan strukturalnya dan tersimpan otomatis di sesi ini.
+    </p>
+
+    <div class="quiz-card">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+        <span class="tag-amber" id="quiz-category-tag">MENTAL MODEL</span>
+        <span class="dossier-meta" id="quiz-counter">SOAL 1 DARI 10</span>
+      </div>
+
+      <h3 id="quiz-prompt" style="font-family: var(--font-headline); font-size: 1.35rem; line-height: 1.4; margin: 0;"></h3>
+
+      <div class="quiz-options" id="quiz-options"></div>
+
+      <div id="quiz-feedback" style="display: none;"></div>
+
+      <div class="quiz-nav">
+        <div class="quiz-dots" id="quiz-dots" role="navigation" aria-label="Nomor soal diagnostik"></div>
+        <div style="display: flex; gap: var(--space-sm);">
+          <button type="button" class="btn btn-secondary" id="btn-quiz-prev" onclick="stepQuiz(-1)">Sebelumnya</button>
+          <button type="button" class="btn btn-primary" id="btn-quiz-next" onclick="stepQuiz(1)">Berikutnya</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER & SOURCES -->
+  <footer class="source-footer">
+    <p style="margin: 0 0 var(--space-xs) 0;">
+      <strong>Sumber Materi Terintegrasi:</strong> Disusun dari ringkasan tata bahasa dan materi IELTS pengguna — <em>Review Grammar Test English</em> (Noun Phrase Complements &amp; Postmodifiers, Content Clauses, Adjective Complements), <em>Review Grammar Lanjutan &amp; Prefix-Suffix</em> (Dependent Prepositions), <em>From Grammar to Band 7+</em>, <em>IELTS Academic: From Accurate to Natural</em>, <em>IELTS Grammar Sheet 08 (Prepositions)</em>, <em>Sheet 09 (Collocations &amp; Phrasal Verbs)</em>, <em>Sheet 14 (Nominalisation)</em>, <em>Kresna HP 2</em> (Bound Prepositions), <em>Grammar Guide</em>, serta <em>TOEFL &amp; IELTS Buddy</em>.
+    </p>
+  </footer>
+
+</main>
+
+<api-shim></api-shim>
+
+<script>
+  /* =========================
+     DATA MODULES (BACKTICK-SAFE)
+     ========================= */
+
+  const mentalModels = [
+    {
+      id: `to`,
+      prep: `TO`,
+      coreLabel: `ARAH & SASARAN`,
+      shortSub: `Target / Keterikatan`,
+      title: `TO — Panah Menuju Target atau Hubungan Timbal Balik`,
+      desc: `Bayangkan sebuah panah yang bergerak menuju satu titik sasaran, jawaban atas sesuatu, atau keterikatan erat pada sebuah komitmen. Jika ada arah menuju penerima/tujuan/solusi, TO adalah kandidat terkuat.`,
+      caption: `Model visual: Titik awal mengarah langsung ke sasaran akhir (target, masalah yang dijawab, atau pihak yang terikat).`,
+      nounChunks: [
+        { phrase: `a solution [to] the problem`, note: `Jawaban mengarah ke masalah.` },
+        { phrase: `access [to] education`, note: `Jalur menuju akses pendidikan.` },
+        { phrase: `a reaction / response [to] the news`, note: `Tanggapan diarahkan ke berita.` },
+        { phrase: `an objection [to] your suggestion`, note: `Keberatan ditujukan pada usulan.` }
+      ],
+      verbChunks: [
+        { phrase: `lead [to] serious illness`, note: `Mengarah kepada akibat sakit.` },
+        { phrase: `contribute [to] air pollution`, note: `Menyumbang ke arah polusi.` },
+        { phrase: `belong [to] the community`, note: `Kepemilikan mengarah ke komunitas.` },
+        { phrase: `look forward [to] meeting you`, note: `Menanti arah masa depan (+ V-ing!).` }
+      ],
+      adjChunks: [
+        { phrase: `similar [to] ours`, note: `Kemiripan mengarah ke pembanding.` },
+        { phrase: `committed [to] cutting emissions`, note: `Terikat pada target (+ V-ing!).` },
+        { phrase: `vulnerable [to] heat`, note: `Terbuka terhadap serangan panas.` },
+        { phrase: `addicted [to] social media`, note: `Terikat kuat pada media sosial.` }
+      ]
+    },
+    {
+      id: `in`,
+      prep: `IN`,
+      coreLabel: `WADAH & BIDANG`,
+      shortSub: `Ruang Lingkup Perubahan`,
+      title: `IN — Berada di Dalam Bidang atau Ruang Lingkup Perubahan`,
+      desc: `Bayangkan sebuah kotak atau wadah 3D. Dalam konteks abstrak dan data IELTS, IN menandai bidang keahlian, keterlibatan di dalam aktivitas, atau sektor tempat angka naik/turun.`,
+      caption: `Model visual: Elemen berada di dalam batas ruang atau bidang yang mengalami perubahan.`,
+      nounChunks: [
+        { phrase: `a rise / increase [in] house prices`, note: `Hal yang berubah di dalam kategori harga.` },
+        { phrase: `a sharp fall [in] unemployment`, note: `Penurunan terjadi di sektor pengangguran.` },
+        { phrase: `interest [in] science`, note: `Ketertarikan berada di dalam bidang sains.` },
+        { phrase: `experience [in] teaching`, note: `Jam terbang di dalam bidang mengajar.` }
+      ],
+      verbChunks: [
+        { phrase: `succeed [in] finding a job`, note: `Berhasil di dalam upaya (+ V-ing).` },
+        { phrase: `participate [in] class discussions`, note: `Masuk ke dalam diskusi.` },
+        { phrase: `invest [in] public transport`, note: `Menanam modal di dalam sektor publik.` },
+        { phrase: `result [in] a drop in pollution`, note: `Berujung pada hasil (cause -> effect).` }
+      ],
+      adjChunks: [
+        { phrase: `interested [in] technology`, note: `Minat berada di area teknologi.` },
+        { phrase: `rich [in] protein`, note: `Kandungan di dalam makanan.` },
+        { phrase: `deficient [in] fibre`, note: `Kekurangan di dalam komposisi gizi.` },
+        { phrase: `lacking [in] detail`, note: `Kekurangan di dalam isi laporan.` }
+      ]
+    },
+    {
+      id: `on`,
+      prep: `ON`,
+      coreLabel: `TUMPUAN & TEKANAN`,
+      shortSub: `Topik / Ketergantungan`,
+      title: `ON — Menempel di Permukaan, Menekan, atau Bersandar`,
+      desc: `Bayangkan kaki meja yang bertumpu di atas lantai, atau tangan yang menekan sebuah tombol. ON dipakai saat sesuatu bersandar pada penopang, memberi dampak/tekanan pada permukaan sasaran, atau fokus tepat di satu titik topik.`,
+      caption: `Model visual: Gaya tekan atau tumpuan yang bersandar penuh di atas permukaan objek.`,
+      nounChunks: [
+        { phrase: `impact / effect [on] health`, note: `Dampak menekan langsung pada kesehatan.` },
+        { phrase: `reliance / dependence [on] cars`, note: `Bertumpu penuh pada mobil.` },
+        { phrase: `pressure [on] public services`, note: `Beban menekan layanan publik.` },
+        { phrase: `emphasis [on] practical skills`, note: `Penekanan diletakkan di atas keterampilan.` }
+      ],
+      verbChunks: [
+        { phrase: `depend / rely [on] tourism`, note: `Ekonomi bersandar pada pariwisata.` },
+        { phrase: `insist [on] monitoring quality`, note: `Menekan keras agar dilakukan.` },
+        { phrase: `focus [on] practical solutions`, note: `Memusatkan sorotan di atas satu titik.` },
+        { phrase: `spend money [on] housing`, note: `Dana diletakkan pada pos perumahan.` }
+      ],
+      adjChunks: [
+        { phrase: `dependent / reliant [on] oil`, note: `Bergantung pada tumpuan minyak.` },
+        { phrase: `based [on] sound evidence`, note: `Berdiri di atas fondasi bukti.` },
+        { phrase: `keen [on] volunteering`, note: `Antusiasme menempel pada kegiatan.` },
+        { phrase: `hooked [on] gaming`, note: `Tersangkut erat pada permainan.` }
+      ]
+    },
+    {
+      id: `for`,
+      prep: `FOR`,
+      coreLabel: `PERUNTUKAN & ALASAN`,
+      shortSub: `Kebutuhan / Manfaat`,
+      title: `FOR — Demi, Peruntukan, Alasan, atau Kebutuhan`,
+      desc: `Bayangkan label bertuliskan "khusus untuk..." pada sebuah paket. FOR menjelaskan alasan di balik terjadinya sesuatu, kebutuhan yang dicari, atau pihak/hal yang menerima manfaat atau tanggung jawab.`,
+      caption: `Model visual: Alasan atau kebutuhan yang mengarah pada peruntukan dan pertukaran manfaat.`,
+      nounChunks: [
+        { phrase: `demand / need [for] clean energy`, note: `Permintaan akan kebutuhan energi bersih.` },
+        { phrase: `a reason [for] the delay`, note: `Alasan yang memicu penundaan.` },
+        { phrase: `opportunity [for] growth`, note: `Peluang yang diperuntukkan bagi pertumbuhan.` },
+        { phrase: `desire [for] success`, note: `Keinginan demi meraih sukses.` }
+      ],
+      verbChunks: [
+        { phrase: `apologise [for] the mistake`, note: `Meminta maaf atas alasan kesalahan.` },
+        { phrase: `prepare [for] major expenses`, note: `Bersiap demi biaya masa depan.` },
+        { phrase: `call [for] stricter controls`, note: `Menyerukan kebutuhan kontrol ketat.` },
+        { phrase: `account [for] 40% of sales`, note: `Menjadi alasan/porsi 40% penjualan.` }
+      ],
+      adjChunks: [
+        { phrase: `responsible [for] the budget`, note: `Memikul tugas atas anggaran.` },
+        { phrase: `famous [for] street food`, note: `Terkenal karena alasan kulinernya.` },
+        { phrase: `good / bad [for] health`, note: `Memberi manfaat/buruk bagi kesehatan.` },
+        { phrase: `essential [for] survival`, note: `Sangat dibutuhkan demi bertahan hidup.` }
+      ]
+    },
+    {
+      id: `of`,
+      prep: `OF`,
+      coreLabel: `BAGIAN & SIFAT MELEKAT`,
+      shortSub: `Isi / Sumber / Asal`,
+      title: `OF — Elemen Melekat, Komposisi, atau Sumber Penyebab`,
+      desc: `Bayangkan irisan kue yang berasal dari satu loyang utuh. OF menyatukan isi dengan wadah abstraknya, menyebut jumlah/kekurangan suatu bahan, atau menandai kesadaran batin yang melekat pada seseorang.`,
+      caption: `Model visual: Bagian yang tak terpisahkan dari suatu keseluruhan, komposisi, atau isi batin.`,
+      nounChunks: [
+        { phrase: `a lack / shortage [of] water`, note: `Kekurangan dari persediaan air.` },
+        { phrase: `a cause [of] crime`, note: `Sumber asal dari kejahatan.` },
+        { phrase: `a variety [of] dishes`, note: `Ragam dari jenis hidangan.` },
+        { phrase: `a rise [of] 5%`, note: `Besaran nilai angka kenaikan.` }
+      ],
+      verbChunks: [
+        { phrase: `consist [of] three modules`, note: `Terdiri dari bagian-bagian penyusun.` },
+        { phrase: `accuse someone [of] cheating`, note: `Menuduh atas perbuatan yang melekat.` },
+        { phrase: `take care [of] the elderly`, note: `Menjaga urusan lansia.` },
+        { phrase: `remind someone [of] home`, note: `Mengingatkan pada kenangan asal.` }
+      ],
+      adjChunks: [
+        { phrase: `aware / conscious [of] the risks`, note: `Kesadaran yang melekat tentang risiko.` },
+        { phrase: `capable [of] learning fast`, note: `Kapasitas yang dimiliki (+ V-ing).` },
+        { phrase: `proud / tired [of] the noise`, note: `Sikap batin atas suatu hal.` },
+        { phrase: `typical [of] large cities`, note: `Ciri khas bawaan kota besar.` }
+      ]
+    },
+    {
+      id: `from`,
+      prep: `FROM`,
+      coreLabel: `TITIK ASAL & JARAK`,
+      shortSub: `Sumber / Pemisahan`,
+      title: `FROM — Titik Berangkat, Sumber Manfaat, atau Penghindaran`,
+      desc: `Bayangkan sebuah garis yang menjauh dari titik asal. FROM digunakan ketika sesuatu berasal/memetik manfaat dari sebuah sumber, pulih/terhindar dari ancaman, atau memiliki jarak perbedaan dengan pembandingnya.`,
+      caption: `Model visual: Arah menjauh dari titik asal (pemulihan, pencegahan, perbedaan, atau memetik hasil dari sumber).`,
+      nounChunks: [
+        { phrase: `protection [from] harm`, note: `Jarak aman menjauh dari bahaya.` },
+        { phrase: `a departure [from] tradition`, note: `Bergeser menjauh dari tradisi.` },
+        { phrase: `recovery [from] an injury`, note: `Pulih keluar dari kondisi cedera.` },
+        { phrase: `freedom [from] pollution`, note: `Bebas lepas dari polusi.` }
+      ],
+      verbChunks: [
+        { phrase: `benefit [from] early education`, note: `Memetik manfaat dari pendidikan dini.` },
+        { phrase: `suffer [from] chronic stress`, note: `Menderita yang bersumber dari stres.` },
+        { phrase: `prevent illness [from] spreading`, note: `Menahan agar menjauh dari penyebaran.` },
+        { phrase: `result [from] poor planning`, note: `Berasal dari sebab perencanaan buruk.` }
+      ],
+      adjChunks: [
+        { phrase: `different [from] village life`, note: `Berbeda/berjarak dari kehidupan desa.` },
+        { phrase: `free [from] air pollution`, note: `Terbebas dari polusi udara.` },
+        { phrase: `exempt [from] tax`, note: `Dikecualikan keluar dari pajak.` },
+        { phrase: `safe [from] cyber attacks`, note: `Aman terjaga dari serangan siber.` }
+      ]
+    },
+    {
+      id: `with`,
+      prep: `WITH`,
+      coreLabel: `KETERKAITAN & INSTRUMEN`,
+      shortSub: `Bersama / Kesesuaian`,
+      title: `WITH — Berdampingan, Kecocokan, atau Interaksi Antar-Pihak`,
+      desc: `Bayangkan dua objek yang saling bertautan atau berjalan berdampingan. WITH menunjukkan kecocokan sistem, interaksi emosi terhadap seseorang, atau alat/bekal yang disertakan.`,
+      caption: `Model visual: Dua elemen berdampingan atau bertautan secara bersamaan (kesesuaian, interaksi, bekal).`,
+      nounChunks: [
+        { phrase: `comparison [with] previous years`, note: `Disandingkan dengan tahun lalu.` },
+        { phrase: `contact [with] local residents`, note: `Interaksi bersama warga lokal.` },
+        { phrase: `familiarity [with] digital tools`, note: `Kedekatan dengan perangkat digital.` },
+        { phrase: `dissatisfaction [with] the service`, note: `Ketidakpuasan terhadap layanan.` }
+      ],
+      verbChunks: [
+        { phrase: `agree [with] this viewpoint`, note: `Sepakat sejalan dengan pandangan ini.` },
+        { phrase: `provide students [with] books`, note: `Membekali siswa dengan buku.` },
+        { phrase: `deal / cope [with] pressure`, note: `Berhadapan langsung dengan tekanan.` },
+        { phrase: `comply [with] safety rules`, note: `Selaras patuh dengan aturan.` }
+      ],
+      adjChunks: [
+        { phrase: `compatible [with] most devices`, note: `Cocok berjalan bersama perangkat lain.` },
+        { phrase: `familiar [with] social media`, note: `Terbiasa akrab dengan media sosial.` },
+        { phrase: `disappointed [with] the result`, note: `Kecewa terhadap hasil yang didapat.` },
+        { phrase: `fed up [with] traffic delays`, note: `Muak berhadapan dengan kemacetan.` }
+      ]
+    },
+    {
+      id: `about`,
+      prep: `ABOUT`,
+      coreLabel: `SEPUTAR TOPIK`,
+      shortSub: `Wacana / Kekhawatiran`,
+      title: `ABOUT — Berputar Mengelilingi Suatu Isu atau Topik`,
+      desc: `Bayangkan pikiran atau percakapan yang mengelilingi sebuah isu di tengah-tengah. ABOUT muncul saat membahas keluhan, kekhawatiran, antusiasme, atau keraguan mengenai suatu topik atau situasi.`,
+      caption: `Model visual: Pikiran atau diskusi yang mengorbit di sekitar sebuah topik/isu pusat.`,
+      nounChunks: [
+        { phrase: `widespread concern [about] obesity`, note: `Kekhawatiran seputar isu obesitas.` },
+        { phrase: `uncertainty [about] the future`, note: `Ketidakpastian mengenai masa depan.` },
+        { phrase: `an argument [about] funding`, note: `Perdebatan mengenai topik dana.` },
+        { phrase: `a debate [about] remote work`, note: `Diskusi seputar kerja jarak jauh.` }
+      ],
+      verbChunks: [
+        { phrase: `complain [about] noise at night`, note: `Mengeluh mengenai kebisingan.` },
+        { phrase: `worry [about] exam pressure`, note: `Cemas memikirkan tekanan ujian.` },
+        { phrase: `care [about] marine life`, note: `Peduli terhadap isu kehidupan laut.` },
+        { phrase: `think [about] career options`, note: `Memikirkan seputar opsi karier.` }
+      ],
+      adjChunks: [
+        { phrase: `sceptical [about] the claim`, note: `Ragu-ragu terhadap klaim tersebut.` },
+        { phrase: `optimistic [about] recovery`, note: `Optimis mengenai pemulihan.` },
+        { phrase: `concerned [about] screen time`, note: `Khawatir mengenai durasi layar.` },
+        { phrase: `curious [about] the world`, note: `Penasaran mengenai dunia.` }
+      ]
+    }
+  ];
+
+  const wordFamilies = [
+    {
+      id: `depend`,
+      root: `depend`,
+      prep: `on`,
+      verb: { phrase: `depend on`, ex: `Many countries depend on imported oil.` },
+      noun: { phrase: `dependence on`, ex: `Our dependence on fossil fuels is risky.` },
+      adj: { phrase: `dependent on`, ex: `Rural areas are dependent on agriculture.` },
+      note: `Pola keluarga kata paling klasik di IELTS: baik saat menjadi kata kerja, nomina, maupun adjektiva, tumpuannya tetap ON.`
+    },
+    {
+      id: `rely`,
+      root: `rely`,
+      prep: `on`,
+      verb: { phrase: `rely on`, ex: `Students rely on online dictionaries.` },
+      noun: { phrase: `reliance on`, ex: `Heavy reliance on cars worsens traffic.` },
+      adj: { phrase: `reliant on`, ex: `The region is reliant on tourism.` },
+      note: `Sinonim formal dari depend. Perhatikan perubahan akhiran -y menjadi -iance (noun) dan -iant (adj), preposisi tetap ON.`
+    },
+    {
+      id: `react`,
+      root: `react`,
+      prep: `to`,
+      verb: { phrase: `react to`, ex: `Markets react to political news quickly.` },
+      noun: { phrase: `reaction to`, ex: `The public reaction to the tax was fierce.` },
+      adj: { phrase: `reactive to`, ex: `Policies should not be merely reactive to crises.` },
+      note: `Membawa model mental panah sasaran (TO): reaksi selalu diarahkan kepada stimulus di belakangnya.`
+    },
+    {
+      id: `respond`,
+      root: `respond`,
+      prep: `to`,
+      verb: { phrase: `respond to`, ex: `Hospitals responded to the emergency.` },
+      noun: { phrase: `response to`, ex: `In response to rising demand, firms hired staff.` },
+      adj: { phrase: `responsive to`, ex: `Schools must be responsive to student needs.` },
+      note: `Frasa "in response to" adalah penghubung Band 8 yang sangat berguna di Writing Task 2.`
+    },
+    {
+      id: `object`,
+      root: `object`,
+      prep: `to`,
+      verb: { phrase: `object to`, ex: `Residents objected to building a new mall.` },
+      noun: { phrase: `objection to`, ex: `I have no objection to your suggestion.` },
+      adj: { phrase: `objectionable to`, ex: `The noise was objectionable to neighbours.` },
+      note: `Waspada! Kata "to" di sini adalah preposisi, bukan infinitive. Jadi gunakan V-ing setelahnya (objected to building).`
+    },
+    {
+      id: `succeed`,
+      root: `succeed`,
+      prep: `in`,
+      verb: { phrase: `succeed in`, ex: `She succeeded in finding a job abroad.` },
+      noun: { phrase: `success in`, ex: `Her success in research inspired others.` },
+      adj: { phrase: `successful in`, ex: `They were successful in reducing waste.` },
+      note: `Menandai bidang pencapaian (IN). Setelah "in", kata kerja wajib berbentuk gerund (-ing).`
+    },
+    {
+      id: `discuss_trap`,
+      root: `discuss (Pengecualian!)`,
+      prep: `Ø -> about / on`,
+      verb: { phrase: `discuss [tanpa prep]`, ex: `This essay discusses the causes of crime.` },
+      noun: { phrase: `a discussion about / on`, ex: `The class held a discussion about recycling.` },
+      adj: { phrase: `debatable / discussed`, ex: `The causes discussed above remain urgent.` },
+      note: `CELAH KRITIS: Kata kerja transitif (discuss, emphasise, affect) TIDAK memakai preposisi! Namun saat berubah menjadi NOMINA (discussion about, emphasis on, effect on), preposisi wajib muncul!`
+    }
+  ];
+
+  const personThingRows = [
+    {
+      word: `agree`,
+      person: `agree <strong>with</strong> a person / view<br><span style="color:var(--on-surface-variant);font-size:0.85rem;">I agree with the author.</span>`,
+      thing: `agree <strong>to</strong> a plan / <strong>on</strong> a date<br><span style="color:var(--on-surface-variant);font-size:0.85rem;">They agreed to the proposal.</span>`
+    },
+    {
+      word: `angry`,
+      person: `angry <strong>with</strong> (atau <em>at</em>) a person<br><span style="color:var(--on-surface-variant);font-size:0.85rem;">She is angry with her manager.</span>`,
+      thing: `angry <strong>about</strong> a situation<br><span style="color:var(--on-surface-variant);font-size:0.85rem;">Voters are angry about the delay.</span>`
+    },
+    {
+      word: `responsible`,
+      person: `responsible <strong>to</strong> a boss / authority<br><span style="color:var(--on-surface-variant);font-size:0.85rem;">Staff are responsible to the director.</span>`,
+      thing: `responsible <strong>for</strong> a task / safety<br><span style="color:var(--on-surface-variant);font-size:0.85rem;">He is responsible for the budget.</span>`
+    },
+    {
+      word: `good`,
+      person: `good <strong>to</strong> someone (ramah/baik hati)<br><span style="color:var(--on-surface-variant);font-size:0.85rem;">He was good to his staff.</span>`,
+      thing: `good <strong>at</strong> (keahlian) &middot; good <strong>for</strong> (manfaat)<br><span style="color:var(--on-surface-variant);font-size:0.85rem;">Good at maths; fruit is good for health.</span>`
+    },
+    {
+      word: `disappointed`,
+      person: `disappointed <strong>with / in</strong> a person<br><span style="color:var(--on-surface-variant);font-size:0.85rem;">Parents were disappointed in him.</span>`,
+      thing: `disappointed <strong>with / about / at</strong> a result<br><span style="color:var(--on-surface-variant);font-size:0.85rem;">Disappointed with the exam result.</span>`
+    },
+    {
+      word: `afraid`,
+      person: `afraid <strong>of</strong> someone / a danger<br><span style="color:var(--on-surface-variant);font-size:0.85rem;">Afraid of losing their jobs.</span>`,
+      thing: `afraid <strong>to</strong> + Verb 1 (enggan bertindak)<br><span style="color:var(--on-surface-variant);font-size:0.85rem;">Workers were afraid to speak up.</span>`
+    }
+  ];
+
+  const anatomyCases = [
+    {
+      id: `prep_comp`,
+      tabLabel: `1. Noun + Bound Prep (PP)`,
+      badge: `NOUN COMPLEMENT · PREPOSITIONAL PHRASE`,
+      before: `We all felt a `,
+      head: `sense`,
+      tail: `of despair`,
+      after: `.`,
+      isRequired: true,
+      brokenSentence: `We all felt a sense.`,
+      verdictOk: `Makna TIDAK LENGKAP! Jika "of despair" dihapus, pembaca langsung bertanya: "Rasa apa?" Kata benda abstrak "sense" wajib dilengkapi prepositional phrase terikat.`,
+      role: `Noun Complement (PP)`,
+      depth: `Membawa konsep/entitas statis (despair).`,
+      omitRule: `Tidak bisa dihapus. Preposisi "of" terikat dengan head noun "sense".`
+    },
+    {
+      id: `that_comp`,
+      tabLabel: `2. Noun + That-Clause`,
+      badge: `NOUN COMPLEMENT · CONTENT CLAUSE`,
+      before: `The `,
+      head: `idea`,
+      tail: `that schools should control their own finances`,
+      after: ` is not a new one.`,
+      isRequired: true,
+      brokenSentence: `The idea is not a new one.`,
+      verdictOk: `Makna TIDAK SPESIFIK! Tanpa klausa isi "that...", kita tidak tahu gagasan apa yang sedang dibahas. Klausa ini mengisi konten proposisi utuh (Subjek + Verb) di balik "idea".`,
+      role: `Noun Complement (Content Clause)`,
+      depth: `Membawa proposisi kalimat utuh (S + V + O).`,
+      omitRule: `Kata "that" TIDAK boleh dihilangkan dan TIDAK boleh diganti menjadi "which".`
+    },
+    {
+      id: `inf_comp`,
+      tabLabel: `3. Noun + To-Infinitive`,
+      badge: `NOUN COMPLEMENT · TO-INFINITIVE PHRASE`,
+      before: `Her `,
+      head: `ability`,
+      tail: `to solve complex problems`,
+      after: ` is impressive.`,
+      isRequired: true,
+      brokenSentence: `Her ability is impressive.`,
+      verdictOk: `Makna MENGGANTUNG! Pembaca tidak mengetahui kemampuan di bidang apa yang mengesankan. Frasa to-infinitive melengkapi kapasitas aksi dari "ability".`,
+      role: `Noun Complement (Infinitive Phrase)`,
+      depth: `Membawa tujuan, rencana, atau potensi aksi.`,
+      omitRule: `Wajib ada untuk kata benda seperti ability, attempt, decision, willingness.`
+    },
+    {
+      id: `postmod_pp`,
+      tabLabel: `4. Noun + Postmodifier`,
+      badge: `POSTMODIFIER · DETAIL TAMBAHAN OPSIONAL`,
+      before: `The tall `,
+      head: `woman`,
+      tail: `in the red skirt talking to Paula`,
+      after: ` is a colleague of mine.`,
+      isRequired: false,
+      brokenSentence: `The tall woman is a colleague of mine.`,
+      verdictOk: `Makna TETAP UTUH! Kalimat "The tall woman is a colleague of mine" sudah lengkap secara tata bahasa dan arti. Frasa di belakangnya hanya membantu identifikasi (Postmodifier).`,
+      role: `Postmodifier (PP + Participle Clause)`,
+      depth: `Memberi keterangan tambahan (lokasi, ciri, aktivitas).`,
+      omitRule: `Opsional; dapat dihapus tanpa merusak keutuhan makna inti kalimat.`
+    },
+    {
+      id: `rel_clause`,
+      tabLabel: `5. Defining Relative Clause`,
+      badge: `POSTMODIFIER · ADJECTIVE CLAUSE`,
+      before: `The `,
+      head: `car`,
+      tail: `that is parked in front of the house`,
+      after: ` is mine.`,
+      isRequired: false,
+      brokenSentence: `The car is mine.`,
+      verdictOk: `Secara struktur inti tetap utuh ("The car is mine"), tetapi secara konteks menjadi ambigu karena tanpa penanda spesifik mobil mana yang dimaksud (Defining Modifier).`,
+      role: `Defining Relative Clause (Modifier)`,
+      depth: `Mempersempit referensi benda konkret (car).`,
+      omitRule: `Kata "that" berfungsi sebagai subjek klausa dan DAPAT diganti dengan "which".`
+    }
+  ];
+
+  const understandingGaps = [
+    {
+      id: `gap1`,
+      num: `GAP 01`,
+      category: `structure`,
+      catLabel: `Struktur Klausa`,
+      title: `Jebakan "Preposisi + That-Clause" — Wajib Jembatan "the fact that"`,
+      explanation: `Dalam bahasa Inggris akademik, sebuah preposisi TIDAK BOLEH langsung diikuti oleh klausa "that..." karena objek preposisi harus berupa nomina, frasa nomina, atau gerund. Jika kamu ingin memasukkan klausa utuh setelah preposisi, selipkan frasa "the fact" sebelum "that", atau nominalisasikan klausanya.`,
+      bad: `I am not interested <strong>in that</strong> you want a new car.<br>Many consumers are unaware <strong>of that</strong> prices are rising.`,
+      good: `I am not interested <strong>in the fact that</strong> you want a new car.<br>Many consumers are unaware <strong>of rising prices</strong>.`
+    },
+    {
+      id: `gap2`,
+      num: `GAP 02`,
+      category: `trap`,
+      catLabel: `Jebakan Preposisi`,
+      title: `Preposisi Siluman pada Transitive Verbs (dan kemunculannya kembali saat menjadi Noun!)`,
+      explanation: `Pelajar Indonesia sering menerjemahkan kata demi kata ("mendiskusikan tentang" -> discuss about). Kata kerja transitif seperti <em>discuss, mention, enter, reach, marry, emphasise, attend,</em> dan <em>affect</em> langsung bertemu objek tanpa preposisi. Namun, begitu diubah menjadi NOMINA, preposisi terikatnya langsung muncul!`,
+      bad: `We must <strong>discuss about</strong> the problem and <strong>emphasise on</strong> solutions.<br>This policy will <strong>affect on</strong> public health.`,
+      good: `We must <strong>discuss</strong> the problem and <strong>emphasise</strong> solutions.<br><em>(Versi Noun:)</em> Have a <strong>discussion about</strong> the problem &amp; place <strong>emphasis on</strong> solutions.`
+    },
+    {
+      id: `gap3`,
+      num: `GAP 03`,
+      category: `trap`,
+      catLabel: `Jebakan Preposisi`,
+      title: `Jebakan "TO" Preposisi (+ V-ing) vs. "TO" Infinitive (+ V1)`,
+      explanation: `Tidak semua kata "to" diikuti Verb 1. Pada pasangan terikat seperti <em>look forward to, accustomed to, committed to, addicted to,</em> dan <em>objection to</em>, kata "to" adalah PREPOSISI sehingga wajib diikuti Noun atau Gerund (V-ing). Bandingkan dengan noun pelengkap tujuan seperti <em>decision to cut</em> yang memakai infinitive (V1).`,
+      bad: `The government is committed <strong>to cut</strong> emissions.<br>I am looking forward <strong>to meet</strong> you next week.`,
+      good: `The government is committed <strong>to cutting</strong> emissions.<br>I am looking forward <strong>to meeting</strong> you next week.`
+    },
+    {
+      id: `gap4`,
+      num: `GAP 04`,
+      category: `academic`,
+      catLabel: `Agreement & Task 1`,
+      title: `Subject-Verb Agreement pada Noun Phrase + Bound Preposition`,
+      explanation: `Saat memakai struktur akademik "Noun + Bound Prep + Plural Noun", kata kerja kalimat harus mengikuti HEAD NOUN pertama (sebelum preposisi), bukan kata benda jamak di dalam frasa preposisinya! Ingat juga: "a number of + plural verb", sedangkan "the number of + singular verb".`,
+      bad: `The <strong>increase</strong> in house prices <strong>have</strong> worried families.<br>The <strong>number</strong> of students <strong>are</strong> growing rapidly.`,
+      good: `The <strong>increase</strong> in house prices <strong>has</strong> worried families.<br>The <strong>number</strong> of students <strong>is</strong> growing rapidly.`
+    },
+    {
+      id: `gap5`,
+      num: `GAP 05`,
+      category: `academic`,
+      catLabel: `Agreement & Task 1`,
+      title: `Presisi Preposisi Data IELTS Task 1 (in vs. of vs. to vs. by)`,
+      explanation: `Satu huruf preposisi mengubah total makna data grafik. Pada pola nomina, "in" menyebut topik yang berubah sedangkan "of" menyebut besarannya. Pada pola kata kerja, "to" menandai angka akhir sedangkan "by" menandai selisih perubahannya.`,
+      bad: `There was a sharp <strong>rise of</strong> house prices.<br>Sales rose <strong>by</strong> $50 million (padahal maksudnya mencapai titik $50 juta).`,
+      good: `There was a sharp <strong>rise in</strong> house prices <strong>of</strong> 15%.<br>Sales rose <strong>to</strong> $50 million (naik dari $35 juta, artinya naik <strong>by</strong> $15 million).`
+    }
+  ];
+
+  const nominalisationCases = [
+    {
+      id: `nom1`,
+      btnLabel: `Polusi & Kesehatan`,
+      source: `Factories pollute the air, so people get sick.`,
+      steps: [
+        { label: `Langkah 1 · Temukan Aksi & Hasil`, text: `Aksi 1: factories <strong>pollute</strong> &rarr; Hasil: people <strong>get sick</strong>.` },
+        { label: `Langkah 2 · Nominalisasi ke Noun`, text: `pollute &rarr; <strong>industrial pollution</strong> | get sick &rarr; <strong>widespread illness</strong>.` },
+        { label: `Langkah 3 · Pasang Bound Preposition`, text: `Gunakan pasangan <em>a rise <strong>in</strong> illness</em> atau <em>impact <strong>on</strong> health</em>.` },
+        { label: `Langkah 4 · Kalimat Akademik Band 8`, text: `<strong>Industrial pollution has led to a rise in widespread illness.</strong>` }
+      ]
+    },
+    {
+      id: `nom2`,
+      btnLabel: `Energi Surya`,
+      source: `Many people want solar energy more now.`,
+      steps: [
+        { label: `Langkah 1 · Temukan Aksi Utama`, text: `Aksi: people <strong>want</strong> (kebutuhan/permintaan yang meningkat).` },
+        { label: `Langkah 2 · Nominalisasi ke Noun`, text: `want more &rarr; <strong>a growing demand</strong>.` },
+        { label: `Langkah 3 · Pasang Bound Preposition`, text: `Model mental kebutuhan: <em>demand <strong>for</strong></em> (bukan demand of!).` },
+        { label: `Langkah 4 · Kalimat Akademik Band 8`, text: `<strong>There is a growing demand for solar energy.</strong>` }
+      ]
+    },
+    {
+      id: `nom3`,
+      btnLabel: `Kepadatan Kota`,
+      source: `Cities are very crowded, so public services face pressure.`,
+      steps: [
+        { label: `Langkah 1 · Temukan Sifat Utama`, text: `Sifat: cities are <strong>crowded</strong>.` },
+        { label: `Langkah 2 · Nominalisasi Adjektiva`, text: `crowded &rarr; <strong>urban overcrowding</strong>.` },
+        { label: `Langkah 3 · Pasang Joining Verb & Prep`, text: `Gunakan kolokasi: <em>put pressure <strong>on</strong></em> layanan publik.` },
+        { label: `Langkah 4 · Kalimat Akademik Band 8`, text: `<strong>Urban overcrowding puts considerable pressure on public services.</strong>` }
+      ]
+    },
+    {
+      id: `nom4`,
+      btnLabel: `Dampak Makanan Cepat Saji`,
+      source: `Fast food harms people's health badly.`,
+      steps: [
+        { label: `Langkah 1 · Temukan Aksi Utama`, text: `Aksi: <strong>harms</strong> (memengaruhi secara buruk).` },
+        { label: `Langkah 2 · Nominalisasi ke Noun`, text: `harms &rarr; <strong>a negative impact / harmful effect</strong>.` },
+        { label: `Langkah 3 · Pasang Bound Preposition`, text: `Model mental tekanan/sasaran: <em>impact <strong>on</strong></em> (bukan impact of!).` },
+        { label: `Langkah 4 · Kalimat Akademik Band 8`, text: `<strong>Fast food has a negative impact on public health.</strong>` }
+      ]
+    },
+    {
+      id: `nom5`,
+      btnLabel: `Kebijakan Emisi`,
+      source: `If we ban old cars, pollution will drop.`,
+      steps: [
+        { label: `Langkah 1 · Temukan Aksi Utama`, text: `Aksi 1: <strong>ban</strong> (larangan) &rarr; Hasil: pollution will <strong>drop</strong>.` },
+        { label: `Langkah 2 · Nominalisasi ke Noun`, text: `ban &rarr; <strong>the ban on old cars</strong> | drop &rarr; <strong>a drop in pollution</strong>.` },
+        { label: `Langkah 3 · Pasang Joining Verb + Prep`, text: `Gunakan <em>result <strong>in</strong></em> (cause &rarr; effect) dan <em>drop <strong>in</strong></em>.` },
+        { label: `Langkah 4 · Kalimat Akademik Band 8`, text: `<strong>The ban on old cars resulted in a sharp drop in pollution.</strong>` }
+      ]
+    }
+  ];
+
+  const chunkBank = [
+    { cat: `noun`, pattern: `a solution [to]`, example: `We need a practical solution to this problem.`, trap: `✗ a solution of` },
+    { cat: `noun`, pattern: `a rise / increase [in]`, example: `There has been a rise in house prices.`, trap: `✗ a rise of prices` },
+    { cat: `noun`, pattern: `demand / need [for]`, example: `There is a growing demand for skilled workers.`, trap: `✗ demand of` },
+    { cat: `noun`, pattern: `an impact / effect [on]`, example: `Stress has a harmful effect on memory.`, trap: `✗ impact of health` },
+    { cat: `noun`, pattern: `access [to]`, example: `Many villages lack access to clean water.`, trap: `✗ access of` },
+    { cat: `noun`, pattern: `a lack / shortage [of]`, example: `The region faces a severe shortage of water.`, trap: `✗ a lack for` },
+    { cat: `verb`, pattern: `depend / rely [on]`, example: `The economy depends heavily on tourism.`, trap: `✗ depend of / rely at` },
+    { cat: `verb`, pattern: `result [in] vs. [from]`, example: `Poor diet results in illness; illness results from poor diet.`, trap: `✗ result to` },
+    { cat: `verb`, pattern: `contribute [to]`, example: `Cars contribute to air pollution in large cities.`, trap: `✗ contribute for` },
+    { cat: `verb`, pattern: `benefit [from]`, example: `Young children benefit from early education.`, trap: `✗ benefit of` },
+    { cat: `verb`, pattern: `prevent X [from] + -ing`, example: `Good habits prevent illness from spreading.`, trap: `✗ prevent to spread` },
+    { cat: `verb`, pattern: `look forward [to] + -ing`, example: `I am looking forward to meeting you soon.`, trap: `✗ look forward to meet` },
+    { cat: `adj`, pattern: `aware / conscious [of]`, example: `Students are fully aware of the risks.`, trap: `✗ aware about` },
+    { cat: `adj`, pattern: `committed [to] + -ing`, example: `The government is committed to cutting emissions.`, trap: `✗ committed to cut` },
+    { cat: `adj`, pattern: `vulnerable [to]`, example: `Older people are more vulnerable to extreme heat.`, trap: `✗ vulnerable for / of` },
+    { cat: `adj`, pattern: `capable [of] + -ing`, example: `She is capable of solving complex problems.`, trap: `✗ capable to solve` },
+    { cat: `adj`, pattern: `sceptical [about]`, example: `Many experts are sceptical about the claim.`, trap: `✗ sceptical of/on (kurang umum)` },
+    { cat: `adj`, pattern: `compatible [with]`, example: `This software is compatible with most devices.`, trap: `✗ compatible to` },
+    { cat: `noprep`, pattern: `discuss [tanpa prep]`, example: `This essay discusses the main causes of crime.`, trap: `✗ discuss about` },
+    { cat: `noprep`, pattern: `emphasise [tanpa prep]`, example: `Teachers emphasise the importance of daily practice.`, trap: `✗ emphasise on` },
+    { cat: `noprep`, pattern: `mention [tanpa prep]`, example: `The report mentions several serious challenges.`, trap: `✗ mention about` },
+    { cat: `noprep`, pattern: `reach / enter [tanpa prep]`, example: `Temperatures reached 40 degrees as we entered the hall.`, trap: `✗ reach to / enter into` },
+    { cat: `joining`, pattern: `pose a threat [to]`, example: `Climate change poses a serious threat to coastal cities.`, trap: `✗ make a threat for` },
+    { cat: `joining`, pattern: `lead [to] / give rise [to]`, example: `This scheme gave rise to new administrative problems.`, trap: `✗ lead in / make rise to` }
+  ];
+
+  const quizData = [
+    {
+      cat: `MENTAL MODEL`,
+      prompt: `There is an urgent need ______ a sustainable solution ______ urban traffic congestion.`,
+      options: [`of / for`, `for / to`, `to / of`, `in / on`],
+      correct: 1,
+      rationale: `Model mental kebutuhan/peruntukan menggunakan "need FOR", sedangkan jawaban yang mengarah pada sasaran masalah menggunakan "solution TO" (bukan solution of).`
+    },
+    {
+      cat: `KELUARGA KATA`,
+      prompt: `Heavy ______ imported fuel makes the economy vulnerable ______ sudden price shocks.`,
+      options: [`reliance on / to`, `reliance of / for`, `rely on / of`, `reliance in / with`],
+      correct: 0,
+      rationale: `Keluarga kata rely -> reliance -> reliant konsisten memakai ON. Sementara "vulnerable" mengarah pada ancaman luar sehingga berpasangan dengan TO.`
+    },
+    {
+      cat: `PERSON VS. THING`,
+      prompt: `The project manager is directly responsible ______ the board of directors ______ workplace safety.`,
+      options: [`for / to`, `to / for`, `with / about`, `of / in`],
+      correct: 1,
+      rationale: `Aturan Person vs. Thing: responsible TO pihak otoritas/atasan (the board), dan responsible FOR tugas atau bidang tanggung jawab (workplace safety).`
+    },
+    {
+      cat: `GAP 01 · THE FACT THAT`,
+      prompt: `Pilih kalimat yang paling akurat secara tata bahasa akademik:`,
+      options: [
+        `I am deeply concerned about that costs are rising.`,
+        `I am deeply concerned about the fact that costs are rising.`,
+        `I am deeply concerned that rising costs.`,
+        `I am deeply concerned of the fact that costs are rising.`
+      ],
+      correct: 1,
+      rationale: `Preposisi (about) tidak boleh langsung diikuti "that-clause". Gunakan jembatan "the fact that" setelah preposisi "concerned about".`
+    },
+    {
+      cat: `GAP 02 · NO PREPOSITION TRAP`,
+      prompt: `In the concluding chapter, the authors ______ the long-term impact of automation ______ wages.`,
+      options: [
+        `discuss about / of`,
+        `discuss / on`,
+        `discuss on / in`,
+        `mention about / for`
+      ],
+      correct: 1,
+      rationale: `"Discuss" adalah kata kerja transitif tanpa preposisi (jangan pakai about). Sementara nomina "impact" selalu menekan sasaran dengan preposisi ON.`
+    },
+    {
+      cat: `GAP 03 · TO + V-ING VS. V1`,
+      prompt: `Many remote workers have grown accustomed ______ from home and remain committed ______ high productivity.`,
+      options: [
+        `to work / to maintain`,
+        `to working / to maintaining`,
+        `with working / for maintaining`,
+        `to working / to maintain`
+      ],
+      correct: 1,
+      rationale: `Pada "accustomed to" dan "committed to", kata "to" berfungsi sebagai preposisi terikat—bukan infinitive—sehingga wajib diikuti gerund (V-ing).`
+    },
+    {
+      cat: `ANATOMI NOUN COMPLEMENT`,
+      prompt: `Manakah pernyataan yang BENAR mengenai kalimat: "The rumor that layoffs were imminent spread quickly"?`,
+      options: [
+        `"that layoffs were imminent" adalah postmodifier opsional yang bisa diganti dengan "which".`,
+        `"that layoffs were imminent" adalah noun complement (content clause), dan kata "that" tidak boleh dihilangkan.`,
+        `"that" adalah subjek dari klausa anak kalimat yang menggantikan "rumor".`,
+        `Kalimat tetap memiliki isi rumor yang lengkap jika "that layoffs were imminent" dihapus.`
+      ],
+      correct: 1,
+      rationale: `Klausa di belakang "rumor" sudah lengkap (S + LV + Adj), sehingga "that" adalah konjungsi content clause yang melengkapi isi rumor dan tidak boleh dihilangkan atau diganti "which".`
+    },
+    {
+      cat: `COMPLEMENT VS. POSTMODIFIER`,
+      prompt: `Dalam kalimat "The tall man with grey hair sitting near the window is our professor", frasa "with grey hair sitting near the window" berfungsi sebagai:`,
+      options: [
+        `Noun complement wajib karena "man" tidak bermakna tanpa frasa tersebut.`,
+        `Postmodifier yang memberi ciri identifikasi tambahan dan bersifat opsional.`,
+        `Content clause yang membawa proposisi utuh.`,
+        `Subject complement setelah linking verb.`
+      ],
+      correct: 1,
+      rationale: `Uji hapus membuktikan "The tall man is our professor" sudah lengkap maknanya. Frasa tersebut hanya mempersempit identitas (postmodifier).`
+    },
+    {
+      cat: `GAP 04 · AGREEMENT`,
+      prompt: `A steep increase in energy prices ______ forced small businesses to cut costs, while the number of closures ______ risen.`,
+      options: [
+        `have / have`,
+        `has / has`,
+        `has / have`,
+        `have / has`
+      ],
+      correct: 1,
+      rationale: `Subjek pertama berintikan singular head noun "increase" (bukan "prices"), sehingga memakai "has". Frasa "the number of" juga selalu dianggap tunggal ("has").`
+    },
+    {
+      cat: `GAP 05 · TASK 1 DATA`,
+      prompt: `Between 2015 and 2020, there was a sharp rise ______ online enrolments, from 10,000 to 15,000 — an increase ______ 5,000 students.`,
+      options: [
+        `of / in`,
+        `in / of`,
+        `in / by`,
+        `to / by`
+      ],
+      correct: 1,
+      rationale: `Setelah nomina "rise/increase": gunakan IN untuk hal yang mengalami perubahan (online enrolments) dan OF untuk jumlah/besaran nominal perubahannya (5,000 students).`
+    }
+  ];
+
+  /* =========================
+     APP STATE
+     ========================= */
+  const appState = {
+    selectedModel: `to`,
+    maskMental: false,
+    selectedFamily: `depend`,
+    selectedAnatomy: `prep_comp`,
+    deletionTested: false,
+    gapFilter: `all`,
+    selectedNomCase: `nom1`,
+    nomStep: 1,
+    recallBank: false,
+    quizIndex: 0,
+    quizAnswers: {},
+    modelsVisited: [`to`]
+  };
+
+  async function saveState() {
+    try {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        await window.notebookAppApi.setAppState(appState);
+      }
+    } catch (err) {
+      // Safe fallback if host API throws
+    }
+  }
+
+  function updateProgressUI() {
+    const answeredCount = Object.keys(appState.quizAnswers).length;
+    const correctCount = Object.keys(appState.quizAnswers).filter(
+      (idx) => Number(appState.quizAnswers[idx]) === quizData[Number(idx)].correct
+    ).length;
+
+    const scoreEl = document.getElementById(`stat-quiz-score`);
+    if (scoreEl) scoreEl.textContent = `${answeredCount} / ${quizData.length} Soal (${correctCount} Benar)`;
+
+    const modelsEl = document.getElementById(`stat-models-seen`);
+    if (modelsEl) modelsEl.textContent = `${appState.modelsVisited.length} / ${mentalModels.length} Preposisi`;
+
+    const quizBadge = document.getElementById(`quiz-score-badge`);
+    if (quizBadge) quizBadge.textContent = `SKOR: ${correctCount} / ${quizData.length}`;
+
+    const totalPct = Math.round(
+      ((answeredCount / quizData.length) * 0.65 + (appState.modelsVisited.length / mentalModels.length) * 0.35) * 100
+    );
+    const fillEl = document.getElementById(`progress-fill`);
+    if (fillEl) fillEl.style.width = `${totalPct}%`;
+  }
+
+  /* =========================
+     SECTION 1: MENTAL MODELS & SVG DIAGRAMS
+     ========================= */
+  function buildMentalSvg(id) {
+    const ink = `var(--on-surface)`;
+    const pri = `var(--data-1)`;
+    const sec = `var(--data-2)`;
+    const muted = `var(--data-context)`;
+    const bg = `var(--surface-container)`;
+
+    const diagrams = {
+      to: `<svg viewBox="0 0 320 170" aria-hidden="true">
+        <rect x="24" y="62" width="76" height="44" rx="4" fill="${bg}" stroke="${ink}" stroke-width="1.5"/>
+        <text x="62" y="89" text-anchor="middle" font-family="Geist Mono, monospace" font-size="12" fill="${ink}">SUMBER</text>
+        <line x1="108" y1="84" x2="212" y2="84" stroke="${pri}" stroke-width="3.5"/>
+        <polygon points="210,75 228,84 210,93" fill="${pri}"/>
+        <circle cx="264" cy="84" r="28" fill="${sec}" opacity="0.22" stroke="${sec}" stroke-width="2"/>
+        <circle cx="264" cy="84" r="9" fill="${pri}"/>
+        <text x="264" y="130" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="${pri}">TARGET / SASARAN</text>
+      </svg>`,
+      in: `<svg viewBox="0 0 320 170" aria-hidden="true">
+        <rect x="65" y="26" width="190" height="114" rx="4" fill="${bg}" stroke="${pri}" stroke-width="2.5" stroke-dasharray="6 3"/>
+        <rect x="98" y="54" width="124" height="58" rx="4" fill="${pri}" opacity="0.16" stroke="${pri}" stroke-width="1.5"/>
+        <path d="M 122 96 L 152 78 L 176 86 L 204 62" fill="none" stroke="${sec}" stroke-width="3"/>
+        <circle cx="204" cy="62" r="4.5" fill="${sec}"/>
+        <text x="160" y="156" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="${pri}">BIDANG / RUANG PERUBAHAN</text>
+      </svg>`,
+      on: `<svg viewBox="0 0 320 170" aria-hidden="true">
+        <rect x="44" y="114" width="232" height="14" rx="2" fill="${ink}"/>
+        <rect x="104" y="58" width="112" height="54" rx="4" fill="${sec}" opacity="0.25" stroke="${ink}" stroke-width="2"/>
+        <line x1="160" y1="22" x2="160" y2="50" stroke="${pri}" stroke-width="3"/>
+        <polygon points="153,48 160,58 167,48" fill="${pri}"/>
+        <text x="160" y="90" text-anchor="middle" font-family="Geist Mono, monospace" font-size="12" font-weight="600" fill="${ink}">TUMPUAN</text>
+        <text x="160" y="150" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="${pri}">MENEMPEL &amp; MENEKAN PERMUKAAN</text>
+      </svg>`,
+      for: `<svg viewBox="0 0 320 170" aria-hidden="true">
+        <rect x="36" y="48" width="96" height="68" rx="4" fill="${bg}" stroke="${ink}" stroke-width="1.5"/>
+        <text x="84" y="78" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="${ink}">KEBUTUHAN</text>
+        <text x="84" y="96" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="${ink}">/ ALASAN</text>
+        <path d="M 138 82 Q 174 52 206 82" fill="none" stroke="${pri}" stroke-width="2.5"/>
+        <polygon points="201,85 212,87 208,76" fill="${pri}"/>
+        <rect x="216" y="48" width="76" height="68" rx="4" fill="${sec}" opacity="0.24" stroke="${sec}" stroke-width="2"/>
+        <text x="254" y="86" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="${ink}">MANFAAT</text>
+        <text x="160" y="146" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="${pri}">PERUNTUKAN KHUSUS BAGI</text>
+      </svg>`,
+      of: `<svg viewBox="0 0 320 170" aria-hidden="true">
+        <circle cx="132" cy="82" r="50" fill="${bg}" stroke="${ink}" stroke-width="2"/>
+        <path d="M 132 82 L 132 32 A 50 50 0 0 1 178 102 Z" fill="${pri}" opacity="0.82"/>
+        <path d="M 164 78 L 210 64 L 210 92 Z" fill="${sec}" opacity="0.4" stroke="${sec}" stroke-width="1.5"/>
+        <text x="242" y="82" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="${pri}">ELEMEN</text>
+        <text x="242" y="97" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="${pri}">MELEKAT</text>
+        <text x="160" y="152" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="${ink}">BAGIAN DARI KESELURUHAN / SIFAT</text>
+      </svg>`,
+      from: `<svg viewBox="0 0 320 170" aria-hidden="true">
+        <circle cx="72" cy="82" r="30" fill="${muted}" opacity="0.45" stroke="${ink}" stroke-width="1.5"/>
+        <text x="72" y="86" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="${ink}">ASAL</text>
+        <line x1="108" y1="82" x2="226" y2="82" stroke="${pri}" stroke-width="3"/>
+        <polygon points="222,74 240,82 222,90" fill="${pri}"/>
+        <rect x="246" y="60" width="52" height="44" rx="4" fill="${sec}" opacity="0.24" stroke="${sec}" stroke-width="2"/>
+        <text x="272" y="86" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="${ink}">AMAN</text>
+        <text x="160" y="144" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="${pri}">MENJAUH DARI / MEMETIK DARI SUMBER</text>
+      </svg>`,
+      with: `<svg viewBox="0 0 320 170" aria-hidden="true">
+        <circle cx="122" cy="80" r="36" fill="${pri}" opacity="0.18" stroke="${pri}" stroke-width="2"/>
+        <circle cx="198" cy="80" r="36" fill="${sec}" opacity="0.22" stroke="${sec}" stroke-width="2"/>
+        <line x1="146" y1="80" x2="174" y2="80" stroke="${ink}" stroke-width="2.5"/>
+        <text x="122" y="84" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="${ink}">A</text>
+        <text x="198" y="84" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="${ink}">B</text>
+        <text x="160" y="144" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="${pri}">BERDAMPINGAN &amp; COCOK BERSAMA</text>
+      </svg>`,
+      about: `<svg viewBox="0 0 320 170" aria-hidden="true">
+        <ellipse cx="160" cy="80" rx="82" ry="44" fill="none" stroke="${pri}" stroke-width="2" stroke-dasharray="5 4"/>
+        <circle cx="160" cy="80" r="26" fill="${sec}" opacity="0.28" stroke="${sec}" stroke-width="2"/>
+        <text x="160" y="84" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="${ink}">ISU</text>
+        <circle cx="242" cy="80" r="6" fill="${pri}"/>
+        <circle cx="78" cy="80" r="6" fill="${pri}"/>
+        <text x="160" y="148" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="${pri}">MENGELILINGI SEPUTAR TOPIK</text>
+      </svg>`
+    };
+    return diagrams[id] || diagrams.to;
+  }
+
+  function formatMaskedChunk(str, masked) {
+    return str.replace(/\[([^\]]+)\]/g, (match, prep) => {
+      if (masked) {
+        return `<span class="prep-highlight is-masked" title="Klik untuk melihat preposisi" onclick="revealSingleMask(this)"></span>`;
+      }
+      return `<span class="prep-highlight">${prep}</span>`;
+    });
+  }
+
+  function revealSingleMask(el) {
+    if (el && el.classList.contains(`is-masked`)) {
+      el.classList.remove(`is-masked`);
+      const allMasked = document.querySelectorAll(`#mm-examples .is-masked`);
+      if (allMasked.length === 0) {
+        appState.maskMental = false;
+        renderMentalModel();
+      }
+    }
+  }
+
+  function selectMentalModel(id) {
+    appState.selectedModel = id;
+    if (!appState.modelsVisited.includes(id)) {
+      appState.modelsVisited.push(id);
+    }
+    renderMentalModel();
+    updateProgressUI();
+    saveState();
+  }
+
+  function toggleMaskMental() {
+    appState.maskMental = !appState.maskMental;
+    renderMentalModel();
+    saveState();
+  }
+
+  function renderMentalModel() {
+    const selEl = document.getElementById(`mental-selector`);
+    if (selEl) {
+      selEl.innerHTML = mentalModels.map((m) => {
+        const activeClass = m.id === appState.selectedModel ? ` is-active` : ``;
+        return `<button type="button" class="prep-btn${activeClass}" onclick="selectMentalModel('${m.id}')">
+          <span class="prep-btn-word">${m.prep}</span>
+          <span class="prep-btn-sub">${m.shortSub}</span>
+        </button>`;
+      }).join(``);
+    }
+
+    const current = mentalModels.find((m) => m.id === appState.selectedModel) || mentalModels[0];
+    const badgeCore = document.getElementById(`mm-badge-core`);
+    const prepTag = document.getElementById(`mm-prep-tag`);
+    const svgWrap = document.getElementById(`mm-svg-container`);
+    const captionEl = document.getElementById(`mm-caption`);
+    const titleEl = document.getElementById(`mm-title`);
+    const descEl = document.getElementById(`mm-desc`);
+    const maskBtn = document.getElementById(`btn-mask-mm`);
+    const exWrap = document.getElementById(`mm-examples`);
+
+    if (badgeCore) badgeCore.textContent = current.coreLabel;
+    if (prepTag) prepTag.textContent = current.prep;
+    if (svgWrap) svgWrap.innerHTML = buildMentalSvg(current.id);
+    if (captionEl) captionEl.textContent = current.caption;
+    if (titleEl) titleEl.textContent = current.title;
+    if (descEl) descEl.textContent = current.desc;
+
+    if (maskBtn) {
+      maskBtn.innerHTML = appState.maskMental
+        ? `<i data-lucide="eye" width="16" height="16" aria-hidden="true"></i> Tampilkan Preposisi`
+        : `<i data-lucide="eye-off" width="16" height="16" aria-hidden="true"></i> Sembunyikan Preposisi`;
+    }
+
+    if (exWrap) {
+      const renderCol = (label, list) => `
+        <div class="example-col">
+          <div class="example-col-title">${label}</div>
+          <ul class="chunk-list">
+            ${list.map((item) => `
+              <li class="chunk-item">
+                <div><strong>${formatMaskedChunk(item.phrase, appState.maskMental)}</strong></div>
+                <div style="font-size: 0.82rem; color: var(--on-surface-variant);">${item.note}</div>
+              </li>
+            `).join(``)}
+          </ul>
+        </div>
+      `;
+      exWrap.innerHTML =
+        renderCol(`Noun + Prep`, current.nounChunks) +
+        renderCol(`Verb + Prep`, current.verbChunks) +
+        renderCol(`Adjective + Prep`, current.adjChunks);
+    }
+
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  /* =========================
+     SECTION 2: WORD FAMILY & PERSON VS THING
+     ========================= */
+  function selectWordFamily(id) {
+    appState.selectedFamily = id;
+    renderWordFamilies();
+    saveState();
+  }
+
+  function renderWordFamilies() {
+    const selEl = document.getElementById(`family-selector`);
+    const chainEl = document.getElementById(`family-chain`);
+    const noteEl = document.getElementById(`family-note-box`);
+
+    if (selEl) {
+      selEl.innerHTML = wordFamilies.map((f) => {
+        const cls = f.id === appState.selectedFamily ? `btn btn-secondary is-active` : `btn btn-secondary`;
+        return `<button type="button" class="${cls}" onclick="selectWordFamily('${f.id}')">${f.root}</button>`;
+      }).join(``);
+    }
+
+    const fam = wordFamilies.find((f) => f.id === appState.selectedFamily) || wordFamilies[0];
+    if (chainEl) {
+      const nodeHtml = (pos, data, prepBadge) => `
+        <div class="family-node">
+          <span class="family-pos">${pos}</span>
+          <span class="family-phrase">${data.phrase}</span>
+          <span class="family-prep-tag">Prep: ${prepBadge}</span>
+          <span class="family-example">${data.ex}</span>
+        </div>
+      `;
+      chainEl.innerHTML =
+        nodeHtml(`Verb (Kata Kerja)`, fam.verb, fam.id === `discuss_trap` ? `TANPA PREP` : fam.prep.toUpperCase()) +
+        nodeHtml(`Noun (Nomina)`, fam.noun, fam.id === `discuss_trap` ? `ABOUT / ON` : fam.prep.toUpperCase()) +
+        nodeHtml(`Adjective (Sifat)`, fam.adj, fam.id === `discuss_trap` ? `MODIFIER` : fam.prep.toUpperCase());
+    }
+
+    if (noteEl) {
+      noteEl.innerHTML = `<strong>Catatan Pola:</strong> ${fam.note}`;
+    }
+
+    const tbody = document.getElementById(`person-thing-tbody`);
+    if (tbody) {
+      tbody.innerHTML = personThingRows.map((row) => `
+        <tr>
+          <td><strong>${row.word}</strong></td>
+          <td>${row.person}</td>
+          <td>${row.thing}</td>
+        </tr>
+      `).join(``);
+    }
+  }
+
+  /* =========================
+     SECTION 3: SENTENCE ANATOMY & DELETION LAB
+     ========================= */
+  function selectAnatomyCase(id) {
+    appState.selectedAnatomy = id;
+    appState.deletionTested = false;
+    renderAnatomyLab();
+    saveState();
+  }
+
+  function toggleDeletionTest() {
+    appState.deletionTested = !appState.deletionTested;
+    renderAnatomyLab();
+    saveState();
+  }
+
+  function renderAnatomyLab() {
+    const selEl = document.getElementById(`anatomy-selector`);
+    if (selEl) {
+      selEl.innerHTML = anatomyCases.map((c) => {
+        const cls = c.id === appState.selectedAnatomy ? `btn btn-secondary is-active` : `btn btn-secondary`;
+        return `<button type="button" class="${cls}" onclick="selectAnatomyCase('${c.id}')">${c.tabLabel}</button>`;
+      }).join(``);
+    }
+
+    const item = anatomyCases.find((c) => c.id === appState.selectedAnatomy) || anatomyCases[0];
+    const badgeEl = document.getElementById(`anat-type-badge`);
+    const btnDel = document.getElementById(`btn-delete-test`);
+    const sentenceEl = document.getElementById(`anat-sentence-render`);
+    const verdictEl = document.getElementById(`anat-verdict`);
+    const metaEl = document.getElementById(`anat-meta-grid`);
+
+    if (badgeEl) badgeEl.textContent = item.badge;
+    if (btnDel) {
+      btnDel.innerHTML = appState.deletionTested
+        ? `<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i> Kembalikan Bagian Belakang`
+        : `<i data-lucide="scissors" width="16" height="16" aria-hidden="true"></i> Uji Hapus Bagian Belakang`;
+    }
+
+    if (sentenceEl) {
+      const tailClass = appState.deletionTested ? `tok-tail is-deleted` : `tok-tail`;
+      sentenceEl.innerHTML = `${item.before}<span class="tok-head" title="Head Noun">${item.head}</span> <span class="${tailClass}">${item.tail}</span>${item.after}`;
+    }
+
+    if (verdictEl) {
+      if (!appState.deletionTested) {
+        verdictEl.className = `deletion-verdict verdict-neutral`;
+        verdictEl.innerHTML = `<div><strong>Petunjuk Uji:</strong> Bagian berwarna kuning adalah <em>Head Noun</em>, dan bagian bergaris bawah biru adalah elemen di belakangnya. Klik tombol <strong>&ldquo;Uji Hapus Bagian Belakang&rdquo;</strong> untuk menguji keutuhan kalimat.</div>`;
+      } else if (item.isRequired) {
+        verdictEl.className = `deletion-verdict verdict-broken`;
+        verdictEl.innerHTML = `<div><strong>Hasil Uji Hapus (&ldquo;${item.brokenSentence}&rdquo;):</strong> ${item.verdictOk}</div>`;
+      } else {
+        verdictEl.className = `deletion-verdict verdict-intact`;
+        verdictEl.innerHTML = `<div><strong>Hasil Uji Hapus (&ldquo;${item.brokenSentence}&rdquo;):</strong> ${item.verdictOk}</div>`;
+      }
+    }
+
+    if (metaEl) {
+      metaEl.innerHTML = `
+        <div class="anatomy-meta-box">
+          <div class="metric-label">Peran Tata Bahasa</div>
+          <div style="font-weight: 700; margin-top: 0.25rem;">${item.role}</div>
+        </div>
+        <div class="anatomy-meta-box">
+          <div class="metric-label">Kedalaman Isi</div>
+          <div style="margin-top: 0.25rem;">${item.depth}</div>
+        </div>
+        <div class="anatomy-meta-box">
+          <div class="metric-label">Aturan Penghilangan</div>
+          <div style="margin-top: 0.25rem;">${item.omitRule}</div>
+        </div>
+      `;
+    }
+
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  /* =========================
+     SECTION 4: 5 UNDERSTANDING GAPS
+     ========================= */
+  function filterGaps(cat, btn) {
+    appState.gapFilter = cat;
+    const allBtns = document.querySelectorAll(`[data-gap-filter]`);
+    allBtns.forEach((b) => b.classList.remove(`is-active`));
+    if (btn) btn.classList.add(`is-active`);
+    renderGaps();
+    saveState();
+  }
+
+  function renderGaps() {
+    const container = document.getElementById(`gaps-container`);
+    if (!container) return;
+
+    const list = appState.gapFilter === `all`
+      ? understandingGaps
+      : understandingGaps.filter((g) => g.category === appState.gapFilter);
+
+    container.innerHTML = list.map((g) => `
+      <article class="gap-card">
+        <div class="gap-header">
+          <div class="gap-title-group">
+            <span class="index-num">${g.num}</span>
+            <h3 style="margin: 0; font-family: var(--font-headline); font-size: 1.25rem;">${g.title}</h3>
+          </div>
+          <span class="tag-slate">${g.catLabel}</span>
+        </div>
+        <p style="margin: 0;">${g.explanation}</p>
+        <div class="gap-compare">
+          <div class="compare-bad">
+            <span class="compare-label">✗ Kesalahan Umum</span>
+            <div>${g.bad}</div>
+          </div>
+          <div class="compare-good">
+            <span class="compare-label">✓ Perbaikan Akurat (Band 7–8+)</span>
+            <div>${g.good}</div>
+          </div>
+        </div>
+      </article>
+    `).join(``);
+  }
+
+  /* =========================
+     SECTION 5: NOMINALISATION & CHUNK BANK
+     ========================= */
+  function selectNominalisationCase(id) {
+    appState.selectedNomCase = id;
+    appState.nomStep = 1;
+    renderNominalisation();
+    saveState();
+  }
+
+  function advanceNominalisation() {
+    if (appState.nomStep < 4) {
+      appState.nomStep += 1;
+      renderNominalisation();
+      saveState();
+    }
+  }
+
+  function showAllNominalisation() {
+    appState.nomStep = 4;
+    renderNominalisation();
+    saveState();
+  }
+
+  function renderNominalisation() {
+    const selEl = document.getElementById(`nom-case-selector`);
+    const srcEl = document.getElementById(`nom-source-text`);
+    const pipeEl = document.getElementById(`nom-pipeline`);
+    const nextBtn = document.getElementById(`btn-nom-next`);
+
+    if (selEl) {
+      selEl.innerHTML = nominalisationCases.map((c) => {
+        const cls = c.id === appState.selectedNomCase ? `btn btn-secondary is-active` : `btn btn-secondary`;
+        return `<button type="button" class="${cls}" onclick="selectNominalisationCase('${c.id}')">${c.btnLabel}</button>`;
+      }).join(``);
+    }
+
+    const active = nominalisationCases.find((c) => c.id === appState.selectedNomCase) || nominalisationCases[0];
+    if (srcEl) srcEl.textContent = active.source;
+
+    if (nextBtn) {
+      nextBtn.disabled = appState.nomStep >= 4;
+      nextBtn.innerHTML = appState.nomStep >= 4
+        ? `<i data-lucide="check" width="16" height="16" aria-hidden="true"></i> Transformasi Lengkap`
+        : `<i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i> Buka Langkah ${appState.nomStep + 1} / 4`;
+    }
+
+    if (pipeEl) {
+      pipeEl.innerHTML = active.steps.map((st, idx) => {
+        const unlocked = idx + 1 <= appState.nomStep ? ` is-unlocked` : ``;
+        const finalCls = idx === 3 ? ` is-final` : ``;
+        return `
+          <div class="pipe-step${unlocked}${finalCls}">
+            <div class="metric-label" style="margin-bottom: 0.35rem;">${st.label}</div>
+            <div>${idx + 1 <= appState.nomStep ? st.text : `<span style="color:var(--on-surface-variant);">Terkunci — klik tombol di atas untuk membuka.</span>`}</div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  function toggleRecallBank() {
+    appState.recallBank = !appState.recallBank;
+    const btn = document.getElementById(`btn-recall-bank`);
+    if (btn) {
+      btn.classList.toggle(`is-active`, appState.recallBank);
+      btn.innerHTML = appState.recallBank
+        ? `<i data-lucide="eye" width="16" height="16" aria-hidden="true"></i> Mode Recall Aktif (Klik Kata untuk Intip)`
+        : `<i data-lucide="eye-off" width="16" height="16" aria-hidden="true"></i> Mode Recall: Tutup Preposisi`;
+    }
+    renderChunkBank();
+    saveState();
+  }
+
+  function revealBankMask(el) {
+    if (el && el.classList.contains(`is-masked`)) {
+      el.classList.remove(`is-masked`);
+    }
+  }
+
+  function renderChunkBank() {
+    const searchEl = document.getElementById(`chunk-search`);
+    const catEl = document.getElementById(`chunk-category`);
+    const gridEl = document.getElementById(`chunk-grid`);
+    const infoEl = document.getElementById(`chunk-count-info`);
+
+    const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+    const cat = catEl ? catEl.value : `all`;
+
+    const filtered = chunkBank.filter((item) => {
+      const catOk = cat === `all` || item.cat === cat;
+      const textMatch =
+        item.pattern.toLowerCase().includes(query) ||
+        item.example.toLowerCase().includes(query) ||
+        item.trap.toLowerCase().includes(query);
+      return catOk && textMatch;
+    });
+
+    const catLabels = {
+      noun: `Noun + Prep`,
+      verb: `Verb + Prep`,
+      adj: `Adj + Prep`,
+      noprep: `Tanpa Preposisi`,
+      joining: `Joining Verb`
+    };
+
+    if (infoEl) {
+      infoEl.textContent = `Menampilkan ${filtered.length} dari ${chunkBank.length} collocation chunks terkurasi.`;
+    }
+
+    if (!gridEl) return;
+
+    if (filtered.length === 0) {
+      gridEl.innerHTML = `<div class="aside-box" style="grid-column: 1 / -1;">Tidak ada chunk yang cocok dengan kata kunci &ldquo;${query}&rdquo;. Coba hapus kata pencarian atau ubah kategori pola.</div>`;
+      return;
+    }
+
+    gridEl.innerHTML = filtered.map((item) => {
+      const renderedPattern = item.pattern.replace(/\[([^\]]+)\]/g, (m, prep) => {
+        if (appState.recallBank) {
+          return `<span class="prep-highlight is-masked" title="Klik untuk membuka jawaban" onclick="revealBankMask(this)"></span>`;
+        }
+        return `<span class="prep-highlight">${prep}</span>`;
+      });
+
+      return `
+        <div class="chunk-card">
+          <div>
+            <div class="chunk-card-top">
+              <span class="tag-slate">${catLabels[item.cat] || item.cat}</span>
+            </div>
+            <div class="chunk-pattern" style="margin-top: 0.45rem;">${renderedPattern}</div>
+            <p class="chunk-sentence" style="margin: 0.35rem 0 0 0;">${item.example}</p>
+          </div>
+          <div class="chunk-trap">Hindari: ${item.trap}</div>
+        </div>
+      `;
+    }).join(``);
+
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  /* =========================
+     SECTION 6: DIAGNOSTIC QUIZ
+     ========================= */
+  function selectQuizQuestion(index) {
+    appState.quizIndex = index;
+    renderQuiz();
+    saveState();
+  }
+
+  function stepQuiz(delta) {
+    const next = appState.quizIndex + delta;
+    if (next >= 0 && next < quizData.length) {
+      appState.quizIndex = next;
+      renderQuiz();
+      saveState();
+    }
+  }
+
+  function answerQuiz(optIndex) {
+    appState.quizAnswers[String(appState.quizIndex)] = optIndex;
+    renderQuiz();
+    updateProgressUI();
+    saveState();
+  }
+
+  function renderQuiz() {
+    const q = quizData[appState.quizIndex];
+    const catTag = document.getElementById(`quiz-category-tag`);
+    const counterEl = document.getElementById(`quiz-counter`);
+    const promptEl = document.getElementById(`quiz-prompt`);
+    const optsEl = document.getElementById(`quiz-options`);
+    const fbEl = document.getElementById(`quiz-feedback`);
+    const dotsEl = document.getElementById(`quiz-dots`);
+    const prevBtn = document.getElementById(`btn-quiz-prev`);
+    const nextBtn = document.getElementById(`btn-quiz-next`);
+
+    if (catTag) catTag.textContent = q.cat;
+    if (counterEl) counterEl.textContent = `SOAL ${appState.quizIndex + 1} DARI ${quizData.length}`;
+    if (promptEl) promptEl.textContent = q.prompt;
+
+    const chosen = appState.quizAnswers[String(appState.quizIndex)];
+    const hasAnswered = chosen !== undefined;
+    const letters = [`A`, `B`, `C`, `D`];
+
+    if (optsEl) {
+      optsEl.innerHTML = q.options.map((opt, idx) => {
+        let cls = `quiz-opt-btn`;
+        if (hasAnswered) {
+          if (idx === q.correct) cls += ` is-correct`;
+          else if (idx === Number(chosen)) cls += ` is-wrong`;
+        }
+        return `<button type="button" class="${cls}" onclick="answerQuiz(${idx})">
+          <span class="quiz-opt-letter">${letters[idx]}</span>
+          <span>${opt}</span>
+        </button>`;
+      }).join(``);
+    }
+
+    if (fbEl) {
+      if (hasAnswered) {
+        const isCorrect = Number(chosen) === q.correct;
+        fbEl.style.display = `block`;
+        fbEl.className = isCorrect ? `quiz-feedback verdict-intact` : `quiz-feedback verdict-broken`;
+        fbEl.innerHTML = `<strong>${isCorrect ? `Tepat!` : `Belum tepat.`}</strong> ${q.rationale}`;
+      } else {
+        fbEl.style.display = `none`;
+        fbEl.innerHTML = ``;
+      }
+    }
+
+    if (dotsEl) {
+      dotsEl.innerHTML = quizData.map((_, idx) => {
+        let cls = `quiz-dot`;
+        if (idx === appState.quizIndex) cls += ` is-current`;
+        const ans = appState.quizAnswers[String(idx)];
+        if (ans !== undefined) {
+          cls += Number(ans) === quizData[idx].correct ? ` is-done-ok` : ` is-done-err`;
+        }
+        return `<button type="button" class="${cls}" onclick="selectQuizQuestion(${idx})" aria-label="Buka soal ${idx + 1}">${idx + 1}</button>`;
+      }).join(``);
+    }
+
+    if (prevBtn) prevBtn.disabled = appState.quizIndex === 0;
+    if (nextBtn) nextBtn.disabled = appState.quizIndex === quizData.length - 1;
+  }
+
+  /* =========================
+     RESET WITH TWO-STEP INLINE CONFIRMATION
+     ========================= */
+  function handleResetProgress(btn) {
+    if (!btn) return;
+    if (btn.dataset.armed !== `true`) {
+      btn.dataset.armed = `true`;
+      btn.textContent = `Klik lagi untuk konfirmasi reset`;
+      setTimeout(() => {
+        if (btn && btn.dataset.armed === `true`) {
+          btn.dataset.armed = `false`;
+          btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i> Reset Progres`;
+          if (window.lucide) window.lucide.createIcons();
+        }
+      }, 4000);
+      return;
+    }
+
+    btn.dataset.armed = `false`;
+    btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i> Reset Progres`;
+
+    appState.selectedModel = `to`;
+    appState.maskMental = false;
+    appState.selectedFamily = `depend`;
+    appState.selectedAnatomy = `prep_comp`;
+    appState.deletionTested = false;
+    appState.gapFilter = `all`;
+    appState.selectedNomCase = `nom1`;
+    appState.nomStep = 1;
+    appState.recallBank = false;
+    appState.quizIndex = 0;
+    appState.quizAnswers = {};
+    appState.modelsVisited = [`to`];
+
+    const searchInput = document.getElementById(`chunk-search`);
+    if (searchInput) searchInput.value = ``;
+    const catSelect = document.getElementById(`chunk-category`);
+    if (catSelect) catSelect.value = `all`;
+
+    renderAll();
+    saveState();
+  }
+
+  function renderAll() {
+    renderMentalModel();
+    renderWordFamilies();
+    renderAnatomyLab();
+    renderGaps();
+    renderNominalisation();
+    renderChunkBank();
+    renderQuiz();
+    updateProgressUI();
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  /* =========================
+     INITIALIZATION & STATE LOAD
+     ========================= */
+  async function initApp() {
+    try {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        const saved = await window.notebookAppApi.getAppState();
+        if (saved && typeof saved === `object`) {
+          if (saved.selectedModel) appState.selectedModel = saved.selectedModel;
+          if (typeof saved.maskMental === `boolean`) appState.maskMental = saved.maskMental;
+          if (saved.selectedFamily) appState.selectedFamily = saved.selectedFamily;
+          if (saved.selectedAnatomy) appState.selectedAnatomy = saved.selectedAnatomy;
+          if (typeof saved.deletionTested === `boolean`) appState.deletionTested = saved.deletionTested;
+          if (saved.gapFilter) appState.gapFilter = saved.gapFilter;
+          if (saved.selectedNomCase) appState.selectedNomCase = saved.selectedNomCase;
+          if (typeof saved.nomStep === `number`) appState.nomStep = saved.nomStep;
+          if (typeof saved.recallBank === `boolean`) appState.recallBank = saved.recallBank;
+          if (typeof saved.quizIndex === `number`) appState.quizIndex = saved.quizIndex;
+          if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+          if (Array.isArray(saved.modelsVisited) && saved.modelsVisited.length > 0) {
+            appState.modelsVisited = saved.modelsVisited;
+          }
+        }
+      }
+    } catch (err) {
+      // Proceed cleanly with default state
+    }
+
+    const gapBtns = document.querySelectorAll(`[data-gap-filter]`);
+    gapBtns.forEach((b) => {
+      b.classList.toggle(`is-active`, b.dataset.gapFilter === appState.gapFilter);
+    });
+
+    const recallBtn = document.getElementById(`btn-recall-bank`);
+    if (recallBtn && appState.recallBank) {
+      recallBtn.classList.add(`is-active`);
+      recallBtn.innerHTML = `<i data-lucide="eye" width="16" height="16" aria-hidden="true"></i> Mode Recall Aktif (Klik Kata untuk Intip)`;
+    }
+
+    renderAll();
+
+    try {
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    } catch (err) {
+      // Safe fallback
+    }
+  }
+
+  document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>

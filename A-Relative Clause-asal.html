@@ -1,0 +1,2028 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Adjective Clause, RPS vs. RPO, serta Quantity &amp; Quality dalam Noun Phrase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series & syntax highlight tokens */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Soft tinted fills derived from semantic palette */
+      --tint-gold: #fcf3d6;
+      --tint-petrol: #e8f1f4;
+      --tint-pine: #e8f3ee;
+      --tint-red: #fbece9;
+      --border-secondary-btn: #c8c4b8;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Semantic & focus */
+      --positive: var(--data-3);
+      --warning: var(--tertiary);
+      --focus: var(--secondary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.18rem, 1.05rem + 0.5vw, 1.42rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.72rem, 0.7rem + 0.12vw, 0.78rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Dossier bar & Header */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    h1.title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg);
+      max-width: 68ch;
+    }
+
+    /* Quick TOC / Nav strip */
+    .chapter-map {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded);
+    }
+    .chapter-link {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      text-decoration: none;
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .chapter-link:hover {
+      background-color: var(--surface-container-high);
+    }
+    .chapter-link:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+    .chapter-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    /* Section structure */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-top: var(--space-lg);
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .subsection-heading {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      margin: var(--space-md) 0 var(--space-xs);
+      color: var(--secondary);
+    }
+    .prose {
+      max-width: 68ch;
+      margin: 0;
+    }
+    .prose + .prose {
+      margin-top: var(--space-sm);
+    }
+
+    /* Two-column editorial split */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Crisp white bordered figure cards */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .figure-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .figure-card-title {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Warm stone sidebar / callouts */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .aside-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    /* Card grids */
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Syntax tokens & tags */
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+      vertical-align: middle;
+    }
+    .tag-gold { background: var(--tint-gold); color: var(--tertiary); }
+    .tag-petrol { background: var(--tint-petrol); color: var(--secondary); }
+    .tag-pine { background: var(--tint-pine); color: var(--positive); }
+    .tag-red { background: var(--tint-red); color: var(--error); }
+
+    /* Linguistic phrase chips */
+    .syn-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    .tok {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 0.3rem 0.55rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .tok-word {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+    .tok-role {
+      font-family: var(--font-label);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .tok-sub {
+      background: var(--tint-petrol);
+      border-color: var(--data-1);
+    }
+    .tok-sub .tok-role { color: var(--data-1); font-weight: 600; }
+
+    .tok-obj {
+      background: var(--tint-pine);
+      border-color: var(--data-3);
+    }
+    .tok-obj .tok-role { color: var(--data-3); font-weight: 600; }
+
+    .tok-conn {
+      background: var(--tint-gold);
+      border-color: var(--data-2);
+    }
+    .tok-conn .tok-role { color: var(--tertiary); font-weight: 600; }
+
+    .tok-err {
+      background: var(--tint-red);
+      border-color: var(--error);
+      text-decoration: line-through;
+    }
+    .tok-err .tok-role { color: var(--error); font-weight: 600; text-decoration: none; }
+
+    /* Interactive Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0.55rem 0.95rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      border: 1px solid var(--border-secondary-btn);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container);
+    }
+    .btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Form labels & controls */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    select.select-input {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      min-height: 44px;
+      padding: 0.5rem 2.2rem 0.5rem 0.75rem;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    /* Stepper track */
+    .step-track {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .step-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      text-align: left;
+      padding: var(--space-sm);
+      min-height: 44px;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .step-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .step-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .step-btn.is-active .step-num {
+      color: var(--primary-container);
+    }
+    .step-num {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--secondary);
+      text-transform: uppercase;
+    }
+    .step-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    /* Example comparison lines */
+    .compare-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .verdict-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--outline);
+    }
+    .verdict-ok {
+      background: var(--tint-pine);
+      border-left-color: var(--positive);
+    }
+    .verdict-bad {
+      background: var(--tint-red);
+      border-left-color: var(--error);
+    }
+    .verdict-info {
+      background: var(--tint-petrol);
+      border-left-color: var(--secondary);
+    }
+    .verdict-warn {
+      background: var(--tint-gold);
+      border-left-color: var(--data-2);
+    }
+
+    /* Collapsible details */
+    details.note-drawer {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-variant);
+    }
+    details.note-drawer summary {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      padding: var(--space-xs) 0;
+      color: var(--secondary);
+    }
+    details.note-drawer[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    /* Quiz styles */
+    .quiz-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border: 1px solid var(--border-secondary-btn);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-opt.opt-correct {
+      background: var(--tint-pine);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .quiz-opt.opt-wrong {
+      background: var(--tint-red);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      font-size: 0.92rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+    }
+    .quiz-feedback.is-correct {
+      background: var(--tint-pine);
+      border-left-color: var(--positive);
+    }
+    .quiz-feedback.is-wrong {
+      background: var(--tint-red);
+      border-left-color: var(--error);
+    }
+
+    .score-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .score-num {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .em-quote {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--on-surface);
+    }
+    .mono-code {
+      font-family: var(--font-label);
+      font-size: 0.85em;
+      background: var(--surface-container);
+      padding: 0.1rem 0.35rem;
+      border-radius: 2px;
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Container queries for interactive cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .compare-row { grid-template-columns: 1fr; }
+      .step-track { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .editorial-split {
+        grid-template-columns: 1fr;
+      }
+      .compare-row {
+        grid-template-columns: 1fr;
+      }
+      .step-track {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- HEADER / DOSSIER OPENING -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Bedah Tata Bahasa</span>
+          <span class="dossier-meta">Noun Phrase · Adjective Clause · Sintaksis RPS &amp; RPO</span>
+        </div>
+        <span class="dossier-meta">Bahasa Indonesia · Rujukan IELTS &amp; Academic Grammar</span>
+      </div>
+      <h1 class="title">Mengapa Objek Pindah ke Depan dan Subjek Diganti Pronoun?</h1>
+      <p class="standfirst">
+        Panduan lengkap mekanika pembentukan <em>Adjective Clause</em> (RPS vs. RPO), aturan <em>Quantity</em> &amp; <em>Quality</em> dalam <em>Noun Phrase</em>, hingga pemakaian <em>Relative Adverb</em>, <em>Omitting</em>, dan Peringkasan (<em>Reduction</em>).
+      </p>
+
+      <nav class="chapter-map" aria-label="Peta Materi">
+        <a class="chapter-link" href="#bagian-01">
+          <span class="index-num">01</span>
+          <span class="chapter-label">Quantity &amp; Quality dalam Noun Phrase</span>
+        </a>
+        <a class="chapter-link" href="#bagian-02">
+          <span class="index-num">02</span>
+          <span class="chapter-label">Asal-Usul RPS: Penggantian Subjek Klausa Anak</span>
+        </a>
+        <a class="chapter-link" href="#bagian-03">
+          <span class="index-num">03</span>
+          <span class="chapter-label">Asal-Usul RPO: Mengapa Objek Dipindah ke Depan</span>
+        </a>
+        <a class="chapter-link" href="#bagian-04">
+          <span class="index-num">04</span>
+          <span class="chapter-label">Defining, Non-Defining &amp; Relative Adverb</span>
+        </a>
+        <a class="chapter-link" href="#bagian-05">
+          <span class="index-num">05</span>
+          <span class="chapter-label">Aturan Omitting vs. Reduction (Peringkasan)</span>
+        </a>
+        <a class="chapter-link" href="#bagian-06">
+          <span class="index-num">06</span>
+          <span class="chapter-label">Uji Diagnostik: 8 Jebakan Tata Bahasa</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- ================================================================ -->
+    <!-- BAGIAN 01: QUANTITY & QUALITY -->
+    <!-- ================================================================ -->
+    <section id="bagian-01" class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">BAGIAN 01</span>
+          <span class="dossier-meta">Fondasi Frasa Benda (Noun Phrase)</span>
+        </div>
+      </div>
+      <h2 class="section-heading">Quantity dan Quality Mengatur Urutan serta Kata Kerja Noun Phrase</h2>
+
+      <p class="prose">
+        Sebelum sebuah kata benda (<em>Head Noun</em>) dijelaskan lebih jauh oleh <em>Adjective Clause</em>, kata benda tersebut hampir selalu dibungkus terlebih dahulu oleh dua jenis penjelas di depannya: <strong>Quantity</strong> (berapa jumlahnya) dan <strong>Quality</strong> (bagaimana sifat, jenis, atau bahannya). Kesalahan paling sering dalam penulisan akademik dan IELTS muncul ketika kedua unsur ini tertukar urutannya atau gagal diselaraskan dengan kata kerja (<em>Subject-Verb Agreement</em>).
+      </p>
+
+      <div class="editorial-split">
+        <div>
+          <h3 class="subsection-heading">A. Quality: Urutan Sifat &amp; Aturan Kata Benda Penjelas</h3>
+          <p class="prose">
+            Kata sifat yang menjelaskan kualitas, opini, ukuran, usia, warna, atau asal bahan selalu mengikuti urutan baku sebelum <em>Head Noun</em>: <strong>Determiner → Adjectives (Quality) → Noun as Modifier → Head Noun</strong>. Penekanan ucap (<em>stress</em>) berada di kata benda inti paling belakang.
+          </p>
+          <p class="prose">
+            Dua kaidah wajib yang sering dilanggar: <strong>(1)</strong> Dalam bahasa Inggris, kata sifat kualitas mendahului kata benda (<em>an expensive guitar</em>, bukan <em>a guitar expensive</em>); <strong>(2)</strong> Kata benda yang berfungsi sebagai penjelas sifat/material (<em>Noun as Premodifier</em>) <strong>harus selalu berbentuk tunggal (singular)</strong> meskipun <em>Head Noun</em>-nya jamak — contohnya <em>Four <strong>metal</strong> cylinders</em> (bukan <em>metals</em>) dan <em>two 18th-century solid silver cups</em>.
+          </p>
+          <p class="prose">
+            Selain sebelum kata benda (<em>attributive adjective</em>), kualitas juga bisa diletakkan setelah <em>linking verb</em> atau kata kerja panca indra (<em>feel, look, smell, sound, taste</em>) sebagai <em>predicate adjective</em> yang berfungsi menjadi <strong>Subject Complement</strong>: <em>Your idea <strong>sounds interesting</strong></em>, <em>These cookies <strong>smell delicious</strong></em> (setelah kata sifat itu tidak boleh ada kata benda lagi).
+          </p>
+        </div>
+
+        <aside class="aside-box">
+          <p class="aside-title">Urutan Baku Pre-Modifier Quality</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Determiner</th>
+                  <th>Adjective (Quality)</th>
+                  <th>Noun Modifier</th>
+                  <th>Head Noun</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><em>a</em></td>
+                  <td><em>heavy</em></td>
+                  <td><em>iron</em></td>
+                  <td><strong>gate</strong></td>
+                </tr>
+                <tr>
+                  <td><em>your</em></td>
+                  <td><em>dark green, woollen</em></td>
+                  <td>—</td>
+                  <td><strong>sweater</strong></td>
+                </tr>
+                <tr>
+                  <td><em>my two</em></td>
+                  <td><em>favourite</em></td>
+                  <td><em>cowboy</em></td>
+                  <td><strong>films</strong></td>
+                </tr>
+                <tr>
+                  <td><em>two</em></td>
+                  <td><em>18th-century solid</em></td>
+                  <td><em>silver</em></td>
+                  <td><strong>cups</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="prose" style="font-size: 0.875rem; color: var(--on-surface-variant);">
+            Catatan Nominalisasi Quality: Dalam esai Band 8, kata sifat kualitas sering diubah menjadi kata benda abstrak (<em>flexible → flexibility</em>, <em>important → importance</em>, <em>aware → awareness</em>, <em>poor → poverty</em>). Sedangkan pola <em>the + adjective</em> (<em>the deaf, the elderly, the poor</em>) merujuk pada kelompok manusia dan selalu menggunakan kata kerja <strong>jamak (plural)</strong>.
+          </p>
+        </aside>
+      </div>
+
+      <h3 class="subsection-heading">B. Quantity: Countable vs. Uncountable &amp; Kesepakatan Kata Kerja</h3>
+      <p class="prose">
+        Pemilihan kata penunjuk jumlah (<em>Indefinite Quantity / Quantifier</em>) ditentukan secara ketat oleh apakah kata bendanya dapat dihitung (<em>Countable Plural</em> seperti <em>students, cars, opportunities</em>) atau tidak dapat dihitung (<em>Uncountable Singular</em> seperti <em>information, advice, traffic, money, equipment, research</em>).
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kategori Quantifier</th>
+              <th>Countable Plural</th>
+              <th>Uncountable (Selalu Singular)</th>
+              <th>Perbedaan Makna / Aturan Krusial</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Jumlah Besar</strong></td>
+              <td><span class="mono-code">many</span>, <span class="mono-code">a large number of</span>, <span class="mono-code">several</span></td>
+              <td><span class="mono-code">much</span>, <span class="mono-code">a great deal of</span>, <span class="mono-code">a large amount of</span></td>
+              <td>Dalam kalimat positif (+), gunakan <span class="mono-code">a lot of / plenty of</span> dibanding <span class="mono-code">much/many</span> agar alami.</td>
+            </tr>
+            <tr>
+              <td><strong>Sedikit (Positif vs. Negatif)</strong></td>
+              <td><span class="mono-code">a few</span> (cukup ada) vs. <span class="mono-code">few</span> (hampir nol)</td>
+              <td><span class="mono-code">a little</span> (cukup ada) vs. <span class="mono-code">little</span> (hampir habis)</td>
+              <td><em>There was <strong>little</strong> food</em> = kulkas hampir kosong (negatif); <em><strong>a little</strong> food</em> = sedikit tapi cukup.</td>
+            </tr>
+            <tr>
+              <td><strong>Perbandingan</strong></td>
+              <td><span class="mono-code">fewer</span> (<em>fewer students</em>)</td>
+              <td><span class="mono-code">less</span> (<em>less traffic / less time</em>)</td>
+              <td>Pengecualian: <span class="mono-code">less than</span> dipakai sebelum angka ukuran/waktu/jarak (<em>less than ten minutes</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>Ekspresi Satuan (Unit)</strong></td>
+              <td><span class="mono-code">two pieces of advice</span>, <span class="mono-code">three glasses of water</span></td>
+              <td>Kata benda inti tetap tak punya <span class="mono-code">-s</span></td>
+              <td>Yang menjadi jamak adalah kata satuannya: <em>Two <strong>pieces</strong> are available</em>, bukan <em>advices</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>Number vs. Amount vs. Quantity</strong></td>
+              <td><span class="mono-code">a number of</span> (+ V jamak)<br><span class="mono-code">the number of</span> (+ V tunggal)</td>
+              <td><span class="mono-code">the amount of</span> (+ V tunggal)<br><span class="mono-code">quantity of</span> (terukur: padat/cair)</td>
+              <td><em>A number of studies <strong>have</strong> shown</em> (beberapa); <em>The number of users <strong>has</strong> risen</em> (angkanya tunggal).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INTERAKTIF 01: LAB QUANTITY & QUALITY -->
+      <div class="figure-card card-wrapper">
+        <div class="figure-card-header">
+          <div>
+            <span class="tag tag-gold">Laboratorium 01</span>
+            <h3 class="figure-card-title" style="margin-top: var(--space-xs);">Uji Kombinasi Quantity, Quality &amp; Subject-Verb Agreement</h3>
+          </div>
+          <span class="dossier-meta">Pilih Kasus Uji di Bawah</span>
+        </div>
+
+        <div class="btn-row" id="qq-buttons" role="group" aria-label="Pilihan kasus uji Quantity dan Quality">
+          <button type="button" class="btn is-active" onclick="selectQQCase(0)">1. A Number of vs. The Number of</button>
+          <button type="button" class="btn" onclick="selectQQCase(1)">2. Fewer vs. Less (Countable/Uncountable)</button>
+          <button type="button" class="btn" onclick="selectQQCase(2)">3. Few vs. A Few / Little vs. A Little</button>
+          <button type="button" class="btn" onclick="selectQQCase(3)">4. Urutan Quality &amp; Noun Modifier</button>
+          <button type="button" class="btn" onclick="selectQQCase(4)">5. Unit Word + Uncountable Noun</button>
+          <button type="button" class="btn" onclick="selectQQCase(5)">6. Quantifier + of whom / of which</button>
+        </div>
+
+        <div id="qq-display" class="compare-row">
+          <!-- Diisi oleh JavaScript -->
+        </div>
+        <div id="qq-note" class="verdict-box verdict-info">
+          <!-- Diisi oleh JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- BAGIAN 02: ASAL-USUL RPS -->
+    <!-- ================================================================ -->
+    <section id="bagian-02" class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">BAGIAN 02</span>
+          <span class="dossier-meta">Mekanika Klausa: RPS</span>
+        </div>
+      </div>
+      <h2 class="section-heading">Asal-Usul RPS: Mengapa Subjek Klausa Anak Diganti Relative Pronoun?</h2>
+
+      <p class="prose">
+        Sebuah <em>Adjective Clause</em> (sering disebut <em>Relative Clause</em>) sebenarnya lahir dari <strong>penggabungan dua kalimat tunggal</strong> yang membicarakan satu kata benda yang sama. Di titik inilah pertanyaan mendasar sering muncul: <em>"Kenapa di RPS, subjek di dependent clause justru dihapus dan diganti relative pronoun yang menjelaskan objek di independent clause?"</em>
+      </p>
+
+      <div class="editorial-split">
+        <div class="figure-card">
+          <div class="figure-card-header">
+            <h3 class="figure-card-title">Bedah Langkah: Dari Dua Kalimat Menjadi RPS</h3>
+            <span class="tag tag-petrol">RPS = Relative Pronoun as Subject</span>
+          </div>
+          <p class="prose" style="font-size: 0.95rem;">
+            Perhatikan kalimat ini: <strong>"I have a friend who speaks four languages."</strong> Mengapa strukturnya menjadi seperti itu?
+          </p>
+          <div class="syn-box" aria-label="Proses pembentukan RPS">
+            <span class="tok"><span class="tok-word">1. Induk: I have</span><span class="tok-role">S + V</span></span>
+            <span class="tok tok-obj"><span class="tok-word">a friend.</span><span class="tok-role">Objek Kalimat Induk</span></span>
+            <span class="tok"><span class="tok-word">+ Anak:</span><span class="tok-role">Kalimat 2</span></span>
+            <span class="tok tok-sub"><span class="tok-word">He / She</span><span class="tok-role">Subjek Kalimat 2</span></span>
+            <span class="tok"><span class="tok-word">speaks four languages.</span><span class="tok-role">Verb + Objek</span></span>
+          </div>
+          <p class="prose" style="font-size: 0.95rem;">
+            Di kalimat induk, <span class="mono-code">a friend</span> adalah <strong>Objek</strong>. Namun, saat kita masuk ke kalimat kedua untuk menjelaskan teman itu, kata ganti <span class="mono-code">He/She</span> bertugas sebagai <strong>Subjek (pelaku)</strong> dari kata kerja <span class="mono-code">speaks</span>!
+          </p>
+          <div class="verdict-box verdict-bad">
+            <strong>Mengapa <span class="mono-code">He/She</span> HARUS diganti, bukan dipertahankan?</strong><br>
+            Jika Anda hanya menempelkan <span class="mono-code">who</span> tanpa membuang <span class="mono-code">he</span> → <em>I have a friend <strong>who he</strong> speaks four languages</em> ❌ — tercipta <strong>Subjek Ganda (Double Subject)</strong>. Dalam tata bahasa Inggris, satu kata kerja (<span class="mono-code">speaks</span>) hanya boleh memiliki satu subjek. Maka <span class="mono-code">he/she</span> wajib diganti oleh <span class="mono-code">who/that</span>.
+          </div>
+        </div>
+
+        <aside class="aside-box">
+          <p class="aside-title">Aturan Emas Penamaan RPS vs. RPO</p>
+          <p class="prose" style="font-size: 0.9375rem;">
+            Penyebutan <strong>RPS (Subject)</strong> atau <strong>RPO (Object)</strong> <strong>tidak dilihat dari posisi kata benda di kalimat utama</strong>, melainkan murni dilihat dari <strong>peran pronoun tersebut DI DALAM Relative Clause-nya</strong>!
+          </p>
+          <ul style="margin: 0; padding-left: 1.2rem; font-size: 0.92rem; display: flex; flex-direction: column; gap: var(--space-xs);">
+            <li><strong>Independent Clause:</strong> <em>Do you know <strong>the musician</strong>?</em> (<em>musician</em> = Objek).</li>
+            <li><strong>Dependent Clause:</strong> <em><strong>He</strong> is playing the guitar.</em> (<em>He</em> = <strong>Subjek</strong> yang melakukan aksi bermain).</li>
+            <li><strong>Gabungan:</strong> <em>Do you know the musician <strong>who/that</strong> is playing the guitar?</em></li>
+          </ul>
+          <div class="verdict-box verdict-info" style="margin-top: var(--space-xs);">
+            <strong>Ciri Cepat Mengenali RPS:</strong><br>
+            Tepat setelah kata <span class="mono-code">who / which / that</span>, Anda akan langsung bertemu <strong>Verb / Auxiliary</strong> (tanpa ada subjek baru di antaranya). Karena posisi pronoun ini sudah menjadi subjek, maka ia <strong>TIDAK BOLEH dihilangkan (omitted)</strong>.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- BAGIAN 03: ASAL-USUL RPO & SIMULATOR STEP-BY-STEP -->
+    <!-- ================================================================ -->
+    <section id="bagian-03" class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">BAGIAN 03</span>
+          <span class="dossier-meta">Mekanika Klausa: RPO &amp; Pemindahan ke Depan (Fronting)</span>
+        </div>
+      </div>
+      <h2 class="section-heading">Asal-Usul RPO: Mengapa Objek Bisa Dipindah ke Depan Mendahului Subjek?</h2>
+
+      <p class="prose">
+        Sekarang bandingkan dengan situasi <strong>RPO (Relative Pronoun as Object)</strong>. Di kalimat asal kedua, kata benda yang sama tidak lagi menjadi pelaku aksi, melainkan menjadi <strong>sasaran aksi (Objek)</strong> di belakang kata kerja atau di belakang preposisi.
+      </p>
+      <p class="prose">
+        <strong>Mengapa objek tersebut (dalam wujud pronoun) harus dipindah ke depan?</strong> Ada dua alasan sintaksis yang bekerja bersamaan: <strong>(1) Hukum Kedekatan Modifier:</strong> <em>Adjective Clause</em> harus menempel persis di belakang <em>Head Noun</em> yang dijelaskannya (<span class="mono-code">the people</span>, <span class="mono-code">the wine</span>, <span class="mono-code">the car</span>); dan <strong>(2) Fungsi Pintu Masuk:</strong> <em>Relative Pronoun</em> adalah gerbang penghubung antara dua klausa. Jika objek tetap dibiarkan di belakang (<em>the people she met who</em> ❌), jembatannya terputus! Oleh karena itu, kata ganti objek (<span class="mono-code">them</span>, <span class="mono-code">it</span>) diubah menjadi <em>Relative Pronoun</em> (<span class="mono-code">who/whom/which/that</span>) lalu <strong>dipindah ke depan (<em>fronted</em>)</strong> tepat di awal klausa anak — mendahului Subjek + Verb klausa anak itu sendiri!
+      </p>
+
+      <div class="card-grid-2">
+        <div class="figure-card">
+          <div class="figure-card-header">
+            <h3 class="figure-card-title">Cabang 1: RPO of Verb</h3>
+            <span class="tag tag-pine">Objek Kata Kerja</span>
+          </div>
+          <p class="prose" style="font-size: 0.9375rem;">
+            Kalimat 1: <em>They are the people.</em><br>
+            Kalimat 2: <em>She met <strong>them</strong> at Jon's party.</em> (<span class="mono-code">them</span> = objek verb <span class="mono-code">met</span>).
+          </p>
+          <p class="prose" style="font-size: 0.9375rem;">
+            <span class="mono-code">them</span> diubah menjadi <span class="mono-code">who / whom / that</span> dan ditarik ke gerbang depan mendahului <span class="mono-code">she</span>:<br>
+            → <em>They are the people <strong>(who/whom/that)</strong> she met at Jon's party.</em>
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-card-header">
+            <h3 class="figure-card-title">Cabang 2: RPO of Preposition</h3>
+            <span class="tag tag-gold">Objek Preposisi</span>
+          </div>
+          <p class="prose" style="font-size: 0.9375rem;">
+            Kalimat 1: <em>He wrecked the car.</em><br>
+            Kalimat 2: <em>He had paid a fortune <strong>for it</strong>.</em> (<span class="mono-code">it</span> = objek preposisi <span class="mono-code">for</span>).
+          </p>
+          <p class="prose" style="font-size: 0.9375rem;">
+            <strong>Cara Formal (Preposisi ikut ditarik ke depan):</strong><br>
+            <em>He wrecked the car <strong>for which</strong> he had paid a fortune.</em><br>
+            <span style="color: var(--error); font-weight: 600;">Peringatan:</span> Setelah preposisi di depan, HANYA boleh memakai <span class="mono-code">whom</span> atau <span class="mono-code">which</span> (atau <span class="mono-code">whose</span>). Dilarang memakai <span class="mono-code">for who</span> atau <span class="mono-code">for that</span>!<br>
+            <strong>Cara Natural / Sehari-hari (Preposisi tinggal di belakang):</strong><br>
+            <em>He wrecked the car <strong>(which/that)</strong> he had paid a fortune <strong>for</strong>.</em>
+          </p>
+        </div>
+      </div>
+
+      <!-- INTERAKTIF 02: SIMULATOR TRANSFORMASI RPS vs RPO -->
+      <div class="figure-card card-wrapper">
+        <div class="figure-card-header">
+          <div>
+            <span class="tag tag-petrol">Laboratorium 02</span>
+            <h3 class="figure-card-title" style="margin-top: var(--space-xs);">Simulator Transformasi Langkah-demi-Langkah: RPS vs. RPO</h3>
+          </div>
+          <span class="dossier-meta">Pilih Skenario lalu Klik Langkah 1–4</span>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="sim-scenario">Pilih Pola Penggabungan Kalimat</label>
+          <select id="sim-scenario" class="select-input" onchange="changeSimScenario(this.value)">
+            <option value="rps-obj">1. RPS (Objek di Induk → Subjek di Anak): friend / he speaks</option>
+            <option value="rps-sub">2. RPS (Subjek di Induk → Subjek di Anak): painting / it was stolen</option>
+            <option value="rpo-verb">3. RPO of Verb (Objek Dipindah ke Depan): people / she met them</option>
+            <option value="rpo-prep">4. RPO of Preposition (Formal vs. Informal): car / paid for it</option>
+            <option value="poss-whose">5. Kepemilikan (Whose + Noun Dipindah): man / his daughter won</option>
+          </select>
+        </div>
+
+        <div class="step-track" role="tablist" aria-label="Tahapan Transformasi Klausa">
+          <button type="button" class="step-btn is-active" id="step-btn-0" onclick="setSimStep(0)">
+            <span class="step-num">Langkah 01</span>
+            <span class="step-title">Dua Kalimat Asal</span>
+          </button>
+          <button type="button" class="step-btn" id="step-btn-1" onclick="setSimStep(1)">
+            <span class="step-num">Langkah 02</span>
+            <span class="step-title">Lacak Peran Pronoun</span>
+          </button>
+          <button type="button" class="step-btn" id="step-btn-2" onclick="setSimStep(2)">
+            <span class="step-num">Langkah 03</span>
+            <span class="step-title">Ganti / Pindah ke Depan</span>
+          </button>
+          <button type="button" class="step-btn" id="step-btn-3" onclick="setSimStep(3)">
+            <span class="step-num">Langkah 04</span>
+            <span class="step-title">Kalimat Final &amp; Status</span>
+          </button>
+        </div>
+
+        <div id="sim-stage" class="syn-box">
+          <!-- Diisi JavaScript -->
+        </div>
+
+        <div id="sim-explanation" class="verdict-box verdict-info">
+          <!-- Diisi JavaScript -->
+        </div>
+
+        <div class="btn-row" style="justify-content: space-between;">
+          <button type="button" class="btn" id="sim-prev-btn" onclick="stepSim(-1)">← Langkah Sebelumnya</button>
+          <button type="button" class="btn btn-primary" id="sim-next-btn" onclick="stepSim(1)">Langkah Berikutnya →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- BAGIAN 04: DEFINING, NON-DEFINING & RELATIVE ADVERB -->
+    <!-- ================================================================ -->
+    <section id="bagian-04" class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">BAGIAN 04</span>
+          <span class="dossier-meta">Peta Lengkap Adjective Clause</span>
+        </div>
+      </div>
+      <h2 class="section-heading">Defining, Non-Defining, Relative Adverb, dan Jebakan yang Sering Terlewat</h2>
+
+      <p class="prose">
+        Di luar posisi RPS dan RPO, sebuah <em>Adjective Clause</em> diklasifikasikan berdasarkan tingkat kepentingannya bagi makna kalimat (<strong>Defining</strong> vs. <strong>Non-Defining</strong>) serta apakah unsur yang digantikan adalah kata benda atau keterangan tempat/waktu/alasan (<strong>Relative Adverb</strong>).
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Aspek</th>
+              <th>Defining (Restrictive) Clause</th>
+              <th>Non-Defining (Non-Restrictive) Clause</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Fungsi Makna</strong></td>
+              <td><strong>Esensial / Pembatas.</strong> Mengidentifikasi benda mana yang dimaksud; jika dibuang, kalimat menjadi kabur.</td>
+              <td><strong>Ekstra / Tambahan.</strong> Kata benda sudah jelas identitasnya; jika klausa dibuang, makna inti tetap utuh.</td>
+            </tr>
+            <tr>
+              <td><strong>Tanda Koma</strong></td>
+              <td><strong>Tanpa koma.</strong></td>
+              <td><strong>Selalu diapit koma</strong> (<span class="mono-code">, ... ,</span> atau koma di awal).</td>
+            </tr>
+            <tr>
+              <td><strong>Pemakaian <span class="mono-code">that</span></strong></td>
+              <td><strong>Boleh</strong> (menggantikan <span class="mono-code">who</span> atau <span class="mono-code">which</span>).</td>
+              <td><strong>DILARANG memakai <span class="mono-code">that</span>!</strong> Wajib <span class="mono-code">who, which, whose, where, when</span>.</td>
+            </tr>
+            <tr>
+              <td><strong>Omitting RPO</strong></td>
+              <td><strong>Boleh</strong> dihilangkan jika berfungsi sebagai objek (RPO).</td>
+              <td><strong>DILARANG dihilangkan</strong>, meski berfungsi sebagai objek.</td>
+            </tr>
+            <tr>
+              <td><strong>Contoh Utama</strong></td>
+              <td><em>The car <strong>that is parked in front of the house</strong> is mine.</em></td>
+              <td><em>My sister, <strong>who is a doctor</strong>, is coming to visit me.</em></td>
+            </tr>
+            <tr>
+              <td><strong>Pola Khusus Non-Defining</strong></td>
+              <td>—</td>
+              <td>
+                1. <span class="mono-code">, which</span> merujuk ke <strong>seluruh kalimat sebelumnya</strong>: <em>Joe was carrying a gun, <strong>which</strong> was fortunate.</em><br>
+                2. <span class="mono-code">Quantifier + of which/whom</span>: <em>The candidates, <strong>many of whom</strong> had degrees, passed.</em>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subsection-heading">Relative Adverbs (<span class="mono-code">where, when, why</span>) &amp; Kesetaraan <span class="mono-code">Preposition + which</span></h3>
+      <p class="prose">
+        Ketika kata penghubung menjelaskan keterangan tempat, waktu, atau alasan di dalam klausa anak (bukan sebagai subjek atau objek langsung dari kata kerja), kita menggunakan <strong>Relative Adverb</strong>. Secara matematis, setiap <em>Relative Adverb</em> sebenarnya adalah bentuk ringkas dari <strong>Preposition + which</strong>:
+      </p>
+
+      <div class="card-grid-3">
+        <div class="figure-card">
+          <span class="tag tag-petrol">Where = in/at/on which</span>
+          <h4 class="figure-card-title" style="font-size: 1.05rem;">Tempat (Adverbial of Place)</h4>
+          <p class="prose" style="font-size: 0.9rem;">
+            <em>The bench <strong>where</strong> they were sitting was dirty.</em><br>
+            Setara formal: <em>The bench <strong>on which</strong> they were seated was dirty.</em>
+          </p>
+        </div>
+        <div class="figure-card">
+          <span class="tag tag-gold">When = on/at/in which</span>
+          <h4 class="figure-card-title" style="font-size: 1.05rem;">Waktu (Adverbial of Time)</h4>
+          <p class="prose" style="font-size: 0.9rem;">
+            <em>I will always remember the day <strong>when</strong> we met.</em><br>
+            Setara formal: <em>The coach changed the time <strong>at which</strong> players had to get up.</em>
+          </p>
+        </div>
+        <div class="figure-card">
+          <span class="tag tag-pine">Why = for which</span>
+          <h4 class="figure-card-title" style="font-size: 1.05rem;">Alasan (Reason)</h4>
+          <p class="prose" style="font-size: 0.9rem;">
+            <em>The main reason <strong>why</strong> people leave is low pay.</em><br>
+            Catatan: Setelah <em>The reason is...</em>, gunakan <span class="mono-code">that</span> (bukan <span class="mono-code">because</span> ❌).
+          </p>
+        </div>
+      </div>
+
+      <div class="compare-row">
+        <div class="verdict-box verdict-warn">
+          <strong>Jebakan Klasik IELTS: <span class="mono-code">where</span> vs. <span class="mono-code">that / which</span> pada Kata Benda Tempat!</strong><br>
+          Jangan otomatis memakai <span class="mono-code">where</span> setiap melihat kata <em>city, beach,</em> atau <em>place</em>! Lihat perannya di dalam klausa anak:<br>
+          • <em>I love <strong>the beach</strong></em> (pantai = <strong>Direct Object</strong> dari <em>love</em>) → <em>The place <strong>that</strong> I love is the beach.</em> ✓ (Bukan <em>where</em>!)<br>
+          • <em>I met her <strong>at the beach</strong></em> (di pantai = <strong>Adverbial</strong>) → <em>The place <strong>where</strong> I met her was the beach.</em> ✓
+        </div>
+        <div class="verdict-box verdict-bad">
+          <strong>3 Kesalahan Struktural yang Wajib Dihindari:</strong><br>
+          1. <strong>Memakai <span class="mono-code">what</span> untuk menjelaskan Noun:</strong> <em>The things <strong>what</strong> we love</em> ❌ → <em>The things <strong>that</strong> we love</em> ✓. (<span class="mono-code">what</span> hanya dipakai di <em>Noun Clause</em> tanpa noun di depannya: <em>Don't forget what she said</em>).<br>
+          2. <strong>Verb Agreement pada <span class="mono-code">one of those...</span>:</strong> <em>She is one of those researchers who <strong>work</strong></em> ✓ (mengikuti <em>researchers</em> jamak, bukan <em>one</em>!).<br>
+          3. <strong>Adjective Clause bukan Objek Kalimat:</strong> Adjective clause hanya menempel pada Noun. Yang bisa menjadi objek langsung kata kerja adalah <em>Noun Clause</em> (<em>She thought <strong>that the contract had ended</strong></em>).
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- BAGIAN 05: OMITTING & REDUCTION -->
+    <!-- ================================================================ -->
+    <section id="bagian-05" class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">BAGIAN 05</span>
+          <span class="dossier-meta">Efisiensi Kalimat: Omitting vs. Reduction</span>
+        </div>
+      </div>
+      <h2 class="section-heading">Hukum Berlawanan: Omitting Hanya untuk RPO, Reduction Hanya untuk RPS</h2>
+
+      <p class="prose">
+        Banyak pembelajar mencampuradukkan <strong>Omitting</strong> (menghapus kata hubung saja) dengan <strong>Reduction</strong> (meringkas seluruh struktur klausa menjadi frasa partisipial atau infinitif). Keduanya mematuhi hukum yang saling berkebalikan secara mutlak:
+      </p>
+
+      <div class="compare-row">
+        <div class="figure-card">
+          <div class="figure-card-header">
+            <h3 class="figure-card-title">Aturan Omitting (Penghilangan Pronoun)</h3>
+            <span class="tag tag-pine">Khusus RPO + Defining</span>
+          </div>
+          <p class="prose" style="font-size: 0.9375rem;">
+            Anda hanya boleh menghapus <span class="mono-code">who, whom, which, that</span> apabila memenuhi <strong>dua syarat sekaligus</strong>:
+          </p>
+          <ol style="margin: 0; padding-left: 1.25rem; font-size: 0.92rem; display: flex; flex-direction: column; gap: var(--space-xs);">
+            <li>Klausa bersifat <strong>Defining</strong> (tidak diapit koma).</li>
+            <li>Pronoun berfungsi sebagai <strong>Objek (RPO)</strong> — ditandai langsung diikuti oleh <strong>Subject + Verb</strong>.</li>
+          </ol>
+          <p class="prose" style="font-size: 0.92rem;">
+            Contoh: <em>Thanks for the wine <strong>[—]</strong> you brought us.</em> | <em>The bread <strong>[—]</strong> you bought yesterday.</em><br>
+            <span style="color: var(--error); font-weight: 600;">Dilarang di-omit jika:</span> ia RPS (<em>The man who lives here</em>), Non-defining (<em>My car, which cost $20k</em>), memiliki preposisi di depan (<em>for which</em>), atau kata <span class="mono-code">whose</span>.
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-card-header">
+            <h3 class="figure-card-title">Aturan Reduction (Peringkasan Klausa)</h3>
+            <span class="tag tag-petrol">Khusus RPS</span>
+          </div>
+          <p class="prose" style="font-size: 0.9375rem;">
+            <em>Adjective Clause</em> <strong>HANYA bisa diringkas (reduced)</strong> apabila kata hubungnya berfungsi sebagai <strong>Subjek (RPS)</strong> — yakni ketika connector langsung diikuti kata kerja (<span class="mono-code">Verb</span> atau <span class="mono-code">to be</span>).
+          </p>
+          <p class="prose" style="font-size: 0.92rem;">
+            <strong>RPO tidak pernah bisa di-reduce!</strong><br>
+            Contoh: <em>The man that I just met</em> ❌ tidak dapat diringkas menjadi <em>The man meeting</em> atau <em>The man met</em> (karena ada subjek <span class="mono-code">I</span> setelah <span class="mono-code">that</span>).
+          </p>
+        </div>
+      </div>
+
+      <h3 class="subsection-heading">4 Pola Baku Peringkasan (Reduced Adjective Clause)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tipe Klausa Asal (Wajib RPS)</th>
+              <th>Mekanisme Peringkasan</th>
+              <th>Contoh Asal → Hasil Reduced</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Aktif (Verb / Continuous)</strong></td>
+              <td>Buang connector (+ <span class="mono-code">be</span>), ubah kata kerja utama menjadi <strong>Present Participle (<span class="mono-code">V-ing</span>)</strong>.</td>
+              <td>
+                <em>People <strong>who live</strong> near the factory</em> → <em>People <strong>living</strong> near the factory</em><br>
+                <em>The woman <strong>who is standing</strong> there</em> → <em>The woman <strong>standing</strong> there</em><br>
+                <span style="color: var(--secondary);">Tarik ke depan (Compound Adj):</span> <em>a city which is getting bigger very quickly</em> → <em>a <strong>rapidly-expanding</strong> city</em>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>2. Pasif (<span class="mono-code">be + V3</span>)</strong></td>
+              <td>Buang connector + <span class="mono-code">be</span>, sisakan <strong>Past Participle (<span class="mono-code">V3</span>)</strong>.</td>
+              <td>
+                <em>A policy <strong>which was introduced</strong> in 2015</em> → <em>A policy <strong>introduced</strong> in 2015</em><br>
+                <em>The house, <strong>which was built</strong> in 1920, is for sale</em> → <em><strong>Built in 1920</strong>, the house is for sale</em> (Non-defining pasif boleh di awal kalimat).
+              </td>
+            </tr>
+            <tr>
+              <td><strong>3. <span class="mono-code">To be</span> + Frasa Preposisi / Adj</strong></td>
+              <td>Buang connector + <span class="mono-code">be</span>.</td>
+              <td>
+                <em>The book <strong>which is</strong> on the table is mine</em> → <em>The book <strong>on the table</strong> is mine.</em>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>4. Setelah Superlative / Ordinal</strong></td>
+              <td>Ubah menjadi <strong><span class="mono-code">To + Infinitive</span></strong> (setelah <em>the first, second, last, only, best</em>).</td>
+              <td>
+                <em>She was the first person <strong>who attended</strong> university</em> → <em>She was the first person <strong>to attend</strong> university.</em>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details class="note-drawer">
+        <summary>Pembeda Penting: Reduced Adjective Clause vs. Reduced Adverb Clause</summary>
+        <p class="prose" style="font-size: 0.9375rem;">
+          Jangan tertukar dengan <strong>Reduced Adverb Clause</strong>. Hanya ada <strong>5 jenis Adverbial Clause</strong> yang dapat diringkas: <em>Time, Place, Reason/Cause, Contrast,</em> dan <em>Manner</em> — dan subjek kedua klausa harus sama. Berbeda dengan Reduced Adjective Clause yang harus menempel di belakang kata bendanya (kecuali non-defining), Reduced Adverb Clause lazim diletakkan di awal kalimat:<br>
+          • <em>Time:</em> <em>While I study, I listen to music</em> → <em>While <strong>studying</strong>, I listen to music.</em><br>
+          • <em>Reason:</em> <em>Because she heard a strange sound, the mother grew worried</em> → <em><strong>Hearing</strong> strange sounds, the mother grew worried.</em><br>
+          • <em>Passive condition/time:</em> <em>Once it is submitted, the application will be reviewed</em> → <em>Once <strong>submitted</strong>, the application will be reviewed.</em>
+        </p>
+      </details>
+
+      <!-- INTERAKTIF 03: PENGUJI OMITTING vs REDUCTION -->
+      <div class="figure-card card-wrapper">
+        <div class="figure-card-header">
+          <div>
+            <span class="tag tag-pine">Laboratorium 03</span>
+            <h3 class="figure-card-title" style="margin-top: var(--space-xs);">Matriks Keputusan: Bisa Di-Omit, Di-Reduce, atau Tidak Keduanya?</h3>
+          </div>
+          <span class="dossier-meta">Klik 1 dari 8 Kalimat lalu Tentukan Statusnya</span>
+        </div>
+
+        <div class="btn-row" id="or-sentence-buttons" role="group" aria-label="Pilihan kalimat uji omit dan reduce">
+          <!-- Diisi JavaScript -->
+        </div>
+
+        <div id="or-prompt-box" class="syn-box">
+          <!-- Diisi JavaScript -->
+        </div>
+
+        <div class="btn-row" role="group" aria-label="Tebak operasi yang sah">
+          <button type="button" class="btn" id="or-guess-omit" onclick="checkORGuess('omit')">Bisa Di-Omit (Hapus Pronoun)</button>
+          <button type="button" class="btn" id="or-guess-reduce" onclick="checkORGuess('reduce')">Bisa Di-Reduce (Jadi Frasa)</button>
+          <button type="button" class="btn" id="or-guess-none" onclick="checkORGuess('none')">Tidak Bisa Keduanya</button>
+        </div>
+
+        <div id="or-result" class="verdict-box verdict-info">
+          Pilih salah satu operasi di atas untuk melihat transformasi sintaksis dan alasannya.
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- BAGIAN 06: UJI DIAGNOSTIK TERPADU -->
+    <!-- ================================================================ -->
+    <section id="bagian-06" class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">BAGIAN 06</span>
+          <span class="dossier-meta">Evaluasi Penguasaan Lengkap</span>
+        </div>
+      </div>
+      <h2 class="section-heading">Uji Diagnostik: 8 Jebakan Quantity, Quality, dan Adjective Clause</h2>
+      <p class="prose">
+        Uji pemahaman Anda terhadap keseluruhan materi di atas — mulai dari kesesuaian kata kerja pada <em>quantity</em>, urutan <em>quality premodifiers</em>, perbedaan RPS/RPO, hingga batas sah <em>omitting</em> dan <em>reduction</em>.
+      </p>
+
+      <div class="score-banner">
+        <div>
+          <span class="dossier-meta">Skor Diagnostik Anda</span>
+          <div class="score-num" id="quiz-score-display">0 / 8 terjawab benar</div>
+        </div>
+        <button type="button" class="btn" id="quiz-reset-btn" onclick="resetQuiz(this)">Ulangi Semua Soal</button>
+      </div>
+
+      <div id="quiz-container" style="display: flex; flex-direction: column; gap: var(--space-md);">
+        <!-- Diisi JavaScript -->
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <strong>Catatan Sumber Materi:</strong>
+      <span>Disusun dan disintesis dari materi Review Grammar &amp; Test English (Types of Subject, Noun Phrases, Quantifiers, Adjective Clause, Present/Past Participle, Reduced Clauses), modul <em>From Grammar to Band 7+</em>, modul <em>IELTS Academic: From Accurate to Natural</em>, <em>IELTS Grammar Sheet: Nominalisation</em>, <em>Oxford Practice Grammar Advanced Tests</em>, serta modul <em>TOEFL &amp; IELTS Structure Skill 13–14</em>.</span>
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================================
+    // DATA 1: LABORATORIUM QUANTITY & QUALITY
+    // =========================================================================
+    const qqCases = [
+      {
+        title: `A Number of vs. The Number of`,
+        okTitle: `Akurat (Band 8)`,
+        okSentence: `<strong>A number of</strong> researchers <strong>are</strong> studying the issue, while <strong>the number of</strong> funding grants <strong>has</strong> fallen.`,
+        badTitle: `Kesalahan Umum`,
+        badSentence: `A number of researchers <strong>is</strong> studying... / The number of funding grants <strong>have</strong> fallen.`,
+        note: `<strong>Aturan Inti:</strong> <em>A number of</em> bermakna "beberapa" (jamak → kata kerja jamak <em>are</em>). Sebaliknya, <em>The number of</em> subjek intinya adalah kata "number" yang tunggal → kata kerja wajib tunggal (<em>has</em>), bukan mengikuti kata benda setelah <em>of</em>.`
+      },
+      {
+        title: `Fewer vs. Less (Countable vs. Uncountable)`,
+        okTitle: `Akurat (Band 8)`,
+        okSentence: `Employees now have <strong>fewer</strong> opportunities to relax and <strong>less</strong> free time at home.`,
+        badTitle: `Kesalahan Umum`,
+        badSentence: `Employees now have <strong>less</strong> opportunities and <strong>fewer</strong> free time.`,
+        note: `<strong>Aturan Inti:</strong> Gunakan <em>fewer</em> untuk kata benda jamak yang bisa dihitung (<em>opportunities, books, cars</em>). Gunakan <em>less</em> untuk kata benda tak terhitung (<em>time, traffic, money</em>) serta angka pengukuran seperti <em>less than ten minutes</em>.`
+      },
+      {
+        title: `Few vs. A Few dan Little vs. A Little`,
+        okTitle: `Kontras Makna Tepat`,
+        okSentence: `There was <strong>little</strong> food in the fridge; it was nearly empty. Fortunately, I still had <strong>a little</strong> money left to buy bread.`,
+        badTitle: `Tertukar Nuansa`,
+        badSentence: `There was <strong>a little</strong> food in the fridge; it was nearly empty.`,
+        note: `<strong>Aturan Inti:</strong> Tanpa artikel <em>a</em>, <em>few</em> dan <em>little</em> bermakna negatif ("hampir tidak ada / nyaris habis"). Dengan artikel <em>a</em>, <em>a few</em> dan <em>a little</em> bermakna positif ("sedikit, tetapi masih cukup").`
+      },
+      {
+        title: `Quality Modifiers & Noun as Premodifier`,
+        okTitle: `Akurat (Singular Noun Modifier)`,
+        okSentence: `Two 18th-century solid <strong>silver</strong> cups and four <strong>metal</strong> cylinders were placed beside a <strong>heavy iron</strong> gate.`,
+        badTitle: `Kesalahan Umum`,
+        badSentence: `Four <strong>metals</strong> cylinders / a gate heavy iron / an guitar expensive.`,
+        note: `<strong>Aturan Inti:</strong> Urutannya selalu <em>Determiner + Adjective Quality + Noun Modifier + Head Noun</em>. Kata benda yang menjadi penjelas sifat/material (<em>silver, metal, iron, cowboy</em>) <strong>wajib tunggal</strong> meskipun kata benda utamanya jamak.`
+      },
+      {
+        title: `Menghitung Uncountable Noun via Unit Word`,
+        okTitle: `Akurat (Unit yang Jamak)`,
+        okSentence: `The consultant gave us <strong>two pieces of advice</strong>, and the lab bought <strong>three pieces of equipment</strong>. Those two <strong>pieces</strong> are crucial.`,
+        badTitle: `Kesalahan Umum`,
+        badSentence: `The consultant gave us <strong>two advices</strong> / <strong>three equipments</strong> / <strong>an advice</strong>.`,
+        note: `<strong>Aturan Inti:</strong> Kata <em>advice, information, equipment, research, furniture</em> tidak pernah boleh ditambah <em>a/an</em> atau akhiran <em>-s</em>. Gunakan kata satuan (<em>piece of, item of, glass of</em>); kata satuannya itulah yang menjadi countable.`
+      },
+      {
+        title: `Quantifier + of whom / of which dalam Non-Defining Clause`,
+        okTitle: `Akurat (Struktur Akademik)`,
+        okSentence: `Thirty applicants attended the interview, <strong>several of whom</strong> were already fluent in three languages.`,
+        badTitle: `Kesalahan Umum`,
+        badSentence: `Thirty applicants attended the interview, <strong>several of them</strong> were fluent... (comma splice)`,
+        note: `<strong>Aturan Inti:</strong> Untuk menyambung jumlah sebagian kelompok dalam <em>Non-Defining Relative Clause</em> tanpa menciptakan <em>comma splice</em>, pakai pola <em>Quantifier (some, many, several, all, both, none, few) + of whom</em> (orang) atau <em>of which</em> (benda).`
+      }
+    ];
+
+    function selectQQCase(idx) {
+      const btns = document.querySelectorAll('#qq-buttons .btn');
+      btns.forEach(function(b, i) {
+        b.classList.toggle('is-active', i === idx);
+      });
+      const item = qqCases[idx];
+      const displayEl = document.getElementById('qq-display');
+      const noteEl = document.getElementById('qq-note');
+      if (!displayEl || !noteEl || !item) return;
+
+      displayEl.innerHTML = `
+        <div class="verdict-box verdict-ok">
+          <span class="tag tag-pine">${item.okTitle}</span>
+          <p class="prose" style="margin-top: var(--space-xs);">${item.okSentence}</p>
+        </div>
+        <div class="verdict-box verdict-bad">
+          <span class="tag tag-red">${item.badTitle}</span>
+          <p class="prose" style="margin-top: var(--space-xs);">${item.badSentence}</p>
+        </div>
+      `;
+      noteEl.innerHTML = item.note;
+    }
+
+    // =========================================================================
+    // DATA 2: SIMULATOR TRANSFORMASI RPS vs RPO
+    // =========================================================================
+    const simScenarios = {
+      'rps-obj': {
+        steps: [
+          {
+            tokens: [
+              { w: `I`, r: `Subjek 1` },
+              { w: `have`, r: `Verb 1` },
+              { w: `a friend.`, r: `Objek Induk`, cls: `tok-obj` },
+              { w: `|`, r: `Pemisah` },
+              { w: `He`, r: `Subjek 2`, cls: `tok-sub` },
+              { w: `speaks`, r: `Verb 2` },
+              { w: `four languages.`, r: `Objek 2` }
+            ],
+            desc: `<strong>Langkah 1 (Dua Kalimat Terpisah):</strong> Perhatikan bahwa <em>a friend</em> di kalimat 1 adalah <strong>Objek</strong>, sedangkan di kalimat 2 kata yang merujuk padanya adalah <em>He</em> yang duduk di posisi <strong>Subjek</strong>.`
+          },
+          {
+            tokens: [
+              { w: `I have`, r: `Induk` },
+              { w: `a friend`, r: `Target Head Noun`, cls: `tok-obj` },
+              { w: `←`, r: `Rujuk` },
+              { w: `He`, r: `Subjek Klausa Anak!`, cls: `tok-sub` },
+              { w: `speaks four languages.`, r: `Predikat Anak` }
+            ],
+            desc: `<strong>Langkah 2 (Lacak Peran di Klausa Anak):</strong> Mengapa kasus ini disebut <strong>RPS</strong>? Karena di dalam klausa anak, <em>He</em> menjadi <strong>Subjek (pelaku)</strong> dari kata kerja <em>speaks</em> — bukan dilihat dari perannya di kalimat induk!`
+          },
+          {
+            tokens: [
+              { w: `I have`, r: `Induk` },
+              { w: `a friend`, r: `Head Noun`, cls: `tok-obj` },
+              { w: `He`, r: `Dihapus (Cegah 2 Subjek)`, cls: `tok-err` },
+              { w: `who / that`, r: `RPS (Pengganti Subjek)`, cls: `tok-conn` },
+              { w: `speaks four languages.`, r: `Langsung Verb!` }
+            ],
+            desc: `<strong>Langkah 3 (Penggantian Subjek):</strong> Kata <em>He</em> tidak perlu dipindah karena sudah di posisi depan, tetapi <strong>wajib dihapus dan diganti</strong> oleh <em>who/that</em>. Jika <em>He</em> tidak dihapus (<em>who he speaks</em>), akan terjadi subjek ganda.`
+          },
+          {
+            tokens: [
+              { w: `I have`, r: `S + V` },
+              { w: `a friend`, r: `Head Noun` },
+              { w: `who / that`, r: `RPS (Wajib Ada)`, cls: `tok-conn` },
+              { w: `speaks four languages.`, r: `Verb + Obj` }
+            ],
+            desc: `<strong>Langkah 4 (Final — Defining RPS):</strong> Ciri utama: setelah <em>who/that</em> langsung bertemu kata kerja (<em>speaks</em>). <strong>Omitting:</strong> TIDAK BISA (subjek tak boleh hilang). <strong>Reduction:</strong> BISA → <em>a friend speaking four languages</em>.`
+          }
+        ]
+      },
+      'rps-sub': {
+        steps: [
+          {
+            tokens: [
+              { w: `The painting`, r: `Subjek Induk`, cls: `tok-obj` },
+              { w: `is priceless.`, r: `Predikat Induk` },
+              { w: `|`, r: `Pemisah` },
+              { w: `It`, r: `Subjek 2`, cls: `tok-sub` },
+              { w: `was stolen`, r: `Verb Pasif` },
+              { w: `from the gallery.`, r: `Keterangan` }
+            ],
+            desc: `<strong>Langkah 1 (Dua Kalimat Terpisah):</strong> Kali ini, kata benda yang ingin dijelaskan (<em>The painting</em>) duduk sebagai <strong>Subjek Induk</strong>, dan di kalimat kedua juga menjadi <strong>Subjek</strong> (<em>It</em>).`
+          },
+          {
+            tokens: [
+              { w: `The painting`, r: `Head Noun`, cls: `tok-obj` },
+              { w: `[sisipkan klausa penjelas]`, r: `Menempel ke Noun` },
+              { w: `is priceless.`, r: `Verb Induk` }
+            ],
+            desc: `<strong>Langkah 2 (Posisi Sisipan):</strong> Karena Adjective Clause wajib menempel tepat di belakang kata benda yang dijelaskannya, seluruh klausa penjelas disisipkan tepat di antara <em>The painting</em> dan <em>is priceless</em>.`
+          },
+          {
+            tokens: [
+              { w: `The painting`, r: `Subjek Induk` },
+              { w: `It`, r: `Dihapus`, cls: `tok-err` },
+              { w: `that / which`, r: `RPS (Subjek Pasif)`, cls: `tok-conn` },
+              { w: `was stolen from the gallery`, r: `Verb Pasif` },
+              { w: `is priceless.`, r: `Predikat Induk` }
+            ],
+            desc: `<strong>Langkah 3 (Ganti Subjek Anak dengan RPS):</strong> Kata ganti benda <em>It</em> digantikan oleh <em>that/which</em> yang langsung diikuti kata kerja pasif <em>was stolen</em>.`
+          },
+          {
+            tokens: [
+              { w: `The painting`, r: `Head Noun` },
+              { w: `that / which`, r: `RPS`, cls: `tok-conn` },
+              { w: `was stolen from the gallery`, r: `Adjective Clause` },
+              { w: `is priceless.`, r: `Verb Induk` }
+            ],
+            desc: `<strong>Langkah 4 (Final — Defining RPS Pasif):</strong> <strong>Omitting:</strong> TIDAK BISA (karena RPS). <strong>Reduction:</strong> BISA dengan membuang <em>that + was</em> → <em>The painting <strong>stolen from the gallery</strong> is priceless.</em>`
+          }
+        ]
+      },
+      'rpo-verb': {
+        steps: [
+          {
+            tokens: [
+              { w: `They're`, r: `S + V` },
+              { w: `the people.`, r: `Head Noun`, cls: `tok-sub` },
+              { w: `|`, r: `Pemisah` },
+              { w: `She`, r: `Subjek 2` },
+              { w: `met`, r: `Verb 2` },
+              { w: `them`, r: `Objek 2 (di belakang!)`, cls: `tok-obj` },
+              { w: `at Jon's party.`, r: `Ket. Tempat` }
+            ],
+            desc: `<strong>Langkah 1 (Dua Kalimat Terpisah):</strong> Lihat posisi <em>them</em> di kalimat kedua! Pelaku (Subjek) sudah diisi oleh <em>She</em>, sehingga <em>them</em> duduk di belakang kata kerja <em>met</em> sebagai <strong>Objek</strong>.`
+          },
+          {
+            tokens: [
+              { w: `They're the people`, r: `Induk` },
+              { w: `←`, r: `Harus ke Gerbang Depan!` },
+              { w: `She`, r: `Subjek Anak` },
+              { w: `met`, r: `Verb Anak` },
+              { w: `them`, r: `Terjepit di Belakang`, cls: `tok-obj` },
+              { w: `at Jon's party.`, r: `Ket.` }
+            ],
+            desc: `<strong>Langkah 2 (Masalah Posisi):</strong> Relative Pronoun bertugas sebagai pintu masuk yang menempel langsung pada <em>the people</em>. Jika objek dibiarkan di belakang (<em>the people she met who</em> ❌), jembatannya terputus.`
+          },
+          {
+            tokens: [
+              { w: `They're the people`, r: `Head Noun` },
+              { w: `who / whom / that`, r: `RPO Dipindah ke Depan!`, cls: `tok-conn` },
+              { w: `she`, r: `Subjek Anak` },
+              { w: `met`, r: `Verb Anak` },
+              { w: `[them]`, r: `Bekas Posisi Objek`, cls: `tok-err` },
+              { w: `at Jon's party.`, r: `Ket.` }
+            ],
+            desc: `<strong>Langkah 3 (Fronting Objek):</strong> Kata <em>them</em> diubah menjadi <em>who/whom/that</em> lalu <strong>dipindahkan ke gerbang depan</strong> mendahului <em>she met</em>. Bekas posisinya di belakang <em>met</em> wajib kosong (jangan tulis <em>met them</em> lagi!).`
+          },
+          {
+            tokens: [
+              { w: `They're the people`, r: `Induk` },
+              { w: `(who / that)`, r: `RPO Boleh Di-Omit!`, cls: `tok-conn` },
+              { w: `she met at Jon's party.`, r: `S + V + Ket.` }
+            ],
+            desc: `<strong>Langkah 4 (Final — Defining RPO):</strong> Karena tepat setelah pronoun ada <strong>Subjek + Verb</strong> (<em>she met</em>), Anda tahu ini RPO. <strong>Omitting:</strong> BISA → <em>They're the people she met at Jon's party.</em> <strong>Reduction:</strong> TIDAK BISA (hanya RPS yang bisa di-reduce).`
+          }
+        ]
+      },
+      'rpo-prep': {
+        steps: [
+          {
+            tokens: [
+              { w: `He wrecked`, r: `S + V` },
+              { w: `the car.`, r: `Head Noun`, cls: `tok-sub` },
+              { w: `|`, r: `Pemisah` },
+              { w: `He had paid`, r: `S + V Anak` },
+              { w: `a fortune`, r: `Objek Verb` },
+              { w: `for`, r: `Preposisi`, cls: `tok-conn` },
+              { w: `it.`, r: `Objek Preposisi`, cls: `tok-obj` }
+            ],
+            desc: `<strong>Langkah 1 (Objek Preposisi):</strong> Di kalimat kedua, kata ganti mobil (<em>it</em>) bukan objek dari kata kerja <em>paid</em> (objeknya adalah <em>a fortune</em>), melainkan <strong>objek dari preposisi <span class="mono-code">for</span></strong>.`
+          },
+          {
+            tokens: [
+              { w: `He wrecked the car`, r: `Induk` },
+              { w: `He had paid a fortune`, r: `S + V + O` },
+              { w: `for`, r: `Preposisi` },
+              { w: `it`, r: `Harus Dipindah ke Depan`, cls: `tok-obj` }
+            ],
+            desc: `<strong>Langkah 2 (Dua Pilihan Pemindahan):</strong> Saat <em>it</em> diubah menjadi <em>which</em> dan dipindah ke depan, preposisi <em>for</em> boleh ikut terbawa ke depan (gaya formal) atau ditinggal di belakang (gaya sehari-hari).`
+          },
+          {
+            tokens: [
+              { w: `Formal:`, r: `Gaya Resmi` },
+              { w: `the car`, r: `Head Noun` },
+              { w: `for which`, r: `Prep + which (NO that/who!)`, cls: `tok-conn` },
+              { w: `he had paid a fortune.`, r: `S + V + O` }
+            ],
+            desc: `<strong>Langkah 3 (Jebakan Gaya Formal):</strong> Jika preposisi ikut dipindah ke depan, Anda <strong>hanya boleh</strong> memakai <em>which</em> (benda) atau <em>whom</em> (orang). Bentuk <em>for that</em> atau <em>for who</em> mutlak salah!`
+          },
+          {
+            tokens: [
+              { w: `Informal:`, r: `Gaya Natural` },
+              { w: `the car`, r: `Head Noun` },
+              { w: `(which / that)`, r: `RPO Boleh Di-Omit`, cls: `tok-conn` },
+              { w: `he had paid a fortune`, r: `S + V + O` },
+              { w: `for.`, r: `Preposisi di Akhir`, cls: `tok-obj` }
+            ],
+            desc: `<strong>Langkah 4 (Final — Dua Opsi Valid):</strong> Pada gaya natural, preposisi tetap di akhir kalimat dan pronoun boleh di-omit (<em>the car he had paid a fortune for</em>). Namun jika preposisi di depan (<em>for which</em>), pronoun dilarang di-omit.`
+          }
+        ]
+      },
+      'poss-whose': {
+        steps: [
+          {
+            tokens: [
+              { w: `That's`, r: `S + V` },
+              { w: `the man.`, r: `Head Noun`, cls: `tok-sub` },
+              { w: `|`, r: `Pemisah` },
+              { w: `His`, r: `Kepemilikan`, cls: `tok-conn` },
+              { w: `daughter`, r: `Noun yang Dimiliki`, cls: `tok-obj` },
+              { w: `has won the lottery.`, r: `Predikat` }
+            ],
+            desc: `<strong>Langkah 1 (Relasi Kepemilikan):</strong> Di kalimat kedua, bukan si pria yang menang, melainkan <em>his daughter</em> (putrinya). Kata yang merujuk ke <em>the man</em> adalah possessive determiner <em>his</em>.`
+          },
+          {
+            tokens: [
+              { w: `That's the man`, r: `Induk` },
+              { w: `His`, r: `Diganti Whose`, cls: `tok-err` },
+              { w: `whose`, r: `Possessive Rel. Pronoun`, cls: `tok-conn` },
+              { w: `daughter`, r: `Wajib Ikut Menempel!`, cls: `tok-obj` },
+              { w: `has won the lottery.`, r: `Verb + Obj` }
+            ],
+            desc: `<strong>Langkah 2 (Penggantian dengan Whose):</strong> Kata <em>his</em> diganti dengan <em>whose</em>, dan kata benda yang dimilikinya (<em>daughter</em>) wajib menempel tepat di belakang <em>whose</em>.`
+          },
+          {
+            tokens: [
+              { w: `Contoh Benda/Perusahaan:`, r: `Whose Fleksibel` },
+              { w: `The company,`, r: `Head Noun` },
+              { w: `whose workers`, r: `Pekerja milik perusahaan`, cls: `tok-conn` },
+              { w: `are staying home,`, r: `Non-defining` },
+              { w: `will go bankrupt.`, r: `Predikat Induk` }
+            ],
+            desc: `<strong>Langkah 3 (Bisa untuk Benda &amp; Orang):</strong> Jangan ragu memakai <em>whose</em> untuk benda mati, negara, atau organisasi (<em>A country whose economy is growing</em>, <em>The company, whose workers...</em>).`
+          },
+          {
+            tokens: [
+              { w: `That's the man`, r: `Induk` },
+              { w: `whose daughter`, r: `Paket Kepemilikan`, cls: `tok-conn` },
+              { w: `has won the lottery.`, r: `Predikat Anak` }
+            ],
+            desc: `<strong>Langkah 4 (Final):</strong> Meski objek yang dimiliki bukan subjek di kalimat kedua (mis. <em>the man <strong>whose car</strong> I borrowed</em>), paket <em>whose + noun</em> tetap dipindah ke gerbang depan dan <strong>tidak pernah bisa di-omit</strong>.`
+          }
+        ]
+      }
+    };
+
+    let currentScenarioKey = 'rps-obj';
+    let currentSimStep = 0;
+
+    function renderSim() {
+      const scen = simScenarios[currentScenarioKey];
+      if (!scen) return;
+      const stepData = scen.steps[currentSimStep];
+      const stageEl = document.getElementById('sim-stage');
+      const expEl = document.getElementById('sim-explanation');
+      const prevBtn = document.getElementById('sim-prev-btn');
+      const nextBtn = document.getElementById('sim-next-btn');
+
+      if (stageEl && stepData) {
+        stageEl.innerHTML = stepData.tokens.map(function(t) {
+          const extra = t.cls ? ' ' + t.cls : '';
+          return `<span class="tok${extra}"><span class="tok-word">${t.w}</span><span class="tok-role">${t.r}</span></span>`;
+        }).join('');
+      }
+      if (expEl && stepData) {
+        expEl.innerHTML = stepData.desc;
+      }
+      for (let i = 0; i < 4; i++) {
+        const b = document.getElementById('step-btn-' + i);
+        if (b) b.classList.toggle('is-active', i === currentSimStep);
+      }
+      if (prevBtn) prevBtn.disabled = currentSimStep === 0;
+      if (nextBtn) nextBtn.disabled = currentSimStep === 3;
+    }
+
+    function changeSimScenario(val) {
+      currentScenarioKey = val;
+      currentSimStep = 0;
+      renderSim();
+    }
+
+    function setSimStep(idx) {
+      currentSimStep = idx;
+      renderSim();
+    }
+
+    function stepSim(delta) {
+      const next = currentSimStep + delta;
+      if (next >= 0 && next <= 3) {
+        currentSimStep = next;
+        renderSim();
+      }
+    }
+
+    // =========================================================================
+    // DATA 3: LABORATORIUM OMITTING vs REDUCTION
+    // =========================================================================
+    const orSentences = [
+      {
+        label: `1. The wine that you brought`,
+        sentence: `Thanks for the wine <strong>that</strong> you brought us.`,
+        answer: `omit`,
+        transform: `Thanks for the wine <strong>[—]</strong> you brought us.`,
+        reason: `<strong>Bisa Di-Omit (Bukan Di-Reduce):</strong> Klausa ini <em>Defining</em> (tanpa koma) dan tepat setelah <em>that</em> muncul <em>Subjek + Verb</em> (<em>you brought</em>). Jadi <em>that</em> adalah RPO dan boleh dihapus, tetapi tidak boleh diringkas menjadi participle.`
+      },
+      {
+        label: `2. The student who is studying`,
+        sentence: `The student <strong>who is studying</strong> in the library is my friend.`,
+        answer: `reduce`,
+        transform: `The student <strong>studying</strong> in the library is my friend.`,
+        reason: `<strong>Bisa Di-Reduce (Bukan Di-Omit):</strong> Kata <em>who</em> berfungsi sebagai RPS (langsung diikuti <em>is studying</em>). Maka <em>who</em> tak bisa di-omit begitu saja, melainkan diringkas dengan membuang <em>who + is</em> dan menyisakan <em>studying</em>.`
+      },
+      {
+        label: `3. The car, which cost $20,000`,
+        sentence: `The car, <strong>which</strong> cost more than 20,000 dollars, was a gift.`,
+        answer: `none`,
+        transform: `Tetap utuh: <em>The car, <strong>which</strong> cost more than 20,000 dollars, was a gift.</em>`,
+        reason: `<strong>Tidak Bisa Di-Omit (dan sulit di-reduce alami):</strong> Klausa diapit koma (<em>Non-defining</em>) dan <em>which</em> berfungsi sebagai subjek (RPS). Non-defining dilarang di-omit, dan <em>cost</em> di sini stative/past simple.`
+      },
+      {
+        label: `4. The house built in 1920`,
+        sentence: `The house, <strong>which was built</strong> in 1920, is for sale.`,
+        answer: `reduce`,
+        transform: `The house, <strong>built</strong> in 1920, is for sale. (atau di awal: <strong>Built in 1920,</strong> the house is for sale.)`,
+        reason: `<strong>Bisa Di-Reduce (Pasif V3):</strong> Karena <em>which</em> adalah RPS dan bentuknya pasif (<em>was built</em>), buang <em>which + was</em> dan sisakan V3 (<em>built</em>). Khusus non-defining, frasa pasif ini boleh dipindah ke awal kalimat.`
+      },
+      {
+        label: `5. The book on the table`,
+        sentence: `The book <strong>which is</strong> on the table is mine.`,
+        answer: `reduce`,
+        transform: `The book <strong>on the table</strong> is mine.`,
+        reason: `<strong>Bisa Di-Reduce (To Be + Prepositional Phrase):</strong> Ketika RPS diikuti <em>to be + frasa preposisi/adjective</em>, cukup buang <em>which + is</em>.`
+      },
+      {
+        label: `6. The man that I just met`,
+        sentence: `The man <strong>that</strong> I just met is the tour guide.`,
+        answer: `omit`,
+        transform: `The man <strong>[—]</strong> I just met is the tour guide.`,
+        reason: `<strong>Hanya Bisa Di-Omit:</strong> Karena <em>that</em> adalah RPO (diikuti subjek <em>I</em>), ia boleh dihapus. Namun ingat aturan kunci: RPO <strong>dilarang di-reduce</strong> menjadi <em>The man meeting</em>!`
+      },
+      {
+        label: `7. The car for which he paid`,
+        sentence: `He wrecked the car <strong>for which</strong> he had paid a fortune.`,
+        answer: `none`,
+        transform: `Tetap utuh jika preposisi di depan: <em>the car <strong>for which</strong> he had paid a fortune.</em>`,
+        reason: `<strong>Tidak Bisa Di-Omit Maupun Di-Reduce:</strong> Selama preposisi (<em>for</em>) masih berada di depan <em>which</em>, kata <em>which</em> tidak boleh dihilangkan! (Baru boleh di-omit jika <em>for</em> dipindah ke akhir: <em>the car he had paid a fortune for</em>).`
+      },
+      {
+        label: `8. First person who attended`,
+        sentence: `She was the first person in her family <strong>who attended</strong> university.`,
+        answer: `reduce`,
+        transform: `She was the first person in her family <strong>to attend</strong> university.`,
+        reason: `<strong>Bisa Di-Reduce menjadi To + Infinitive:</strong> Setelah bilangan bertingkat (<em>the first, second, last, only</em>) atau superlative (<em>the best</em>), RPS diringkas memakai pola <em>to + infinitive</em>.`
+      }
+    ];
+
+    let currentORIdx = 0;
+
+    function initORButtons() {
+      const wrap = document.getElementById('or-sentence-buttons');
+      if (!wrap) return;
+      wrap.innerHTML = orSentences.map(function(item, i) {
+        const cls = i === currentORIdx ? 'btn is-active' : 'btn';
+        return `<button type="button" class="${cls}" onclick="selectORSentence(${i})">${item.label}</button>`;
+      }).join('');
+      renderORPrompt();
+    }
+
+    function selectORSentence(idx) {
+      currentORIdx = idx;
+      const btns = document.querySelectorAll('#or-sentence-buttons .btn');
+      btns.forEach(function(b, i) { b.classList.toggle('is-active', i === idx); });
+      renderORPrompt();
+    }
+
+    function renderORPrompt() {
+      const item = orSentences[currentORIdx];
+      const box = document.getElementById('or-prompt-box');
+      const res = document.getElementById('or-result');
+      if (box && item) {
+        box.innerHTML = `<span class="em-quote">${item.sentence}</span>`;
+      }
+      if (res) {
+        res.className = 'verdict-box verdict-info';
+        res.innerHTML = `Pilih salah satu operasi di atas untuk melihat transformasi sintaksis dan alasannya.`;
+      }
+      ['omit', 'reduce', 'none'].forEach(function(k) {
+        const btn = document.getElementById('or-guess-' + k);
+        if (btn) btn.classList.remove('is-active');
+      });
+    }
+
+    function checkORGuess(guess) {
+      const item = orSentences[currentORIdx];
+      const res = document.getElementById('or-result');
+      if (!item || !res) return;
+
+      ['omit', 'reduce', 'none'].forEach(function(k) {
+        const btn = document.getElementById('or-guess-' + k);
+        if (btn) btn.classList.toggle('is-active', k === guess);
+      });
+
+      const isRight = guess === item.answer;
+      res.className = isRight ? 'verdict-box verdict-ok' : 'verdict-box verdict-bad';
+      const prefix = isRight ? `<strong>Tepat!</strong> ` : `<strong>Belum tepat.</strong> `;
+      res.innerHTML = `${prefix}${item.reason}<br><br><strong>Hasil Transformasi:</strong> ${item.transform}`;
+    }
+
+    // =========================================================================
+    // DATA 4: UJI DIAGNOSTIK 8 SOAL
+    // =========================================================================
+    const quizData = [
+      {
+        q: `1. Pilih kalimat dengan Quantity &amp; Subject-Verb Agreement yang tepat:`,
+        opts: [
+          `The number of people using digital banking have increased sharply.`,
+          `A large amount of students are attending the seminar.`,
+          `The number of digital banking users has increased sharply.`,
+          `There are fewer traffic on urban roads this morning.`
+        ],
+        correct: 2,
+        exp: `<em>The number of + plural noun</em> mengambil kata kerja tunggal (<em>has increased</em>). <em>Students</em> harus memakai <em>number of</em> (bukan <em>amount</em>), dan <em>traffic</em> tak terhitung sehingga memakai <em>less</em> (bukan <em>fewer</em>).`
+      },
+      {
+        q: `2. Manakah urutan Quality &amp; Noun Modifier yang benar?`,
+        opts: [
+          `Four metals cylinders were attached to a heavy iron gate.`,
+          `Four metal cylinders were attached to a heavy iron gate.`,
+          `Four metal cylinders were attached to an iron heavy gate.`,
+          `Two 18th-centuries solid silver cups sat on the shelf.`
+        ],
+        correct: 1,
+        exp: `Kata benda yang berfungsi sebagai penjelas sifat/material sebelum Head Noun (<em>metal</em>, <em>18th-century</em>, <em>iron</em>) wajib berbentuk tunggal, dan adjective kualitas (<em>heavy</em>) mendahului noun modifier (<em>iron</em>).`
+      },
+      {
+        q: `3. Dalam kalimat "Do you know the musician who is playing the guitar?", mengapa "who" disebut RPS?`,
+        opts: [
+          `Karena "the musician" adalah subjek dari seluruh kalimat utama.`,
+          `Karena di dalam relative clause, "who" menggantikan subjek "he/she" yang melakukan aksi "is playing".`,
+          `Karena "who" berada di belakang kata kerja utama "know".`,
+          `Karena "who" dapat dihilangkan tanpa mengubah makna kalimat.`
+        ],
+        correct: 1,
+        exp: `Status RPS atau RPO ditentukan oleh peran pronoun di dalam <em>relative clause</em>-nya. Meski <em>the musician</em> adalah objek dari <em>know</em> di klausa induk, di dalam klausa anak ia menjadi pelaku aksi <em>is playing</em> (subjek).`
+      },
+      {
+        q: `4. Bagaimana bentuk formal yang benar dari penggabungan "He was a man" + "Everybody had great respect for him"?`,
+        opts: [
+          `He was a man for who everybody had great respect.`,
+          `He was a man for that everybody had great respect.`,
+          `He was a man for whom everybody had great respect.`,
+          `He was a man whom everybody had great respect.`
+        ],
+        correct: 2,
+        exp: `Pada RPO of Preposition yang preposisinya ikut dipindah ke depan (gaya formal), setelah preposisi hanya boleh menggunakan <em>whom</em> (orang) atau <em>which</em> (benda), tidak boleh <em>who</em> atau <em>that</em>, dan preposisi <em>for</em> tak boleh hilang.`
+      },
+      {
+        q: `5. Lengkapi kalimat jebakan IELTS berikut: "The beach ___ I love most in this country is quite remote."`,
+        opts: [
+          `where`,
+          `that`,
+          `what`,
+          `in where`
+        ],
+        correct: 1,
+        exp: `Di dalam klausa anak (<em>I love the beach</em>), pantai adalah <strong>Direct Object</strong> dari kata kerja <em>love</em> ("mencintai apa?"), bukan keterangan tempat kejadian. Karena itu gunakan <em>that / which</em> (atau di-omit), bukan <em>where</em>!`
+      },
+      {
+        q: `6. Manakah dari kalimat berikut yang Boleh di-Omit (dihilangkan kata hubungnya)?`,
+        opts: [
+          `The painting that was stolen from the gallery is priceless.`,
+          `My sister, who you met yesterday, is a doctor.`,
+          `The bread that you bought yesterday has gone mouldy.`,
+          `She is the woman whose daughter won the scholarship.`
+        ],
+        correct: 2,
+        exp: `<em>The bread (that) you bought yesterday</em> memenuhi dua syarat: Defining (tanpa koma) dan RPO (diikuti subjek <em>you</em> + verb <em>bought</em>). Opsi A adalah RPS, opsi B adalah Non-defining, opsi D menggunakan <em>whose</em>.`
+      },
+      {
+        q: `7. Manakah hasil Reduction (peringkasan) Adjective Clause yang benar?`,
+        opts: [
+          `The man meeting I yesterday is a tour guide.`,
+          `Sao Paulo is a rapidly-expanded city.`,
+          `The merchandise purchased yesterday was defective.`,
+          `People lived near the factory complain about noise.`
+        ],
+        correct: 2,
+        exp: `<em>The merchandise (which was) purchased yesterday</em> adalah klausa RPS pasif yang diringkas menjadi Past Participle V3 (<em>purchased</em>). Opsi A salah karena RPO tidak bisa di-reduce; opsi B makna aktif harus <em>rapidly-expanding</em>; opsi D makna aktif harus <em>living</em>.`
+      },
+      {
+        q: `8. Pilih kalimat Non-Defining yang tata bahasanya 100% akurat:`,
+        opts: [
+          `Many people lose jobs during a recession, that causes serious stress.`,
+          `She is one of those researchers who works on climate policy.`,
+          `The museum, which opened last year, attracts many visitors, some of whom travel far.`,
+          `The main reason why prices rose is because demand increased.`
+        ],
+        correct: 2,
+        exp: `Non-defining tidak boleh memakai <em>that</em> (opsi A salah), kata kerja setelah <em>those researchers who</em> harus jamak <em>work</em> (opsi B salah), dan setelah <em>the reason is</em> harus memakai <em>that</em> bukan <em>because</em> (opsi D salah).`
+      }
+    ];
+
+    let quizAnswers = new Array(quizData.length).fill(null);
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      container.innerHTML = quizData.map(function(item, qIdx) {
+        const chosen = quizAnswers[qIdx];
+        const answered = chosen !== null;
+        const isCorrect = chosen === item.correct;
+
+        const optsHtml = item.opts.map(function(optText, oIdx) {
+          let cls = 'quiz-opt';
+          if (answered) {
+            if (oIdx === item.correct) cls += ' opt-correct';
+            else if (oIdx === chosen) cls += ' opt-wrong';
+          }
+          const dis = answered ? 'disabled' : '';
+          return `<button type="button" class="${cls}" ${dis} onclick="answerQuiz(${qIdx}, ${oIdx})">${optText}</button>`;
+        }).join('');
+
+        let fbHtml = '';
+        if (answered) {
+          const fbCls = isCorrect ? 'quiz-feedback is-correct' : 'quiz-feedback is-wrong';
+          const label = isCorrect ? '<strong>Benar.</strong> ' : '<strong>Kurang tepat.</strong> ';
+          fbHtml = `<div class="${fbCls}">${label}${item.exp}</div>`;
+        }
+
+        return `
+          <article class="quiz-item">
+            <div style="font-weight: 600; font-size: 1.02rem;">${item.q}</div>
+            <div class="quiz-options">${optsHtml}</div>
+            ${fbHtml}
+          </article>
+        `;
+      }).join('');
+
+      updateScoreBanner();
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      if (quizAnswers[qIdx] !== null) return;
+      quizAnswers[qIdx] = oIdx;
+      renderQuiz();
+    }
+
+    function updateScoreBanner() {
+      const el = document.getElementById('quiz-score-display');
+      if (!el) return;
+      let correctCount = 0;
+      let answeredCount = 0;
+      quizData.forEach(function(item, i) {
+        if (quizAnswers[i] !== null) {
+          answeredCount++;
+          if (quizAnswers[i] === item.correct) correctCount++;
+        }
+      });
+      el.textContent = `${correctCount} / ${quizData.length} benar (${answeredCount} dijawab)`;
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Klik sekali lagi untuk mengulang';
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'Ulangi Semua Soal';
+      }
+      quizAnswers = new Array(quizData.length).fill(null);
+      renderQuiz();
+    }
+
+    // Inisialisasi saat halaman dimuat
+    document.addEventListener('DOMContentLoaded', function() {
+      selectQQCase(0);
+      renderSim();
+      initORButtons();
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>
