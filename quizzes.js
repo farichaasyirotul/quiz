@@ -320,4 +320,29 @@ window.QUIZZES = [
     desc: "Panduan lengkap pola Band 7 sampai 8 dan kohesi.",
     file: "cleft-sentences-Elipsis-subtitution.html"
   },
+  {
+    id: "parallel",
+    skill: "Grammar",
+    type: "Kuis",
+    title: "Parallel Structure Mastery & IELTS 16–20 Quiz",
+    desc: "Parallel structure dari dasar sampai Band 8+, dengan revisi jawaban dan ujian akhir terpadu.",
+    file: "QUIZ-Paralell.html",
+    total: 150
+  },
+  {
+    id: "materi-anatomi-fungsi",
+    skill: "Materi",
+    type: "Materi",
+    title: "Anatomi Fungsi Kalimat: Complement, Modifier, Adjunct & Adverbial",
+    desc: "Complement, modifier, adjunct, dan adverbial dalam fungsi kalimat.",
+    file: "Anatomi_Fungsi_Kalimat__Complement,_Modifier,_Adjunct___Ad.html"
+  },
+  {
+    id: "materi-parallel",
+    skill: "Materi",
+    type: "Materi",
+    title: "Sistem Pembelajaran Parallel Structure — Basic hingga IELTS Band 8+",
+    desc: "Sistem belajar parallel structure dari Basic sampai IELTS Band 8+.",
+    file: "Sistem_Pembelajaran_Parallel_Structure_—_Basic_hingga_IELT.html"
+  },
 ];
