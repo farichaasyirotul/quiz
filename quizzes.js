@@ -188,7 +188,7 @@ window.QUIZZES = [
     id: "cleft-materi",
     skill: "Materi",
     type: "Materi",
-    title: "Rangkuman Cleft Sentences",
+    title: "Rangkuman Lengkap Cleft Sentences & Pola Grammar IELTS Band 7–8+",
     desc: "Ringkasan lengkap pola cleft sentence dan grammar untuk Band 7 sampai 8.",
     file: "rangkuman_lengkap_cleft_sentences_pola_grammar_ielts_band_7_8.html"
   },
@@ -277,7 +277,7 @@ window.QUIZZES = [
     id: "materi-relative-semantic",
     skill: "Materi",
     type: "Materi",
-    title: "Dossier Relative Clause dan Semantik",
+    title: "Dossier Gramatika Lengkap: Relative Clause, Semantik, IELTS 4-Skill & Subject–Verb Agreement",
     desc: "Relative clause, makna, strategi 4 skill IELTS, dan subject-verb agreement.",
     file: "A-Relative Clause-Semantic.html"
   },
@@ -285,7 +285,7 @@ window.QUIZZES = [
     id: "materi-relative-rps",
     skill: "Materi",
     type: "Materi",
-    title: "Adjective Clause: RPS vs RPO",
+    title: "Adjective Clause, RPS vs. RPO, serta Quantity & Quality dalam Noun Phrase",
     desc: "Adjective clause, pola RPS dan RPO, serta quantity dan quality dalam noun phrase.",
     file: "A-Relative Clause-asal.html"
   },
@@ -293,7 +293,7 @@ window.QUIZZES = [
     id: "materi-reduced-adverbial",
     skill: "Materi",
     type: "Materi",
-    title: "Reduced Adverbial Clause",
+    title: "Reduced Adverbial Clause: Panduan Lengkap, Aturan Subjek & Aplikasi IELTS",
     desc: "Panduan lengkap aturan subjek dan penerapannya di IELTS.",
     file: "B-Reduced-Adverbial.html"
   },
@@ -301,7 +301,7 @@ window.QUIZZES = [
     id: "materi-anatomi",
     skill: "Materi",
     type: "Materi",
-    title: "Anatomi Complement, Modifier, dan Klausa Nomina",
+    title: "Anatomi Complement, Modifier, Klausa Nomina & Peran Semantik — Panduan IELTS",
     desc: "Peran semantik dan anatomi kalimat untuk Reading dan Writing.",
     file: "C-Anatomi_Complement,_Modifier,_Klausa_Nomina___Peran_Semant.html"
   },
@@ -309,7 +309,7 @@ window.QUIZZES = [
     id: "materi-preposisi",
     skill: "Materi",
     type: "Materi",
-    title: "Peta Logika Preposisi Terikat",
+    title: "Peta Logika Preposisi Terikat & Anatomi Noun Complement",
     desc: "Anatomi noun complement dan preposisi terikat.",
     file: "C-Peta_Logika_Preposisi_Terikat___Anatomi_Noun_Complement.html"
   },
@@ -317,7 +317,7 @@ window.QUIZZES = [
     id: "materi-gerund-participle",
     skill: "Materi",
     type: "Materi",
-    title: "Gerund Phrase vs Participle Clause",
+    title: "Gerund Phrase vs. Participle Clause — Panduan Anatomi, Kembaran Struktur & Urutan Waktu",
     desc: "Anatomi, struktur kembar, dan urutan waktu.",
     file: "Gerund-Phrase-Participle-Clause-urutan waktu.html"
   },
@@ -325,7 +325,7 @@ window.QUIZZES = [
     id: "materi-cleft-ellipsis",
     skill: "Materi",
     type: "Materi",
-    title: "Cleft, Ellipsis, Substitution, dan Cohesion",
+    title: "Panduan Lengkap Cleft Sentences, Pola Band 7/8+ IELTS, Ellipsis, Substitution & Cohesion",
     desc: "Panduan lengkap pola Band 7 sampai 8 dan kohesi.",
     file: "cleft-sentences-Elipsis-subtitution.html"
   },
