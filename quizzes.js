@@ -247,15 +247,6 @@ window.QUIZZES = [
     total: 60
   },
   {
-    id: "structural",
-    skill: "Reading",
-    type: "Kuis",
-    title: "Reading: Structural Decoding, Modul 1",
-    desc: "Membongkar kerangka kalimat panjang (sentence skeleton) agar makna Reading tidak salah tangkap.",
-    file: "A-Structural-Decoding.html",
-    total: 15
-  },
-  {
     id: "structuralall",
     skill: "Reading",
     type: "Kuis",
