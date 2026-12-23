@@ -1,0 +1,2518 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="briefing">
+<title>Sistem Pembelajaran Parallel Structure — Basic hingga IELTS Band 8+</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Briefing Style Tokens */
+  --background: #faf9f5;
+  --surface-container-low: #ffffff;
+  --surface-container: #f1efe8;
+  --surface-container-high: #e6e2d6;
+
+  --on-surface: #17181a;
+  --on-surface-variant: #56585c;
+
+  --outline: #17181a;
+  --outline-variant: #dedad0;
+
+  --primary: #17181a;
+  --on-primary: #faf9f5;
+  --primary-container: #f2b705;
+  --on-primary-container: #17181a;
+  --secondary: #1f4e5f;
+  --tertiary: #785008;
+  --error: #b42318;
+  --on-error: #ffffff;
+
+  --data-1: #1f4e5f;
+  --data-2: #d99000;
+  --data-3: #2b6e52;
+  --data-4: #b84a39;
+  --data-context: #c4bfb2;
+
+  --font-headline: 'Source Serif 4', serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'Geist Mono', monospace;
+
+  --rounded: 0.25rem;
+  --rounded-lg: 0.375rem;
+  --rounded-full: 0.25rem;
+
+  --section-rule: 1.5px solid var(--outline);
+  --card-border: 1px solid var(--outline-variant);
+  --badge-radius: 2px;
+  --heading-tracking: -0.02em;
+  --label-tracking: 0.08em;
+
+  /* 2. Semantic & Supporting Tokens (all colors in :root) */
+  --positive: #2b6e52;
+  --positive-bg: #ecf5f0;
+  --positive-border: #b6d7c6;
+  --warning: #9a5b04;
+  --warning-bg: #fef7ec;
+  --error-bg: #fdf2f2;
+  --error-border: #f2c6c2;
+  --secondary-bg: #edf4f6;
+  --secondary-border: #bdd4db;
+  --gold-tint: #f5e6c4;
+  --button-secondary-border: #c8c4b8;
+  --card-border-hover: #b8b3a6;
+  --focus: #1f4e5f;
+
+  /* 3. Narrative Type Scale */
+  --display-size: clamp(2.15rem, 1.35rem + 3vw, 3.6rem);
+  --headline-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.2rem);
+  --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+  --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  /* 4. Spacing Scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* 5. Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  scroll-behavior: smooth;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+  padding: var(--space-lg);
+  max-width: 1180px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Briefing Dossier Header */
+.dossier-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.dossier-bar-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.dossier-pill {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.6875rem;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--badge-radius);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.dossier-meta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--display-size);
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.08;
+  color: var(--on-surface);
+  margin: 0;
+}
+.standfirst {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  color: var(--secondary);
+  margin: var(--space-sm) 0 0 0;
+  max-width: 68ch;
+  line-height: 1.4;
+}
+.hero-lede {
+  margin: var(--space-md) 0 0 0;
+  color: var(--on-surface-variant);
+  max-width: 68ch;
+}
+
+/* Masthead layout */
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+/* Figure Cards & Asides */
+.figure-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+.figure-card .value {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.1;
+}
+.aside-box {
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+}
+
+/* Mastery Tracker Panel */
+.tracker-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+.kpi-tile {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+}
+.kpi-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: block;
+}
+.kpi-value {
+  font-family: var(--font-headline);
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--on-surface);
+  font-variant-numeric: tabular-nums;
+}
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background: var(--surface-container-high);
+  border-radius: var(--rounded);
+  overflow: hidden;
+  margin-top: var(--space-sm);
+}
+.progress-fill {
+  height: 100%;
+  background: var(--secondary);
+  width: 0%;
+  transition: width var(--dur-long) var(--ease-out);
+}
+
+/* Quick Curriculum Nav Rail */
+.curriculum-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.nav-anchor-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  text-decoration: none;
+  color: var(--on-surface);
+  transition: border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.nav-anchor-card:hover {
+  border-color: var(--secondary);
+  transform: translateY(-2px);
+}
+.nav-anchor-index {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--secondary);
+  text-transform: uppercase;
+}
+.nav-anchor-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.1rem;
+  line-height: 1.25;
+}
+.nav-anchor-sub {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+
+/* Section Headings */
+.section-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding-top: var(--space-md);
+}
+.section-heading {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--headline-size);
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.15;
+  margin: 0;
+}
+.section-deck {
+  font-family: var(--font-body);
+  font-weight: 500;
+  color: var(--secondary);
+  margin: var(--space-xs) 0 0 0;
+  max-width: 68ch;
+}
+
+/* Lesson Cards */
+.lesson-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+.lesson-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.lesson-card.is-mastered {
+  border-color: var(--positive);
+}
+.lesson-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  padding-bottom: var(--space-sm);
+}
+.lesson-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+.index-num {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  color: var(--secondary);
+  background: var(--surface-container);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--badge-radius);
+  flex-shrink: 0;
+}
+.lesson-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  line-height: 1.25;
+  margin: 0;
+}
+
+/* Lesson Body Grid */
+.lesson-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.pedagogy-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.pedagogy-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  color: var(--on-surface-variant);
+}
+.pedagogy-text {
+  margin: 0;
+  max-width: 65ch;
+}
+.formula-strip {
+  font-family: var(--font-label);
+  font-size: 0.875rem;
+  background: var(--surface-container);
+  border-left: 3px solid var(--secondary);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 0 var(--rounded) var(--rounded) 0;
+  color: var(--on-surface);
+  overflow-x: auto;
+}
+
+/* Correct vs Wrong Comparison */
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.example-box {
+  padding: var(--space-md);
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.example-box.correct {
+  background: var(--positive-bg);
+  border-color: var(--positive-border);
+}
+.example-box.incorrect {
+  background: var(--error-bg);
+  border-color: var(--error-border);
+}
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  padding: 2px var(--space-sm);
+  border-radius: var(--badge-radius);
+  width: fit-content;
+}
+.status-tag.correct {
+  background: var(--positive);
+  color: var(--on-primary);
+}
+.status-tag.incorrect {
+  background: var(--error);
+  color: var(--on-error);
+}
+.status-tag.academic {
+  background: var(--gold-tint);
+  color: var(--tertiary);
+}
+.status-tag.neutral {
+  background: var(--secondary-bg);
+  color: var(--secondary);
+}
+
+.sentence-en {
+  font-family: var(--font-headline);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  margin: var(--space-xs) 0 0 0;
+  color: var(--on-surface);
+}
+.breakdown-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+}
+.syn-token {
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  padding: 2px var(--space-sm);
+  border-radius: var(--badge-radius);
+}
+.syn-token strong {
+  color: var(--secondary);
+}
+.academic-band {
+  background: var(--surface-container);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--secondary);
+}
+.btn-secondary {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border-color: var(--button-secondary-border);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-container);
+  border-color: var(--outline);
+}
+.btn-mastery {
+  min-height: 38px;
+  padding: var(--space-xs) var(--space-md);
+  font-size: 0.8125rem;
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.btn-mastery.active {
+  background: var(--positive);
+  color: var(--on-primary);
+  border-color: var(--positive);
+}
+
+/* Interactive Trainers & Labs */
+.lab-panel {
+  background: var(--surface-container-low);
+  border: 1.5px solid var(--outline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.lab-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+}
+.option-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.option-btn {
+  text-align: left;
+  justify-content: flex-start;
+  background: var(--background);
+  border: 1px solid var(--button-secondary-border);
+  color: var(--on-surface);
+  padding: var(--space-sm) var(--space-md);
+  min-height: 44px;
+  border-radius: var(--rounded);
+  cursor: pointer;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.option-btn:hover {
+  background: var(--surface-container);
+  border-color: var(--outline);
+}
+.option-btn.selected-correct {
+  background: var(--positive-bg);
+  border-color: var(--positive);
+  box-shadow: inset 3px 0 0 var(--positive);
+}
+.option-btn.selected-wrong {
+  background: var(--error-bg);
+  border-color: var(--error);
+  box-shadow: inset 3px 0 0 var(--error);
+}
+.feedback-box {
+  padding: var(--space-md);
+  border-radius: var(--rounded);
+  background: var(--surface-container);
+  border-left: 4px solid var(--secondary);
+  display: none;
+}
+.feedback-box.visible { display: block; }
+.feedback-box.is-correct {
+  background: var(--positive-bg);
+  border-left-color: var(--positive);
+}
+.feedback-box.is-wrong {
+  background: var(--error-bg);
+  border-left-color: var(--error);
+}
+
+/* Intermediate & Advanced Compact Grids */
+.card-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.data-table-wrap {
+  overflow-x: auto;
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.data-table th {
+  text-align: left;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--section-rule);
+  background: var(--surface-container);
+}
+.data-table td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: top;
+}
+
+/* Interactive Dimension Matrix & Collapsible Details */
+.dimension-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+.dim-btn {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid var(--button-secondary-border);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+.dim-btn.active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+details.inline-drawer {
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  background: var(--background);
+  padding: var(--space-sm) var(--space-md);
+}
+details.inline-drawer summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--secondary);
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+/* Writing Sandbox Inputs */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.field-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  color: var(--on-surface);
+}
+.text-input, .select-input {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.select-input {
+  padding-right: var(--space-xl);
+  min-height: 44px;
+}
+
+/* Mastery SVG Chart Container */
+.chart-box {
+  min-height: 210px;
+  width: 100%;
+}
+
+/* Highlight tokens for Reading & Writing decoders */
+.hl-slot-a {
+  background: var(--gold-tint);
+  padding: 1px 4px;
+  border-radius: 2px;
+  border-bottom: 2px solid var(--data-2);
+}
+.hl-slot-b {
+  background: var(--secondary-bg);
+  padding: 1px 4px;
+  border-radius: 2px;
+  border-bottom: 2px solid var(--secondary);
+}
+.hl-slot-c {
+  background: var(--positive-bg);
+  padding: 1px 4px;
+  border-radius: 2px;
+  border-bottom: 2px solid var(--positive);
+}
+
+@media (max-width: 640px) {
+  .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+  .hero-layout { grid-template-columns: 1fr; }
+  .tracker-grid { grid-template-columns: 1fr; }
+  .lesson-card, .figure-card, .lab-panel { padding: var(--space-md); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-grid">
+
+  <!-- MASTHEAD & PROGRESS TRACKER -->
+  <header>
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">DOSSIER GRAMMAR</span>
+        <span class="dossier-meta">KURIKULUM PARALLELISM · BASIC → IELTS BAND 8+</span>
+      </div>
+      <span class="dossier-meta" id="saved-status">PENYIMPANAN OTOMATIS AKTIF</span>
+    </div>
+
+    <div class="hero-layout">
+      <div>
+        <h1 class="title">Sistem Pembelajaran Parallel Structure</h1>
+        <p class="standfirst">Dari keseimbangan kata dasar hingga sintaksis akademik, elipsis, dan strategi IELTS Reading, Listening, Writing, dan Speaking (Band 7–8+).</p>
+        <p class="hero-lede">
+          Parallelism bukan sekadar keseragaman bentuk kata di permukaan, melainkan konsistensi fungsi gramatikal dan logika yang menjaga kalimat panjang tetap jernih. Pelajari tiap level secara berurutan, uji intuisi Anda pada laboratorium analisis, lalu terapkan langsung ke empat keterampilan IELTS.
+        </p>
+      </div>
+
+      <section class="figure-card" aria-label="Pelacak Penguasaan Materi">
+        <div class="dossier-bar">
+          <span class="dossier-pill">PROGRES BELAJAR</span>
+          <span class="dossier-meta" id="band-estimate">ESTIMASI: DASAR</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="overall-progress-bar"></div>
+        </div>
+        <div class="tracker-grid">
+          <div class="kpi-tile">
+            <span class="kpi-label">Modul Dikuasai</span>
+            <span class="kpi-value" id="kpi-modules">0 / 28</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">Akurasi Latihan</span>
+            <span class="kpi-value" id="kpi-accuracy">0%</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">Klinik Diagnosis</span>
+            <span class="kpi-value" id="kpi-labs">0 / 20</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">Uji IELTS & Akhir</span>
+            <span class="kpi-value" id="kpi-quiz">0 / 12</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <!-- CURRICULUM MAP -->
+  <nav class="curriculum-nav" aria-label="Peta Kurikulum 4 Level">
+    <a class="nav-anchor-card" href="#level-1">
+      <span class="nav-anchor-index">LEVEL 01 · BASIC</span>
+      <span class="nav-anchor-title">Fondasi & Keseimbangan Dasar</span>
+      <span class="nav-anchor-sub">7 modul inti + Laboratorium Slot Kata</span>
+    </a>
+    <a class="nav-anchor-card" href="#level-2">
+      <span class="nav-anchor-index">LEVEL 02 · INTERMEDIATE</span>
+      <span class="nav-anchor-title">Analisis Struktur & Pengecualian</span>
+      <span class="nav-anchor-sub">9 topik kompleks + Klinik Diagnosis Error</span>
+    </a>
+    <a class="nav-anchor-card" href="#level-3">
+      <span class="nav-anchor-index">LEVEL 03 · ADVANCED</span>
+      <span class="nav-anchor-title">Sintaksis Akademik & Equivalence</span>
+      <span class="nav-anchor-sub">12 modul lanjut + Matriks 6 Dimensi</span>
+    </a>
+    <a class="nav-anchor-card" href="#level-4">
+      <span class="nav-anchor-index">LEVEL 04 · IELTS BAND 7–8+</span>
+      <span class="nav-anchor-title">Simulator 4 Skill & Evaluasi Akhir</span>
+      <span class="nav-anchor-sub">Reading, Listening, Writing Sandbox, Speaking</span>
+    </a>
+  </nav>
+
+  <!-- ========================================================= -->
+  <!-- LEVEL 1 — BASIC                                           -->
+  <!-- ========================================================= -->
+  <section id="level-1" class="section-block">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">LEVEL 01</span>
+        <span class="dossier-meta">BASIC · FUNDAMENTAL UNDERSTANDING · 7 MODUL</span>
+      </div>
+      <span class="dossier-meta" id="l1-counter">0 / 7 SELESAI</span>
+    </div>
+    <div>
+      <h2 class="section-heading">Keseimbangan Gramatikal Dimulai dari Kesamaan Fungsi Unsur yang Dikoordinasikan</h2>
+      <p class="section-deck">Setiap konjungsi koordinatif atau berpasangan menuntut agar unsur di sisi kiri dan kanannya berada pada level kategori tata bahasa yang setara.</p>
+    </div>
+
+    <div class="lesson-stack" id="level-1-lessons"></div>
+
+    <!-- Interactive Lab 1: Slot & Coordinate Balancer -->
+    <div class="lab-panel" id="lab-1">
+      <div class="lab-header">
+        <div>
+          <span class="status-tag neutral">LABORATORIUM INTERAKTIF 01</span>
+          <h3 class="lesson-title" style="margin-top: var(--space-xs);">Pelatih Penyeimbang Slot Level Dasar</h3>
+        </div>
+        <span class="dossier-meta" id="lab1-progress">SOAL 1 / 6</span>
+      </div>
+      <p class="pedagogy-text">Periksa struktur kata sebelum konjungsi, lalu pilih unsur pelengkap yang menjaga keseimbangan gramatikal kalimat.</p>
+      <div id="lab1-prompt-area"></div>
+      <div class="option-list" id="lab1-options"></div>
+      <div class="feedback-box" id="lab1-feedback"></div>
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); justify-content: space-between; align-items: center;">
+        <button type="button" class="btn btn-secondary" id="lab1-prev" onclick="stepLab1(-1)">Sebelumnya</button>
+        <button type="button" class="btn btn-primary" id="lab1-next" onclick="stepLab1(1)">Soal Berikutnya</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- LEVEL 2 — INTERMEDIATE                                    -->
+  <!-- ========================================================= -->
+  <section id="level-2" class="section-block">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">LEVEL 02</span>
+        <span class="dossier-meta">INTERMEDIATE · STRUCTURAL RECOGNITION & ANALYSIS · 9 MODUL</span>
+      </div>
+      <span class="dossier-meta" id="l2-counter">0 / 9 SELESAI</span>
+    </div>
+    <div>
+      <h2 class="section-heading">Membedah Frasa Kompleks, Perbandingan Logis, dan Jebakan Bentuk Permukaan</h2>
+      <p class="section-deck">Pada tingkat menengah, kesalahan tidak lagi sebatas kata benda vs kata kerja, melainkan perbandingan tidak setara, salah letak konjungsi berpasangan, dan pemahaman kapan bentuk berbeda tetap sah.</p>
+    </div>
+
+    <div class="card-grid-2" id="level-2-lessons"></div>
+
+    <!-- Interactive Lab 2: Error Diagnosis Clinic -->
+    <div class="lab-panel" id="lab-2">
+      <div class="lab-header">
+        <div>
+          <span class="status-tag neutral">KLINIK DIAGNOSIS ERROR 02</span>
+          <h3 class="lesson-title" style="margin-top: var(--space-xs);">Diagnosis Kesalahan & Pengecualian Struktur Menengah</h3>
+        </div>
+        <span class="dossier-meta" id="lab2-progress">KASUS 1 / 8</span>
+      </div>
+      <p class="pedagogy-text">Tentukan apakah kalimat berikut mengandung <em>faulty parallelism</em> atau justru bentuk campuran yang sah secara gramatikal, lalu lihat diagnosis bedahnya.</p>
+      <div id="lab2-prompt-area"></div>
+      <div class="option-list" id="lab2-options"></div>
+      <div class="feedback-box" id="lab2-feedback"></div>
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); justify-content: space-between; align-items: center;">
+        <button type="button" class="btn btn-secondary" id="lab2-prev" onclick="stepLab2(-1)">Kasus Sebelumnya</button>
+        <button type="button" class="btn btn-primary" id="lab2-next" onclick="stepLab2(1)">Kasus Berikutnya</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- LEVEL 3 — ADVANCED                                        -->
+  <!-- ========================================================= -->
+  <section id="level-3" class="section-block">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">LEVEL 03</span>
+        <span class="dossier-meta">ADVANCED · ACADEMIC & COMPLEX PARALLELISM · 12 MODUL</span>
+      </div>
+      <span class="dossier-meta" id="l3-counter">0 / 12 SELESAI</span>
+    </div>
+    <div>
+      <h2 class="section-heading">Kesejajaran Sintaksis, Nominalisasi, dan Prinsip Kesetaraan Fungsional</h2>
+      <p class="section-deck">Penulisan akademik Band 7–8+ menuntut enam lapis analisis: mulai dari koordinasi klausa bertingkat hingga keleluasaan memadukan bentuk berbeda selama fungsi sintaksisnya identik.</p>
+    </div>
+
+    <!-- 6-Dimension Analytical Framework Interactive Explorer -->
+    <div class="figure-card">
+      <div class="dossier-bar">
+        <span class="dossier-pill">MATRIKS 6 DIMENSI</span>
+        <span class="dossier-meta">KLIK DIMENSI UNTUK MEMBEDAH ANALISIS SINTAKTIS</span>
+      </div>
+      <div class="dimension-tabs" id="dimension-tabs"></div>
+      <div id="dimension-detail" style="margin-top: var(--space-md);"></div>
+    </div>
+
+    <!-- Myth vs Fact: When Different Forms Are Acceptable -->
+    <aside class="aside-box">
+      <span class="status-tag academic">PRINSIP KUNCI SINTAKSIS LANJUT</span>
+      <h3 class="lesson-title" style="margin-top: var(--space-xs);">Mengapa Unsur Berbeda Bentuk Tetap Bisa Sah Secara Gramatikal?</h3>
+      <p class="pedagogy-text" style="margin-top: var(--space-xs);">
+        Aturan buku teks yang kaku sering keliru mengajarkan bahwa setiap unsur paralel wajib berakhiran atau berkelas kata identik. Dalam tata bahasa Inggris akademik, tolok ukur utama adalah <strong>Structural Equivalence (Kesetaraan Fungsi Sintaksis)</strong>: dua konstituen boleh berbeda bentuk permukaan asalkan keduanya mengisi peran gramatikal yang sama dan setara secara logika.
+      </p>
+      <div class="data-table-wrap" style="margin-top: var(--space-md);">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Peran Sintaksis Bersama</th>
+              <th>Bentuk Berbeda yang Dikoordinasikan</th>
+              <th>Contoh Kalimat Sah</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Subject Complement</strong> (setelah linking verb)</td>
+              <td>Adjective + Noun Phrase</td>
+              <td><em>The proposal is <strong>ambitious</strong> [Adj] and <strong>a vital step forward</strong> [NP].</em></td>
+            </tr>
+            <tr>
+              <td><strong>Direct Object</strong> (sasaran kata kerja transitif)</td>
+              <td>Noun Phrase + Noun Clause</td>
+              <td><em>The audit revealed <strong>serious budget gaps</strong> [NP] and <strong>how funds were misallocated</strong> [NC].</em></td>
+            </tr>
+            <tr>
+              <td><strong>Adverbial of Means</strong> (cara pencapaian)</td>
+              <td>Prepositional Phrase + <em>by + V-ing</em></td>
+              <td><em>Output rises <strong>through better training</strong> [PP] and <strong>by upgrading equipment</strong> [by+Gerund].</em></td>
+            </tr>
+            <tr>
+              <td><strong>Predicate Continuity</strong> (topik tunggal)</td>
+              <td>Active Verb + Passive Verb</td>
+              <td><em>The policy <strong>sparked debate</strong> [Active] and <strong>was later revised</strong> [Passive] to protect workers.</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </aside>
+
+    <!-- 12 Advanced Modules -->
+    <div class="card-grid-2" id="level-3-lessons"></div>
+
+    <!-- Interactive Lab 3: Equivalence & Nominalisation Lab -->
+    <div class="lab-panel" id="lab-3">
+      <div class="lab-header">
+        <div>
+          <span class="status-tag neutral">LABORATORIUM SINTAKSIS LANJUT 03</span>
+          <h3 class="lesson-title" style="margin-top: var(--space-xs);">Uji Kesetaraan Fungsional & Transformasi Nominalisasi</h3>
+        </div>
+        <span class="dossier-meta" id="lab3-progress">TANTANGAN 1 / 6</span>
+      </div>
+      <p class="pedagogy-text">Analisis apakah konstruksi akademik berikut sah secara kesetaraan fungsi, atau pilih hasil nominalisasi paralel yang paling natural untuk esai Band 8.</p>
+      <div id="lab3-prompt-area"></div>
+      <div class="option-list" id="lab3-options"></div>
+      <div class="feedback-box" id="lab3-feedback"></div>
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); justify-content: space-between; align-items: center;">
+        <button type="button" class="btn btn-secondary" id="lab3-prev" onclick="stepLab3(-1)">Tantangan Sebelumnya</button>
+        <button type="button" class="btn btn-primary" id="lab3-next" onclick="stepLab3(1)">Tantangan Berikutnya</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- LEVEL 4 — IELTS APPLICATION (BAND 7–8+)                   -->
+  <!-- ========================================================= -->
+  <section id="level-4" class="section-block">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">LEVEL 04</span>
+        <span class="dossier-meta">IELTS APPLICATION · READING · LISTENING · WRITING · SPEAKING</span>
+      </div>
+      <span class="dossier-meta">TARGET: BAND 7.0 – 8.5</span>
+    </div>
+    <div>
+      <h2 class="section-heading">Penerapan Nyata Parallel Structure pada Empat Keterampilan IELTS</h2>
+      <p class="section-deck">Dalam ujian IELTS, penguasaan paralelisme langsung menentukan ketepatan membaca klausa panjang, prediksi isian Listening, skor Grammatical Range and Accuracy di Writing, serta kelancaran Speaking.</p>
+    </div>
+
+    <!-- 4.1 IELTS Reading Decoder -->
+    <div class="figure-card">
+      <div class="dossier-bar">
+        <span class="dossier-pill">4.1 IELTS READING</span>
+        <span class="dossier-meta">DECODING PARALLEL CLAUSES & TRAPS</span>
+      </div>
+      <p class="pedagogy-text">Klik unsur paralel berwarna pada teks untuk melihat bagaimana satu subjek atau kata kerja utama memayungi beberapa cabang informasi, lalu jawab pertanyaan jebakan Reading di bawahnya.</p>
+      <div id="reading-module" style="margin-top: var(--space-md);"></div>
+    </div>
+
+    <!-- 4.2 IELTS Listening Prediction -->
+    <div class="figure-card">
+      <div class="dossier-bar">
+        <span class="dossier-pill">4.2 IELTS LISTENING</span>
+        <span class="dossier-meta">GRAMMATICAL SLOT PREDICTION IN NOTE COMPLETION</span>
+      </div>
+      <p class="pedagogy-text">Sebelum audio diputar dalam tes Listening, pola paralel pada catatan soal memberi tahu jenis kata persis yang harus Anda tangkap (gerund, plural noun, atau adjective).</p>
+      <div id="listening-module" style="margin-top: var(--space-md);"></div>
+    </div>
+
+    <!-- 4.3 IELTS Writing Upgrader & Live Sandbox -->
+    <div class="figure-card">
+      <div class="dossier-bar">
+        <span class="dossier-pill">4.3 IELTS WRITING</span>
+        <span class="dossier-meta">TASK 1 DATA PARALLELISM & TASK 2 LIVE DIAGNOSTIC SANDBOX</span>
+      </div>
+      <div class="compare-grid" style="margin-top: var(--space-sm);">
+        <div class="example-box incorrect">
+          <span class="status-tag incorrect">TASK 1 · BAND 6</span>
+          <p class="sentence-en">In 1980, 40 percent used cars and 30 percent used buses. By 2020, cars rose to 55 percent, while buses had a drop.</p>
+          <p class="pedagogy-text" style="font-size: 0.9rem;">Repetitif dan tidak paralel secara perbandingan: mencampur klausa aktif (<em>cars rose</em>) dengan frasa verba lemah (<em>had a drop</em>).</p>
+        </div>
+        <div class="example-box correct">
+          <span class="status-tag correct">TASK 1 · BAND 8+</span>
+          <p class="sentence-en">In 1980, cars (40%) and buses (30%) were the primary choices, whereas by 2020, car usage had climbed to 55%, compared with a steady decline in bus travel.</p>
+          <p class="pedagogy-text" style="font-size: 0.9rem;">Mengelompokkan dan membandingkan paralel: <em>car usage had climbed... compared with a steady decline...</em> menggunakan pola perbandingan nominalisasi.</p>
+        </div>
+      </div>
+
+      <div style="margin-top: var(--space-lg); border-top: 1px solid var(--outline-variant); padding-top: var(--space-md);">
+        <h3 class="lesson-title">Sandbox Diagnostik Kalimat Writing Task 2</h3>
+        <p class="pedagogy-text" style="margin-top: var(--space-xs);">Muat contoh draf bermasalah atau ketik kalimat IELTS Anda sendiri untuk mendeteksi kesalahan paralelisme, konjungsi berpasangan, perbandingan tak logis, atau tanda baca penghubung.</p>
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-sm); align-items: end; margin-top: var(--space-md);">
+          <div class="field-group">
+            <label class="field-label" for="writing-preset">Pilih Contoh Kasus Latihan</label>
+            <select id="writing-preset" class="select-input" onchange="loadWritingPreset(this.value)">
+              <option value="">— Pilih skenario draf Band 6 untuk didiagnosis —</option>
+              <option value="p1">Kasus 1: Program kebijakan (infinitif vs gerund)</option>
+              <option value="p2">Kasus 2: Kerja jarak jauh (adjektiva vs klausa penuh)</option>
+              <option value="p3">Kasus 3: Perbandingan gaji antarnegara (logical trap)</option>
+              <option value="p4">Kasus 4: Not only... but also &amp; comma splice</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="runWritingAnalyzer()">Analisis Kalimat</button>
+        </div>
+        <div class="field-group" style="margin-top: var(--space-md);">
+          <label class="field-label" for="writing-input">Kalimat Bahasa Inggris Anda</label>
+          <textarea id="writing-input" class="text-input" rows="3" oninput="saveWritingDraft(this.value)">The policy aims to reduce traffic, improving air quality, and the promotion of cycling.</textarea>
+        </div>
+        <div id="writing-diagnosis-output" class="feedback-box visible" style="margin-top: var(--space-md);"></div>
+      </div>
+    </div>
+
+    <!-- 4.4 IELTS Speaking PREP Parallelism -->
+    <div class="figure-card">
+      <div class="dossier-bar">
+        <span class="dossier-pill">4.4 IELTS SPEAKING</span>
+        <span class="dossier-meta">NATURAL RHYTHM, CONTRACTIONS & PREP PARALLELISM</span>
+      </div>
+      <p class="pedagogy-text">Dalam Speaking Part 1–3, paralelisme membantu Anda berbicara terstruktur tanpa terdengar seperti membaca hafalan esai. Gunakan kontraksi alami dan daftar berirama dua atau tiga unsur.</p>
+      <div id="speaking-cards" class="compare-grid" style="margin-top: var(--space-md);"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- FINAL MASTERY QUIZ & REPORT EXPORT                        -->
+  <!-- ========================================================= -->
+  <section id="mastery-eval" class="section-block">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">EVALUASI AKHIR</span>
+        <span class="dossier-meta">UJIAN PENGUASAAN LINTAS LEVEL · 12 SOAL DIAGNOSTIK</span>
+      </div>
+      <span class="dossier-meta" id="quiz-score-badge">SKOR: 0 / 12</span>
+    </div>
+
+    <div class="hero-layout">
+      <div class="lab-panel">
+        <div class="lab-header">
+          <h3 class="lesson-title">Evaluasi Penguasaan & Diagnosis Kelemahan</h3>
+          <span class="dossier-meta" id="quiz-counter">SOAL 1 / 12</span>
+        </div>
+        <div id="quiz-prompt-area"></div>
+        <div class="option-list" id="quiz-options"></div>
+        <div class="feedback-box" id="quiz-feedback"></div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); justify-content: space-between; align-items: center;">
+          <button type="button" class="btn btn-secondary" id="quiz-prev" onclick="stepQuiz(-1)">Sebelumnya</button>
+          <button type="button" class="btn btn-primary" id="quiz-next" onclick="stepQuiz(1)">Berikutnya</button>
+        </div>
+      </div>
+
+      <aside class="figure-card">
+        <div class="dossier-bar">
+          <span class="dossier-pill">PETA PENGUASAAN</span>
+          <span class="dossier-meta">PERFORMA PER LEVEL</span>
+        </div>
+        <div class="chart-box" id="mastery-svg-container"></div>
+        <div id="error-diagnosis-log" style="margin-top: var(--space-md);"></div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); border-top: 1px solid var(--outline-variant); padding-top: var(--space-md);">
+          <button type="button" class="btn btn-primary" onclick="exportProgressReport()">Ekspor Laporan (.txt)</button>
+          <button type="button" class="btn btn-secondary" id="reset-btn" onclick="handleResetProgress(this)">Reset Progres</button>
+        </div>
+        <p id="action-status-msg" class="dossier-meta" style="margin-top: var(--space-sm);"></p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SOURCES FOOTER -->
+  <footer class="aside-box" style="margin-top: var(--space-lg);">
+    <span class="dossier-meta">SUMBER REFERENSI KURIKULUM</span>
+    <p class="pedagogy-text" style="font-size: 0.875rem; margin-top: var(--space-xs); color: var(--on-surface-variant);">
+      Disusun dari rujukan sintaksis dan persiapan IELTS akademik: materi Parallel Structure &amp; Subject-Verb Agreement (ELPT/TOEFL Skills 24–26, Grammar Monster, Test-English, Cambridge Verb Patterns), <em>From Grammar to Band 7+</em>, <em>IELTS Academic: From Accurate to Natural</em>, lembar kerja Nominalisation &amp; Collocations, serta panduan praktis Grammar C1.
+    </p>
+  </footer>
+
+</div>
+
+<api-shim></api-shim>
+<script>
+// =========================================================
+// DATA KURIKULUM LENGKAP (LEVEL 1 - LEVEL 4)
+// =========================================================
+
+const LEVEL1_LESSONS = [
+  {
+    id: `L1-1`,
+    num: `1.1`,
+    title: `What is Parallel Structure? (Prinsip Dasar Keseimbangan Kalimat)`,
+    def: `Parallel structure (paralelisme) adalah penggunaan bentuk dan fungsi gramatikal yang setara pada dua atau lebih unsur kalimat yang dihubungkan oleh kata sambung setara atau berpasangan.`,
+    func: `Menjaga ritme, kejelasan logika, dan keseimbangan beban informasi sehingga pembaca langsung memahami bahwa unsur-unsur tersebut memiliki kedudukan yang sama.`,
+    formula: `[Unsur A : Kelas/Fungsi X] + Conjunction + [Unsur B : Kelas/Fungsi X]`,
+    goodEn: `Regular exercise improves sleep, reduces stress, and boosts concentration.`,
+    goodBreakdown: [`improves sleep [V+O]`, `reduces stress [V+O]`, `and`, `boosts concentration [V+O]`],
+    badEn: `Regular exercise improves sleep, reduces stress, and boosting concentration.`,
+    badReason: `Unsur pertama dan kedua berbentuk kata kerja finit present simple (improves, reduces), tetapi unsur ketiga mendadak berubah menjadi bentuk -ing (boosting) tanpa auxiliary.`,
+    academicEn: `Urban planning aims to lower emissions, expand transit access, and protect public health.`
+  },
+  {
+    id: `L1-2`,
+    num: `1.2`,
+    title: `Parallel Words (Kata Benda, Kata Kerja, Kata Sifat, dan Keterangan)`,
+    def: `Koordinasi antar-kata tunggal yang berada pada kelas kata (part of speech) yang sama: Noun + Noun, Verb + Verb, Adjective + Adjective, atau Adverb + Adverb.`,
+    func: `Menggabungkan beberapa sifat, tindakan, atau entitas dalam satu kalimat ringkas tanpa membuat struktur terpecah.`,
+    formula: `Noun + and/or + Noun | Verb + and/or + Verb | Adj + and/but + Adj | Adv + and + Adv`,
+    goodEn: `Tamara is articulate, empathetic, and reliable.`,
+    goodBreakdown: [`articulate [Adj]`, `empathetic [Adj]`, `and`, `reliable [Adj]`],
+    badEn: `Tamara is articulate, empathy, and reliably.`,
+    badReason: `Mencampurkan kata sifat (articulate), kata benda (empathy), dan kata keterangan (reliably) setelah linking verb "is". Ingat pola: Linking Verb + Adjective.`,
+    academicEn: `The researchers collected, verified, and archived the survey responses carefully and systematically.`
+  },
+  {
+    id: `L1-3`,
+    num: `1.3`,
+    title: `Parallel Phrases (Frasa Nomina, Verba, Adjektiva, Preposisi, Infinitif, Gerund)`,
+    def: `Penyejajaran kelompok kata (frasa) sehingga pola inti frasa yang digabungkan tetap konsisten: NP + NP, VP + VP, AdjP + AdjP, Prep Phrase + Prep Phrase, To-Infinitive + To-Infinitive, atau Gerund + Gerund.`,
+    func: `Mengemas rincian informasi secara padat dalam satu klausa tanpa perlu membuka klausa baru yang boros.`,
+    formula: `[Gerund Phrase] + and + [Gerund Phrase] | [Prep + NP] + and + [Prep + NP]`,
+    goodEn: `People need time to relax, to exercise, and to spend time with their families.`,
+    goodBreakdown: [`to relax [To-Inf]`, `to exercise [To-Inf]`, `and`, `to spend time... [To-Inf]`],
+    badEn: `People need time to relax, exercise, and for spending time with family.`,
+    badReason: `Unsur ketiga memakai prepositional phrase "for spending", merusak pola to-infinitive phrase yang dimulai oleh "to relax".`,
+    academicEn: `Effective governance requires transparent budgeting, rigorous oversight, and accountable leadership.`
+  },
+  {
+    id: `L1-4`,
+    num: `1.4`,
+    title: `Parallel Clauses (Independent & Dependent Clauses)`,
+    def: `Penyejajaran dua klausa utuh (memiliki Subject + Verb sendiri) baik pada tataran independent clause maupun dependent clause (noun clause, adjective clause, adverbial clause).`,
+    func: `Menghubungkan dua gagasan lengkap yang sejajar tingkat kepentingannya atau dua alasan yang sama-sama menopang klausa induk.`,
+    formula: `[Subj Conj + S + V] + and + [Subj Conj + S + V] | [S + V] + , + FANBOYS + [S + V]`,
+    goodEn: `I support the initiative because it lowers costs and because it creates local jobs.`,
+    goodBreakdown: [`because it lowers costs [Dep. Clause]`, `and`, `because it creates local jobs [Dep. Clause]`],
+    badEn: `The report explains that prices rose and why did consumers cut spending.`,
+    badReason: `Klausa dependen kedua memakai urutan kalimat tanya (why did consumers...) alih-alih urutan pernyataan (why consumers cut spending) agar sejajar dengan noun clause pertama.`,
+    academicEn: `While older residents value stability, younger citizens prioritise flexibility and career mobility.`
+  },
+  {
+    id: `L1-5`,
+    num: `1.5`,
+    title: `Coordinating Conjunctions (And, Or, But, Nor, Yet)`,
+    def: `Kata hubung setara (bagian dari FANBOYS) yang menghubungkan dua kata, dua frasa, atau dua klausa dengan bobot tata bahasa setara.`,
+    func: `Menunjukkan penambahan (and), pilihan (or), pertentangan langsung (but), pertentangan tak terduga (yet), atau negasi ganda (nor — wajib inversi saat menghubungkan klausa).`,
+    formula: `A + (and / or / but / yet) + B | Clause 1 + , nor + Aux + S + V`,
+    goodEn: `Randy is financially independent, nor is he arrogant about his success.`,
+    goodBreakdown: [`Randy is... [Indep. Clause]`, `, nor`, `is he arrogant [Inversi Aux+S]`],
+    badEn: `The task was difficult, yet completing it on time.`,
+    badReason: `Konjungsi "yet" di sini menjembatani kontras klausa utuh ("The task was difficult"), sehingga sisi kanannya membutuhkan klausa utuh ("they completed it on time"), bukan frasa partisipial.`,
+    academicEn: `Public transport is affordable and reliable, yet many commuters still prefer private vehicles.`
+  },
+  {
+    id: `L1-6`,
+    num: `1.6`,
+    title: `Basic Correlative Conjunctions (Both...and, Either...or, Neither...nor, Not only...but also)`,
+    def: `Konjungsi berpasangan yang menekankan hubungan dua unsur. Bentuk gramatikal tepat setelah kata hubung pertama wajib sama dengan bentuk tepat setelah kata hubung kedua.`,
+    func: `Memberi penekanan retoris pada dua pilihan, dua pengecualian, atau dua fakta yang saling melengkapi.`,
+    formula: `Pair-1 + [Struktur X] + Pair-2 + [Struktur X]`,
+    goodEn: `He wants to travel either by train or by plane.`,
+    goodBreakdown: [`to travel [Shared Verb]`, `either`, `by train [Prep Phrase]`, `or`, `by plane [Prep Phrase]`],
+    badEn: `He wants either to go by train or by plane.`,
+    badReason: `Kata "either" diletakkan sebelum to-infinitive ("to go by train"), tetapi setelah "or" hanya ada prepositional phrase ("by plane"). Pindahkan "either" setelah "to go".`,
+    academicEn: `Neither the pilot project nor the regional subsidies resolved the housing shortage.`
+  },
+  {
+    id: `L1-7`,
+    num: `1.7`,
+    title: `Basic Error Recognition (Noun vs Verb, Gerund vs Infinitive, Adj vs Adv, Phrase vs Clause)`,
+    def: `Keterampilan mengenali empat jenis ketidaksesuaian paling sering di tingkat dasar sebelum memeriksa struktur kalimat yang lebih panjang.`,
+    func: `Mendeteksi pergeseran kelas kata tersembunyi di tengah daftar atau di balik tanda koma.`,
+    formula: `Cek 4 Trap: [N vs V] | [V-ing vs to-V] | [Adj vs Adv] | [Phrase vs Clause]`,
+    goodEn: `The job requires patience, accuracy, and good communication.`,
+    goodBreakdown: [`patience [Noun]`, `accuracy [Noun]`, `and`, `good communication [Noun Phrase]`],
+    badEn: `The job requires patience, being accurate, and that you communicate well.`,
+    badReason: `Mencampur Noun (patience), Gerund Phrase (being accurate), dan Noun Clause (that you communicate well) dalam satu daftar objek langsung.`,
+    academicEn: `Evaluators praised the prototype for being durable, cost-effective, and easy to assemble.`
+  }
+];
+
+const LEVEL2_LESSONS = [
+  {
+    id: `L2-1`,
+    num: `2.1`,
+    title: `Gerunds, Infinitives & Pengecualian Campuran yang Sah`,
+    def: `Secara umum koordinasi verbal menjaga pola seragam: V-ing + V-ing, to-V + to-V, atau bare infinitive + bare infinitive (setelah modal/causative). Namun, campuran tetap sah apabila dua kata kerja utama memiliki pola komplemen berbeda.`,
+    formula: `S + V + [V-ing and V-ing] | S + [V1 + V-ing] and [V2 + to-V] (sah!)`,
+    good: `She enjoys reading policy briefs and hopes to publish her own analysis.`,
+    bad: `She enjoys reading policy briefs and to write summaries.`,
+    note: `Pada contoh benar, kata kerja kedua ("hopes") memang mensyaratkan to-infinitive. Pada contoh salah, satu kata kerja "enjoys" memayungi dua objek sehingga keduanya wajib gerund.`
+  },
+  {
+    id: `L2-2`,
+    num: `2.2`,
+    title: `Parallel Structure in Complex Noun Phrases`,
+    def: `Menyeimbangkan frasa nomina yang memiliki pre-modifier (adjektiva/compound noun) serta post-modifier (of-phrase / relative clause).`,
+    formula: `[Det + Adj + Head Noun + Post-Mod] + and + [Det + Adj + Head Noun + Post-Mod]`,
+    good: `The rapid increase in vehicle ownership and the steady decline in air quality demand urgent action.`,
+    bad: `The rapid increase in vehicle ownership and air quality declining steadily demand urgent action.`,
+    note: `Unsur kedua memakai bentuk klausal/partisipial ("air quality declining") alih-alih noun phrase inti ("the steady decline in...").`
+  },
+  {
+    id: `L2-3`,
+    num: `2.3`,
+    title: `Parallel Structure with Prepositional Phrases`,
+    def: `Jika semua unsur berbagi preposisi yang sama, preposisi cukup ditulis sekali atau diulang seluruhnya. Jika preposisinya berbeda (in / through / by), setiap preposisi wajib ditulis lengkap.`,
+    formula: `by [V-ing] and (by) [V-ing] | through [NP] and by [V-ing]`,
+    good: `Students build fluency by reading widely, by listening actively, and by speaking daily.`,
+    bad: `She spends more time on research than homework.`,
+    note: `Pada "more time on research than on homework", mengulang preposisi "on" memperjelas bahwa perbandingan ditujukan pada dua bidang kegiatan, bukan waktu vs benda.`
+  },
+  {
+    id: `L2-4`,
+    num: `2.4`,
+    title: `Parallel Structure in Comparisons (As...as, More...than, Rather than, Compared with)`,
+    def: `Pembandingan wajib paralel baik secara tata bahasa maupun secara logika (membandingkan entitas selevel: gaji vs gaji, bukan gaji vs nama perusahaan).`,
+    formula: `To-V is better than To-V | The [Noun] of A is higher than that of B`,
+    good: `The average salary in Sector A is higher than that in Sector B.`,
+    bad: `The average salary in Sector A is higher than Sector B.`,
+    note: `Tanpa "that" (= the average salary), kalimat salah membandingkan "gaji" dengan "sektor". Gunakan "that of / those of" untuk kesetaraan logis.`
+  },
+  {
+    id: `L2-5`,
+    num: `2.5`,
+    title: `Correlative Constructions & Inversi (Not only...but also, Whether...or, Not...but)`,
+    def: `Mencakup not only...but also, either...or, neither...nor, whether...or, both...and, serta not...but. Saat "Not only" diletakkan di awal kalimat untuk penekanan, klausa pertama mengalami inversi.`,
+    formula: `Not only + Aux + S + V, but S + also + V | Whether [Clause] or [Clause]`,
+    good: `Not only does remote work save commuting time, but it also lowers office overheads.`,
+    bad: `She not only speaks three languages but also she has lived in five countries.`,
+    note: `"Not only" berada setelah subjek "She" (sehingga mengikat verb "speaks"), maka setelah "but also" langsung diikuti verb ("has lived"), tanpa mengulang subjek "she".`
+  },
+  {
+    id: `L2-6`,
+    num: `2.6`,
+    title: `Parallel Structure in Lists and Series (3+ Unsur Akademik)`,
+    def: `Pada daftar tiga unsur atau lebih, pastikan tidak terjadi perubahan sudut pandang atau klausa mendadak pada unsur terakhir.`,
+    formula: `Item 1 [Format X], Item 2 [Format X], and Item 3 [Format X]`,
+    good: `A balanced diet, regular physical activity, and sufficient sleep all contribute to longevity.`,
+    bad: `The report highlights the importance of exercise, a balanced diet, and to get enough sleep.`,
+    note: `Unsur pertama dan kedua berupa Noun Phrase (exercise, a balanced diet), sedangkan unsur ketiga mendadak berubah menjadi to-infinitive (to get enough sleep).`
+  },
+  {
+    id: `L2-7`,
+    num: `2.7`,
+    title: `Passive & Active Voice (Konsistensi vs Pergeseran yang Dibenarkan)`,
+    def: `Jangan mengubah voice tanpa alasan logis ("First, the oil is collected. Then it is sent..."). Namun, pergeseran aktif ke pasif justru DIBENARKAN jika mempertahankan subjek/topik yang sama agar koheren.`,
+    formula: `Konsisten: [Passive] + and + [Passive] | Sah Berbeda: [Active] + and + [Passive] (jika topik tunggal)`,
+    good: `The suspect fled the scene and was arrested two hours later.`,
+    bad: `First, the oil collects. Then it is sent to the processing plant.`,
+    note: `Contoh benar memadukan active ("fled") dan passive ("was arrested") karena "The suspect" tetap menjadi fokus kalimat. Contoh salah keliru memakai "collects" aktif untuk benda mati.`
+  },
+  {
+    id: `L2-8`,
+    num: `2.8`,
+    title: `Questions, Answers & Ellipsis (Penghilangan Unsur Berulang)`,
+    def: `Dalam wacana akademik dan tanya-jawab, kata kerja bantu atau partikel "to" yang identik sering dihilangkan (ellipsis) pada cabang kedua agar kalimat efisien tanpa merusak paralelisme.`,
+    formula: `S + Aux + V1 + and + [Aux omitted] + V2 | S + V + to + V1 + rather than + [to omitted] + V2`,
+    good: `Some citizens have supported the tax reform, while others have not [supported it].`,
+    bad: `Some citizens have supported the tax reform, while others did not.`,
+    note: `Elipsis wajib konsisten dengan auxiliary asal: "have supported" dipasangkan dengan "have not", bukan "did not".`
+  },
+  {
+    id: `L2-9`,
+    num: `2.9`,
+    title: `Error Detection & Correction in Misleading Sentences`,
+    def: `Kalimat panjang sering menyamarkan kesalahan paralelisme lewat jeda frasa preposisi atau modifier di tengah daftar. Selalu uji setiap item secara terpisah dengan head/verb utamanya.`,
+    formula: `Uji Cabang: Baca [Head + Item 1], lalu [Head + Item 2], lalu [Head + Item 3]`,
+    good: `The committee rejected the plan because it was costly, impractical, and poorly timed.`,
+    bad: `The committee rejected the plan because it was costly, impractical, and lacked timing.`,
+    note: `Jika diuji satu per satu: "it was costly" (benar), "it was impractical" (benar), "it was lacked timing" (salah total!).`
+  }
+];
+
+const DIMENSIONS = [
+  {
+    key: `grammatical`,
+    label: `1. Grammatical Parallelism`,
+    desc: `Kesejajaran berdasarkan kategori gramatikal murni (kelas kata atau jenis frasa yang identik di kedua sisi konjungsi).`,
+    example: `The survey measured <strong>income</strong> [Noun], <strong>education</strong> [Noun], and <strong>employment</strong> [Noun].`,
+    insight: `Paling mendasar dan wajib dijaga ketika satu head verb atau preposisi langsung memerintah beberapa cabang.`
+  },
+  {
+    key: `semantic`,
+    label: `2. Semantic Parallelism`,
+    desc: `Keseimbangan tingkat makna dan kategori logis. Dua unsur bisa sama-sama Noun Phrase secara gramatikal, tetapi gagal secara semantik jika tidak sekelas makna.`,
+    example: `<strong>Sah:</strong> Tuition costs in Country A exceed <strong>those</strong> in Country B.<br><strong>Cacat semantik:</strong> Tuition costs in Country A exceed <strong>Country B</strong>.`,
+    insight: `Sangat krusial dalam IELTS Task 1 saat membandingkan persentase, populasi, atau harga antarnegara.`
+  },
+  {
+    key: `syntactic`,
+    label: `3. Syntactic Coordination`,
+    desc: `Kedua cabang menempel pada nodus pohon sintaksis yang sama persis di bawah satu induk (shared matrix clause atau shared conjunction).`,
+    example: `Governments must <strong>[invest in rail]</strong> and <strong>[subsidise fares]</strong>.`,
+    insight: `Modal "must" berdiri di luar kurung koordinasi sehingga otomatis berlaku bagi kedua bare infinitive.`
+  },
+  {
+    key: `equivalence`,
+    label: `4. Structural Equivalence`,
+    desc: `Kesetaraan fungsi sintaksis meskipun bentuk permukaan berbeda. Kedua konstituen sah dikoordinasikan karena mengisi slot gramatikal yang sama (misal sama-sama Adverbial atau sama-sama Complement).`,
+    example: `The project remained <strong>underfunded</strong> [Adj/Participle] and <strong>a source of public frustration</strong> [NP].`,
+    insight: `Inilah alasan mengapa aturan kaku "bentuk huruf akhir harus selalu sama" keliru diterapkan secara membabi buta.`
+  },
+  {
+    key: `ellipsis`,
+    label: `5. Ellipsis & Shared Constituents`,
+    desc: `Penghilangan elemen berulang pada cabang kedua karena sudah dinyatakan pada cabang pertama (seperti auxiliary, subjek, atau penanda infinitif "to").`,
+    example: `By 2020, Country A's rate <strong>had reached</strong> 90%, and Country B's <strong>[had climbed]</strong> to 78%.`,
+    insight: `Elipsis terukur memberi skor Grammatical Range tinggi sekaligus menjaga kalimat tetap ringkas.`
+  },
+  {
+    key: `stylistic`,
+    label: `6. Stylistic Parallelism`,
+    desc: `Penggunaan struktur berirama (tricolon, antithesis, anaphora, dan prinsip end-weight: unsur pendek diletakkan sebelum unsur panjang) untuk memperkuat daya persuasi.`,
+    example: `Work should serve life, <strong>not the other way round</strong>; it should empower individuals, <strong>not exhaust them</strong>.`,
+    insight: `Pola kontras dan ritme tiga unsur membuat argumen IELTS Writing Task 2 dan Speaking Part 3 terdengar meyakinkan.`
+  }
+];
+
+const LEVEL3_LESSONS = [
+  {
+    id: `L3-1`,
+    num: `3.1`,
+    title: `Complex & Compound Sentences`,
+    body: `Menggabungkan dua independent clause paralel yang di dalamnya memuat subordinate clause tanpa menciptakan comma splice atau run-on.`,
+    exGood: `Although public transit is cheap, many residents still drive, and congestion continues to worsen.`,
+    exBad: `Although public transit is cheap, many residents drive, congestion worsens.`
+  },
+  {
+    id: `L3-2`,
+    num: `3.2`,
+    title: `Parallelism across Multiple Clauses`,
+    body: `Mengulang penanda subordinator (that, because, when, where) pada klausa kedua menghilangkan ambiguitas batas lingkup kalimat.`,
+    exGood: `Critics argue that the policy raises prices and that it disproportionately harms rural households.`,
+    exBad: `Critics argue that the policy raises prices and it disproportionately harms rural households (rawan terbaca sebagai klausa induk baru).`
+  },
+  {
+    id: `L3-3`,
+    num: `3.3`,
+    title: `Subordinate & Coordinate Structures`,
+    body: `Jangan mencampur dependent clause dengan independent clause seolah-olah setara di bawah konjungsi koordinatif.`,
+    exGood: `When inflation accelerates and when wages stagnate, household savings decline rapidly.`,
+    exBad: `When inflation accelerates and wages are stagnating, so savings decline.`
+  },
+  {
+    id: `L3-4`,
+    num: `3.4`,
+    title: `Academic Noun Phrases`,
+    body: `Mengemas argumen padat melalui post-modifier sejajar (of + NP atau to-infinitive complement) pada satu head noun.`,
+    exGood: `Her ability to analyse complex data and to communicate findings clearly impressed the panel.`,
+    exBad: `Her ability to analyse complex data and clear communication of findings impressed the panel.`
+  },
+  {
+    id: `L3-5`,
+    num: `3.5`,
+    title: `Parallelism in Nominalisation`,
+    body: `Mengubah rangkaian klausa verba Band 6 menjadi deretan nomina abstrak paralel Band 8 yang dihubungkan oleh verba kausal kuat.`,
+    exGood: `Industrial pollution, urban overcrowding, and inadequate sanitation contribute to widespread illness.`,
+    exBad: `Factories polluting the air, crowded cities, and when sanitation is poor cause people to get sick.`
+  },
+  {
+    id: `L3-6`,
+    num: `3.6`,
+    title: `Academic Lists & Classifications`,
+    body: `Klasifikasi tiga faktor atau dampak dalam tulisan akademik wajib menjaga keseragaman determiner dan tipe frasa.`,
+    exGood: `The programme addresses three priorities: reducing emissions, modernising grids, and subsidising solar panels.`,
+    exBad: `The programme addresses three priorities: reducing emissions, to modernise grids, and solar subsidies.`
+  },
+  {
+    id: `L3-7`,
+    num: `3.7`,
+    title: `Comparisons & Contrasts`,
+    body: `Memadukan while/whereas atau in contrast to dengan keseimbangan pasangan subjek-predikat di kedua sisi pembanding.`,
+    exGood: `Whereas Country A experienced rapid expansion, Country B recorded modest, steady growth.`,
+    exBad: `Whereas Country A experienced rapid expansion, Country B's growth was much slower and steady.`
+  },
+  {
+    id: `L3-8`,
+    num: `3.8`,
+    title: `Research & Scientific Writing`,
+    body: `Bagian metode dan hasil riset mengandalkan deretan past participle pasif atau kata kerja pelaporan paralel yang ringkas.`,
+    exGood: `Samples were collected at dawn, stored at four degrees, and analysed using mass spectrometry.`,
+    exBad: `Samples were collected at dawn, storing them at four degrees, and mass spectrometry analysed them.`
+  },
+  {
+    id: `L3-9`,
+    num: `3.9`,
+    title: `Long Sentences with Multiple Modifiers`,
+    body: `Participle clause pembuka wajib merujuk pada subjek klausa utama; jika digandakan, keduanya harus mengikat subjek yang sama (hindari dangling modifier).`,
+    exGood: `Having analysed the data and having consulted local leaders, researchers revised the forecast.`,
+    exBad: `Having analysed the data and consulting local leaders, the forecast was revised.`
+  },
+  {
+    id: `L3-10`,
+    num: `3.10`,
+    title: `Rhetorical & Argumentative Structures`,
+    body: `Struktur tricolon, antitesis, dan not only...but also berinversi memberi bobot argumentatif tinggi di esai Task 2.`,
+    exGood: `Not only does early intervention reduce long-term healthcare costs, but it also improves educational outcomes.`,
+    exBad: `Not only early intervention reduces healthcare costs, it improves education as well.`
+  },
+  {
+    id: `L3-11`,
+    num: `3.11`,
+    title: `Faulty Parallelism in Advanced Academic Writing`,
+    body: `Kesalahan khas penulis Band 6.5 muncul saat mengoordinasikan aposisi, kutipan tak langsung, atau prepositional phrase berjarak jauh.`,
+    exGood: `The study highlights both the benefits of remote work and the risks of social isolation.`,
+    exBad: `The study highlights both the benefits of remote work and that employees risk social isolation.`
+  },
+  {
+    id: `L3-12`,
+    num: `3.12`,
+    title: `Parallelism & Information Structure (End-Weight)`,
+    body: `Dalam rangkaian paralel dengan panjang berbeda, tempatkan unsur pendek lebih dulu dan unsur panjang di akhir (prinsip end-weight) agar kalimat mengalir alami.`,
+    exGood: `The reform demands patience, funding, and a long-term commitment from every level of government.`,
+    exBad: `The reform demands a long-term commitment from every level of government, funding, and patience.`
+  }
+];
+
+// =========================================================
+// DATA INTERAKTIF LAB 1, LAB 2, LAB 3, IELTS & FINAL QUIZ
+// =========================================================
+
+const LAB1_ITEMS = [
+  {
+    sentence: `Effective study habits require consistent scheduling, active recall, and __________.`,
+    slotHint: `Lihat dua unsur sebelumnya: "consistent scheduling" [Adj + Noun/Gerund] dan "active recall" [Adj + Noun].`,
+    options: [
+      { text: `testing yourself regularly`, correct: false, why: `Bentuk gerund clause ("testing yourself...") tidak sejajar secara struktur frasa nomina dengan "consistent scheduling" dan "active recall".` },
+      { text: `regular self-testing`, correct: true, why: `Tepat! "regular self-testing" [Adj + Noun] menjaga pola Noun Phrase yang konsisten dengan dua unsur sebelumnya.` },
+      { text: `to test yourself`, correct: false, why: `To-infinitive ("to test") memutus pola frasa nomina dalam daftar objek kata kerja "require".` }
+    ]
+  },
+  {
+    sentence: `The new transit policy is not only affordable __________ for daily commuters.`,
+    slotHint: `Perhatikan posisi "not only": berada tepat sebelum kata sifat "affordable" [Adjective].`,
+    options: [
+      { text: `but also it is convenient`, correct: false, why: `Memasukkan klausa penuh ("it is convenient") merusak keseimbangan dengan satu kata sifat "affordable".` },
+      { text: `but also conveniently`, correct: false, why: `"conveniently" adalah adverb, sedangkan setelah "is" kita membutuhkan adjective.` },
+      { text: `but also convenient`, correct: true, why: `Tepat! "affordable" [Adj] sejajar langsung dengan "convenient" [Adj] di dalam pasangan not only... but also.` }
+    ]
+  },
+  {
+    sentence: `He wants to attend the conference either in Jakarta __________.`,
+    slotHint: `Kata "either" diletakkan sebelum prepositional phrase "in Jakarta" [Prep + City].`,
+    options: [
+      { text: `or in Surabaya`, correct: true, why: `Tepat! "in Jakarta" [Prep Phrase] berpasangan persis dengan "in Surabaya" [Prep Phrase].` },
+      { text: `or travelling to Surabaya`, correct: false, why: `Gerund phrase ("travelling to...") tidak sejenis dengan frasa preposisi "in Jakarta".` },
+      { text: `nor Surabaya`, correct: false, why: `"either" berpasangan dengan "or", bukan "nor", dan kehilangan preposisi "in" mengurangi kejelasan.` }
+    ]
+  },
+  {
+    sentence: `The committee neither approved the proposal __________.`,
+    slotHint: `"neither" berada tepat sebelum kata kerja lampau "approved" [Past Simple Verb + Object].`,
+    options: [
+      { text: `or rejected it`, correct: false, why: `"neither" harus selalu dipasangkan dengan "nor", bukan "or".` },
+      { text: `nor did they reject it`, correct: false, why: `Tidak perlu membuka klausa inversi baru karena "neither" berada di dalam predikat setelah subjek tunggal "The committee".` },
+      { text: `nor rejected it`, correct: true, why: `Tepat! "approved the proposal" [Past Verb + Obj] sejajar langsung dengan "rejected it" [Past Verb + Obj].` }
+    ]
+  },
+  {
+    sentence: `She speaks clearly, listens attentively, and __________.`,
+    slotHint: `Perhatikan pola predikat majemuk: [Present Simple Verb + Adverb of Manner].`,
+    options: [
+      { text: `responds thoughtfully`, correct: true, why: `Tepat! "responds thoughtfully" [V + Adv] menjaga konsistensi sempurna dengan "speaks clearly" dan "listens attentively".` },
+      { text: `with thoughtful responses`, correct: false, why: `Frasa preposisi ("with...") tidak bisa menggantikan kata kerja finit ketiga.` },
+      { text: `thoughtful when responding`, correct: false, why: `Bentuk kata sifat ("thoughtful") kehilangan kata kerja utamanya.` }
+    ]
+  },
+  {
+    sentence: `Randy never misses a deadline, nor __________ careless in reviewing his sources.`,
+    slotHint: `Konjungsi "nor" menggabungkan dua klausa independen dan memicu inversi auxiliary + subject.`,
+    options: [
+      { text: `he is`, correct: false, why: `Setelah "nor" yang menghubungkan klausa independen, urutan S + V ("he is") salah; wajib inversi.` },
+      { text: `is he`, correct: true, why: `Tepat! Inversi "nor is he" [Conj + V + S] adalah struktur baku koordinasi negatif dengan "nor".` },
+      { text: `does he`, correct: false, why: `"careless" adalah adjective, sehingga membutuhkan linking verb "is", bukan auxiliary "does".` }
+    ]
+  }
+];
+
+const LAB2_ITEMS = [
+  {
+    sentence: `Walking along the riverbank, the researcher recorded water temperatures and collected soil samples.`,
+    options: [
+      { label: `Benar — Paralelisme & Modifier Sah`, correct: true, why: `Participle clause "Walking..." merujuk tepat pada subjek "the researcher", dan dua predikat ("recorded..." & "collected...") sejajar dalam Past Simple.` },
+      { label: `Salah — Dangling Modifier`, correct: false, why: `Subjek klausa utama adalah "the researcher" (pelaku aksi berjalan), jadi tidak ada dangling modifier.` },
+      { label: `Salah — Pergeseran Tenses`, correct: false, why: `Keduanya menggunakan bentuk lampau sederhana yang konsisten.` }
+    ]
+  },
+  {
+    sentence: `To study abroad is far more expensive than studying in one's home city.`,
+    options: [
+      { label: `Benar — Makna Perbandingan Sudah Logis`, correct: false, why: `Meskipun maknanya dapat ditebak, bentuk gramatikal di kiri ("To study") dan di kanan ("studying") tidak paralel.` },
+      { label: `Salah — Ketidaksejajaran Infinitif vs Gerund dalam Perbandingan`, correct: true, why: `Tepat! Dalam perbandingan "more... than...", bentuk subjek dan pembanding harus sejajar: "To study... than to study..." atau "Studying... than studying...".` },
+      { label: `Salah — Missing "that of"`, correct: false, why: `"that of" dipakai untuk membandingkan nomina kepemilikan, bukan tindakan verbal.` }
+    ]
+  },
+  {
+    sentence: `The old bridge collapsed during the storm and was rebuilt within six months.`,
+    options: [
+      { label: `Benar — Pergeseran Active ke Passive Sah (Topik Tunggal)`, correct: true, why: `Tepat! "collapsed" bersifat intransitif aktif sementara "was rebuilt" bersifat pasif karena jembatan menjadi penerima aksi bangun ulang. Pergeseran ini mempertahankan "The old bridge" sebagai topik tunggal.` },
+      { label: `Salah — Wajib Sama-sama Pasif`, correct: false, why: `Kata kerja intransitif seperti "collapse", "rise", atau "occur" tidak dapat dipasifkan ("was collapsed" salah secara gramatikal).` },
+      { label: `Salah — Kurang Konjungsi Koma`, correct: false, why: `Satu subjek dengan dua kata kerja tidak memakai koma sebelum "and".` }
+    ]
+  },
+  {
+    sentence: `Public libraries offer free internet access, quiet study spaces, and they host community workshops.`,
+    options: [
+      { label: `Benar — Kalimat Majemuk`, correct: false, why: `"free internet access" dan "quiet study spaces" adalah objek dari "offer", sehingga unsur ketiga yang tiba-tiba membuka klausa "they host..." merusak daftar tiga objek.` },
+      { label: `Salah — Pencampuran Noun Phrase dengan Klausa Penuh`, correct: true, why: `Tepat! Perbaikannya: "...free internet access, quiet study spaces, and community workshops" (tiga NP) atau memisahkan klausa ketiga dengan koma + konjungsi.` },
+      { label: `Salah — Kesalahan Preposisi`, correct: false, why: `Tidak ada isu preposisi di sini; masalah utamanya pada daftar objek tidak sejajar.` }
+    ]
+  },
+  {
+    sentence: `She enjoys cooking traditional dishes and hopes to open a small café next year.`,
+    options: [
+      { label: `Benar — Campuran Gerund & Infinitive yang Sah`, correct: true, why: `Tepat! Setiap bentuk verbal mengikuti kata kerja induknya masing-masing: "enjoys" mewajibkan gerund ("cooking"), sedangkan "hopes" mewajibkan to-infinitive ("to open").` },
+      { label: `Salah — Wajib Keduanya Gerund`, correct: false, why: `Jika diubah menjadi "hopes opening", kalimat justru menjadi tidak gramatikal karena pola "hope + to-V".` },
+      { label: `Salah — Subjek Tunggal Salah`, correct: false, why: `Subjek "She" konsisten memayungi dua kata kerja finit: "enjoys" dan "hopes".` }
+    ]
+  },
+  {
+    sentence: `The cost of living in London is considerably higher than Manchester.`,
+    options: [
+      { label: `Benar — Perbandingan Singkat`, correct: false, why: `Secara logika, kalimat ini keliru membandingkan "the cost of living" (biaya hidup) dengan "Manchester" (nama kota).` },
+      { label: `Salah — Faulty Logical Comparison (Kurang "that in")`, correct: true, why: `Tepat! Perbandingan wajib selevel: "...higher than that in Manchester" atau "...higher than Manchester's".` },
+      { label: `Salah — Adverb "considerably" Keliru`, correct: false, why: `"considerably" + comparative adalah kolokasi akademik yang sangat tepat.` }
+    ]
+  },
+  {
+    sentence: `Governments must either invest in renewable energy or facing severe climate disruptions.`,
+    options: [
+      { label: `Benar — Kontras Futuristik`, correct: false, why: `Setelah "either" ada bare infinitive ("invest") yang dipayungi modal "must", sedangkan setelah "or" ada V-ing ("facing").` },
+      { label: `Salah — Mismatch Bare Infinitive vs Participle`, correct: true, why: `Tepat! Karena berada di bawah modal "must", bentuk setelah "or" wajib bare infinitive: "...or face severe climate disruptions".` },
+      { label: `Salah — Harus Memakai "neither"`, correct: false, why: `Kalimat ini menyatakan dua pilihan dilematis ("either... or..."), bukan penyangkalan.` }
+    ]
+  },
+  {
+    sentence: `Not only did the new curriculum raise literacy rates, but it also reduced dropout numbers.`,
+    options: [
+      { label: `Benar — Inversi Correlative & Keseimbangan Klausa`, correct: true, why: `Tepat! "Not only" di awal kalimat memicu inversi ("did the new curriculum raise"), lalu "but it also reduced..." melengkapi klausa kedua secara sejajar.` },
+      { label: `Salah — Seharusnya Tanpa "did"`, correct: false, why: `Tanpa inversi auxiliary "did", penempatan "Not only" di posisi awal kalimat dianggap tidak gramatikal.` },
+      { label: `Salah — Tense Tidak Seimbang`, correct: false, why: `Keduanya berada di Past Simple ("did... raise" dan "reduced").` }
+    ]
+  }
+];
+
+const LAB3_ITEMS = [
+  {
+    prompt: `Analisis Kalimat: "The audit identified three vulnerabilities: outdated encryption, weak password policies, and how staff shared credentials informally."`,
+    question: `Mengapa kalimat akademik ini dianggap kurang rapi pada Level 3 (Advanced), meskipun "outdated encryption" dan "how staff shared..." sama-sama bisa menjadi objek?`,
+    options: [
+      { text: `Dalam daftar taksonomi resmi setelah titik dua (:), mencampurkan dua Noun Phrase ringkas dengan satu Noun Clause melanggar prinsip keseragaman daftar & end-weight.`, correct: true, why: `Tepat! Ubah unsur ketiga menjadi Noun Phrase nominalisasi: "...and informal credential sharing" agar seluruh daftar selevel dan profesional.` },
+      { text: `Noun clause tidak pernah boleh muncul dalam satu kalimat bersama Noun Phrase.`, correct: false, why: `Keliru. Koordinasi 2 unsur (NP + Noun Clause) sah secara kesetaraan fungsi, tetapi dalam daftar 3+ rincian titik dua (:), bentuk seragam jauh lebih natural di penulisan akademik.` },
+      { text: `Kata "identified" tidak dapat menerima tiga objek sekaligus.`, correct: false, why: `Kata kerja transitif bisa menerima objek majemuk berapapun selama sejajar.` }
+    ]
+  },
+  {
+    prompt: `Draf Band 6: "Because factories pollute the air, cities become crowded, and people feel stressed, public health declines."`,
+    question: `Manakah transformasi Nominalisasi Paralel yang paling tepat untuk mencapai gaya Band 8+?`,
+    options: [
+      { text: `Industrial pollution, urban overcrowding, and chronic stress contribute directly to declining public health.`, correct: true, why: `Tepat! Tiga klausa sebab diubah menjadi tiga Noun Phrase paralel padat ("Industrial pollution", "urban overcrowding", "chronic stress") yang terikat ke verba kausal "contribute to".` },
+      { text: `Polluting by factories, crowding in cities, and feeling stressed make health go down.`, correct: false, why: `Terlalu informal ("go down") dan mencampur gerund pasif-aktif yang canggung.` },
+      { text: `Factories pollute the air; cities are crowded; people are stressed; consequently health falls.`, correct: false, why: `Terlalu terfragmentasi (choppy) dengan tiga titik koma berurutan.` }
+    ]
+  },
+  {
+    prompt: `Analisis Struktur: "Success depends on consistent funding and whether local authorities enforce the regulations."`,
+    question: `Bagaimana status kesetaraan gramatikal kalimat di atas?`,
+    options: [
+      { text: `Sah secara Structural Equivalence — preposisi "on" memayungi Noun Phrase ("consistent funding") dan WH-Noun Clause ("whether..."), keduanya mengisi slot Object of Preposition.`, correct: true, why: `Tepat! Ini contoh nyata kapan bentuk berbeda tetap sah karena menempati fungsi sintaksis yang setara sebagai objek preposisi "on".` },
+      { text: `Salah mutlak — preposisi "on" tidak pernah boleh diikuti klausa "whether".`, correct: false, why: `Preposisi seperti "on", "about", dan "in" sering diikuti whether-clause atau wh-clause dalam bahasa Inggris akademik.` },
+      { text: `Salah — "funding" harus diubah menjadi "to fund".`, correct: false, why: `Preposisi "on" tidak bisa diikuti to-infinitive ("on to fund" salah).` }
+    ]
+  },
+  {
+    prompt: `Draf Panjang: "Having reviewed the historical records, the findings were presented at the symposium, and recommendations were drafted by the panel."`,
+    question: `Apa cacat sintaksis tersembunyi pada kalimat kompleks ini?`,
+    options: [
+      { text: `Dangling modifier pada pembuka ("Having reviewed..." tidak cocok dengan subjek "the findings") dan pergeseran ke pasif yang menyembunyikan pelaku.`, correct: true, why: `Tepat! Perbaikannya: "Having reviewed the historical records, the panel presented the findings at the symposium and drafted key recommendations."` },
+      { text: `Tidak boleh menggabungkan "symposium" dan "recommendations" dengan "and".`, correct: false, why: `"and" di sana menggabungkan dua klausa, bukan dua kata benda tersebut.` },
+      { text: `Kata "Having reviewed" harus diubah menjadi "Reviewing" saja.`, correct: false, why: `Masalah utamanya adalah subjek utama ("the findings") tidak melakukan aksi "review", bukan aspek perfective-nya.` }
+    ]
+  },
+  {
+    prompt: `Analisis Gaya: "The reform requires a fundamental restructuring of regional transport networks, funding, and vision."`,
+    question: `Bagaimana cara meningkatkan kejelasan kalimat ini tanpa mengubah satu kata pun?`,
+    options: [
+      { text: `Terapkan prinsip End-Weight: "The reform requires vision, funding, and a fundamental restructuring of regional transport networks."`, correct: true, why: `Tepat! Mengurutkan unsur paralel dari yang paling singkat ke yang paling panjang mencegah pembaca tersesat sebelum menemukan item kedua dan ketiga.` },
+      { text: `Tambahkan titik koma di antara setiap item daftar.`, correct: false, why: `Titik koma hanya dipakai dalam daftar jika item-itemnya sendiri mengandung koma internal.` },
+      { text: `Ubah "funding" menjadi "to fund".`, correct: false, why: `Itu justru merusak paralelisme tiga Noun Phrase.` }
+    ]
+  },
+  {
+    prompt: `Analisis Klausa: "Researchers confirmed that sleep deprivation impairs memory consolidation and it lowers emotional resilience."`,
+    question: `Perbaikan manakah yang menghilangkan ambiguitas batas subordinate clause?`,
+    options: [
+      { text: `Ulangi subordinator "that" pada cabang kedua: "...impairs memory consolidation and that it lowers emotional resilience."`, correct: true, why: `Tepat! Mengulang "that" menegaskan bahwa kedua klausa berada dalam lingkup temuan peneliti ("Researchers confirmed"), bukan pernyataan baru penulis.` },
+      { text: `Ganti "and" dengan "therefore".`, correct: false, why: `Itu akan menciptakan comma splice atau mengubah hubungan paralel menjadi sebab-akibat tanpa tanda baca yang tepat.` },
+      { text: `Hapus kata "that" pertama agar keduanya bebas.`, correct: false, why: `Menghapus "that" pertama tetap menyisakan ambiguitas apakah klausa kedua bagian dari temuan atau klausa independen baru.` }
+    ]
+  }
+];
+
+// =========================================================
+// DATA LEVEL 4 IELTS SIMULATOR
+// =========================================================
+
+const READING_DATA = {
+  passage: `
+    <p style="line-height: 1.85; font-family: var(--font-headline); font-size: 1.0625rem;">
+      Recent urban mobility studies demonstrate <span class="hl-slot-a" onclick="inspectReadingSpan('span1')" style="cursor:pointer;" title="Klik untuk analisis sintaksis">that expanding rail networks reduces road congestion</span> and <span class="hl-slot-b" onclick="inspectReadingSpan('span2')" style="cursor:pointer;" title="Klik untuk analisis sintaksis">that subsidising off-peak fares encourages commuters to abandon private vehicles</span>. Unlike highway expansion—which temporarily eases bottlenecks before inducing additional car journeys—integrated transit systems offer <span class="hl-slot-c" onclick="inspectReadingSpan('span3')" style="cursor:pointer;" title="Klik untuk analisis sintaksis">long-term predictability, lower per-capita emissions, and equitable access for low-income residents</span>.
+    </p>
+  `,
+  spans: {
+    span1: `<strong>Cabang Klausa 1:</strong> Noun clause pertama setelah "demonstrate" (Subjek: <em>expanding rail networks</em> [Gerund Phrase tunggal → verba <em>reduces</em> tunggal]).`,
+    span2: `<strong>Cabang Klausa 2:</strong> Pengulangan <em>that</em> menandakan cabang ini masih temuan studi yang sama (Subjek: <em>subsidising off-peak fares</em> → verba <em>encourages</em> tunggal).`,
+    span3: `<strong>Rangkaian 3 NP Paralel:</strong> Tiga objek langsung dari <em>offer</em>: <em>long-term predictability</em>, <em>lower per-capita emissions</em>, dan <em>equitable access...</em> (mengikuti prinsip End-Weight).`
+  },
+  question: `Pernyataan TFNG: "Highway expansion provides a permanent solution to traffic congestion while integrated transit systems primarily benefit affluent commuters."`,
+  options: [
+    { text: `TRUE`, correct: false, why: `Salah. Teks secara eksplisit mengontraskan highway expansion ("temporarily eases") dengan transit ("equitable access for low-income residents").` },
+    { text: `FALSE`, correct: true, why: `Tepat (FALSE)! Dengan mengurai paralelisme kontras "Unlike highway expansion... integrated transit systems offer...", kedua klaim dalam pernyataan jelas bertentangan dengan teks ("temporarily" vs "permanent", "low-income" vs "affluent").` },
+    { text: `NOT GIVEN`, correct: false, why: `Informasi mengenai durasi efek jalan raya dan kelompok pendapatan pengguna transit tertulis eksplisit di teks.` }
+  ]
+};
+
+const LISTENING_NOTES = [
+  {
+    id: `lis1`,
+    context: `Catatannya berbunyi: "Key methods for soil restoration include crop rotation, cover cropping, and [ 1 ] __________."`,
+    hint: `Analisis paralel: "crop rotation" [Noun Phrase] dan "cover cropping" [Noun Phrase]. Pilih isian yang cocok masuk ke slot [ 1 ] (maksimal 2 kata).`,
+    options: [
+      { text: `reducing tillage`, correct: true, why: `Tepat! "reducing tillage" [Gerund Noun Phrase] atau frasa nomina lain seperti "compost application" mengisi slot objek paralel "include" secara alami.` },
+      { text: `to plough less`, correct: false, why: `To-infinitive tidak sejajar dengan daftar frasa nomina setelah "include".` },
+      { text: `farmers stop burning`, correct: false, why: `Klausa penuh S+V merusak struktur daftar catatan Note Completion.` }
+    ]
+  },
+  {
+    id: `lis2`,
+    context: `Catatannya berbunyi: "The museum exhibit was praised not only for its interactive displays but also for its [ 2 ] __________."`,
+    hint: `Perhatikan struktur paralel preposisi berulang: "for its + [Adjective + Noun]".`,
+    options: [
+      { text: `clearly explaining`, correct: false, why: `Setelah possessive determiner "its", wajib diisi Noun / Noun Phrase, bukan adverb + participle.` },
+      { text: `clear explanations`, correct: true, why: `Tepat! "clear explanations" [Adj + Plural Noun] sejajar persis dengan "interactive displays".` },
+      { text: `explained clearly`, correct: false, why: `Verb past tense tidak bisa mengikuti determiner kepemilikan "its".` }
+    ]
+  }
+];
+
+const WRITING_PRESETS = {
+  p1: `The policy aims to reduce traffic, improving air quality, and the promotion of cycling.`,
+  p2: `Working from home is both more flexible and it saves money.`,
+  p3: `The salary in Company A is higher than Company B.`,
+  p4: `Not only it reduces carbon emissions, however it also creates green jobs.`
+};
+
+const SPEAKING_DATA = [
+  {
+    part: `SPEAKING PART 1 · HOBI & RUTINITAS`,
+    question: `How do you usually spend your weekends?`,
+    band6: `I usually like reading books, watch movies, and sometimes I go to visit my friends.`,
+    band8: `Well, I tend to keep things pretty balanced—I'll catch up on some reading, go for a long run, and meet up with a few friends for dinner.`,
+    note: `Memakai tiga verb phrase bare infinitive setelah modal "'ll" (catch up..., go for..., meet up...) serta kontraksi natural ("I'll").`
+  },
+  {
+    part: `SPEAKING PART 3 · OPINI & PERBANDINGAN`,
+    question: `Is online education as effective as traditional classroom learning?`,
+    band6: `Studying online is more flexible than to attend physical classes, but interaction is less.`,
+    band8: `In terms of scheduling, studying online is certainly more flexible than attending physical classes. That said, face-to-face seminars are far better for building rapport and sparking spontaneous debate.`,
+    note: `Perbandingan sejajar sempurna ("studying online" vs "attending physical classes") dan pasangan gerund ("building rapport and sparking...").`
+  }
+];
+
+// =========================================================
+// FINAL MASTERY QUIZ (12 SOAL LINTAS LEVEL)
+// =========================================================
+
+const FINAL_QUIZ = [
+  { level: `Level 1`, cat: `Basic Words`, q: `Manakah kalimat yang paralel secara kelas kata setelah linking verb?`, opts: [`The briefing was concise, informative, and persuasive.`, `The briefing was concise, informative, and persuaded everyone.`, `The briefing was concisely, informative, and persuasive.`], ans: 0, exp: `Ketiganya adalah adjective (concise, informative, persuasive) setelah linking verb "was".` },
+  { level: `Level 1`, cat: `Correlative`, q: `Pilih kalimat dengan penempatan "either... or" yang paling tepat:`, opts: [`Students can either submit the essay online or by post.`, `Students can submit the essay either online or by post.`, `Students either can submit the essay online or by post.`], ans: 1, exp: `"online" (adverb/place) dan "by post" (prepositional phrase adverbial) keduanya mengikuti verb + objek "submit the essay".` },
+  { level: `Level 1`, cat: `Nor Inversion`, q: `Lengkapi koordinasi negatif berikut: "The proposal lacks clear metrics, nor __________ a realistic timeline."`, opts: [`it provides`, `does it provide`, `provides it`], ans: 1, exp: `"nor" yang menghubungkan dua klausa independen memicu inversi auxiliary + subject + bare verb ("does it provide").` },
+  { level: `Level 2`, cat: `Comparisons`, q: `Perbaiki kalimat berikut: "Reading print books is often easier on the eyes than to read on a backlit screen."`, opts: [`...than reading on a backlit screen.`, `...than read on a backlit screen.`, `...than if you read on a backlit screen.`], ans: 0, exp: `Subjek kalimat adalah gerund phrase ("Reading print books"), sehingga pembanding setelah "than" juga harus gerund phrase ("reading on a backlit screen").` },
+  { level: `Level 2`, cat: `Logical Comparison`, q: `Pilih perbaikan logis terbaik untuk "Internet penetration in Country A is higher than Country B":`, opts: [`...higher than Country B's penetration is.`, `...higher than that of Country B.`, `...higher than Country B has.`], ans: 1, exp: `Gunakan pronomina penunjuk "that of" untuk membandingkan tingkat penetrasi internet dengan tingkat penetrasi internet, bukan dengan negaranya.` },
+  { level: `Level 2`, cat: `Voice Shift`, q: `Manakah kombinasi Active + Passive yang justru sah dan lebih natural?`, opts: [`The raw glass collects in bins and then melts in a furnace.`, `The bill passed the lower house and was signed into law the next day.`, `First, the machine cuts the timber, and then it is sanding by workers.`], ans: 1, exp: `Subjek tunggal "The bill" dipertahankan konsisten sebagai topik: ia lolos parlemen (intransitif/aktif) lalu ditandatangani (pasif).` },
+  { level: `Level 2`, cat: `Ellipsis`, q: `Pilih elipsis yang gramatikal: "Many residents have embraced cycling, whereas commuters from suburbs __________."`, opts: [`are not`, `did not`, `have not`], ans: 2, exp: `Auxiliary pada klausa pertama adalah "have" (Present Perfect), sehingga elipsis wajib menggunakan "have not".` },
+  { level: `Level 3`, cat: `Equivalence`, q: `Kalimat manakah yang menunjukkan Structural Equivalence yang sah meskipun bentuk permukaannya berbeda?`, opts: [`The policy aims to cut waste and reducing emissions.`, `The audit exposed severe delays and how contractors bypassed safety checks.`, `She is not only intelligent but also works hard.`], ans: 1, exp: `Noun Phrase ("severe delays") dan Noun Clause ("how contractors bypassed...") sama-sama mengisi slot Direct Object dari "exposed".` },
+  { level: `Level 3`, cat: `Subordinate Clauses`, q: `Manakah versi yang menghilangkan ambiguitas batas subordinate clause?`, opts: [`The data shows that prices stabilised and wages began recovering.`, `The data shows that prices stabilised and that wages began recovering.`, `The data shows prices stabilised, and wages began recovering.`], ans: 1, exp: `Mengulang subordinator "that" menegaskan kedua fakta masih merupakan temuan dari "The data shows".` },
+  { level: `Level 3`, cat: `Nominalisation`, q: `Pilih transformasi nominalisasi paralel paling tepat untuk "When cities grow too fast and buses are unreliable, people buy cars":`, opts: [`Rapid urban growth and unreliable public transport drive rising car ownership.`, `Cities growing fast and unreliability of buses make people to buy cars.`, `Urban growth rapidly and public transport unreliable increase cars.`], ans: 0, exp: `"Rapid urban growth" dan "unreliable public transport" adalah dua NP nominalisasi paralel yang menjadi subjek dari "drive".` },
+  { level: `Level 4`, cat: `IELTS Writing`, q: `Perbaiki kalimat Task 1: "Sales rose sharply in 2010, and there was a gradual fall in prices." — atau manakah pasangan paralel "Subject + V + Adv"?`, opts: [`Sales rose sharply in 2010, whereas prices fell gradually.`, `Sales rose sharply in 2010, whereas prices had falling gradually.`, `Sales had a sharp rise in 2010, whereas prices falling gradually.`], ans: 0, exp: `Pola paralel "Sales rose sharply" [S+V+Adv] berimbang dengan "prices fell gradually" [S+V+Adv].` },
+  { level: `Level 4`, cat: `IELTS Inversion`, q: `Manakah kalimat Task 2 dengan "Not only" yang paling akurat untuk Band 8?`, opts: [`Not only public parks improve mental health, but they also cool urban areas.`, `Not only do public parks improve mental health, but they also cool urban areas.`, `Not only do public parks improve mental health, also cooling urban areas.`], ans: 1, exp: `"Not only" di awal kalimat memicu inversi "do public parks improve", diikuti klausa penuh kedua "but they also cool...".` }
+];
+
+// =========================================================
+// APPLICATION STATE & PERSISTENCE
+// =========================================================
+
+let appState = {
+  completedLessons: [],
+  lab1Idx: 0,
+  lab1Answers: {},
+  lab2Idx: 0,
+  lab2Answers: {},
+  lab3Idx: 0,
+  lab3Answers: {},
+  activeDim: `grammatical`,
+  readingAnswer: null,
+  listeningAnswers: {},
+  quizIdx: 0,
+  quizAnswers: {},
+  writingDraft: `The policy aims to reduce traffic, improving air quality, and the promotion of cycling.`
+};
+
+async function saveState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+      await window.notebookAppApi.setAppState(appState);
+    }
+  } catch (e) {
+    // Fallback silent in local preview
+  }
+}
+
+function updateProgressUI() {
+  const totalLessons = LEVEL1_LESSONS.length + LEVEL2_LESSONS.length + LEVEL3_LESSONS.length;
+  const doneLessons = appState.completedLessons.length;
+
+  const l1Done = LEVEL1_LESSONS.filter(function(l) { return appState.completedLessons.indexOf(l.id) !== -1; }).length;
+  const l2Done = LEVEL2_LESSONS.filter(function(l) { return appState.completedLessons.indexOf(l.id) !== -1; }).length;
+  const l3Done = LEVEL3_LESSONS.filter(function(l) { return appState.completedLessons.indexOf(l.id) !== -1; }).length;
+
+  const l1Counter = document.getElementById(`l1-counter`);
+  if (l1Counter) l1Counter.textContent = l1Done + ` / ` + LEVEL1_LESSONS.length + ` SELESAI`;
+  const l2Counter = document.getElementById(`l2-counter`);
+  if (l2Counter) l2Counter.textContent = l2Done + ` / ` + LEVEL2_LESSONS.length + ` SELESAI`;
+  const l3Counter = document.getElementById(`l3-counter`);
+  if (l3Counter) l3Counter.textContent = l3Done + ` / ` + LEVEL3_LESSONS.length + ` SELESAI`;
+
+  const labTotal = LAB1_ITEMS.length + LAB2_ITEMS.length + LAB3_ITEMS.length;
+  const lab1Done = Object.keys(appState.lab1Answers).length;
+  const lab2Done = Object.keys(appState.lab2Answers).length;
+  const lab3Done = Object.keys(appState.lab3Answers).length;
+  const labsDone = lab1Done + lab2Done + lab3Done;
+
+  const quizDone = Object.keys(appState.quizAnswers).length;
+  let totalAnswered = 0;
+  let totalCorrect = 0;
+
+  [appState.lab1Answers, appState.lab2Answers, appState.lab3Answers, appState.listeningAnswers, appState.quizAnswers].forEach(function(bucket) {
+    Object.keys(bucket).forEach(function(k) {
+      totalAnswered++;
+      if (bucket[k] && bucket[k].correct) totalCorrect++;
+    });
+  });
+  if (appState.readingAnswer) {
+    totalAnswered++;
+    if (appState.readingAnswer.correct) totalCorrect++;
+  }
+
+  const acc = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+  const totalItems = totalLessons + labTotal + FINAL_QUIZ.length;
+  const completedItems = doneLessons + labsDone + quizDone;
+  const pct = Math.round((completedItems / totalItems) * 100);
+
+  const bar = document.getElementById(`overall-progress-bar`);
+  if (bar) bar.style.width = pct + `%`;
+
+  const kpiMod = document.getElementById(`kpi-modules`);
+  if (kpiMod) kpiMod.textContent = doneLessons + ` / ` + totalLessons;
+
+  const kpiAcc = document.getElementById(`kpi-accuracy`);
+  if (kpiAcc) kpiAcc.textContent = acc + `%`;
+
+  const kpiLabs = document.getElementById(`kpi-labs`);
+  if (kpiLabs) kpiLabs.textContent = labsDone + ` / ` + labTotal;
+
+  const kpiQuiz = document.getElementById(`kpi-quiz`);
+  if (kpiQuiz) kpiQuiz.textContent = quizDone + ` / ` + FINAL_QUIZ.length;
+
+  let quizScore = 0;
+  Object.keys(appState.quizAnswers).forEach(function(k) {
+    if (appState.quizAnswers[k].correct) quizScore++;
+  });
+  const quizBadge = document.getElementById(`quiz-score-badge`);
+  if (quizBadge) quizBadge.textContent = `SKOR: ` + quizScore + ` / ` + FINAL_QUIZ.length;
+
+  const bandEst = document.getElementById(`band-estimate`);
+  if (bandEst) {
+    if (pct >= 75 && acc >= 80) bandEst.textContent = `ESTIMASI: BAND 8.0+ READY`;
+    else if (pct >= 45 && acc >= 70) bandEst.textContent = `ESTIMASI: BAND 7.0 – 7.5`;
+    else if (completedItems > 0) bandEst.textContent = `ESTIMASI: PROGRES MENENGAH`;
+    else bandEst.textContent = `ESTIMASI: MULAI BELAJAR`;
+  }
+
+  renderMasteryChartAndErrors();
+}
+
+function toggleLessonMastery(id) {
+  const idx = appState.completedLessons.indexOf(id);
+  if (idx === -1) appState.completedLessons.push(id);
+  else appState.completedLessons.splice(idx, 1);
+
+  const card = document.getElementById(`card-` + id);
+  const btn = document.getElementById(`btn-` + id);
+  const mastered = appState.completedLessons.indexOf(id) !== -1;
+  if (card) card.classList.toggle(`is-mastered`, mastered);
+  if (btn) {
+    btn.classList.toggle(`active`, mastered);
+    btn.textContent = mastered ? `Dikuasai` : `Tandai Selesai`;
+  }
+  updateProgressUI();
+  saveState();
+}
+
+// =========================================================
+// RENDERING KURIKULUM LEVEL 1, 2, 3
+// =========================================================
+
+function renderLevel1() {
+  const container = document.getElementById(`level-1-lessons`);
+  if (!container) return;
+  container.innerHTML = LEVEL1_LESSONS.map(function(l) {
+    const mastered = appState.completedLessons.indexOf(l.id) !== -1;
+    const tokensHtml = l.goodBreakdown.map(function(t) {
+      return `<span class="syn-token"><strong>${t}</strong></span>`;
+    }).join(``);
+    return `
+      <article class="lesson-card ${mastered ? `is-mastered` : ``}" id="card-${l.id}">
+        <div class="lesson-header">
+          <div class="lesson-title-group">
+            <span class="index-num">${l.num}</span>
+            <h3 class="lesson-title">${l.title}</h3>
+          </div>
+          <button type="button" class="btn btn-secondary btn-mastery ${mastered ? `active` : ``}" id="btn-${l.id}" onclick="toggleLessonMastery('${l.id}')">${mastered ? `Dikuasai` : `Tandai Selesai`}</button>
+        </div>
+        <div class="lesson-meta-grid">
+          <div class="pedagogy-block">
+            <span class="pedagogy-label">Definisi Sederhana</span>
+            <p class="pedagogy-text">${l.def}</p>
+          </div>
+          <div class="pedagogy-block">
+            <span class="pedagogy-label">Fungsi &amp; Makna</span>
+            <p class="pedagogy-text">${l.func}</p>
+          </div>
+        </div>
+        <div class="pedagogy-block">
+          <span class="pedagogy-label">Formula / Pola Struktur</span>
+          <div class="formula-strip">${l.formula}</div>
+        </div>
+        <div class="compare-grid">
+          <div class="example-box correct">
+            <span class="status-tag correct">BENAR</span>
+            <p class="sentence-en">${l.goodEn}</p>
+            <span class="pedagogy-label" style="margin-top: var(--space-xs);">Grammatical Breakdown</span>
+            <div class="breakdown-row">${tokensHtml}</div>
+          </div>
+          <div class="example-box incorrect">
+            <span class="status-tag incorrect">SALAH</span>
+            <p class="sentence-en">${l.badEn}</p>
+            <span class="pedagogy-label" style="margin-top: var(--space-xs);">Alasan Kesalahan</span>
+            <p class="pedagogy-text" style="font-size: 0.92rem;">${l.badReason}</p>
+          </div>
+        </div>
+        <div class="academic-band">
+          <span class="status-tag academic">KONTEKS AKADEMIK</span>
+          <p class="sentence-en" style="margin:0;">${l.academicEn}</p>
+        </div>
+      </article>
+    `;
+  }).join(``);
+}
+
+function renderLevel2() {
+  const container = document.getElementById(`level-2-lessons`);
+  if (!container) return;
+  container.innerHTML = LEVEL2_LESSONS.map(function(l) {
+    const mastered = appState.completedLessons.indexOf(l.id) !== -1;
+    return `
+      <article class="lesson-card ${mastered ? `is-mastered` : ``}" id="card-${l.id}">
+        <div class="lesson-header">
+          <div class="lesson-title-group">
+            <span class="index-num">${l.num}</span>
+            <h3 class="lesson-title">${l.title}</h3>
+          </div>
+          <button type="button" class="btn btn-secondary btn-mastery ${mastered ? `active` : ``}" id="btn-${l.id}" onclick="toggleLessonMastery('${l.id}')">${mastered ? `Dikuasai` : `Tandai Selesai`}</button>
+        </div>
+        <p class="pedagogy-text">${l.def}</p>
+        <div class="formula-strip">${l.formula}</div>
+        <div class="example-box correct">
+          <span class="status-tag correct">BENAR</span>
+          <p class="sentence-en">${l.good}</p>
+        </div>
+        <div class="example-box incorrect">
+          <span class="status-tag incorrect">SALAH</span>
+          <p class="sentence-en">${l.bad}</p>
+        </div>
+        <p class="pedagogy-text" style="font-size: 0.92rem; color: var(--on-surface-variant);"><strong>Analisis:</strong> ${l.note}</p>
+      </article>
+    `;
+  }).join(``);
+}
+
+function renderDimensions() {
+  const tabs = document.getElementById(`dimension-tabs`);
+  const detail = document.getElementById(`dimension-detail`);
+  if (!tabs || !detail) return;
+  tabs.innerHTML = DIMENSIONS.map(function(d) {
+    const active = appState.activeDim === d.key;
+    return `<button type="button" class="dim-btn ${active ? `active` : ``}" onclick="selectDimension('${d.key}')">${d.label}</button>`;
+  }).join(``);
+
+  const cur = DIMENSIONS.find(function(d) { return d.key === appState.activeDim; }) || DIMENSIONS[0];
+  detail.innerHTML = `
+    <div class="aside-box" style="border-radius: var(--rounded);">
+      <h4 class="lesson-title">${cur.label}</h4>
+      <p class="pedagogy-text" style="margin-top: var(--space-xs);">${cur.desc}</p>
+      <div class="example-box correct" style="margin-top: var(--space-sm);">
+        <span class="status-tag neutral">CONTOH ANALISIS</span>
+        <p class="sentence-en">${cur.example}</p>
+      </div>
+      <p class="pedagogy-text" style="margin-top: var(--space-sm); font-size: 0.92rem;"><strong>Implikasi IELTS:</strong> ${cur.insight}</p>
+    </div>
+  `;
+}
+
+function selectDimension(key) {
+  appState.activeDim = key;
+  renderDimensions();
+  saveState();
+}
+
+function renderLevel3() {
+  const container = document.getElementById(`level-3-lessons`);
+  if (!container) return;
+  container.innerHTML = LEVEL3_LESSONS.map(function(l) {
+    const mastered = appState.completedLessons.indexOf(l.id) !== -1;
+    return `
+      <article class="lesson-card ${mastered ? `is-mastered` : ``}" id="card-${l.id}">
+        <div class="lesson-header">
+          <div class="lesson-title-group">
+            <span class="index-num">${l.num}</span>
+            <h3 class="lesson-title">${l.title}</h3>
+          </div>
+          <button type="button" class="btn btn-secondary btn-mastery ${mastered ? `active` : ``}" id="btn-${l.id}" onclick="toggleLessonMastery('${l.id}')">${mastered ? `Dikuasai` : `Tandai Selesai`}</button>
+        </div>
+        <p class="pedagogy-text">${l.body}</p>
+        <details class="inline-drawer">
+          <summary>Lihat Bandingkan Struktur Akademik (${l.num})</summary>
+          <div style="display: flex; flex-direction: column; gap: var(--space-sm); margin-top: var(--space-sm);">
+            <div class="example-box correct">
+              <span class="status-tag correct">BAND 8+</span>
+              <p class="sentence-en">${l.exGood}</p>
+            </div>
+            <div class="example-box incorrect">
+              <span class="status-tag incorrect">CACAT LANJUT</span>
+              <p class="sentence-en">${l.exBad}</p>
+            </div>
+          </div>
+        </details>
+      </article>
+    `;
+  }).join(``);
+}
+
+// =========================================================
+// INTERACTIVE LABS 1, 2, 3 & FINAL QUIZ ENGINE
+// =========================================================
+
+function renderLab(config) {
+  const idx = appState[config.idxKey];
+  const items = config.items;
+  const item = items[idx];
+  const saved = appState[config.ansKey][idx];
+
+  const progEl = document.getElementById(config.progId);
+  if (progEl) progEl.textContent = config.labelPrefix + ` ` + (idx + 1) + ` / ` + items.length;
+
+  const promptEl = document.getElementById(config.promptId);
+  if (promptEl) {
+    if (config.mode === `lab1`) {
+      promptEl.innerHTML = `<div class="formula-strip">${item.sentence}</div><p class="pedagogy-text" style="margin-top: var(--space-xs); font-size:0.9rem; color: var(--on-surface-variant);">${item.slotHint}</p>`;
+    } else if (config.mode === `lab2`) {
+      promptEl.innerHTML = `<div class="academic-band"><span class="status-tag neutral">KALIMAT UJI</span><p class="sentence-en">${item.sentence}</p></div>`;
+    } else if (config.mode === `lab3`) {
+      promptEl.innerHTML = `<div class="academic-band"><span class="status-tag academic">KONTEKS LANJUT</span><p class="sentence-en">${item.prompt}</p><p class="pedagogy-text" style="margin-top: var(--space-xs); font-weight:600;">${item.question}</p></div>`;
+    }
+  }
+
+  const optsEl = document.getElementById(config.optsId);
+  if (optsEl) {
+    optsEl.innerHTML = item.options.map(function(opt, oIdx) {
+      let cls = `option-btn`;
+      if (saved && saved.choice === oIdx) {
+        cls += opt.correct ? ` selected-correct` : ` selected-wrong`;
+      }
+      const txt = opt.text || opt.label;
+      return `<button type="button" class="${cls}" onclick="${config.answerFn}(${oIdx})">${txt}</button>`;
+    }).join(``);
+  }
+
+  const fbEl = document.getElementById(config.fbId);
+  if (fbEl) {
+    if (saved) {
+      const chosen = item.options[saved.choice];
+      fbEl.className = `feedback-box visible ` + (chosen.correct ? `is-correct` : `is-wrong`);
+      fbEl.innerHTML = `<strong>${chosen.correct ? `Analisis Tepat:` : `Perlu Koreksi:`}</strong> ${chosen.why}`;
+    } else {
+      fbEl.className = `feedback-box`;
+      fbEl.innerHTML = ``;
+    }
+  }
+
+  const prevBtn = document.getElementById(config.prevId);
+  const nextBtn = document.getElementById(config.nextId);
+  if (prevBtn) prevBtn.disabled = idx === 0;
+  if (nextBtn) nextBtn.disabled = idx === items.length - 1;
+}
+
+const LAB1_CFG = { mode: `lab1`, items: LAB1_ITEMS, idxKey: `lab1Idx`, ansKey: `lab1Answers`, progId: `lab1-progress`, promptId: `lab1-prompt-area`, optsId: `lab1-options`, fbId: `lab1-feedback`, prevId: `lab1-prev`, nextId: `lab1-next`, labelPrefix: `SOAL`, answerFn: `answerLab1` };
+const LAB2_CFG = { mode: `lab2`, items: LAB2_ITEMS, idxKey: `lab2Idx`, ansKey: `lab2Answers`, progId: `lab2-progress`, promptId: `lab2-prompt-area`, optsId: `lab2-options`, fbId: `lab2-feedback`, prevId: `lab2-prev`, nextId: `lab2-next`, labelPrefix: `KASUS`, answerFn: `answerLab2` };
+const LAB3_CFG = { mode: `lab3`, items: LAB3_ITEMS, idxKey: `lab3Idx`, ansKey: `lab3Answers`, progId: `lab3-progress`, promptId: `lab3-prompt-area`, optsId: `lab3-options`, fbId: `lab3-feedback`, prevId: `lab3-prev`, nextId: `lab3-next`, labelPrefix: `TANTANGAN`, answerFn: `answerLab3` };
+
+function answerLab1(choice) {
+  const item = LAB1_ITEMS[appState.lab1Idx];
+  appState.lab1Answers[appState.lab1Idx] = { choice: choice, correct: !!item.options[choice].correct };
+  renderLab(LAB1_CFG);
+  updateProgressUI();
+  saveState();
+}
+function stepLab1(delta) {
+  const next = appState.lab1Idx + delta;
+  if (next >= 0 && next < LAB1_ITEMS.length) {
+    appState.lab1Idx = next;
+    renderLab(LAB1_CFG);
+    saveState();
+  }
+}
+
+function answerLab2(choice) {
+  const item = LAB2_ITEMS[appState.lab2Idx];
+  appState.lab2Answers[appState.lab2Idx] = { choice: choice, correct: !!item.options[choice].correct };
+  renderLab(LAB2_CFG);
+  updateProgressUI();
+  saveState();
+}
+function stepLab2(delta) {
+  const next = appState.lab2Idx + delta;
+  if (next >= 0 && next < LAB2_ITEMS.length) {
+    appState.lab2Idx = next;
+    renderLab(LAB2_CFG);
+    saveState();
+  }
+}
+
+function answerLab3(choice) {
+  const item = LAB3_ITEMS[appState.lab3Idx];
+  appState.lab3Answers[appState.lab3Idx] = { choice: choice, correct: !!item.options[choice].correct };
+  renderLab(LAB3_CFG);
+  updateProgressUI();
+  saveState();
+}
+function stepLab3(delta) {
+  const next = appState.lab3Idx + delta;
+  if (next >= 0 && next < LAB3_ITEMS.length) {
+    appState.lab3Idx = next;
+    renderLab(LAB3_CFG);
+    saveState();
+  }
+}
+
+// =========================================================
+// LEVEL 4 IELTS SIMULATORS
+// =========================================================
+
+function renderIELTSModules() {
+  const readBox = document.getElementById(`reading-module`);
+  if (readBox) {
+    const savedR = appState.readingAnswer;
+    const optsHtml = READING_DATA.options.map(function(o, i) {
+      let cls = `option-btn`;
+      if (savedR && savedR.choice === i) cls += o.correct ? ` selected-correct` : ` selected-wrong`;
+      return `<button type="button" class="${cls}" onclick="answerReading(${i})">${o.text}</button>`;
+    }).join(``);
+    let fbHtml = ``;
+    if (savedR) {
+      const ch = READING_DATA.options[savedR.choice];
+      fbHtml = `<div class="feedback-box visible ${ch.correct ? `is-correct` : `is-wrong`}" style="margin-top: var(--space-sm);"><strong>${ch.correct ? `Tepat:` : `Jebakan Reading:`}</strong> ${ch.why}</div>`;
+    }
+    readBox.innerHTML = `
+      <div class="aside-box" style="border-radius: var(--rounded);">${READING_DATA.passage}</div>
+      <div id="reading-span-info" class="feedback-box visible" style="margin-top: var(--space-sm);">Klik salah satu frasa berwarna pada bacaan di atas untuk membedah struktur paralelnya.</div>
+      <p class="pedagogy-text" style="margin-top: var(--space-md); font-weight: 600;">${READING_DATA.question}</p>
+      <div class="option-list" style="margin-top: var(--space-sm);">${optsHtml}</div>
+      ${fbHtml}
+    `;
+  }
+
+  const lisBox = document.getElementById(`listening-module`);
+  if (lisBox) {
+    lisBox.innerHTML = `<div class="compare-grid">` + LISTENING_NOTES.map(function(item, nIdx) {
+      const savedL = appState.listeningAnswers[nIdx];
+      const opts = item.options.map(function(o, oIdx) {
+        let cls = `option-btn`;
+        if (savedL && savedL.choice === oIdx) cls += o.correct ? ` selected-correct` : ` selected-wrong`;
+        return `<button type="button" class="${cls}" onclick="answerListening(${nIdx}, ${oIdx})">${o.text}</button>`;
+      }).join(``);
+      let fb = ``;
+      if (savedL) {
+        const ch = item.options[savedL.choice];
+        fb = `<div class="feedback-box visible ${ch.correct ? `is-correct` : `is-wrong`}" style="margin-top: var(--space-sm);"><strong>${ch.correct ? `Prediksi Benar:` : `Kurang Tepat:`}</strong> ${ch.why}</div>`;
+      }
+      return `
+        <div class="lesson-card" style="padding: var(--space-md);">
+          <span class="status-tag neutral">NOTE COMPLETION 0${nIdx + 1}</span>
+          <p class="sentence-en">${item.context}</p>
+          <p class="pedagogy-text" style="font-size: 0.88rem; color: var(--on-surface-variant);">${item.hint}</p>
+          <div style="display:flex; flex-direction:column; gap: var(--space-xs);">${opts}</div>
+          ${fb}
+        </div>
+      `;
+    }).join(``) + `</div>`;
+  }
+
+  const spkBox = document.getElementById(`speaking-cards`);
+  if (spkBox) {
+    spkBox.innerHTML = SPEAKING_DATA.map(function(s) {
+      return `
+        <div class="lesson-card" style="padding: var(--space-md);">
+          <span class="status-tag neutral">${s.part}</span>
+          <p class="pedagogy-text" style="font-weight: 600;">Pertanyaan: "${s.question}"</p>
+          <div class="example-box incorrect">
+            <span class="status-tag incorrect">BAND 6 (PATAH)</span>
+            <p class="sentence-en" style="font-size:0.95rem;">${s.band6}</p>
+          </div>
+          <div class="example-box correct">
+            <span class="status-tag correct">BAND 8+ (ALAMI)</span>
+            <p class="sentence-en" style="font-size:0.95rem;">${s.band8}</p>
+          </div>
+          <p class="pedagogy-text" style="font-size: 0.88rem; color: var(--on-surface-variant);"><strong>Catatan Kefasihan:</strong> ${s.note}</p>
+        </div>
+      `;
+    }).join(``);
+  }
+}
+
+function inspectReadingSpan(key) {
+  const el = document.getElementById(`reading-span-info`);
+  if (el && READING_DATA.spans[key]) {
+    el.innerHTML = READING_DATA.spans[key];
+  }
+}
+
+function answerReading(choice) {
+  appState.readingAnswer = { choice: choice, correct: !!READING_DATA.options[choice].correct };
+  renderIELTSModules();
+  updateProgressUI();
+  saveState();
+}
+
+function answerListening(nIdx, choice) {
+  appState.listeningAnswers[nIdx] = { choice: choice, correct: !!LISTENING_NOTES[nIdx].options[choice].correct };
+  renderIELTSModules();
+  updateProgressUI();
+  saveState();
+}
+
+function loadWritingPreset(key) {
+  const input = document.getElementById(`writing-input`);
+  if (!input || !key || !WRITING_PRESETS[key]) return;
+  input.value = WRITING_PRESETS[key];
+  appState.writingDraft = input.value;
+  runWritingAnalyzer();
+  saveState();
+}
+
+function saveWritingDraft(val) {
+  appState.writingDraft = val;
+  saveState();
+}
+
+function runWritingAnalyzer() {
+  const input = document.getElementById(`writing-input`);
+  const out = document.getElementById(`writing-diagnosis-output`);
+  if (!input || !out) return;
+  const text = input.value.trim();
+  if (text.length < 10) {
+    out.className = `feedback-box visible is-wrong`;
+    out.innerHTML = `<strong>Input terlalu pendek:</strong> Tulis minimal satu kalimat lengkap Bahasa Inggris (10+ karakter) untuk dianalisis.`;
+    return;
+  }
+
+  const findings = [];
+  const lower = text.toLowerCase();
+
+  if (/\bto\s+[a-z]+,\s*[a-z]+ing\b/.test(lower) || /\b[a-z]+ing,\s*and\s+the\s+[a-z]+/.test(lower)) {
+    findings.push(`<strong>Ketidaksejajaran Infinitif / Gerund / Noun:</strong> Terdeteksi pencampuran bentuk <em>to-V</em> dengan <em>-ing</em> atau frasa nomina dalam satu daftar. Samakan menjadi tiga infinitif atau tiga gerund (contoh: <em>aims to reduce traffic, improve air quality, and promote cycling</em>).`);
+  }
+  if (/\bboth\b[^.?!]+?\band\s+(it|they|he|she|we|there)\s+/i.test(text)) {
+    findings.push(`<strong>Ketidaksejajaran <em>both... and</em>:</strong> Setelah <em>both</em> terdapat frasa, namun setelah <em>and</em> muncul klausa baru dengan subjek (misal <em>and it saves money</em>). Ubah menjadi dua bentuk setara: <em>both more flexible and cheaper</em>.`);
+  }
+  if (/\bhigher than\s+[a-z]+\b/i.test(text) && !/\bthan\s+(that|those)\b/i.test(text) && /\b(salary|cost|price|rate|percentage|figure)\b/i.test(text)) {
+    findings.push(`<strong>Potensi Cacat Perbandingan Logis:</strong> Saat membandingkan <em>salary/cost/rate</em> antar entitas, pastikan Anda tidak membandingkan angka dengan tempat/perusahaan. Gunakan <em>than that of / than that in...</em>.`);
+  }
+  if (/,\s*(however|therefore|moreover)\b/i.test(text)) {
+    findings.push(`<strong>Comma Splice dengan Conjunctive Adverb:</strong> Kata seperti <em>however</em> dan <em>therefore</em> bukan konjungsi koordinatif; jangan menggabungkan dua klausa hanya dengan koma. Gunakan titik koma (<em>; however,</em>) atau titik.`);
+  }
+  if (/^not only\s+(it|he|she|they|we|the|public|many)\b/i.test(text)) {
+    findings.push(`<strong>Inversi <em>Not only</em> di Awal Kalimat:</strong> Ketika <em>Not only</em> memulai kalimat, klausa pertama wajib mengalami inversi auxiliary (<em>Not only does it reduce...</em>).`);
+  }
+  if (/\bdespite of\b/i.test(text)) {
+    findings.push(`<strong>Kesalahan Preposisi:</strong> Gunakan <em>despite</em> (tanpa <em>of</em>) atau <em>in spite of</em>.`);
+  }
+
+  if (findings.length === 0) {
+    out.className = `feedback-box visible is-correct`;
+    out.innerHTML = `<strong>Pemeriksaan Awal Bersih:</strong> Tidak ditemukan pola kesalahan paralelisme mekanis atau comma splice yang umum. Pastikan secara manual bahwa setiap cabang konjungsi (<em>and, or, but, not only... but also, than</em>) memiliki fungsi sintaksis yang setara dan perbandingan logis yang tepat.`;
+  } else {
+    out.className = `feedback-box visible is-wrong`;
+    out.innerHTML = `<strong>Diagnosis Kalimat (${findings.length} temuan):</strong><ul style="margin: var(--space-xs) 0 0 var(--space-md); padding:0;">` +
+      findings.map(function(f) { return `<li style="margin-bottom: var(--space-xs);">${f}</li>`; }).join(``) +
+      `</ul>`;
+  }
+}
+
+// =========================================================
+// FINAL QUIZ & PROGRESS SVG CHART
+// =========================================================
+
+function renderQuiz() {
+  const idx = appState.quizIdx;
+  const item = FINAL_QUIZ[idx];
+  const saved = appState.quizAnswers[idx];
+
+  const counter = document.getElementById(`quiz-counter`);
+  if (counter) counter.textContent = `SOAL ` + (idx + 1) + ` / ` + FINAL_QUIZ.length;
+
+  const promptEl = document.getElementById(`quiz-prompt-area`);
+  if (promptEl) {
+    promptEl.innerHTML = `
+      <div style="display:flex; gap: var(--space-xs); margin-bottom: var(--space-xs);">
+        <span class="status-tag academic">${item.level}</span>
+        <span class="status-tag neutral">${item.cat}</span>
+      </div>
+      <p class="pedagogy-text" style="font-weight: 600;">${item.q}</p>
+    `;
+  }
+
+  const optsEl = document.getElementById(`quiz-options`);
+  if (optsEl) {
+    optsEl.innerHTML = item.opts.map(function(opt, oIdx) {
+      let cls = `option-btn`;
+      if (saved && saved.choice === oIdx) {
+        cls += (oIdx === item.ans) ? ` selected-correct` : ` selected-wrong`;
+      }
+      return `<button type="button" class="${cls}" onclick="answerQuiz(${oIdx})">${opt}</button>`;
+    }).join(``);
+  }
+
+  const fbEl = document.getElementById(`quiz-feedback`);
+  if (fbEl) {
+    if (saved) {
+      const ok = saved.correct;
+      fbEl.className = `feedback-box visible ` + (ok ? `is-correct` : `is-wrong`);
+      fbEl.innerHTML = `<strong>${ok ? `Benar!` : `Jawaban Kurang Tepat:`}</strong> ${item.exp}`;
+    } else {
+      fbEl.className = `feedback-box`;
+      fbEl.innerHTML = ``;
+    }
+  }
+
+  const prevBtn = document.getElementById(`quiz-prev`);
+  const nextBtn = document.getElementById(`quiz-next`);
+  if (prevBtn) prevBtn.disabled = idx === 0;
+  if (nextBtn) nextBtn.disabled = idx === FINAL_QUIZ.length - 1;
+}
+
+function answerQuiz(choice) {
+  const item = FINAL_QUIZ[appState.quizIdx];
+  appState.quizAnswers[appState.quizIdx] = { choice: choice, correct: choice === item.ans };
+  renderQuiz();
+  updateProgressUI();
+  saveState();
+}
+
+function stepQuiz(delta) {
+  const next = appState.quizIdx + delta;
+  if (next >= 0 && next < FINAL_QUIZ.length) {
+    appState.quizIdx = next;
+    renderQuiz();
+    saveState();
+  }
+}
+
+function calcBucketPct(answersObj, totalCount) {
+  const keys = Object.keys(answersObj);
+  if (keys.length === 0) return 0;
+  let ok = 0;
+  keys.forEach(function(k) { if (answersObj[k].correct) ok++; });
+  return Math.round((ok / totalCount) * 100);
+}
+
+function renderMasteryChartAndErrors() {
+  const svgWrap = document.getElementById(`mastery-svg-container`);
+  if (svgWrap) {
+    const l1p = Math.round((LEVEL1_LESSONS.filter(function(l) { return appState.completedLessons.indexOf(l.id) !== -1; }).length / LEVEL1_LESSONS.length) * 100);
+    const l2p = Math.round((LEVEL2_LESSONS.filter(function(l) { return appState.completedLessons.indexOf(l.id) !== -1; }).length / LEVEL2_LESSONS.length) * 100);
+    const l3p = Math.round((LEVEL3_LESSONS.filter(function(l) { return appState.completedLessons.indexOf(l.id) !== -1; }).length / LEVEL3_LESSONS.length) * 100);
+    const quizp = calcBucketPct(appState.quizAnswers, FINAL_QUIZ.length);
+
+    const rows = [
+      { label: `L1 Basic`, val: l1p, col: `var(--data-1)` },
+      { label: `L2 Interm`, val: l2p, col: `var(--data-2)` },
+      { label: `L3 Adv`, val: l3p, col: `var(--data-3)` },
+      { label: `Uji Akhir`, val: quizp, col: `var(--data-4)` }
+    ];
+
+    const barsSvg = rows.map(function(r, i) {
+      const y = 18 + i * 44;
+      const w = Math.round((r.val / 100) * 175);
+      return `
+        <text x="4" y="${y + 15}" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)">${r.label}</text>
+        <rect x="82" y="${y + 2}" width="175" height="18" rx="3" fill="var(--surface-container-high)"></rect>
+        <rect x="82" y="${y + 2}" width="${w}" height="18" rx="3" fill="${r.col}"></rect>
+        <text x="266" y="${y + 15}" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">${r.val}%</text>
+      `;
+    }).join(``);
+
+    svgWrap.innerHTML = `
+      <svg viewBox="0 0 310 195" width="100%" height="195" aria-hidden="true">
+        ${barsSvg}
+      </svg>
+    `;
+  }
+
+  const logEl = document.getElementById(`error-diagnosis-log`);
+  if (logEl) {
+    const wrongQuiz = [];
+    Object.keys(appState.quizAnswers).forEach(function(k) {
+      if (!appState.quizAnswers[k].correct) {
+        const q = FINAL_QUIZ[Number(k)];
+        if (q) wrongQuiz.push(q.level + ` (` + q.cat + `)`);
+      }
+    });
+    if (Object.keys(appState.quizAnswers).length === 0) {
+      logEl.innerHTML = `<p class="pedagogy-text" style="font-size: 0.875rem; color: var(--on-surface-variant);">Belum ada soal evaluasi yang dikerjakan. Mulai jawab soal di samping untuk memetakan area penguatan Anda.</p>`;
+    } else if (wrongQuiz.length === 0) {
+      logEl.innerHTML = `<div class="example-box correct"><span class="status-tag correct">TANPA KESALAHAN</span><p class="pedagogy-text" style="font-size: 0.875rem;">Semua jawaban evaluasi Anda sejauh ini akurat.</p></div>`;
+    } else {
+      logEl.innerHTML = `<div class="example-box incorrect"><span class="status-tag incorrect">PERLU DITINJAU (${wrongQuiz.length})</span><p class="pedagogy-text" style="font-size: 0.875rem;">Topik dengan kesalahan: ${wrongQuiz.join(`, `)}.</p></div>`;
+    }
+  }
+}
+
+function exportProgressReport() {
+  const statusEl = document.getElementById(`action-status-msg`);
+  const doneCount = appState.completedLessons.length;
+  let qOk = 0;
+  Object.keys(appState.quizAnswers).forEach(function(k) { if (appState.quizAnswers[k].correct) qOk++; });
+
+  const report = [
+    `LAPORAN PENGUASAAN PARALLEL STRUCTURE (BASIC - IELTS BAND 8+)`,
+    `=============================================================`,
+    `Modul Kurikulum Selesai : ` + doneCount + ` / 28`,
+    `Daftar ID Modul Selesai : ` + (appState.completedLessons.join(`, `) || `Belum ada`),
+    `Skor Evaluasi Akhir     : ` + qOk + ` / ` + FINAL_QUIZ.length,
+    `Draf Writing Terakhir   : ` + appState.writingDraft
+  ].join(`\n`);
+
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+      window.notebookAppApi.triggerFileDownload({
+        content: report,
+        contentType: `text/plain`,
+        encoding: `UTF-8`,
+        filename: `laporan-parallel-structure.txt`
+      });
+      if (statusEl) statusEl.textContent = `LAPORAN BERHASIL DIEKSPOR.`;
+    } else if (statusEl) {
+      statusEl.textContent = `EKSPOR TERSEDIA DI LINGKUNGAN NOTEBOOK HOST.`;
+    }
+  } catch (e) {
+    if (statusEl) statusEl.textContent = `GAGAL MENGEKSPOR LAPORAN.`;
+  }
+}
+
+function handleResetProgress(btn) {
+  const statusEl = document.getElementById(`action-status-msg`);
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Klik Sekali Lagi untuk Reset`;
+    if (statusEl) statusEl.textContent = `KONFIRMASI: KLIK TOMBOL RESET SEKALI LAGI UNTUK MENGHAPUS PROGRES.`;
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.textContent = `Reset Progres`;
+  appState = {
+    completedLessons: [],
+    lab1Idx: 0,
+    lab1Answers: {},
+    lab2Idx: 0,
+    lab2Answers: {},
+    lab3Idx: 0,
+    lab3Answers: {},
+    activeDim: `grammatical`,
+    readingAnswer: null,
+    listeningAnswers: {},
+    quizIdx: 0,
+    quizAnswers: {},
+    writingDraft: WRITING_PRESETS.p1
+  };
+  const input = document.getElementById(`writing-input`);
+  if (input) input.value = appState.writingDraft;
+  renderAll();
+  saveState();
+  if (statusEl) statusEl.textContent = `SELURUH PROGRES TELAH DIRESET.`;
+}
+
+function renderAll() {
+  renderLevel1();
+  renderLevel2();
+  renderDimensions();
+  renderLevel3();
+  renderLab(LAB1_CFG);
+  renderLab(LAB2_CFG);
+  renderLab(LAB3_CFG);
+  renderIELTSModules();
+  runWritingAnalyzer();
+  renderQuiz();
+  updateProgressUI();
+}
+
+async function initApp() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        appState = Object.assign({}, appState, saved);
+      }
+    }
+  } catch (e) {
+    // Continue with default state
+  }
+
+  const input = document.getElementById(`writing-input`);
+  if (input && appState.writingDraft) {
+    input.value = appState.writingDraft;
+  }
+
+  renderAll();
+
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+      window.notebookAppApi.notifyAppReady();
+    }
+  } catch (e) {
+    // Silent fallback
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>

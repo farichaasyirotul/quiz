@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Anatomi Fungsi Kalimat: Complement, Modifier, Adjunct &amp; Adverbial</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-secondary: #c8c4b8;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Soft tint fills for category chips & role highlights */
+      --chip-gold-bg: #f5e6c4;
+      --chip-slate-bg: #e4eef2;
+      --chip-pine-bg: #e4f0ea;
+      --chip-brick-bg: #f7e6e3;
+      --chip-stone-bg: #ebe8df;
+
+      --data-1: #1f4e5f; /* Complement / Petrol Slate */
+      --data-2: #d99000; /* Modifier / Dossier Gold */
+      --data-3: #2b6e52; /* Adjunct / Civic Pine */
+      --data-4: #b84a39; /* Adverbial / Brick Red */
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 3. Shared design foundation tokens */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.6vw, 4rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1.03rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+      line-height: 1.2;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 68ch;
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .prose-lead {
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      max-width: 66ch;
+      margin-bottom: var(--space-lg);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+    }
+
+    /* Figure cards & aside boxes */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+
+    /* Quick-nav anchor strip */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+      margin-bottom: var(--space-lg);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-decoration: none;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    /* 4-Pillar Overview Grid (asymmetric 2x2 or responsive) */
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .pillar-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-top-width: 3px;
+      border-top-style: solid;
+    }
+    .pillar-card--comp { border-top-color: var(--data-1); }
+    .pillar-card--mod { border-top-color: var(--data-2); }
+    .pillar-card--adj { border-top-color: var(--data-3); }
+    .pillar-card--adv { border-top-color: var(--data-4); }
+
+    .pillar-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .pillar-verdict {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+    .verdict-comp { color: var(--data-1); }
+    .verdict-mod { color: var(--tertiary); }
+    .verdict-adj { color: var(--data-3); }
+    .verdict-adv { color: var(--data-4); }
+
+    .example-inline {
+      font-family: var(--font-body);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      margin-top: auto;
+    }
+
+    /* Role tags & chips */
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .tag--comp { background: var(--chip-slate-bg); color: var(--data-1); }
+    .tag--mod { background: var(--chip-gold-bg); color: var(--tertiary); }
+    .tag--adj { background: var(--chip-pine-bg); color: var(--data-3); }
+    .tag--adv { background: var(--chip-brick-bg); color: var(--data-4); }
+    .tag--stone { background: var(--chip-stone-bg); color: var(--on-surface); }
+
+    /* Asymmetric 2-column editorial layout */
+    .split-editorial {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-even {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* SVG Diagram box */
+    .diagram-frame {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .diagram-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      line-height: 1.4;
+    }
+    .syntax-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      border: 1px solid var(--border-secondary);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: left;
+    }
+    .btn:hover {
+      background: var(--surface-container);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn--primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn--primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn--gold.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+
+    /* Interactive Section 2: Omission Lab */
+    .lab-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .case-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .case-tab {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+      font-weight: 600;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--border-secondary);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .case-tab:hover { background: var(--surface-container); }
+    .case-tab.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .sentence-stage {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .sentence-display {
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.85rem);
+      line-height: 1.5;
+      color: var(--on-surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-xs) var(--space-sm);
+    }
+    .chunk-btn {
+      font-family: var(--font-headline);
+      font-size: inherit;
+      line-height: 1.35;
+      padding: 0.15rem var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1.5px solid transparent;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out), opacity var(--dur-short) var(--ease-in-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .chunk-btn:hover {
+      box-shadow: 0 0 0 2px var(--secondary);
+    }
+    .chunk-btn.is-selected {
+      box-shadow: 0 0 0 2px var(--outline);
+    }
+    .chunk--head { border-color: var(--outline); font-weight: 600; }
+    .chunk--comp { background: var(--chip-slate-bg); border-color: var(--data-1); color: var(--data-1); font-weight: 600; }
+    .chunk--mod { background: var(--chip-gold-bg); border-color: var(--tertiary); color: var(--tertiary); font-weight: 600; }
+    .chunk--adj { background: var(--chip-pine-bg); border-color: var(--data-3); color: var(--data-3); font-weight: 600; }
+    .chunk--adv { background: var(--chip-brick-bg); border-color: var(--data-4); color: var(--data-4); font-weight: 600; }
+    .chunk--agent { background: var(--surface-container-low); border-color: var(--border-secondary); }
+    .chunk--omitted {
+      opacity: 0.22;
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+      text-decoration-color: var(--error);
+    }
+
+    .lab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-top: var(--card-border);
+      padding-top: var(--space-md);
+    }
+    .omission-verdict {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--secondary);
+      background: var(--surface-container-low);
+      font-size: 0.96rem;
+    }
+    .omission-verdict.is-broken {
+      border-left-color: var(--error);
+      background: var(--chip-brick-bg);
+    }
+    .omission-verdict.is-intact {
+      border-left-color: var(--positive);
+      background: var(--chip-pine-bg);
+    }
+
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .inspector-cell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .inspector-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .inspector-value {
+      font-weight: 600;
+      color: var(--on-surface);
+      font-size: 0.98rem;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+
+    /* Interactive Section 4: Form-to-Function Explorer */
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .filter-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .matrix-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: opacity var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .matrix-card.is-dimmed {
+      opacity: 0.3;
+    }
+    .matrix-card.is-highlighted {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 1px var(--secondary);
+    }
+    .matrix-list {
+      margin: 0;
+      padding-left: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: 0.9375rem;
+    }
+
+    /* Interactive Section 5: 5W+1H Radar */
+    .wh-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .wh-nav {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .wh-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .wh-btn:hover { background: var(--surface-container); }
+    .wh-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .wh-btn.is-active .wh-sub { color: var(--primary-container); }
+    .wh-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+    .wh-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Interactive Section 6: Diagnostic Quiz */
+    .quiz-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quiz-opt {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border: 1px solid var(--border-secondary);
+      border-radius: var(--rounded);
+      font-weight: 500;
+      color: var(--on-surface);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover { background: var(--surface-container-high); }
+    .quiz-opt.is-correct {
+      background: var(--chip-pine-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .quiz-opt.is-wrong {
+      background: var(--chip-brick-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      font-size: 0.9375rem;
+      display: none;
+    }
+    .quiz-feedback.is-visible { display: block; }
+
+    /* Collapsible details */
+    details.note-drawer {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      margin-top: var(--space-md);
+    }
+    details.note-drawer summary {
+      font-weight: 600;
+      color: var(--secondary);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      list-style: none;
+    }
+    details.note-drawer summary::before {
+      content: '+';
+      font-family: var(--font-label);
+      font-weight: 700;
+      margin-right: var(--space-sm);
+      color: var(--on-surface);
+    }
+    details.note-drawer[open] summary::before { content: '−'; }
+    details.note-drawer .drawer-body {
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+      font-size: 0.95rem;
+    }
+
+    /* Container queries for adaptive inner cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 560px) {
+      .adaptive-pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 559px) {
+      .adaptive-pair {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+      }
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    /* Mobile rules */
+    @media (max-width: 780px) {
+      .split-editorial, .split-even, .wh-grid {
+        grid-template-columns: 1fr;
+      }
+      .wh-nav {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .figure-card, .sentence-stage, .wh-panel, .quiz-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- OPENING HEADER -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Dossier Sintaksis</span>
+          <span class="dossier-meta">Tata Bahasa Inggris &bull; Form vs. Function</span>
+        </div>
+        <span class="dossier-meta">Panduan Interaktif Lengkap</span>
+      </div>
+
+      <h1 class="title">Complement, Modifier, Adjunct, dan Adverbial</h1>
+      <p class="standfirst">
+        Keempat istilah ini bukanlah jenis kata melainkan <em>jabatan (fungsi)</em> di dalam struktur frasa dan kalimat. Pahami perbedaan batas wajib-opsional, siapa <em>Head</em> dan <em>Agent</em> yang mereka layani, apa saja bentuk pengisinya, dan bagaimana mereka menjawab <em>Who, What, When, Why,</em> serta <em>How</em>.
+      </p>
+
+      <nav class="toc-strip" aria-label="Navigasi bagian">
+        <a class="toc-link" href="#perbedaan"><span class="index-num">01</span> Perbedaan Inti</a>
+        <a class="toc-link" href="#laboratorium"><span class="index-num">02</span> Uji Hapus Interaktif</a>
+        <a class="toc-link" href="#agent"><span class="index-num">03</span> Siapa Agent &amp; Head?</a>
+        <a class="toc-link" href="#inventaris"><span class="index-num">04</span> Daftar Pengisi (Form)</a>
+        <a class="toc-link" href="#peta-5w1h"><span class="index-num">05</span> Peta Who/What/When/Why/How</a>
+        <a class="toc-link" href="#diagnostik"><span class="index-num">06</span> Uji Pemahaman</a>
+      </nav>
+
+      <!-- 4-Pillar Summary Cards -->
+      <div class="pillar-grid">
+        <article class="pillar-card pillar-card--comp">
+          <span class="pillar-verdict verdict-comp">01 &bull; Wajib (Essential)</span>
+          <h2 class="pillar-title">Complement</h2>
+          <p>Pelengkap yang <strong>wajib ada</strong> untuk menuntaskan makna suatu kata kerja, kata benda, kata sifat, atau preposisi. Jika dibuang, makna kalimat menjadi cacat atau tidak lengkap.</p>
+          <div class="example-inline"><em>We felt a sense <strong>of despair</strong>.</em></div>
+        </article>
+
+        <article class="pillar-card pillar-card--mod">
+          <span class="pillar-verdict verdict-mod">02 &bull; Spesifikasi Head</span>
+          <h2 class="pillar-title">Modifier</h2>
+          <p>Penjelas yang <strong>mempersempit atau mendeskripsikan</strong> makna kata inti (<em>Head</em>). Ia menyematkan sifat (<em>adjective</em>) atau derajat/cara (<em>adverb</em>) pada kata yang ditempelinya.</p>
+          <div class="example-inline"><em>The <strong>tall</strong> woman <strong>in the red skirt</strong>…</em></div>
+        </article>
+
+        <article class="pillar-card pillar-card--adj">
+          <span class="pillar-verdict verdict-adj">03 &bull; Opsional (Optional)</span>
+          <h2 class="pillar-title">Adjunct</h2>
+          <p>Keterangan tambahan yang <strong>boleh dibuang</strong> tanpa merusak tata bahasa maupun inti predikat kalimat. Di tingkat klausa, Adjunct adalah Adverbial yang sifatnya opsional.</p>
+          <div class="example-inline"><em>I was playing <strong>in the garden</strong>.</em></div>
+        </article>
+
+        <article class="pillar-card pillar-card--adv">
+          <span class="pillar-verdict verdict-adv">04 &bull; Fungsi Keterangan</span>
+          <h2 class="pillar-title">Adverbial</h2>
+          <p>Jabatan sintaksis (S-P-O-<strong>K</strong>) yang menjawab <em>How, Where, When, Why</em>. Ia adalah kategori besar yang membawahi <strong>Adjunct</strong> (jika opsional) dan <strong>Adverbial Complement</strong> (jika wajib).</p>
+          <div class="example-inline"><em>Put me <strong>on this program</strong>.</em> (Wajib!)</div>
+        </article>
+      </div>
+    </header>
+
+    <!-- SECTION 1: PERBEDAAN INTI & FORM VS FUNCTION -->
+    <section id="perbedaan" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">01</span>
+          <span class="dossier-meta">Perbedaan Mendasar &bull; Mengapa Mereka Terpisah</span>
+        </div>
+      </div>
+
+      <h2>Beda Bentuk (Form) dan Jabatan (Function)</h2>
+      <p class="prose-lead">
+        Kebingungan terbesar dalam tata bahasa Inggris muncul karena orang menyamakan wujud frasa (seperti <em>Prepositional Phrase</em> atau <em>Noun Phrase</em>) dengan tugasnya. Padahal, di bawah istilah payung <strong>Dependent</strong> (semua unsur pendamping <em>Head</em>), satu wujud yang sama bisa menduduki jabatan yang berbeda.
+      </p>
+
+      <div class="split-editorial">
+        <div class="diagram-frame">
+          <svg class="syntax-svg" viewBox="0 0 640 360" role="img" aria-labelledby="svg-title-1">
+            <title id="svg-title-1">Pohon Hubungan Dependent: Complement, Modifier, Adjunct, dan Adverbial</title>
+            <!-- Top Root -->
+            <rect x="200" y="14" width="240" height="44" rx="4" fill="var(--primary)" />
+            <text x="320" y="34" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-body)" font-size="13" font-weight="700">DEPENDENT</text>
+            <text x="320" y="50" text-anchor="middle" fill="var(--primary-container)" font-family="var(--font-label)" font-size="10">Semua unsur pendamping Head / Klausa</text>
+
+            <!-- Connectors from Root -->
+            <path d="M320 58 L320 82 L145 82 L145 104" fill="none" stroke="var(--outline)" stroke-width="1.5" />
+            <path d="M320 82 L495 82 L495 104" fill="none" stroke="var(--outline)" stroke-width="1.5" />
+
+            <!-- Left Branch: Wajib -->
+            <rect x="35" y="104" width="220" height="46" rx="4" fill="var(--chip-slate-bg)" stroke="var(--data-1)" stroke-width="1.5" />
+            <text x="145" y="124" text-anchor="middle" fill="var(--data-1)" font-family="var(--font-body)" font-size="13" font-weight="700">COMPLEMENT (Wajib)</text>
+            <text x="145" y="141" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10">Dihapus &rarr; Kalimat/Head Cacat</text>
+
+            <!-- Right Branch: Opsional -->
+            <rect x="385" y="104" width="220" height="46" rx="4" fill="var(--chip-gold-bg)" stroke="var(--tertiary)" stroke-width="1.5" />
+            <text x="495" y="124" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-body)" font-size="13" font-weight="700">OPSIONAL (Tambahan)</text>
+            <text x="495" y="141" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10">Dihapus &rarr; Inti Tetap Utuh</text>
+
+            <!-- Sub-branches under Wajib -->
+            <path d="M145 150 L145 178" fill="none" stroke="var(--data-1)" stroke-width="1.5" />
+            <rect x="20" y="178" width="250" height="62" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1" />
+            <text x="32" y="198" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11.5" font-weight="600">&bull; Subject / Object Complement</text>
+            <text x="32" y="215" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11.5" font-weight="600">&bull; Noun / Adj / Prep Complement</text>
+            <text x="32" y="232" fill="var(--data-4)" font-family="var(--font-body)" font-size="11.5" font-weight="700">&bull; Adverbial Complement (wajib verb)</text>
+
+            <!-- Sub-branches under Opsional -->
+            <path d="M495 150 L495 166 L395 166 L395 178" fill="none" stroke="var(--tertiary)" stroke-width="1.5" />
+            <path d="M495 166 L555 166 L555 178" fill="none" stroke="var(--data-3)" stroke-width="1.5" />
+
+            <!-- Modifier Box -->
+            <rect x="295" y="178" width="175" height="62" rx="4" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="1.2" />
+            <text x="382" y="198" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-body)" font-size="12" font-weight="700">MODIFIER</text>
+            <text x="382" y="215" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="10.5">Menjelaskan Head Noun,</text>
+            <text x="382" y="230" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="10.5">Adj, atau Adv (Pre/Post)</text>
+
+            <!-- Adjunct Box -->
+            <rect x="480" y="178" width="145" height="62" rx="4" fill="var(--chip-pine-bg)" stroke="var(--data-3)" stroke-width="1.2" />
+            <text x="552" y="198" text-anchor="middle" fill="var(--data-3)" font-family="var(--font-body)" font-size="12" font-weight="700">ADJUNCT</text>
+            <text x="552" y="215" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="10.5">Adverbial opsional</text>
+            <text x="552" y="230" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="10.5">di level Verb / Klausa</text>
+
+            <!-- Adverbial Umbrella Bridge at Bottom -->
+            <path d="M165 240 L165 276 L552 276 L552 240" fill="none" stroke="var(--data-4)" stroke-width="1.8" stroke-dasharray="5,3" />
+            <rect x="195" y="290" width="320" height="54" rx="4" fill="var(--chip-brick-bg)" stroke="var(--data-4)" stroke-width="1.5" />
+            <text x="355" y="311" text-anchor="middle" fill="var(--data-4)" font-family="var(--font-body)" font-size="12.5" font-weight="700">ADVERBIAL (Jabatan Keterangan S-P-O-K)</text>
+            <text x="355" y="330" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10">Bisa berupa Adjunct (Opsional) ATAU Complement (Wajib)</text>
+          </svg>
+          <p class="diagram-caption">
+            <strong>Kunci Struktur:</strong> Semua <em>Complement</em> adalah bagian dari <em>Dependent</em>, tetapi tidak semua <em>Dependent</em> adalah <em>Complement</em> (karena sisanya adalah <em>Modifier</em> atau <em>Adjunct</em>). Sementara itu, <em>Adverbial</em> menjembatani keduanya: bila opsional ia adalah <em>Adjunct</em>; bila wajib bagi verba ia menjadi <em>Adverbial Complement</em>.
+          </p>
+        </div>
+
+        <div class="aside-box">
+          <h3>Mengapa Bisa Menjadi Salah Satunya?</h3>
+          <p>Ada <strong>4 prinsip penentu</strong> mengapa sebuah frasa/kata dikategorikan ke salah satu dari 4 peran ini:</p>
+          <ul class="matrix-list">
+            <li><strong>1. Uji Penghapusan (Wajib vs. Opsional):</strong> Jika dihapus makna inti kata/verba runtuh &rarr; <em>Complement</em> (<em>Put me <u>on this program</u></em>). Jika kalimat tetap gramatis &rarr; <em>Adjunct</em> atau <em>Postmodifier</em> (<em>I was playing <u>in the garden</u></em>).</li>
+            <li><strong>2. Target yang Dilayani (Level Frasa vs. Klausa):</strong> Jika menempel untuk menyempitkan makna sebuah <em>Noun</em> atau menguatkan <em>Adj/Adv</em> &rarr; <em>Modifier</em>. Jika bertugas memberi konteks situasi (waktu, tempat, cara, sebab) bagi <em>Verb</em> atau seluruh kalimat &rarr; <em>Adverbial / Adjunct</em>.</li>
+            <li><strong>3. Valensi &amp; Lubang Makna Head:</strong> Kata seperti <em>sense, idea, fact, scared, excited, seems</em> memiliki "lubang makna" yang menuntut pengisian wajib &rarr; <em>Complement</em>.</li>
+            <li><strong>4. Mobilitas Posisi:</strong> <em>Adjunct</em> mudah berpindah (awal, tengah, akhir kalimat). <em>Complement</em> hampir selalu terkunci tepat di sebelah <em>Head</em>-nya.</li>
+          </ul>
+          <details class="note-drawer">
+            <summary>Catatan Khusus: "Noun Adjunct" di dalam Noun Phrase</summary>
+            <div class="drawer-body">
+              Di tingkat klausa, <em>Adjunct</em> berarti keterangan adverbial opsional. Namun dalam kajian <em>Noun Phrase</em>, Anda juga mengenal istilah <strong>Noun Adjunct</strong> (atau <em>Attributive Noun</em>): kata benda <strong>tunggal</strong> yang diletakkan sebelum <em>Head Noun</em> sebagai <em>Pre-modifier</em> untuk menerangkan jenis, bahan, atau fungsi—misalnya <em><strong>chicken</strong> soup</em>, <em>two <strong>car</strong> parks</em> (bukan <em>cars</em>), atau <em>an <strong>eight-hour</strong> flight</em>.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE OMISSION & DIAGNOSIS LAB -->
+    <section id="laboratorium" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">02</span>
+          <span class="dossier-meta">Laboratorium Sintaksis &bull; Uji Hapus &amp; Diagnosis</span>
+        </div>
+      </div>
+
+      <h2>Bedah Kalimat Nyata: Uji Apakah Ia Wajib atau Opsional</h2>
+      <p class="prose-lead">
+        Pilih salah satu kasus di bawah, klik potongan frasa untuk memeriksa jabatan dan pengisinya, lalu nyalakan <strong>Uji Hapus (Omission Test)</strong> untuk membuktikan secara langsung mengapa frasa tersebut menjadi <em>Complement</em>, <em>Modifier</em>, <em>Adjunct</em>, atau <em>Adverbial</em>.
+      </p>
+
+      <div class="lab-layout">
+        <div class="case-tabs" id="lab-tabs" role="tablist" aria-label="Pilih contoh kalimat"></div>
+
+        <div class="sentence-stage">
+          <div class="dossier-meta" id="lab-category-label">KASUS 01</div>
+          <div class="sentence-display" id="lab-sentence"></div>
+
+          <div class="lab-controls">
+            <button type="button" class="btn btn--gold" id="btn-omit-toggle" onclick="toggleOmission()">
+              Jalankan Uji Hapus (Hapus Target)
+            </button>
+            <span class="dossier-meta">Klik potongan kata berwarna untuk melihat analisisnya</span>
+          </div>
+
+          <div class="omission-verdict" id="lab-verdict" aria-live="polite"></div>
+
+          <div class="inspector-grid" id="lab-inspector">
+            <div class="inspector-cell">
+              <span class="inspector-label">Jabatan (Function)</span>
+              <div class="inspector-value" id="ins-function">—</div>
+            </div>
+            <div class="inspector-cell">
+              <span class="inspector-label">Wujud (Form)</span>
+              <div class="inspector-value" id="ins-form">—</div>
+            </div>
+            <div class="inspector-cell">
+              <span class="inspector-label">Induk / Agent yang Dilayani</span>
+              <div class="inspector-value" id="ins-head">—</div>
+            </div>
+            <div class="inspector-cell">
+              <span class="inspector-label">Mengapa Berperan Demikian?</span>
+              <div class="inspector-value" id="ins-why">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SIAPA AGENT-NYA & SIAPA HEAD-NYA -->
+    <section id="agent" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">03</span>
+          <span class="dossier-meta">Relasi Pengendali &bull; Head vs. Semantic Agent</span>
+        </div>
+      </div>
+
+      <h2>Siapa "Agent"-nya? Pembedaan Induk Pengendali &amp; Pelaku Aksi</h2>
+      <p class="prose-lead">
+        Saat menganalisis siapa "agent" atau pemilik kendali dalam sebuah frasa/kalimat, tata bahasa Inggris membedakan dua hal: <strong>(1) Head/Induk</strong> yang dilayani oleh masing-masing dependent, dan <strong>(2) Agent semantis</strong> (pelaku tindakan kata kerja).
+      </p>
+
+      <div class="split-even">
+        <div class="figure-card">
+          <span class="tag tag--stone">Sudut 1: Induk (Head) yang Dilayani</span>
+          <h3 style="margin-top: var(--space-sm);">Siapa yang Memanggil &amp; Dilayani?</h3>
+          <p>Setiap dependent tidak berdiri sendiri; ia selalu mengabdi pada sebuah <strong>Head (Inti)</strong>:</p>
+          <ul class="matrix-list">
+            <li><strong>Complement</strong> mengabdi pada:
+              <br>&ndash; <em>Verb</em> (Transitive butuh DO; Linking Verb butuh SC; Complex Transitive butuh OC; Phrasal/Locative butuh Adverbial Complement).
+              <br>&ndash; <em>Noun</em> abstrak/nominalisasi (<em>sense, idea, fact, fear, devotion, rise</em>).
+              <br>&ndash; <em>Adjective</em> berarah (<em>sad, happy, excited, scared, unsure</em>).
+              <br>&ndash; <em>Preposition</em> (membutuhkan <em>Object of Preposition</em>).</li>
+            <li><strong>Modifier</strong> mengabdi pada:
+              <br>&ndash; <em>Noun / Pronoun</em> (sebagai pre/post-modifier adjectival).
+              <br>&ndash; <em>Verb, Adjective, atau Adverb lain</em> (sebagai modifier adverbial/degree).
+              <br>&ndash; <em>Keseluruhan kalimat</em> (mis. <em>Sentence Adverb</em> seperti <em>frankly</em> atau <em>Absolute Phrase</em>).</li>
+            <li><strong>Adjunct &amp; Adverbial</strong> mengabdi pada:
+              <br>&ndash; <em>Verb / Predikat</em> atau <em>Klausa Utama</em> untuk memberi latar tempat, waktu, cara, alasan, atau syarat.</li>
+          </ul>
+        </div>
+
+        <div class="figure-card">
+          <span class="tag tag--comp">Sudut 2: Agent (Pelaku Tindakan)</span>
+          <h3 style="margin-top: var(--space-sm);">Siapa Pelaku Aksi yang Sebenarnya?</h3>
+          <p>Dalam makna kalimat, <strong>Agent</strong> adalah entitas (<em>Who / What</em>) yang melakukan aksi kata kerja—tidak selalu sama dengan posisi Subject gramatikal!</p>
+          <ul class="matrix-list">
+            <li><strong>Kalimat Aktif (Subject = Agent):</strong> <em><strong>Someone</strong> must tell James.</em> &rarr; <em>Someone</em> adalah pelaku yang memberi tahu.</li>
+            <li><strong>Kalimat Pasif (Subject = Penerima / Patient):</strong> <em><strong>James</strong> must be told.</em> &rarr; <em>James</em> adalah penerima aksi, bukan Agent (Agent-nya bisa dihilangkan atau ditaruh di <em>by-phrase</em>).</li>
+            <li><strong>Objek Menjadi Agent Sekunder (Infinitive Complement):</strong> <em>It enables <strong>families</strong> to prepare for expenses.</em> &rarr; <em>families</em> adalah objek dari <em>enables</em>, sekaligus <strong>Agent</strong> yang melakukan aksi <em>to prepare</em>.</li>
+            <li><strong>Agent di Relative Clause (RPS vs. RPO):</strong>
+              <br>&ndash; <em>the people <strong>who</strong> bought our house</em> &rarr; <em>who</em> = <strong>Subject/Agent</strong> dalam klausa.
+              <br>&ndash; <em>the people who <strong>she</strong> met</em> &rarr; <em>she</em> = <strong>Agent</strong>, sedangkan <em>who</em> = sasaran objek (RPO) dan boleh dihilangkan.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-top: var(--space-lg);">
+        <table>
+          <thead>
+            <tr>
+              <th>Peran (Function)</th>
+              <th>Induk (Head) yang Dilayani</th>
+              <th>Sifat Kehadiran</th>
+              <th>Contoh (Induk Tebal, Peran Bergaris Bawah)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tag tag--comp">Subject Complement</span></td>
+              <td>Subject + Linking Verb (<em>is, seem, taste</em>)</td>
+              <td><strong>Wajib</strong> (tanpa dia kalimat gantung)</td>
+              <td><em>Her father <strong>is</strong> <u>a famous actor</u>.</em> / <em>The soup <strong>tastes</strong> <u>bad</u>.</em></td>
+            </tr>
+            <tr>
+              <td><span class="tag tag--comp">Object Complement</span></td>
+              <td>Complex Transitive Verb + Direct Object</td>
+              <td><strong>Wajib</strong> menamai/menyifati ulang DO</td>
+              <td><em>They named <strong>their dog</strong> <u>Fido</u>.</em> / <em>Carol made <strong>the curry</strong> <u>spicy</u>.</em></td>
+            </tr>
+            <tr>
+              <td><span class="tag tag--comp">Noun Complement</span></td>
+              <td>Head Noun abstrak (<em>fact, rise, hope, fear</em>)</td>
+              <td><strong>Wajib</strong> menuntaskan isi makna Noun</td>
+              <td><em>The <strong>fact</strong> <u>that the planet is getting warmer</u>…</em></td>
+            </tr>
+            <tr>
+              <td><span class="tag tag--comp">Adjective Complement</span></td>
+              <td>Head Adjective (<em>excited, scared, unsure</em>)</td>
+              <td><strong>Wajib</strong> melengkapi arah sifat</td>
+              <td><em>I am <strong>unsure</strong> <u>why you raised this point</u>.</em></td>
+            </tr>
+            <tr>
+              <td><span class="tag tag--comp">Adverbial Complement</span></td>
+              <td>Verb yang menuntut arah/lokasi</td>
+              <td><strong>Wajib</strong> (hilang &rarr; arti berubah)</td>
+              <td><em><strong>Put</strong> me <u>on this program</u>.</em> / <em>Don't <strong>look</strong> <u>into the mirror</u>.</em></td>
+            </tr>
+            <tr>
+              <td><span class="tag tag--mod">Pre &amp; Post-Modifier</span></td>
+              <td>Head Noun / Adj / Adv</td>
+              <td><strong>Opsional</strong> (mempersempit/mendeskripsi)</td>
+              <td><em>The <u>tall</u> <strong>woman</strong> <u>in the red skirt</u></em> / <em><u>very</u> <strong>expensive</strong></em></td>
+            </tr>
+            <tr>
+              <td><span class="tag tag--adj">Adjunct (Adverbial)</span></td>
+              <td>Action Verb / Keseluruhan Klausa</td>
+              <td><strong>Opsional</strong> (mobile, bisa dihapus)</td>
+              <td><em><u>While you were on the phone</u>, a mouse <strong>ran</strong> <u>across the floor</u>.</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 4: INVENTARIS BENTUK PENGISI (FORM-TO-FUNCTION EXPLORER) -->
+    <section id="inventaris" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">04</span>
+          <span class="dossier-meta">Inventaris Pengisi &bull; Form-to-Function Matrix</span>
+        </div>
+      </div>
+
+      <h2>Apa Saja yang Bisa Menjadi Complement, Modifier, Adjunct, dan Adverbial?</h2>
+      <p class="prose-lead">
+        Sorot satu <strong>Wujud (Form)</strong> di bawah untuk melihat peran mana saja yang bisa ia masuki, atau saring berdasarkan <strong>Fungsi</strong>. Perhatikan betapa fleksibelnya bentuk seperti <em>Prepositional Phrase</em> dan <em>Clause</em>.
+      </p>
+
+      <div class="figure-card">
+        <div class="filter-group">
+          <span class="filter-label">Sorot Berdasarkan Wujud (Form):</span>
+          <div class="filter-row" id="form-filters"></div>
+        </div>
+        <div class="filter-group" style="margin-bottom: 0;">
+          <span class="filter-label">Saring Kolom Fungsi (Function):</span>
+          <div class="filter-row" id="role-filters"></div>
+        </div>
+      </div>
+
+      <div class="matrix-grid" id="inventory-grid" style="margin-top: var(--space-md);"></div>
+
+      <div class="aside-box" style="margin-top: var(--space-lg);">
+        <h3>Aturan Emas Penyusunan Modifier &amp; Jebakan Umum</h3>
+        <div class="card-wrapper">
+          <div class="adaptive-pair">
+            <div>
+              <p><strong>1. Urutan Pre-modifier (Pure Adj + Noun Adjunct):</strong> Kata sifat murni (kondisi/kualitas) selalu mendahului <em>Noun Adjunct</em> (jenis/bahan/fungsi). Dan <em>Noun Adjunct</em> <strong>selalu berbentuk tunggal</strong> walau head-nya jamak: <em>two <strong>metal</strong> cylinders</em> (bukan <em>metals</em>), <em>an <strong>eight-hour</strong> flight</em> (bukan <em>eight-hours</em>).</p>
+              <p><strong>2. Dua Entitas vs. Satu Entitas (IO+DO vs. DO+OC):</strong> <em>The bank gave <strong>students</strong> (IO) <strong>loans</strong> (DO)</em> melibatkan 2 hal berbeda. Sedangkan <em>The bank considered <strong>the loan</strong> (DO) <strong>a risk</strong> (OC)</em> adalah 1 entitas yang sama.</p>
+            </div>
+            <div>
+              <p><strong>3. Posisi Complement vs. Postmodifier:</strong> Bila keduanya hadir setelah Head Noun, <strong>Complement (wajib) selalu datang lebih dulu</strong> sebelum Postmodifier (tambahan): <em>the claim [that he was a car thief] (Complement) [which appeared in several newspapers] (Postmodifier)</em>.</p>
+              <p><strong>4. Aturan Koma Fronted Adjunct &amp; Squinting Modifier:</strong> Jika Adjunct diletakkan di depan kalimat, beri koma (<em>While you were on the phone<strong>,</strong> a mouse ran…</em>). Hindari meletakkan adverb di tengah dua kata kerja hingga maknanya rancu (<em>Cycling uphill <u>quickly</u> strengthens…</em>).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: PETA 5W+1H (WHO, WHAT, WHEN, WHY, HOW) -->
+    <section id="peta-5w1h" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">05</span>
+          <span class="dossier-meta">Peta Pertanyaan Sintaksis &bull; Who, What, When, Why, How</span>
+        </div>
+      </div>
+
+      <h2>Siapa Menjawab Who, What, When, Where, Why, dan How?</h2>
+      <p class="prose-lead">
+        Pertanyaan 5W+1H adalah alat uji paling cepat untuk membedakan argumen inti (<em>Subject, Object, Complement</em>) dari keterangan situasional (<em>Adverbial / Adjunct</em>) maupun spesifikasi benda (<em>Modifier</em>). Pilih pertanyaan di panel kiri untuk membedah jawabannya.
+      </p>
+
+      <div class="wh-grid">
+        <div class="wh-nav" id="wh-nav" role="tablist" aria-label="Pilih kata tanya 5W+1H"></div>
+        <div class="wh-panel" id="wh-panel" aria-live="polite"></div>
+      </div>
+
+      <div class="table-wrap" style="margin-top: var(--space-lg);">
+        <table>
+          <thead>
+            <tr>
+              <th>Kata Tanya</th>
+              <th>Jabatan Sintaksis Penjawab</th>
+              <th>Bentuk Pengisi Utama</th>
+              <th>Jebakan Klasik yang Harus Dihindari</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>WHO / WHAT</strong></td>
+              <td>Subject, Direct/Indirect Object, Subject/Object Complement (Nominative), Object of Preposition</td>
+              <td>Noun, Pronoun, Noun Phrase, Gerund Phrase, Noun/Content Clause</td>
+              <td><em>Object of a Preposition</em> (<em>of magazines</em> dalam <em>A box of magazines</em>) <strong>tidak pernah menjadi Subject</strong> kata kerja.</td>
+            </tr>
+            <tr>
+              <td><strong>WHICH / WHAT KIND</strong></td>
+              <td>Modifier (Pre-modifier &amp; Post-modifier pada Noun)</td>
+              <td>Pure Adjective, Noun Adjunct, Participle, Prepositional Phrase, Relative Clause</td>
+              <td><em>Noun Adjunct</em> menjawab <em>What kind / Made of what?</em> (<em>gold ring</em>) dan wajib tunggal; <em>Defining Relative Clause</em> tanpa koma.</td>
+            </tr>
+            <tr>
+              <td><strong>HOW</strong></td>
+              <td>Adverbial / Adjunct of Manner (atau Subject Complement jika Linking Verb!)</td>
+              <td>AdvP (<em>-ly, fast, well</em>), PP (<em>with a smile, in silence</em>), <em>-ing</em> Non-finite, Adverb Clause</td>
+              <td>Setelah <strong>Linking Verb</strong> (<em>taste, smell, seem, look, feel</em>), gunakan <strong>Adjective (SC)</strong>, bukan Adverb (<em>tastes bad</em>, bukan <em>badly</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>WHEN / HOW OFTEN</strong></td>
+              <td>Adverbial / Adjunct of Time &amp; Frequency</td>
+              <td>Adverb (<em>yesterday, always, daily</em>), NP Time Adjunct (<em>last week</em>), PP (<em>before midnight</em>), Adverb Clause</td>
+              <td>Ekspresi waktu seperti <em>last week, next year, this Thursday</em> berfungsi sebagai <strong>Adjunct</strong> tanpa perlu preposisi.</td>
+            </tr>
+            <tr>
+              <td><strong>WHERE</strong></td>
+              <td>Adverbial (Adjunct opsional atau Adverbial Complement wajib); Post-modifier lokasi Noun</td>
+              <td>Adverb of Place (<em>here, there, nearby</em>), PP (<em>in the garden, on this program</em>), Adverb Clause (<em>wherever</em>)</td>
+              <td>Bedakan <em>in the garden</em> (Adjunct opsional) vs. <em>on this program</em> pada <em>Put me on this program</em> (Adverbial Complement wajib).</td>
+            </tr>
+            <tr>
+              <td><strong>WHY</strong></td>
+              <td>Adverbial / Adjunct of Reason &amp; Purpose</td>
+              <td>Adverb Clause (<em>because, since, so that</em>), To-Infinitive (<em>to pass, in order to</em>), PP (<em>for, due to + NP</em>)</td>
+              <td><strong>Tidak ada single-word adverb</strong> untuk menjawab <em>Why</em>; jawabannya selalu berupa frasa (PP / To-infinitive) atau klausa.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 6: MINI DIAGNOSTIK MANDIRI -->
+    <section id="diagnostik" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">06</span>
+          <span class="dossier-meta">Uji Pemahaman &bull; 5 Kasus Jebakan</span>
+        </div>
+      </div>
+
+      <h2>Uji Intuisi Sintaksis Anda</h2>
+      <p class="prose-lead">
+        Tentukan jabatan yang tepat untuk bagian yang disorot dalam lima kalimat berikut. Umpan balik akan langsung menjelaskan alasan strukturalnya.
+      </p>
+
+      <div class="quiz-stack" id="quiz-container"></div>
+    </section>
+
+    <!-- SOURCES NOTE -->
+    <footer class="aside-box">
+      <div class="dossier-meta" style="margin-bottom: var(--space-xs);">Sumber Materi</div>
+      <p style="font-size: 0.9rem; color: var(--on-surface-variant); max-width: 80ch;">
+        Materi disusun dan disintesis dari catatan tata bahasa Inggris dan latihan IELTS akademik: <em>1. Review Grammar_Test English</em> (Noun Phrase, Premodifiers, Complements, Postmodifiers, Relative &amp; Adverbial Clauses), <em>2. Review Grammar Lanjutan_Grammar Monster</em> (Modifiers, Adjuncts, Subject/Object/Adjective/Noun/Adverbial Complements, Adverbial Phrases), <em>3. Review Grammar khusus Tenses</em> (Active/Passive Agent, Stative vs. Linking Verbs, Infinitives, Verb Patterns), <em>4. Review Grammar_Prefix and Suffix</em> (Prepositional Phrases), <em>From Grammar to Band 7 Plus</em>, <em>IELTS Academic: From Accurate to Natural</em>, <em>IELTS Grammar Sheet 08 &amp; 14</em>, <em>TOEFL &amp; IELTS Buddy</em>, serta catatan analisis esai dan frasa terkait.
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    /* ============================================================
+       DATA & INTERACTIVE LOGIC (All strings use template literals)
+       ============================================================ */
+
+    const LAB_CASES = [
+      {
+        id: `noun-comp-vs-postmod`,
+        title: `1. Noun Complement vs. Postmodifier`,
+        category: `KASUS 01 • DI DALAM NOUN PHRASE (AFTER HEAD)`,
+        targetIndex: 2,
+        omissionBreaks: true,
+        omissionSummaryBroken: `<strong>Terbukti Wajib (Complement):</strong> Jika <em>"of despair"</em> dihapus, kalimatnya menjadi <em>"We all felt a sense."</em> — makna kata benda <em>sense</em> menggantung dan tidak tuntas.`,
+        omissionSummaryIntact: `Klik Uji Hapus untuk melihat apakah frasa <em>"of despair"</em> boleh dibuang.`,
+        chunks: [
+          {
+            text: `We all`,
+            role: `agent`,
+            fn: `Subject (Agent / Experiencer)`,
+            form: `Pronoun Phrase`,
+            head: `Menjalankan kata kerja utama "felt"`,
+            why: `Posisi subjek sebelum verba; bertindak sebagai pihak yang merasakan (WHO).`
+          },
+          {
+            text: `felt`,
+            role: `head`,
+            fn: `Main Verb (Transitive)`,
+            form: `Verb (Past Simple)`,
+            head: `Predikat kalimat`,
+            why: `Mengambil objek langsung berupa Noun Phrase "a sense of despair".`
+          },
+          {
+            text: `a sense`,
+            role: `head`,
+            fn: `Head Noun (dalam Direct Object)`,
+            form: `Determiner + Head Noun`,
+            head: `Membutuhkan pelengkap isi`,
+            why: `Kata benda abstrak seperti "sense, idea, fact, hope" memiliki lubang makna yang wajib diisi.`
+          },
+          {
+            text: `of despair`,
+            role: `comp`,
+            fn: `Noun Complement (Wajib)`,
+            form: `Prepositional Phrase`,
+            head: `Melayani Head Noun "sense"`,
+            why: `Bukan sekadar penjelas tambahan; ia melengkapi isi makna "sense apa?" sehingga wajib hadir.`
+          }
+        ]
+      },
+      {
+        id: `postmod-vs-comp`,
+        title: `2. Postmodifier (Opsional di NP)`,
+        category: `KASUS 02 • POSTMODIFIER PADA NOUN PHRASE`,
+        targetIndex: 2,
+        omissionBreaks: false,
+        omissionSummaryBroken: ``,
+        omissionSummaryIntact: `<strong>Terbukti Opsional (Modifier):</strong> Jika <em>"in the red skirt"</em> dihapus, kalimat tetap utuh dan bermakna penuh: <em>"The tall woman is a colleague of mine."</em>`,
+        chunks: [
+          {
+            text: `The`,
+            role: `mod`,
+            fn: `Pre-modifier (Determiner)`,
+            form: `Definite Article`,
+            head: `Mendefinisikan Head "woman"`,
+            why: `Membuat acuan kata benda "woman" menjadi spesifik (terdefinisi).`
+          },
+          {
+            text: `tall`,
+            role: `mod`,
+            fn: `Pre-modifier (Pure Adjective)`,
+            form: `Single Adjective`,
+            head: `Menjelaskan Head "woman"`,
+            why: `Menerangkan sifat/ciri fisik Head Noun (WHICH / WHAT KIND) sebelum kata bendanya.`
+          },
+          {
+            text: `in the red skirt`,
+            role: `mod`,
+            fn: `Postmodifier (Opsional)`,
+            form: `Prepositional Phrase`,
+            head: `Menjelaskan Head Noun "woman"`,
+            why: `Fungsi Adjectival (bukan Adverbial) karena menempel pada Noun untuk membantu identifikasi, tetapi tidak wajib.`
+          },
+          {
+            text: `woman`,
+            role: `head`,
+            fn: `Head Noun (Subject)`,
+            form: `Common Noun`,
+            head: `Inti Subject kalimat`,
+            why: `Sudah utuh maknanya sebagai entitas tanpa perlu tambahan prepositional phrase.`
+          },
+          {
+            text: `is a colleague of mine.`,
+            role: `comp`,
+            fn: `Linking Verb + Subject Complement`,
+            form: `LV + Noun Phrase`,
+            head: `Melengkapi Subject "woman"`,
+            why: `"is" adalah linking verb yang wajib disambung dengan Predicate Nominative ("a colleague of mine").`
+          }
+        ]
+      },
+      {
+        id: `adv-comp-vs-adjunct`,
+        title: `3. Adverbial: Wajib vs. Adjunct`,
+        category: `KASUS 03 • ADVERBIAL COMPLEMENT VS ADJUNCT`,
+        targetIndex: 2,
+        omissionBreaks: true,
+        omissionSummaryBroken: `<strong>Terbukti Wajib (Adverbial Complement):</strong> Menghapus <em>"on this program"</em> membuat kalimat menjadi <em>"Put me."</em> — tidak gramatis dan kehilangan makna inti verba <em>put</em>.`,
+        omissionSummaryIntact: ``,
+        chunks: [
+          {
+            text: `(You)`,
+            role: `agent`,
+            fn: `Implied Subject (Agent)`,
+            form: `Imperative Subject`,
+            head: `Pelaku tindakan "Put"`,
+            why: `Kalimat perintah mengandaikan lawan bicara ("you") sebagai Agent pelaku aksi.`
+          },
+          {
+            text: `Put`,
+            role: `head`,
+            fn: `Main Verb (Complex Transitive / Locative)`,
+            form: `Base Verb`,
+            head: `Membutuhkan DO + Adverbial Complement`,
+            why: `Verba "put" secara valensi mewajibkan tempat/tujuan ke mana objek diletakkan.`
+          },
+          {
+            text: `me`,
+            role: `agent`,
+            fn: `Direct Object`,
+            form: `Object Pronoun`,
+            head: `Sasaran aksi "Put" (WHAT/WHO)`,
+            why: `Menerima tindakan penempatan dari verba transitif "put".`
+          },
+          {
+            text: `on this program.`,
+            role: `comp`,
+            fn: `Adverbial Complement (Wajib)`,
+            form: `Prepositional Phrase`,
+            head: `Melengkapi makna Verb "Put"`,
+            why: `Menjawab WHERE, namun statusnya Complement (bukan Adjunct) karena verba "put" tidak bisa berdiri tanpanya.`
+          }
+        ]
+      },
+      {
+        id: `adjunct-optional`,
+        title: `4. Adjunct (Adverbial Opsional)`,
+        category: `KASUS 04 • ADJUNCT DI LEVEL KLAUSA`,
+        targetIndex: 2,
+        omissionBreaks: false,
+        omissionSummaryBroken: ``,
+        omissionSummaryIntact: `<strong>Terbukti Opsional (Adjunct):</strong> Jika <em>"in the garden"</em> dibuang, kalimat <em>"I was playing."</em> tetap 100% gramatis dan utuh. Ia hanyalah keterangan tambahan opsional.`,
+        chunks: [
+          {
+            text: `I`,
+            role: `agent`,
+            fn: `Subject (Agent)`,
+            form: `Personal Pronoun`,
+            head: `Pelaku aksi "was playing"`,
+            why: `Menjawab WHO melakukan tindakan bermain.`
+          },
+          {
+            text: `was playing`,
+            role: `head`,
+            fn: `Verb Phrase (Intransitive in context)`,
+            form: `Aux + Present Participle`,
+            head: `Predikat utama`,
+            why: `Verba "playing" di sini tidak menuntut pelengkap lokasi wajib agar bermakna.`
+          },
+          {
+            text: `in the garden`,
+            role: `adj`,
+            fn: `Adjunct (Adverbial of Place)`,
+            form: `Prepositional Phrase`,
+            head: `Memodifikasi Verb "was playing"`,
+            why: `Memberi informasi WHERE secara opsional; dapat dihapus atau dipindahkan tanpa merusak struktur inti.`
+          },
+          {
+            text: `yesterday.`,
+            role: `adj`,
+            fn: `Adjunct (Adverbial of Time)`,
+            form: `Single-Word Adverb`,
+            head: `Memodifikasi Klausa (WHEN)`,
+            why: `Keterangan waktu opsional yang bisa diletakkan di awal atau akhir kalimat.`
+          }
+        ]
+      },
+      {
+        id: `oc-vs-io`,
+        title: `5. Object Complement (DO + OC)`,
+        category: `KASUS 05 • OBJECT COMPLEMENT`,
+        targetIndex: 3,
+        omissionBreaks: true,
+        omissionSummaryBroken: `<strong>Terbukti Wajib (Object Complement):</strong> Tanpa <em>"spicy"</em> (<em>"Carol made the curry"</em>), arti kata kerja <em>made</em> berubah drastis dari "membuat kari menjadi pedas" menjadi "memasak/menciptakan kari".`,
+        omissionSummaryIntact: ``,
+        chunks: [
+          {
+            text: `Carol`,
+            role: `agent`,
+            fn: `Subject (Agent)`,
+            form: `Proper Noun`,
+            head: `Pelaku aksi "made"`,
+            why: `Menjawab WHO yang melakukan tindakan.`
+          },
+          {
+            text: `made`,
+            role: `head`,
+            fn: `Complex Transitive Verb`,
+            form: `Verb (Past Simple)`,
+            head: `Menarik DO + Object Complement`,
+            why: `Dalam makna "membuat [objek] menjadi [kondisi]", verba butuh DO dan OC sekaligus.`
+          },
+          {
+            text: `the curry`,
+            role: `agent`,
+            fn: `Direct Object (DO)`,
+            form: `Noun Phrase`,
+            head: `Sasaran aksi "made" (WHAT)`,
+            why: `Entitas yang menerima kondisi baru dari Object Complement.`
+          },
+          {
+            text: `spicy.`,
+            role: `comp`,
+            fn: `Object Complement (Wajib)`,
+            form: `Adjective`,
+            head: `Menyifati Direct Object "the curry"`,
+            why: `Menyatakan kondisi/status hasil yang melekat pada Direct Object ("the curry"), bukan pada Subject ("Carol").`
+          }
+        ]
+      },
+      {
+        id: `adj-comp`,
+        title: `6. Adjective Complement`,
+        category: `KASUS 06 • ADJECTIVE COMPLEMENT VS MODIFIER`,
+        targetIndex: 3,
+        omissionBreaks: true,
+        omissionSummaryBroken: `<strong>Terbukti Wajib (Adjective Complement):</strong> Jika <em>"why you raised this point"</em> dihapus, kalimat <em>"I am unsure."</em> terasa menggantung—pembaca langsung bertanya "unsure tentang apa?".`,
+        omissionSummaryIntact: ``,
+        chunks: [
+          {
+            text: `I`,
+            role: `agent`,
+            fn: `Subject`,
+            form: `Pronoun`,
+            head: `Subjek kalimat`,
+            why: `Pihak yang mengalami keadaan "unsure".`
+          },
+          {
+            text: `am`,
+            role: `head`,
+            fn: `Linking Verb`,
+            form: `Verb "be"`,
+            head: `Penghubung Subject ke Subject Complement`,
+            why: `Menghubungkan Subject "I" dengan frasa sifat "unsure why...".`
+          },
+          {
+            text: `unsure`,
+            role: `head`,
+            fn: `Head Adjective (Predicate Adjective / SC)`,
+            form: `Adjective`,
+            head: `Inti Subject Complement`,
+            why: `Kata sifat berarah yang membutuhkan pelengkap isi ketidakpastiannya.`
+          },
+          {
+            text: `why you raised this point.`,
+            role: `comp`,
+            fn: `Adjective Complement (Wajib)`,
+            form: `Interrogative Clause`,
+            head: `Melengkapi Head Adjective "unsure"`,
+            why: `Klausa ini terikat tepat setelah adjective untuk menuntaskan makna "unsure" (bukan menjelaskan waktu/sebab verba).`
+          }
+        ]
+      },
+      {
+        id: `noun-adjunct-order`,
+        title: `7. Urutan Modifier & Noun Adjunct`,
+        category: `KASUS 07 • PRE-MODIFIER: PURE ADJ + NOUN ADJUNCT`,
+        targetIndex: 2,
+        omissionBreaks: false,
+        omissionSummaryBroken: ``,
+        omissionSummaryIntact: `<strong>Terbukti Opsional (Modifier):</strong> Kata <em>"metal"</em> adalah Pre-modifier (Noun Adjunct). Menghapusnya tetap meninggalkan frasa gramatis <em>"Four cheap cylinders"</em>, tetapi menghilangkan info bahannya.`,
+        chunks: [
+          {
+            text: `Four`,
+            role: `mod`,
+            fn: `Pre-modifier (Quantifier)`,
+            form: `Numeral Determiner`,
+            head: `Menjumlah Head "cylinders"`,
+            why: `Menentukan jumlah plural bagi Head Noun.`
+          },
+          {
+            text: `cheap`,
+            role: `mod`,
+            fn: `Pre-modifier (Pure Adjective)`,
+            form: `Adjective`,
+            head: `Menyifati kualitas "cylinders"`,
+            why: `Pure Adjective diletakkan SEBELUM Noun Adjunct karena menerangkan kualitas/harga.`
+          },
+          {
+            text: `metal`,
+            role: `mod`,
+            fn: `Pre-modifier (Noun Adjunct / Attributive Noun)`,
+            form: `Singular Noun`,
+            head: `Menerangkan bahan Head "cylinders"`,
+            why: `Noun Adjunct WAJIB berbentuk tunggal ("metal", BUKAN "metals") meskipun Head-nya jamak ("cylinders"), dan diletakkan tepat sebelum Head.`
+          },
+          {
+            text: `cylinders`,
+            role: `head`,
+            fn: `Head Noun (Subject)`,
+            form: `Plural Noun`,
+            head: `Inti Subject kalimat`,
+            why: `Menentukan kesesuaian verba jamak "were attached".`
+          },
+          {
+            text: `were attached.`,
+            role: `head`,
+            fn: `Passive Verb (Subject = Patient)`,
+            form: `Aux + Past Participle`,
+            head: `Predikat pasif`,
+            why: `Subjek "cylinders" adalah penerima tindakan (bukan Agent pelaku pemasangan).`
+          }
+        ]
+      },
+      {
+        id: `fronted-adjunct-agent`,
+        title: `8. Adverbial Clause + Secondary Agent`,
+        category: `KASUS 08 • FRONTED ADVERBIAL & AGENT SEKUNDER`,
+        targetIndex: 0,
+        omissionBreaks: false,
+        omissionSummaryBroken: ``,
+        omissionSummaryIntact: `<strong>Terbukti Opsional (Adjunct):</strong> Membuang klausa depan <em>"Although it was expensive,"</em> menyisakan kalimat inti yang utuh: <em>"this policy enables families to prepare."</em>`,
+        chunks: [
+          {
+            text: `Although it was expensive,`,
+            role: `adj`,
+            fn: `Adjunct (Adverbial of Concession)`,
+            form: `Adverb Clause`,
+            head: `Memodifikasi Klausa Utama`,
+            why: `Mengungkapkan pertentangan opsional; karena berada di depan (fronted adjunct), wajib diikuti tanda koma.`
+          },
+          {
+            text: `this policy`,
+            role: `agent`,
+            fn: `Subject (Causer / Agent utama)`,
+            form: `Determiner + Noun`,
+            head: `Subjek dari "enables"`,
+            why: `Entitas yang memampukan terjadinya aksi.`
+          },
+          {
+            text: `enables`,
+            role: `head`,
+            fn: `Verb (Transitive + Infinitive Pattern)`,
+            form: `Verb (Present Simple)`,
+            head: `Predikat utama`,
+            why: `Mengikuti pola [S + V + O + to-infinitive].`
+          },
+          {
+            text: `families`,
+            role: `agent`,
+            fn: `Direct Object & Secondary Agent`,
+            form: `Plural Noun`,
+            head: `Objek "enables" sekaligus pelaku "to prepare"`,
+            why: `"families" adalah sasaran dari "enables", tetapi dialah Agent sebenarnya yang melakukan "to prepare".`
+          },
+          {
+            text: `to prepare for expenses.`,
+            role: `comp`,
+            fn: `Infinitive Complement`,
+            form: `To-Infinitive Phrase`,
+            head: `Melengkapi pola verba "enables + O"`,
+            why: `Wajib melengkapi apa yang dimampukan oleh "enables" terhadap objek "families".`
+          }
+        ]
+      }
+    ];
+
+    /* Section 2: Render Lab */
+    let activeCaseIdx = 0;
+    let activeChunkIdx = 3;
+    let isOmitted = false;
+
+    function initLab() {
+      const tabsEl = document.getElementById(`lab-tabs`);
+      if (!tabsEl) return;
+      tabsEl.innerHTML = LAB_CASES.map((c, idx) => `
+        <button type="button" role="tab" aria-selected="${idx === activeCaseIdx ? `true` : `false`}"
+          class="case-tab ${idx === activeCaseIdx ? `is-active` : ``}"
+          onclick="selectLabCase(${idx})">
+          ${c.title}
+        </button>
+      `).join(``);
+      renderLabStage();
+    }
+
+    function selectLabCase(idx) {
+      activeCaseIdx = idx;
+      const currentCase = LAB_CASES[idx];
+      if (!currentCase) return;
+      activeChunkIdx = currentCase.targetIndex;
+      isOmitted = false;
+      initLab();
+    }
+
+    function selectChunk(chunkIdx) {
+      activeChunkIdx = chunkIdx;
+      renderLabStage();
+    }
+
+    function toggleOmission() {
+      isOmitted = !isOmitted;
+      renderLabStage();
+    }
+
+    function renderLabStage() {
+      const currentCase = LAB_CASES[activeCaseIdx];
+      if (!currentCase) return;
+
+      const catEl = document.getElementById(`lab-category-label`);
+      const sentEl = document.getElementById(`lab-sentence`);
+      const btnOmit = document.getElementById(`btn-omit-toggle`);
+      const verdictEl = document.getElementById(`lab-verdict`);
+
+      if (catEl) catEl.textContent = currentCase.category;
+
+      if (sentEl) {
+        sentEl.innerHTML = currentCase.chunks.map((ch, idx) => {
+          const roleClass = ch.role === `comp` ? `chunk--comp`
+            : ch.role === `mod` ? `chunk--mod`
+            : ch.role === `adj` ? `chunk--adj`
+            : ch.role === `adv` ? `chunk--adv`
+            : ch.role === `head` ? `chunk--head`
+            : `chunk--agent`;
+          const isTargetOmitted = isOmitted && idx === currentCase.targetIndex;
+          const selectedClass = idx === activeChunkIdx ? `is-selected` : ``;
+          const omittedClass = isTargetOmitted ? `chunk--omitted` : ``;
+          return `<button type="button" class="chunk-btn ${roleClass} ${selectedClass} ${omittedClass}" onclick="selectChunk(${idx})">${ch.text}</button>`;
+        }).join(``);
+      }
+
+      if (btnOmit) {
+        btnOmit.classList.toggle(`is-active`, isOmitted);
+        btnOmit.textContent = isOmitted
+          ? `Kembalikan Bagian yang Dihapus`
+          : `Jalankan Uji Hapus (Hapus "${currentCase.chunks[currentCase.targetIndex].text}")`;
+      }
+
+      if (verdictEl) {
+        verdictEl.classList.remove(`is-broken`, `is-intact`);
+        if (!isOmitted) {
+          verdictEl.innerHTML = `Klik tombol <strong>Jalankan Uji Hapus</strong> untuk menguji apakah bagian <em>"${currentCase.chunks[currentCase.targetIndex].text}"</em> bersifat <strong>Wajib (Complement)</strong> atau <strong>Opsional (Modifier / Adjunct)</strong>.`;
+        } else if (currentCase.omissionBreaks) {
+          verdictEl.classList.add(`is-broken`);
+          verdictEl.innerHTML = currentCase.omissionSummaryBroken;
+        } else {
+          verdictEl.classList.add(`is-intact`);
+          verdictEl.innerHTML = currentCase.omissionSummaryIntact;
+        }
+      }
+
+      const activeChunk = currentCase.chunks[activeChunkIdx] || currentCase.chunks[0];
+      const fnEl = document.getElementById(`ins-function`);
+      const formEl = document.getElementById(`ins-form`);
+      const headEl = document.getElementById(`ins-head`);
+      const whyEl = document.getElementById(`ins-why`);
+
+      if (fnEl) fnEl.textContent = activeChunk.fn;
+      if (formEl) formEl.textContent = activeChunk.form;
+      if (headEl) headEl.textContent = activeChunk.head;
+      if (whyEl) whyEl.textContent = activeChunk.why;
+    }
+
+    /* Section 4: Form-to-Function Inventory Data */
+    const FORM_OPTIONS = [
+      { id: `all`, label: `Semua Wujud` },
+      { id: `pp`, label: `Prepositional Phrase (PP)` },
+      { id: `np`, label: `Noun / Noun Phrase (NP)` },
+      { id: `adj`, label: `Adjective / AdjP` },
+      { id: `adv`, label: `Adverb / AdvP` },
+      { id: `clause`, label: `Clause (That / Rel / Adv)` },
+      { id: `nonfinite`, label: `To-Infinitive / Gerund / Participle` }
+    ];
+
+    const ROLE_OPTIONS = [
+      { id: `all`, label: `Semua Fungsi` },
+      { id: `comp`, label: `Complement` },
+      { id: `mod`, label: `Modifier` },
+      { id: `adj`, label: `Adjunct` },
+      { id: `adv`, label: `Adverbial` }
+    ];
+
+    const INVENTORY_CARDS = [
+      {
+        role: `comp`,
+        tagClass: `tag--comp`,
+        roleLabel: `Complement`,
+        title: `Subject & Object Complement`,
+        forms: [`np`, `adj`, `clause`, `nonfinite`, `pp`],
+        items: [
+          `<strong>Noun / Noun Phrase:</strong> Predicate Nominative (<em>She is <u>a famous actor</u></em>) &amp; penamaan ulang DO (<em>named their dog <u>Fido</u></em>).`,
+          `<strong>Adjective / AdjP:</strong> Predicate Adjective setelah LV (<em>very <u>beautiful</u></em>) &amp; hasil pada DO (<em>made the curry <u>spicy</u></em>).`,
+          `<strong>Noun / Content Clause:</strong> <em>The fact is <u>that we failed</u></em>; <em>call it <u>whatever you prefer</u></em>.`,
+          `<strong>To-Infinitive Phrase:</strong> <em>Our aim is <u>to help the clients</u></em>; <em>enables families <u>to prepare</u></em>.`
+        ]
+      },
+      {
+        role: `comp`,
+        tagClass: `tag--comp`,
+        roleLabel: `Complement`,
+        title: `Noun, Adjective, Prep & Adverbial Complement`,
+        forms: [`pp`, `clause`, `nonfinite`, `np`, `adv`],
+        items: [
+          `<strong>Prepositional Phrase (PP):</strong> Noun Comp (<em>a rise <u>in inflation</u></em>), Adj Comp (<em>scared <u>of heights</u></em>), Adverbial Comp wajib (<em>Put me <u>on this program</u></em>).`,
+          `<strong>That / Interrogative Clause:</strong> Noun Comp (<em>the hope <u>that weather would improve</u></em>) &amp; Adj Comp (<em>unsure <u>why you raised this</u></em>).`,
+          `<strong>To-Infinitive Phrase:</strong> Noun Comp (<em>the will <u>to forgive</u></em>) &amp; Adj Comp (<em>delighted <u>to see you</u></em>).`,
+          `<strong>Gerund / NP / Clause sebagai Object of Preposition:</strong> <em>after <u>learning Italian</u></em>; <em>depends on <u>whether she agrees</u></em>.`
+        ]
+      },
+      {
+        role: `mod`,
+        tagClass: `tag--mod`,
+        roleLabel: `Modifier`,
+        title: `Pre-Modifier & Post-Modifier (Noun Phrase)`,
+        forms: [`adj`, `np`, `pp`, `adv`, `clause`, `nonfinite`],
+        items: [
+          `<strong>Determiner &amp; Pure Adjective:</strong> <em><u>the</u>, <u>my</u>, <u>nice</u>, <u>very happy</u></em> (sebelum Head Noun).`,
+          `<strong>Noun Adjunct / Attributive Noun (NP tunggal):</strong> <em><u>gold</u> watch</em>, <em><u>chicken</u> soup</em>, <em><u>eight-hour</u> flight</em>.`,
+          `<strong>Participle Adjective (-ing / -ed):</strong> <em><u>running</u> water</em>, <em><u>polished</u> surface</em>, <em><u>badly trained</u> dogs</em>.`,
+          `<strong>Postmodifier (setelah Head):</strong> AdvP (<em>cottage <u>nearby</u></em>), PP (<em>man <u>with grey hair</u></em>), Relative Clause (<em>who bought our house</em>), To-Infinitive (<em>work <u>to be done</u></em>).`
+        ]
+      },
+      {
+        role: `mod`,
+        tagClass: `tag--mod`,
+        roleLabel: `Modifier`,
+        title: `Modifier pada Adj, Adv, & Kalimat`,
+        forms: [`adv`, `np`, `nonfinite`],
+        items: [
+          `<strong>Degree Adverb / Intensifier:</strong> <em><u>extremely</u> quick</em>, <em><u>remarkably</u> quickly</em>, <em><u>awfully</u> sad</em>.`,
+          `<strong>Limiting &amp; Comparative Modifier:</strong> <em><u>hardly</u> slept</em>, <em><u>barely</u> noticeable</em>, <em><u>a bit</u> taller</em>, <em><u>much</u> more interesting</em>.`,
+          `<strong>Sentence Adverb:</strong> Memodifikasi seluruh kalimat (<em><u>Frankly</u>, <u>certainly</u>, <u>perhaps</u></em>).`,
+          `<strong>Absolute Phrase (NP + Participle):</strong> Memodifikasi keseluruhan kalimat secara deskriptif.`
+        ]
+      },
+      {
+        role: `adj`,
+        tagClass: `tag--adj`,
+        roleLabel: `Adjunct`,
+        title: `Adjunct (Keterangan Opsional Klausa)`,
+        forms: [`adv`, `pp`, `np`, `clause`, `nonfinite`],
+        items: [
+          `<strong>Single Adverb &amp; AdvP:</strong> <em>She danced <u>brilliantly</u></em>; <em><u>very loudly</u></em>; <em><u>right here</u></em>.`,
+          `<strong>Prepositional Phrase (PP):</strong> <em>playing <u>in the garden</u></em>; <em>sang <u>like an angel</u></em>; <em><u>with a smile</u></em>.`,
+          `<strong>Noun Phrase (Time Expression):</strong> <em>saw George <u>last week</u></em>; <em><u>next year</u></em>; <em><u>most days</u></em>.`,
+          `<strong>Adverbial &amp; Non-Finite Clause:</strong> <em><u>because she was scared</u></em>; <em><u>whistling cheerfully</u></em>; <em><u>to pass the exam</u></em>.`
+        ]
+      },
+      {
+        role: `adv`,
+        tagClass: `tag--adv`,
+        roleLabel: `Adverbial`,
+        title: `Adverbial (Payung S-P-O-K: Wajib & Opsional)`,
+        forms: [`adv`, `pp`, `np`, `clause`, `nonfinite`],
+        items: [
+          `<strong>Adverb Phrase (AdvP):</strong> <em>(Deg Adv) + Adv</em> &rarr; <em>loudly, extremely quickly</em> (Manner/Time/Place).`,
+          `<strong>Prepositional Phrase (PP):</strong> <em>Prep + NP</em> &rarr; bisa <em>Adjunct</em> (<em>in the park</em>) atau <em>Adverbial Complement</em> (<em>look <u>into the mirror</u></em>).`,
+          `<strong>Adverb Clause:</strong> <em>Subordinator + S + P</em> &rarr; Reason (<em>because</em>), Time (<em>when</em>), Condition (<em>if, unless</em>), Concession (<em>although</em>), Purpose (<em>so that</em>).`,
+          `<strong>Non-Finite &amp; Time NP:</strong> <em><u>once given the opportunity</u></em>; <em><u>to fetch some water</u></em>; <em><u>every day</u></em>.`
+        ]
+      }
+    ];
+
+    let selectedFormFilter = `all`;
+    let selectedRoleFilter = `all`;
+
+    function initInventory() {
+      const formEl = document.getElementById(`form-filters`);
+      const roleEl = document.getElementById(`role-filters`);
+      if (formEl) {
+        formEl.innerHTML = FORM_OPTIONS.map(opt => `
+          <button type="button" class="btn ${selectedFormFilter === opt.id ? `is-active` : ``}"
+            onclick="setFormFilter('${opt.id}')">${opt.label}</button>
+        `).join(``);
+      }
+      if (roleEl) {
+        roleEl.innerHTML = ROLE_OPTIONS.map(opt => `
+          <button type="button" class="btn ${selectedRoleFilter === opt.id ? `is-active` : ``}"
+            onclick="setRoleFilter('${opt.id}')">${opt.label}</button>
+        `).join(``);
+      }
+      renderInventoryGrid();
+    }
+
+    function setFormFilter(id) {
+      selectedFormFilter = id;
+      initInventory();
+    }
+
+    function setRoleFilter(id) {
+      selectedRoleFilter = id;
+      initInventory();
+    }
+
+    function renderInventoryGrid() {
+      const gridEl = document.getElementById(`inventory-grid`);
+      if (!gridEl) return;
+
+      const visibleCards = INVENTORY_CARDS.filter(c => selectedRoleFilter === `all` || c.role === selectedRoleFilter);
+
+      gridEl.innerHTML = visibleCards.map(card => {
+        const matchesForm = selectedFormFilter === `all` || card.forms.includes(selectedFormFilter);
+        const dimClass = matchesForm ? `` : `is-dimmed`;
+        const hiClass = selectedFormFilter !== `all` && matchesForm ? `is-highlighted` : ``;
+        return `
+          <article class="matrix-card ${dimClass} ${hiClass}">
+            <div><span class="tag ${card.tagClass}">${card.roleLabel}</span></div>
+            <h3>${card.title}</h3>
+            <ul class="matrix-list">
+              ${card.items.map(it => `<li>${it}</li>`).join(``)}
+            </ul>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    /* Section 5: 5W+1H Radar */
+    const WH_DATA = [
+      {
+        id: `who`,
+        label: `WHO`,
+        sub: `Pelaku / Sasaran Manusia`,
+        roles: [
+          { tag: `tag--stone`, name: `Subject (Agent / Patient)` },
+          { tag: `tag--stone`, name: `Direct / Indirect Object` },
+          { tag: `tag--comp`, name: `Subject / Object Complement` },
+          { tag: `tag--comp`, name: `Object of Preposition` }
+        ],
+        summary: `Menanyakan entitas manusia atau pihak berkesadaran. Dalam kalimat aktif, WHO di posisi subjek adalah <strong>Agent (pelaku aksi)</strong>; dalam kalimat pasif, ia adalah <strong>penerima tindakan</strong>. Di akhir rantai verba, ia bisa menjadi Object Complement jika menamai ulang objek.`,
+        forms: `Noun / Proper Noun, Pronoun (who/whom), Noun Phrase, Indefinite Pronoun (someone, everybody), Nominal Relative Clause.`,
+        examples: [
+          `<strong>Agent (Subject):</strong> <em><u>Pierre and Claudette</u> put a lot of garlic in their food.</em>`,
+          `<strong>Indirect Object:</strong> <em>The bank gave <u>students</u> (IO) loans (DO).</em>`,
+          `<strong>Subject Complement:</strong> <em>Her father is <u>a famous actor</u>.</em>`,
+          `<strong>Relative Pronoun Subject vs Object:</strong> <em>the people <u>who bought</u> (Subject)</em> vs. <em>the people <u>(who) she met</u> (Object)</em>.`
+        ],
+        trap: `Dalam pola <em>"It enables families to prepare"</em>, kata <em>families</em> menjawab WHO sebagai objek dari <em>enables</em>, sekaligus menjadi <strong>Agent</strong> yang mengerjakan <em>to prepare</em>.`
+      },
+      {
+        id: `what`,
+        label: `WHAT`,
+        sub: `Benda / Konsep / Isi`,
+        roles: [
+          { tag: `tag--stone`, name: `Subject / Direct Object` },
+          { tag: `tag--comp`, name: `Subject / Object Complement` },
+          { tag: `tag--comp`, name: `Noun / Adj / Prep Complement` }
+        ],
+        summary: `Menanyakan benda, peristiwa, atau isi proposisi. Selain mengisi Subject dan Direct Object, WHAT sering dijawab oleh <strong>Noun Complement</strong> dan <strong>Content Clause</strong> (<em>that-clause / whether-clause</em>) setelah kata benda seperti <em>fact, idea, sense</em>.`,
+        forms: `Noun Phrase, Gerund / Gerund Phrase, To-Infinitive Phrase, Content / Noun Clause (that, what, whether, if).`,
+        examples: [
+          `<strong>Gerund Subject:</strong> <em><u>Swimming</u> is permitted in the lake.</em> / <em><u>Removing the dressing quickly</u> is the best way.</em>`,
+          `<strong>Object Complement:</strong> <em>The bank considered the loan <u>a risk</u>.</em>`,
+          `<strong>Noun Complement:</strong> <em>The fact <u>that the planet is getting warmer</u> is no longer disputed.</em>`,
+          `<strong>Object of Preposition:</strong> <em>I was accepted after <u>learning some Italian</u>.</em>`
+        ],
+        trap: `<strong>Jebakan Subject-Verb Agreement:</strong> Kata benda di dalam Prepositional Phrase (seperti <em>magazines</em> pada <em>"A box of magazines"</em>) adalah Object of Preposition—ia <strong>tidak pernah</strong> bisa menjadi Subject dari kata kerja!`
+      },
+      {
+        id: `which`,
+        label: `WHICH / WHAT KIND`,
+        sub: `Spesifikasi & Bahan Benda`,
+        roles: [
+          { tag: `tag--mod`, name: `Pre-modifier (Adjective / Noun Adjunct)` },
+          { tag: `tag--mod`, name: `Post-modifier (PP / Relative Clause)` }
+        ],
+        summary: `Khusus melayani <strong>Head Noun</strong> untuk mempersempit maknanya (<em>Which one?</em> atau <em>What kind of / Made of what?</em>). Ini adalah wilayah khas <strong>Modifier</strong>, bukan Adverbial.`,
+        forms: `Determiner, Pure Adjective, Noun Adjunct (tunggal), Participle Adjective, Prepositional Phrase, Adjective/Relative Clause.`,
+        examples: [
+          `<strong>Noun Adjunct (What kind / Made of what?):</strong> <em><u>chicken</u> soup</em>, <em>a <u>gold</u> watch</em>, <em>a <u>tennis</u> ball</em>.`,
+          `<strong>Pure Adjective (Kondisi/Sifat):</strong> <em><u>hot</u> soup</em>, <em>a <u>polished</u> surface</em>.`,
+          `<strong>Postmodifier PP:</strong> <em>that boy <u>in the corner</u></em>, <em>the policeman <u>with the radio</u></em>.`,
+          `<strong>Defining Relative Clause:</strong> <em>That's the student <u>that I told you about</u>.</em>`
+        ],
+        trap: `Jangan pernah memberi akhiran jamak <em>-s</em> pada <em>Noun Adjunct</em> (tulis <em>two car parks</em>, bukan <em>two cars parks</em>), dan jangan gunakan possessive <em>'s</em> untuk bagian benda mati (tulis <em>the car door</em>, bukan <em>the car's door</em>).`
+      },
+      {
+        id: `how`,
+        label: `HOW`,
+        sub: `Cara, Alat, & Derajat`,
+        roles: [
+          { tag: `tag--adv`, name: `Adverbial / Adjunct of Manner` },
+          { tag: `tag--adv`, name: `Adverbial of Degree` },
+          { tag: `tag--comp`, name: `Subject Complement (jika Linking Verb)` }
+        ],
+        summary: `Menanyakan bagaimana suatu aksi dilakukan (<em>Manner</em>) atau seberapa tinggi intensitasnya (<em>Degree</em>). Pada verba aksi, dijawab oleh <strong>Adverbial / Adjunct</strong>. Namun pada <em>Linking Verb</em>, dijawab oleh <strong>Subject Complement (Adjective)</strong>.`,
+        forms: `Adverb (-ly, fast, hard, well), AdvP (Deg + Adv), Prepositional Phrase (with, in), Non-finite (-ing participle), Adverb Clause (as, like).`,
+        examples: [
+          `<strong>AdvP of Manner:</strong> <em>She opened the door <u>very quietly</u>.</em> / <em>He runs <u>fast</u>.</em>`,
+          `<strong>PP of Manner:</strong> <em>Jack will sit <u>in silence</u>.</em> / <em>She speaks <u>with notable enthusiasm</u>.</em>`,
+          `<strong>Non-finite Clause:</strong> <em>He typed the letters <u>whistling cheerfully</u>.</em>`,
+          `<strong>Degree Modifier:</strong> <em>Peter finished his assignment <u>remarkably quickly</u>.</em>`
+        ],
+        trap: `<strong>Aturan Wajib Hafal:</strong> <em>LV + Adjective</em>, sedangkan <em>Action Verb + Adverb</em>! Kalimat <em>"This soup tastes badly"</em> salah karena <em>tastes</em> adalah Linking Verb; yang benar adalah <em>"This soup tastes <u>bad</u>"</em> (Subject Complement).`
+      },
+      {
+        id: `when`,
+        label: `WHEN / HOW OFTEN`,
+        sub: `Waktu, Durasi, & Frekuensi`,
+        roles: [
+          { tag: `tag--adj`, name: `Adjunct / Adverbial of Time` },
+          { tag: `tag--adj`, name: `Adjunct of Frequency` }
+        ],
+        summary: `Memberi jangkar waktu kapan peristiwa terjadi, berapa lama berlangsung, atau seberapa sering terjadi. Hampir selalu bersifat <strong>Adjunct (opsional)</strong> dan fleksibel posisinya.`,
+        forms: `Single Adverb (yesterday, now, always, daily), Noun Phrase Time Adjunct (last week, this Thursday), Prepositional Phrase (for five years, since 2019, before midnight), Adverb Clause (when, while, after, before).`,
+        examples: [
+          `<strong>Single Adverb:</strong> <em>He <u>always</u> leaves at 5 o'clock.</em> / <em>I tell him <u>daily</u>.</em>`,
+          `<strong>NP Time Adjunct:</strong> <em>I saw George <u>last week</u>.</em> / <em>I will see you <u>next week</u>.</em>`,
+          `<strong>PP of Time:</strong> <em>Submit the essay <u>by Friday</u>.</em> / <em>The book arrived <u>before midnight</u>.</em>`,
+          `<strong>Adverb Clause:</strong> <em>After I <u>had finished my work</u>, I left.</em>`
+        ],
+        trap: `Jangan gunakan preposisi sebelum <em>next, last, this</em> (tulis <em>I will see you next week</em>, bukan <em>on next week</em>). Selain itu, gunakan <em>while + clause</em> tetapi <em>during + noun</em>.`
+      },
+      {
+        id: `where`,
+        label: `WHERE`,
+        sub: `Lokasi & Arah`,
+        roles: [
+          { tag: `tag--adj`, name: `Adjunct of Place (Opsional)` },
+          { tag: `tag--comp`, name: `Adverbial Complement (Wajib)` },
+          { tag: `tag--mod`, name: `Post-modifier (Lokasi Noun)` }
+        ],
+        summary: `Uniknya pertanyaan WHERE bisa memicu tiga peran berbeda: menjadi <strong>Adjunct</strong> bila hanya latar opsional verb, menjadi <strong>Adverbial Complement</strong> bila verba menuntut lokasi/arah, atau menjadi <strong>Post-modifier</strong> bila menerangkan tempat sebuah Noun.`,
+        forms: `Adverb of Place (here, there, nearby, everywhere), Prepositional Phrase (in, on, next to, near, into), Adverb Clause (where, wherever).`,
+        examples: [
+          `<strong>Adjunct (Opsional):</strong> <em>I was playing <u>in the garden</u>.</em> / <em>Lee lives <u>near the stadium</u>.</em>`,
+          `<strong>Adverbial Complement (Wajib):</strong> <em>Don't look <u>into the mirror</u>.</em> / <em>Put me <u>on this program</u>.</em>`,
+          `<strong>Post-modifier pada Noun:</strong> <em>an old cottage <u>nearby</u></em> / <em>the biscuits <u>on the table</u></em>.`,
+          `<strong>Urutan Banyak Lokasi:</strong> Dari kecil ke besar &rarr; <em>in a department store in Oxford Street in London.</em>`
+        ],
+        trap: `Jika sebuah PP menjawab WHERE tepat setelah Noun (<em>the boy <u>in the corner</u></em>), fungsinya adalah <strong>Adjectival (Post-modifier)</strong>. Jika menjelaskan di mana aksi Verb terjadi (<em>live <u>near the stadium</u></em>), fungsinya <strong>Adverbial</strong>.`
+      },
+      {
+        id: `why`,
+        label: `WHY`,
+        sub: `Alasan (Reason) & Tujuan (Purpose)`,
+        roles: [
+          { tag: `tag--adj`, name: `Adjunct / Adverbial of Reason & Purpose` },
+          { tag: `tag--comp`, name: `Adjective Complement (setelah sifat tertentu)` }
+        ],
+        summary: `Menanyakan sebab (<em>Reason</em>) atau maksud (<em>Purpose</em>) di balik suatu tindakan. Hampir seluruhnya berperan sebagai <strong>Adjunct / Adverbial</strong> yang dapat diletakkan di awal atau akhir kalimat.`,
+        forms: `Adverb Clause (because, since, as, so that, in order that), To-Infinitive Phrase (to fetch water, in order not to make a mistake), Prepositional Phrase (for my birthday, due to + NP).`,
+        examples: [
+          `<strong>Adverb Clause (Reason):</strong> <em><u>Because she was scared</u>, she ran.</em>`,
+          `<strong>To-Infinitive (Purpose):</strong> <em>He ran <u>to fetch some water</u>.</em> / <em>The officer returned <u>to help</u>.</em>`,
+          `<strong>Prepositional Phrase:</strong> <em>My parents gave me a bike <u>for my birthday</u>.</em>`,
+          `<strong>Adjective Complement:</strong> <em>I am unsure <u>why you raised this point</u>.</em>`
+        ],
+        trap: `<strong>Fakta Penting:</strong> Dalam bahasa Inggris, <strong>tidak ada satu kata pun (single-word adverb) yang menjawab WHY</strong>! Jawaban WHY selalu berbentuk minimal Frasa (PP atau To-Infinitive) atau Klausa.`
+      }
+    ];
+
+    let activeWhId = `who`;
+
+    function initWhRadar() {
+      const navEl = document.getElementById(`wh-nav`);
+      if (!navEl) return;
+      navEl.innerHTML = WH_DATA.map(w => `
+        <button type="button" role="tab" aria-selected="${w.id === activeWhId ? `true` : `false`}"
+          class="wh-btn ${w.id === activeWhId ? `is-active` : ``}"
+          onclick="selectWh('${w.id}')">
+          <span>${w.label}</span>
+          <span class="wh-sub">${w.sub}</span>
+        </button>
+      `).join(``);
+      renderWhPanel();
+    }
+
+    function selectWh(id) {
+      activeWhId = id;
+      initWhRadar();
+    }
+
+    function renderWhPanel() {
+      const panelEl = document.getElementById(`wh-panel`);
+      const data = WH_DATA.find(w => w.id === activeWhId);
+      if (!panelEl || !data) return;
+
+      panelEl.innerHTML = `
+        <div>
+          <span class="dossier-meta">Kata Tanya: ${data.label} &bull; ${data.sub}</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Jabatan yang Menjawab ${data.label}</h3>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-md);">
+            ${data.roles.map(r => `<span class="tag ${r.tag}">${r.name}</span>`).join(``)}
+          </div>
+          <p>${data.summary}</p>
+        </div>
+        <div class="aside-box" style="margin: 0;">
+          <span class="inspector-label">Bentuk (Form) yang Mengisinya</span>
+          <p style="margin-bottom: 0; font-size: 0.95rem;">${data.forms}</p>
+        </div>
+        <div>
+          <span class="inspector-label">Contoh Langsung</span>
+          <ul class="matrix-list">
+            ${data.examples.map(ex => `<li>${ex}</li>`).join(``)}
+          </ul>
+        </div>
+        <div class="omission-verdict">
+          <strong>Catatan Jebakan:</strong> ${data.trap}
+        </div>
+      `;
+    }
+
+    /* Section 6: Mini Diagnostic Quiz */
+    const QUIZ_DATA = [
+      {
+        prompt: `1. Dalam kalimat <em>"The soup tastes <u>too garlicky to eat</u>"</em>, apa jabatan frasa yang digarisbawahi?`,
+        options: [
+          { text: `Adjunct of Manner (menjawab How)`, correct: false },
+          { text: `Subject Complement (Predicate Adjective)`, correct: true },
+          { text: `Object Complement`, correct: false },
+          { text: `Postmodifier pada Noun "soup"`, correct: false }
+        ],
+        explanation: `<em>Tastes</em> di sini berfungsi sebagai <strong>Linking Verb</strong> (bukan verba aksi). Setelah Linking Verb wajib hadir <strong>Subject Complement</strong> berupa Adjective Phrase yang mendeskripsikan subjek <em>the soup</em>.`
+      },
+      {
+        prompt: `2. Dalam kalimat <em>"Don't look <u>into the mirror</u>"</em>, mengapa frasa <em>into the mirror</em> disebut Adverbial Complement dan bukan Adjunct?`,
+        options: [
+          { text: `Karena ia berbentuk Prepositional Phrase`, correct: false },
+          { text: `Karena menjawab pertanyaan Where`, correct: false },
+          { text: `Karena wajib hadir; jika dihapus ("Don't look"), makna perintahnya berubah/tidak lengkap`, correct: true },
+          { text: `Karena berada di akhir kalimat`, correct: false }
+        ],
+        explanation: `Bentuk (Prepositional Phrase) dan pertanyaan (Where) tidak menentukan status wajibnya. Ia menjadi <strong>Adverbial Complement</strong> karena uji penghapusan membuat inti predikat kehilangan makna yang dimaksud.`
+      },
+      {
+        prompt: `3. Bandingkan <em>"the claim <u>that he was a car thief</u> which appeared in newspapers"</em>. Mengapa klausa <em>that he was a car thief</em> diletakkan lebih dulu daripada <em>which appeared...</em>?`,
+        options: [
+          { text: `Karena "that..." adalah Noun Complement (wajib), sedangkan "which..." adalah Postmodifier (tambahan)`, correct: true },
+          { text: `Karena "that..." adalah Adjunct waktu`, correct: false },
+          { text: `Karena semua klausa "that" selalu berada di awal kalimat`, correct: false },
+          { text: `Karena "which..." adalah Object Complement`, correct: false }
+        ],
+        explanation: `Aturan urutan pasca-Head dalam Noun Phrase: <strong>Complement</strong> (wajib menuntaskan isi <em>claim</em>) selalu mendahului <strong>Postmodifier</strong> (informasi tambahan opsional).`
+      },
+      {
+        prompt: `4. Dalam kalimat <em>"It enables <u>families</u> to prepare for major future expenses"</em>, siapa Agent (pelaku aksi) dari kata kerja <em>to prepare</em>?`,
+        options: [
+          { text: `It (Subject kalimat utama)`, correct: false },
+          { text: `families (Direct Object dari "enables")`, correct: true },
+          { text: `major future expenses`, correct: false },
+          { text: `Tidak ada Agent-nya`, correct: false }
+        ],
+        explanation: `Secara gramatikal, <em>families</em> adalah objek dari <em>enables</em>, namun secara semantis dialah <strong>Agent</strong> yang melakukan tindakan <em>to prepare</em> (mempersiapkan biaya masa depan).`
+      },
+      {
+        prompt: `5. Manakah pasangan frasa yang benar berdasarkan aturan <em>Pure Adjective + Noun Adjunct</em>?`,
+        options: [
+          { text: `Two metals hot cylinders`, correct: false },
+          { text: `Two hot metals cylinders`, correct: false },
+          { text: `Two hot metal cylinders`, correct: true },
+          { text: `Two metal hot cylinders`, correct: false }
+        ],
+        explanation: `Dalam Pre-modifier, <strong>Pure Adjective</strong> (<em>hot</em> = kondisi) wajib mendahului <strong>Noun Adjunct</strong> (<em>metal</em> = bahan). Dan Noun Adjunct <strong>harus selalu tunggal</strong> (<em>metal</em>, bukan <em>metals</em>) meski Head-nya jamak (<em>cylinders</em>).`
+      }
+    ];
+
+    const quizAnswers = {};
+
+    function initQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      container.innerHTML = QUIZ_DATA.map((q, qIdx) => {
+        const chosenIdx = quizAnswers[qIdx];
+        const hasAnswered = typeof chosenIdx === `number`;
+        return `
+          <article class="quiz-card">
+            <p style="font-weight: 600; margin-bottom: 0;">${q.prompt}</p>
+            <div class="quiz-options">
+              ${q.options.map((opt, oIdx) => {
+                let stateClass = ``;
+                if (hasAnswered) {
+                  if (opt.correct) stateClass = `is-correct`;
+                  else if (oIdx === chosenIdx) stateClass = `is-wrong`;
+                }
+                return `<button type="button" class="quiz-opt ${stateClass}" onclick="answerQuiz(${qIdx}, ${oIdx})">${opt.text}</button>`;
+              }).join(``)}
+            </div>
+            <div class="quiz-feedback ${hasAnswered ? `is-visible` : ``}" aria-live="polite">
+              ${hasAnswered ? `<strong>${q.options[chosenIdx].correct ? `Tepat.` : `Belum tepat.`}</strong> ${q.explanation}` : ``}
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      quizAnswers[qIdx] = oIdx;
+      initQuiz();
+    }
+
+    /* Boot all modules safely */
+    document.addEventListener(`DOMContentLoaded`, () => {
+      initLab();
+      initInventory();
+      initWhRadar();
+      initQuiz();
+    });
+  </script>
+</body>
+</html>
