@@ -112,7 +112,7 @@ main{padding:34px 40px 60px;max-width:1120px;width:100%}
 <script src="quizzes.js"></script>
 <script src="tracker.js"></script>
 <script>
-var SKILLS = ["Grammar","Vocabulary","Writing 1","Writing 2","Reading","Listening","Speaking"];
+var SKILLS = ["Grammar","Vocabulary","Writing 1","Writing 2","Reading","Listening","Speaking","Materi"];
 var view = "Beranda", range = "d";
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
@@ -185,8 +185,8 @@ function renderList(){
     return '<article class="panel quiz"><div class="meta">'+esc(q.skill)+", "+esc(q.type.toLowerCase())+'</div>'+
       '<h3>'+esc(q.title)+'</h3><p>'+esc(q.desc)+'</p>'+
       (isDoc ? "" : (q.total ? '<div class="bar"><i style="width:'+Math.min(100,s.answered/q.total*100)+'%"></i></div>' : "")+'<div class="meta">'+info+'</div>')+
-      '<a class="btn" href="'+esc(q.file)+'">'+(isDoc ? "Baca materi" : s.answered ? "Lanjutkan" : "Mulai")+'</a></article>';
-  }).join("") || '<div class="empty">'+(key ? "Tidak ada yang cocok. Coba kata kunci lain." : "Belum ada latihan "+view+". Tambahkan lewat file quizzes.js.")+'</div>';
+      '<a class="btn" href="'+encodeURI(q.file)+'">'+(isDoc ? "Baca materi" : s.answered ? "Lanjutkan" : "Mulai")+'</a></article>';
+  }).join("") || '<div class="empty">'+(key ? "Tidak ada yang cocok. Coba kata kunci lain." : "Belum ada isi di "+view+". Tambahkan lewat file quizzes.js.")+'</div>';
 }
 
 function render(){
@@ -194,9 +194,9 @@ function render(){
   IELTS.sync();
   renderNav();
   $("title").textContent = home ? "Lanjutkan latihanmu" : view;
-  $("sub").textContent = home ? "Pilih satu latihan, atau ulangi topik yang masih sering salah." : "Latihan dan materi "+view+" untuk persiapan IELTS.";
+  $("sub").textContent = home ? "Pilih satu latihan, atau ulangi topik yang masih sering salah." : (view==="Materi" ? "Rangkuman dan panduan untuk dibaca sebelum atau sesudah latihan." : "Latihan dan materi "+view+" untuk persiapan IELTS.");
   $("overview").hidden = !home;
-  $("listTitle").textContent = home ? "Semua latihan" : "Latihan "+view;
+  $("listTitle").textContent = home ? "Semua latihan" : (view==="Materi" ? "Semua materi" : "Latihan "+view);
   if (home) renderOverview();
   renderList();
 }
