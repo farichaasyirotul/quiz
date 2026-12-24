@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Reading — Semantic &amp; Logical Interpretation (30 Soal Diagnostik)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body { font-family: 'Inter', system-ui, sans-serif; }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .excerpt-quote { border-left: 3px solid #6366f1; }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+
+  <!-- Sticky Single-Line Top Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-brand-600 text-white flex items-center justify-center shrink-0">
+          <i data-lucide="book-open-check" class="w-4 h-4"></i>
+        </div>
+        <div class="truncate">
+          <div class="text-sm font-bold text-slate-900 truncate leading-tight">IELTS Reading: SLI Diagnostik</div>
+          <div class="text-[11px] text-slate-500 hidden sm:block leading-tight">30 Soal &bull; Semantic &amp; Logical Interpretation</div>
+        </div>
+      </div>
+
+      <nav id="topNav" class="flex items-center gap-1 overflow-x-auto scrollbar-thin py-1">
+        <button data-tab="intro" class="nav-tab px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition flex items-center gap-1.5">
+          <i data-lucide="compass" class="w-3.5 h-3.5"></i><span class="hidden md:inline">Pengantar</span>
+        </button>
+        <button data-tab="quiz" class="nav-tab px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition flex items-center gap-1.5">
+          <i data-lucide="file-text" class="w-3.5 h-3.5"></i><span>Kuis</span>
+        </button>
+        <button data-tab="dashboard" class="nav-tab px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition flex items-center gap-1.5">
+          <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">Dashboard</span>
+        </button>
+        <button data-tab="remedial" class="nav-tab px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition flex items-center gap-1.5">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i><span class="hidden lg:inline">Remedial</span>
+          <span id="remedialBadge" class="hidden ml-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">0</span>
+        </button>
+        <button data-tab="report" class="nav-tab px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition flex items-center gap-1.5">
+          <i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i><span class="hidden lg:inline">Laporan</span>
+        </button>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <div id="headerAccuracyPill" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-semibold">
+          <span id="hdrAnswered">0/30</span>
+          <span class="text-slate-300">|</span>
+          <span id="hdrFirstAcc" class="text-brand-700">—</span>
+        </div>
+        <button id="openResetModalBtn" title="Reset Progres" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 pb-14">
+    <section id="view-intro" class="fade-in hidden"></section>
+    <section id="view-quiz" class="fade-in hidden"></section>
+    <section id="view-dashboard" class="fade-in hidden"></section>
+    <section id="view-remedial" class="fade-in hidden"></section>
+    <section id="view-report" class="fade-in hidden"></section>
+  </main>
+
+  <!-- In-page Reset Confirmation Modal -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-5 border border-slate-200">
+      <div class="flex items-start gap-3">
+        <div class="w-9 h-9 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Reset seluruh progres kuis?</h3>
+          <p class="text-sm text-slate-600 mt-1">Semua jawaban, riwayat revisi, statistik percobaan pertama, dan progres drill remedial akan dihapus dari browser ini.</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2 mt-5">
+        <button id="cancelResetBtn" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">Batal</button>
+        <button id="confirmResetBtn" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 transition">Ya, Reset Semua</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-medium shadow-lg flex items-center gap-2"></div>
+
+  <script>
+    const DATA = {"subskills": [{"id": "SLI1", "name": "Proposition & Meaning Decomposition", "short": "SLI1", "desc": "Menguraikan makna inti (main proposition), peran semantik (agent/patient/instrument), memisahkan klaim utama dari detail pendukung, dan menjaga keutuhan makna saat transformasi kalimat.", "focus": ["Main proposition vs detail", "Semantic roles", "Explicit vs implicit", "Meaning preservation"]}, {"id": "SLI2", "name": "Logical Relationships", "short": "SLI2", "desc": "Mengenali hubungan logis nyata antarproposisi: cause-effect, correlation vs causation, contrast, concession, condition, purpose, serta necessary vs sufficient condition.", "focus": ["Cause-effect vs correlation", "Concession & contrast", "Conditional logic", "Temporal vs causal"]}, {"id": "SLI3", "name": "Semantic Paraphrase Recognition", "short": "SLI3", "desc": "Membedakan paraphrase sejati dari kemiripan kosakata permukaan (lexical trap), termasuk perubahan struktur aktif-pasif, nominalisation, positif-negatif, degree, dan scope.", "focus": ["True paraphrase vs lexical trap", "Grammatical transformation", "Partial vs full equivalence", "Subtle distortion"]}, {"id": "SLI4", "name": "Modality, Qualification & Scope", "short": "SLI4", "desc": "Menangkap kekuatan klaim, tingkat kepastian (hedging), frekuensi, kuantifikasi (all/most/some/not all/none), dan pembatas cakupan (only/mainly/exclusively).", "focus": ["Possibility vs certainty", "Quantifiers & negation", "Scope limiters", "Hedging nuances"]}, {"id": "SLI5", "name": "Inference & Implication", "short": "SLI5", "desc": "Menarik kesimpulan tersirat yang benar-benar didukung bukti teks, serta menolak spekulasi atau lompatan logika yang tidak memiliki dasar tekstual.", "focus": ["Supported vs unsupported", "Necessary implication", "Paragraph context", "Speculation traps"]}], "questions": [{"id": "Q1", "subskill": "SLI1", "difficulty": "Basic", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 18, Test 1, Passage 1 (Urban farming), p. 17, Par. 2", "format": "Identify the Main Proposition", "bottlenecks": ["S1"], "passage": "No soil is exhausted, and the water that gently showers the plants' roots every 12 minutes is recycled, so the method uses 90% less water than a classic intensive farm for the same yield.", "prompt": "Manakah <strong>proposisi inti</strong> yang paling akurat merangkum klaim utama dalam kalimat tersebut?", "options": ["Metode pertanian ini menjaga kesuburan tanah dan menghemat 90% air untuk hasil panen yang sama dibandingkan pertanian intensif klasik.", "Metode ini menghasilkan panen 90% lebih banyak daripada pertanian intensif klasik.", "Tanaman hanya dapat bertahan hidup jika disiram setiap 12 menit dengan tanah baru.", "Pertanian intensif klasik tidak pernah mendaur ulang air atau tanah."], "correctIndex": 0, "correctDisplay": "Metode ini tanpa menguras tanah dan memakai 90% lebih sedikit air untuk hasil yang sama.", "coreProp": "Sistem hidroponik/aeroponik tersebut tidak menghabiskan nutrisi tanah dan menurunkan konsumsi air sebesar 90% pada tingkat hasil panen yang setara.", "semanticDecomp": "Agent/Method: <em>the method</em> | Efisiensi air: <em>uses 90% less water</em> (bukan lebih banyak panen!) | Tolok ukur: <em>for the same yield</em> | Kondisi tanah: <em>no soil is exhausted</em>.", "logicalRel": "Cause–Effect: karena air didaur ulang (<em>is recycled</em>), akibatnya (<em>so</em>) konsumsi air berkurang 90%.", "paraphraseAnalysis": "Opsi benar mempertahankan kuantitas <em>90% less water</em> dan kondisi <em>same yield</em>. Distractor membalik objek angka 90% ke 'hasil panen'.", "whyWrong": "Opsi B menukar peran semantik angka 90% (pengurangan air ≠ peningkatan hasil). Opsi C dan D menambahkan klaim absolut yang tidak ada di teks.", "whyRight": "Teks secara eksplisit menghubungkan daur ulang air dengan penghematan 90% air untuk <em>the same yield</em> serta tidak menguras tanah.", "learningPoint": "Saat mengurai proposisi berangka/perbandingan, selalu pasangkan angka dengan <strong>variabel yang dimilikinya</strong> (air vs yield).", "transfer": "<em>The new engine consumes 30% less fuel at identical speeds.</em> → Hemat bahan bakar pada kecepatan sama, bukan 30% lebih cepat."}, {"id": "Q2", "subskill": "SLI1", "difficulty": "Intermediate", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 18, Test 3, Passage 1 (Materials to take us beyond concrete), p. 61, Sec. B", "format": "Separate Main Claim vs Misreading", "bottlenecks": ["S1", "S3"], "passage": "Concrete is not a high-carbon product. Cement is high carbon, but concrete is not. But it is the scale on which it is used that makes it high carbon. The sheer scale of manufacture is so huge, that is the issue.", "prompt": "Berdasarkan pernyataan Profesor Chris Cheeseman tersebut, apa <strong>klaim utama</strong> mengenai penyebab tingginya jejak karbon beton (<em>concrete</em>)?", "options": ["Volume produksi dan penggunaannya yang sangat masif adalah faktor utama yang membuatnya menjadi masalah karbon besar.", "Semen dan beton sama-sama memiliki intensitas karbon per unit yang sangat tinggi.", "Beton tidak pernah menimbulkan masalah emisi karbon di tingkat global.", "Produksi beton harus dihentikan karena komponennya tidak bisa diganti."], "correctIndex": 0, "correctDisplay": "Skala produksi/penggunaan beton yang luar biasa besar adalah inti masalah karbonnya.", "coreProp": "Secara intrinsik/per unit beton bukan produk karbon tinggi, melainkan skala manufakturnya yang raksasa yang menciptakan dampak karbon besar.", "semanticDecomp": "Perbedaan entitas: <em>cement</em> (high carbon) vs <em>concrete</em> (low per-unit carbon) | Faktor pembeda: <em>the sheer scale of manufacture</em>.", "logicalRel": "Contrast + Clarification: membedakan sifat per unit dari dampak agregat berskala besar.", "paraphraseAnalysis": "<em>sheer scale of manufacture is so huge, that is the issue</em> → 'volume produksi dan penggunaannya yang sangat masif adalah faktor utama'.", "whyWrong": "Opsi B menyamakan beton dengan semen padahal teks tegas memisahkan keduanya. Opsi C menghilangkan kualifikasi skala agregat.", "whyRight": "Teks dua kali menekankan kata <em>scale</em> dan menutup dengan <em>that is the issue</em> untuk menandai proposisi utama.", "learningPoint": "Dalam teks akademik, penegas seperti <em>'that is the issue'</em> atau pengulangan konsep menandai <strong>main claim</strong> di atas detail penjelas.", "transfer": "<em>Individually, the battery uses little cobalt; collectively, global demand creates a severe shortage.</em>"}, {"id": "Q3", "subskill": "SLI1", "difficulty": "Intermediate", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 19, Test 1, Passage 3 (The persistence and peril of misinformation), p. 26, Par. 1", "format": "Semantic Role Decomposition", "bottlenecks": ["S2"], "passage": "Descartes argued that a person only accepts or rejects information after considering its truth or falsehood; Spinoza argued that people accept all encountered information (or misinformation) by default and then subsequently verify or reject it through a separate cognitive process.", "prompt": "Perbedaan inti antara proposisi <strong>Descartes</strong> dan <strong>Spinoza</strong> mengenai cara manusia memproses informasi adalah...", "options": ["Urutan kognitifnya: Descartes menempatkan evaluasi sebelum penerimaan, sedangkan Spinoza menempatkan penerimaan awal sebelum verifikasi.", "Descartes percaya manusia tidak pernah menerima informasi salah, sedangkan Spinoza percaya manusia selalu menolak informasi baru.", "Spinoza berpendapat proses verifikasi terjadi tanpa usaha kognitif terpisah.", "Keduanya sepakat bahwa verifikasi harus dilakukan sebelum informasi apa pun diterima."], "correctIndex": 0, "correctDisplay": "Perbedaan urutan: evaluasi dulu (Descartes) vs terima dulu lalu verifikasi (Spinoza).", "coreProp": "Dua filsuf tersebut berbeda pada apakah penilaian kebenaran mendahului penerimaan informasi atau justru menyusul setelah penerimaan awal otomatis.", "semanticDecomp": "Descartes: <em>consider truth → accept/reject</em> | Spinoza: <em>accept by default → verify/reject later (separate process)</em>.", "logicalRel": "Direct Contrast (<em>;</em> membandingkan dua model urutan proses).", "paraphraseAnalysis": "<em>accept ... by default and then subsequently verify</em> = 'penerimaan awal sebelum verifikasi'.", "whyWrong": "Opsi B terlalu ekstrem (mengatakan 'tidak pernah'/'selalu'). Opsi C bertentangan langsung dengan frasa <em>separate cognitive process</em>.", "whyRight": "Opsi A menangkap dengan presisi perbedaan urutan temporal dan mekanisme pemrosesan antara kedua tokoh.", "learningPoint": "Pada teks perbandingan tokoh/teori, uraikan proposisi tiap tokoh menjadi <strong>urutan langkah (Step 1 → Step 2)</strong> agar tidak tertukar.", "transfer": "<em>Model A filters data before storage; Model B stores all inputs first and filters them later.</em>"}, {"id": "Q4", "subskill": "SLI1", "difficulty": "Advanced", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 20, Test 1, Passage 3 (How stress affects our judgement), PDF p. 17, Par. 3", "format": "Scope & Condition in Proposition", "bottlenecks": ["S1", "S11"], "passage": "We found that perceived threat acted as a trigger for a stress reaction that made the task of processing information easier for the firefighters – but only as long as it conveyed bad news.", "prompt": "Apa proposisi tepat yang dinyatakan tentang efek <em>stress reaction</em> pada petugas pemadam kebakaran?", "options": ["Reaksi stres mempermudah mereka memproses informasi secara selektif, yakni khusus untuk informasi bernuansa negatif/buruk.", "Reaksi stres membuat mereka lebih mudah memproses semua jenis informasi, baik kabar baik maupun buruk.", "Ancaman yang dirasakan justru menghambat pemrosesan kabar buruk.", "Petugas pemadam kebakaran hanya mengalami stres ketika mendengar kabar baik."], "correctIndex": 0, "correctDisplay": "Stres mempermudah pemrosesan informasi HANYA jika informasi itu berita buruk.", "coreProp": "Kemudahan pemrosesan informasi akibat stres berlaku secara kondisional — terbatas pada pesan yang membawa berita buruk.", "semanticDecomp": "Trigger: <em>perceived threat</em> | Efek: <em>processing information easier</em> | Syarat pembatas: <em>only as long as it conveyed bad news</em>.", "logicalRel": "Condition / Restriction (<em>only as long as</em> membatasi ruang lingkup efek).", "paraphraseAnalysis": "<em>only as long as it conveyed bad news</em> → 'secara selektif, khusus untuk informasi bernuansa negatif/buruk'.", "whyWrong": "Opsi B menghapus pembatas krusial <em>only as long as</em> sehingga memperluas klaim secara salah.", "whyRight": "Opsi A menjaga kedua bagian proposisi: efek fasilitasi (+) sekaligus batas kondisi negatifnya.", "learningPoint": "Tanda pisah (<em>– but only as long as...</em>) sering menyimpan syarat pembatas yang mengubah kebenaran seluruh proposisi utama.", "transfer": "<em>The subsidy raised sales – but only for vehicles priced under $25,000.</em>"}, {"id": "Q5", "subskill": "SLI1", "difficulty": "Advanced", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 18, Test 2, Passage 2 (Living with artificial intelligence), p. 43, Par. 3", "format": "Claim vs Illustrative Example", "bottlenecks": ["S3"], "passage": "But the more powerful AI becomes, the more important it will be to specify its goals with great care. Folklore is full of tales of people who ask for the wrong thing, with disastrous consequences – King Midas, for example, might have wished that everything he touched turned to gold, but didn't really intend this to apply to his breakfast.", "prompt": "Apa hubungan antara <strong>klaim utama</strong> dan penyebutan kisah <em>King Midas</em> dalam paragraf ini?", "options": ["Kisah King Midas adalah contoh pendukung untuk mengilustrasikan klaim utama bahwa tujuan yang tidak dirinci dengan cermat dapat menimbulkan akibat tak diinginkan.", "Klaim utama paragraf adalah bahwa cerita rakyat kuno memprediksi penemuan AI modern.", "King Midas merupakan bukti ilmiah bahwa AI pasti akan berbahaya bagi makanan manusia.", "Penulis menjadikan kisah King Midas sebagai argumen utama untuk melarang pengembangan AI."], "correctIndex": 0, "correctDisplay": "King Midas = ilustrasi risiko tujuan yang dirumuskan kurang teliti.", "coreProp": "Semakin kuat sebuah sistem AI, semakin krusial perumusan tujuannya agar tidak menghasilkan dampak buruk yang tidak diniatkan.", "semanticDecomp": "Main Claim: <em>more powerful AI → specify goals with great care</em> | Supporting Example: <em>King Midas wishing everything turned to gold</em>.", "logicalRel": "Claim → Exemplification (<em>for example</em>).", "paraphraseAnalysis": "<em>ask for the wrong thing, with disastrous consequences</em> → 'tujuan yang tidak dirinci dengan cermat dapat menimbulkan akibat tak diinginkan'.", "whyWrong": "Opsi B–D menaikkan fungsi contoh (ilustrasi retoris) menjadi klaim faktual atau rekomendasi pelarangan.", "whyRight": "Opsi A secara akurat memisahkan proposisi utama dari ilustrasi pendukungnya.", "learningPoint": "Jangan pernah memperlakukan <strong>example/analogy</strong> sebagai klaim utama paragraf — tanyakan selalu: <em>'gagasan umum apa yang sedang dibuktikan contoh ini?'</em>", "transfer": "<em>Poorly defined metrics distort behaviour; for instance, rewarding doctors solely for speed may reduce patient care.</em>"}, {"id": "Q6", "subskill": "SLI1", "difficulty": "Advanced", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 19, Test 2, Passage 3 (An inquiry into the existence of the gifted child), p. 48, Par. 4", "format": "Decompose Dual Proposition", "bottlenecks": ["S1", "S3"], "passage": "While the jury is out on giftedness being innate and other factors potentially making the difference, what is certain is that the behaviours associated with high levels of performance are replicable and most can be taught – even traits such as curiosity.", "prompt": "Manakah pemisahan proposisi yang paling tepat dari dua bagian kalimat di atas?", "options": ["Belum pasti: apakah bakat bersifat bawaan; Sudah pasti: perilaku pendukung performa tinggi dapat ditiru dan sebagian besar dapat diajarkan.", "Sudah pasti: semua bakat sepenuhnya bawaan sejak lahir; Belum pasti: apakah rasa ingin tahu ada pada manusia.", "Belum pasti: apakah performa tinggi bisa dicapai; Sudah pasti: tidak ada faktor selain bakat genetik.", "Sudah pasti: semua sifat manusia tanpa kecuali dapat diajarkan di sekolah."], "correctIndex": 0, "correctDisplay": "Belum pasti = bakat bawaan; Sudah pasti = perilaku performa tinggi dapat ditiru & sebagian besar diajarkan.", "coreProp": "Asal-usul bakat masih diperdebatkan, tetapi perilaku orang berkinerja tinggi terbukti bisa direplikasi dan umumnya dapat diajarkan.", "semanticDecomp": "Uncertain side (<em>the jury is out</em>): <em>innate giftedness</em> | Certain side (<em>what is certain</em>): <em>replicable behaviours + most can be taught</em>.", "logicalRel": "Concession / Contrast (<em>While</em> mempertentangkan status kepastian dua proposisi).", "paraphraseAnalysis": "<em>the jury is out</em> = belum ada kesepakatan/belum pasti; <em>most can be taught</em> = sebagian besar dapat diajarkan (bukan semua!).", "whyWrong": "Opsi D menggeneralisasi <em>most</em> menjadi 'semua tanpa kecuali'. Opsi B membalik mana yang pasti dan mana yang belum pasti.", "whyRight": "Opsi A menjaga kontras kepastian (<em>uncertain vs certain</em>) dan mempertahankan pembatas <em>most</em>.", "learningPoint": "Idiom akademik seperti <em>'the jury is out'</em> menandakan <strong>status ketidakpastian</strong> suatu proposisi, berlawanan dengan <em>'what is certain'</em>.", "transfer": "<em>While the exact trigger remains disputed, what is clear is that early intervention lowers relapse rates.</em>"}, {"id": "Q7", "subskill": "SLI2", "difficulty": "Basic", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 17, Test 1, Passage 1 (London underground railway), p. 17, Par. 4", "format": "Identify Logical Relationship", "bottlenecks": ["S5"], "passage": "Despite the extension of the underground railway, by the 1880s, congestion on London's streets had become worse.", "prompt": "Hubungan logis apa yang dibentuk antara kedua proposisi pada kalimat ini?", "options": ["Concession (hasil yang berlawanan dengan ekspektasi meskipun perluasan jalur sudah dilakukan).", "Cause and Effect (perluasan jalur kereta menyebabkan kemacetan jalanan).", "Condition (kemacetan hanya membaik jika perluasan dilakukan).", "Purpose (kereta diperluas agar jalanan menjadi lebih macet)."], "correctIndex": 0, "correctDisplay": "Concession (kontras tak terduga)", "coreProp": "Walaupun jaringan bawah tanah sudah diperluas, kemacetan permukaan justru memburuk.", "semanticDecomp": "Ekspektasi wajar dari perluasan kereta: macet berkurang | Realitas: macet memburuk (<em>had become worse</em>).", "logicalRel": "Concession via <em>Despite + NP</em> (bukan kausalitas langsung!).", "paraphraseAnalysis": "<em>Despite the extension</em> = 'Although the underground railway was extended'.", "whyWrong": "Menganggapnya Cause–Effect (Opsi B) akan menyalahkan perluasan kereta sebagai penyebab utama, padahal kalimat hanya menunjukkan hasil yang bertentangan dengan harapan.", "whyRight": "Preposisi <em>Despite</em> secara tegas membingkai hubungan konsesif antara fakta A dan hasil tak terduga B.", "learningPoint": "Pada <strong>concession</strong> (<em>although, despite, even though</em>), peristiwa A seharusnya mencegah B, tetapi B tetap terjadi.", "transfer": "<em>Despite heavier investment in public transit, car ownership continued to climb.</em>"}, {"id": "Q8", "subskill": "SLI2", "difficulty": "Intermediate", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 18, Test 4, Passage 2 (The growth mindset), p. 89, Par. 4", "format": "Correlation vs Causation", "bottlenecks": ["S6", "S4"], "passage": "There is a strong correlation between self-perception and achievement, but there is evidence to suggest that the actual effect of achievement on self-perception is stronger than the other way round.", "prompt": "Hubungan kausal manakah yang paling tepat didukung oleh kalimat di atas?", "options": ["Keduanya berkorelasi kuat, dan bukti cenderung menunjukkan bahwa prestasi lebih kuat memengaruhi persepsi diri daripada sebaliknya.", "Persepsi diri terbukti menjadi satu-satunya penyebab meningkatnya prestasi siswa.", "Tidak ada hubungan statistik apa pun antara prestasi dan persepsi diri.", "Prestasi dan persepsi diri memengaruhi satu sama lain dengan kekuatan yang sama persis."], "correctIndex": 0, "correctDisplay": "Korelasi kuat; arah pengaruh prestasi → persepsi diri lebih kuat daripada sebaliknya.", "coreProp": "Meski persepsi diri dan prestasi saling berkaitan erat, bukti lebih mengarah pada prestasi sebagai pendorong persepsi diri.", "semanticDecomp": "Variabel A: <em>self-perception</em> | Variabel B: <em>achievement</em> | Hubungan: <em>strong correlation</em> + arah asimetris (<em>B → A stronger than A → B</em>).", "logicalRel": "Contrast + Directional Causation (membedakan korelasi umum dari arah efek yang lebih dominan).", "paraphraseAnalysis": "<em>stronger than the other way round</em> = lebih kuat daripada arah sebaliknya (self-perception → achievement).", "whyWrong": "Opsi B membalik arah efek dominan dan menambahkan absolutisme 'satu-satunya penyebab'. Opsi D menyangkal perbedaan kekuatan arah.", "whyRight": "Opsi A menjaga nuansa <em>evidence to suggest</em> sekaligus arah asimetris yang dinyatakan teks.", "learningPoint": "Jangan pernah mengubah <strong>correlation</strong> (keterkaitan) menjadi <strong>one-way causation</strong>; selalu periksa arah panah sebab → akibat yang dinyatakan penulis.", "transfer": "<em>Sleep quality correlates with mood, yet studies indicate mood disruptions may drive poor sleep more strongly than vice versa.</em>"}, {"id": "Q9", "subskill": "SLI2", "difficulty": "Intermediate", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 17, Test 3, Passage 2 (Palm oil), p. 64, Sec. F", "format": "Conditional & Comparative Logic", "bottlenecks": ["S5"], "passage": "If ten times more palm oil can be produced from a patch of land than any competing oil, then ten times more land would need to be cleared in order to produce the same volume of oil from that competitor.", "prompt": "Hubungan logis apa yang dibangun oleh pernyataan bersyarat di atas?", "options": ["Konsekuensi logis dari perbedaan produktivitas lahan: keunggulan hasil per hektare berarti minyak pesaing membutuhkan lahan 10x lebih luas untuk volume yang sama.", "Bukti bahwa semua produsen minyak sawit menebang lahan 10x lebih sedikit saat ini.", "Hubungan kausal bahwa menanam minyak pesaing otomatis meningkatkan produksi minyak sawit.", "Kontras bahwa minyak sawit dan minyak pesaing membutuhkan luas lahan yang sama."], "correctIndex": 0, "correctDisplay": "Implikasi matematis-kondisional dari rasio hasil 10:1 terhadap luas lahan.", "coreProp": "Dengan asumsi target volume minyak tetap sama, produktivitas lahan 10 kali lebih tinggi berimplikasi pada kebutuhan lahan 10 kali lebih kecil.", "semanticDecomp": "Premis (<em>If</em>): yield sawit = 10 × yield pesaing | Konsekuensi (<em>then</em>): luas lahan pesaing = 10 × luas lahan sawit (<em>for the same volume</em>).", "logicalRel": "Conditional Implication (<em>If..., then...</em>) + Purpose/Constraint (<em>in order to produce the same volume</em>).", "paraphraseAnalysis": "Kalimat menggunakan penalaran proporsional terbalik untuk menunjukkan konsekuensi ekologis dari mengganti sawit dengan tanaman berhasil rendah.", "whyWrong": "Opsi B mengubah pernyataan hipotetis/kondisional (<em>If... would need</em>) menjadi fakta lapangan masa kini.", "whyRight": "Opsi A menangkap sifat kondisional dan syarat <em>same volume</em> dengan tepat.", "learningPoint": "Perhatikan pola <strong>Second Conditional</strong> (<em>If ... can, then ... would</em>) sebagai argumen konsekuensi hipotetis, bukan laporan kejadian aktual.", "transfer": "<em>If rail carries four times as many passengers per lane as cars, replacing rail with roads would require four times the space.</em>"}, {"id": "Q10", "subskill": "SLI2", "difficulty": "Intermediate", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 17, Test 4, Passage 2 (Does education fuel economic growth?), p. 86, Sec. F", "format": "Negative Condition / Barrier", "bottlenecks": ["S5", "S4"], "passage": "Huge amounts are spent improving education in developing countries, but this spending can fail to deliver economic growth if restrictions block people – especially women and the poor – from using their education in economically productive ways.", "prompt": "Dalam logika argumen kalimat tersebut, posisi <em>'restrictions blocking people from using their education'</em> berperan sebagai...", "options": ["Kondisi penghambat yang dapat menggagalkan konversi investasi pendidikan menjadi pertumbuhan ekonomi.", "Satu-satunya penyebab mengapa negara berkembang berinvestasi di bidang pendidikan.", "Konsekuensi positif dari meningkatnya anggaran pendidikan.", "Jaminan pasti bahwa investasi pendidikan tidak pernah berhasil."], "correctIndex": 0, "correctDisplay": "Kondisi penghambat (sufficient blocker) terhadap tercapainya pertumbuhan ekonomi dari pendidikan.", "coreProp": "Belanja pendidikan yang besar pun bisa gagal menghasilkan pertumbuhan ekonomi apabila ada hambatan yang mencegah pemanfaatan pendidikan secara produktif.", "semanticDecomp": "Upaya: <em>huge amounts spent improving education</em> | Risiko kegagalan: <em>can fail to deliver growth</em> | Kondisi pemicu kegagalan: <em>if restrictions block people...</em>", "logicalRel": "Contrast (<em>but</em>) + Condition (<em>if</em>).", "paraphraseAnalysis": "<em>can fail to deliver</em> = 'dapat gagal menghasilkan' (modalitas kemungkinan, bukan kepastian mutlak).", "whyWrong": "Opsi D melebih-lebihkan <em>can fail</em> menjadi 'jaminan pasti tidak pernah berhasil'.", "whyRight": "Opsi A secara akurat memetakan fungsi kondisional <em>if restrictions block...</em> sebagai faktor penghambat.", "learningPoint": "Dalam logika kausal akademik, <strong>investasi A</strong> sering bukan syarat cukup (<em>sufficient condition</em>) jika ada <strong>penghambat B</strong> yang memutus rantainya.", "transfer": "<em>High-speed internet boosts remote work, yet fails to help rural areas if reliable electricity is absent.</em>"}, {"id": "Q11", "subskill": "SLI2", "difficulty": "Advanced", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 17, Test 4, Passage 2 (Does education fuel economic growth?), p. 85, Sec. B", "format": "Reverse Causation Analysis", "bottlenecks": ["S6", "S4"], "passage": "Between 1600 and 1900, England had only mediocre literacy rates by European standards, yet its economy grew fast and it was the first country to industrialise. During this period, Germany and Scandinavia had excellent literacy rates, but their economies grew slowly and they industrialised late. 'Modern cross-country analyses have also struggled to find evidence that education causes economic growth, even though there is plenty of evidence that growth increases education,' she adds.", "prompt": "Hubungan logis keseluruhan yang ditegakkan oleh bukti historis dan pernyataan penutup tersebut adalah...", "options": ["Bukti historis dan modern melemahkan klaim bahwa pendidikan menyebabkan pertumbuhan, dan justru mendukung arah kausal sebaliknya (pertumbuhan mendorong pendidikan).", "Tingkat literasi tinggi terbukti menjadi syarat mutlak untuk industrialisasi cepat.", "Tingkat literasi rendah menyebabkan Inggris mengalami industrialisasi paling awal.", "Tidak ada hubungan sama sekali antara pertumbuhan ekonomi dan tingkat pendidikan."], "correctIndex": 0, "correctDisplay": "Arah kausal terbalik: growth → education didukung; education → growth lemah.", "coreProp": "Kasus Inggris vs Jerman/Skandinavia dan analisis modern mempertanyakan klaim 'pendidikan memicu pertumbuhan', sambil mengonfirmasi bahwa pertumbuhan meningkatkan pendidikan.", "semanticDecomp": "Inggris: literasi sedang + ekonomi cepat | Jerman/Skandinavia: literasi tinggi + ekonomi lambat | Kesimpulan: <em>evidence that growth increases education</em> > <em>education causes growth</em>.", "logicalRel": "Counter-evidence + Concession (<em>yet, but, even though</em>) untuk membalik asumsi kausal umum.", "paraphraseAnalysis": "<em>struggled to find evidence that X causes Y</em> → melemahkan klaim kausal X → Y.", "whyWrong": "Opsi C salah menyimpulkan korelasi (literasi sedang di Inggris) sebagai penyebab langsung industrialisasi (post hoc / false cause).", "whyRight": "Opsi A mengintegrasikan kontras historis dan kalimat penutup secara logis.", "learningPoint": "Saat penulis menyajikan dua kasus berlawanan (Inggris vs Jerman), mereka sedang menguji apakah faktor A benar-benar <strong>menyebabkan</strong> B atau hanya berjalan terbalik.", "transfer": "<em>Wealthy regions have more parks, suggesting prosperity enables park building rather than parks automatically creating wealth.</em>"}, {"id": "Q12", "subskill": "SLI2", "difficulty": "Advanced", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 20, Test 4, Passage 2 (Adapting to the effects of climate change), PDF p. 112, Sec. A", "format": "Counterfactual / Concession Logic", "bottlenecks": ["S5"], "passage": "Even if we stopped all CO2 emissions tomorrow, we would continue to see the impact of the CO2 already released since industrial times, with scientists forecasting that global warming would continue for around 40 years.", "prompt": "Apa konsekuensi logis dari konstruksi <em>Even if ... would continue</em> pada kalimat tersebut?", "options": ["Menghentikan emisi baru bukanlah syarat cukup untuk langsung menghentikan pemanasan global dalam 40 tahun ke depan akibat emisi masa lalu.", "Karena kita sudah pasti akan menghentikan emisi besok, pemanasan global akan berhenti hari itu juga.", "Emisi CO2 sejak era industri tidak lagi memiliki efek pada iklim masa kini.", "Mengurangi emisi CO2 sama sekali tidak berguna dalam jangka panjang lebih dari 40 tahun."], "correctIndex": 0, "correctDisplay": "Penghentian emisi baru tidak langsung menghentikan dampak akibat akumulasi CO2 lama.", "coreProp": "Ada jeda inersia iklim ~40 tahun karena CO2 historis yang telanjur dilepaskan.", "semanticDecomp": "Hipotesis ekstrem (<em>Even if</em>): semua emisi berhenti besok | Hasil tak terhindarkan: dampak CO2 lama berlanjut ±40 tahun.", "logicalRel": "Hypothetical Concession (<em>Even if + past, would + V</em>).", "paraphraseAnalysis": "Menekankan bahwa kondisi ekstrem sekali pun tetap tidak menghilangkan efek tertunda yang sudah berjalan.", "whyWrong": "Opsi D melompat terlalu jauh (teks hanya menyebut kelanjutan ~40 tahun, bukan 'tidak berguna selamanya').", "whyRight": "Opsi A menangkap dengan presisi batas antara 'emisi baru' dan 'efek tertunda emisi historis'.", "learningPoint": "<code>Even if + hipotetis ekstrem, hasil tetap terjadi</code> digunakan penulis untuk menegaskan <strong>momentum/ketidakmudahan membalik suatu proses</strong>.", "transfer": "<em>Even if inflation dropped to zero tonight, household budgets would still feel the strain of last year's price rises.</em>"}, {"id": "Q13", "subskill": "SLI3", "difficulty": "Basic", "source": "AI-Generated", "format": "Identify True Paraphrase", "bottlenecks": ["S7", "S8"], "passage": "These gains rarely persist without ongoing instructional support.", "prompt": "Pernyataan manakah yang merupakan <strong>paraphrase setara (true paraphrase)</strong> dari kalimat di atas?", "options": ["Initial progress seldom lasts unless teaching support continues.", "Ongoing instructional support never guarantees any progress.", "These gains always persist even after instructional support ends.", "Instructional support rarely improves initial performance."], "correctIndex": 0, "correctDisplay": "Initial progress seldom lasts unless teaching support continues.", "coreProp": "Kemajuan belajar jarang bertahan lama jika dukungan pengajaran berhenti.", "semanticDecomp": "<em>gains</em> = progress | <em>rarely</em> = seldom | <em>persist</em> = last | <em>without ongoing X</em> = unless X continues.", "logicalRel": "Negative Condition (<em>without X</em> ≡ <em>unless X continues</em>).", "paraphraseAnalysis": "Semua unsur makna — frekuensi (<em>rarely/seldom</em>), durasi (<em>persist/last</em>), dan kondisi (<em>without/unless</em>) — dipertahankan identik walau kosakata dan struktur berubah.", "whyWrong": "Opsi B, C, dan D memakai kata yang persis sama (<em>ongoing, gains, rarely</em>), tetapi membalik makna atau syarat logisnya.", "whyRight": "Opsi A memetakan setiap slot semantik secara akurat tanpa mengubah derajat kepastian atau kondisi.", "learningPoint": "<strong>Same vocabulary ≠ same meaning.</strong> Uji paraphrase dengan mengecek padanan <em>frekuensi + kata kerja inti + kondisi negatif</em>.", "transfer": "<em>Funding seldom continues without measurable results.</em> ≡ <em>Funding rarely persists unless measurable results appear.</em>"}, {"id": "Q14", "subskill": "SLI3", "difficulty": "Intermediate", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 18, Test 1, Passage 3 (Conquering Earth's space junk problem), p. 26, Sec. C", "format": "Paraphrase vs Distortion", "bottlenecks": ["S7", "S9"], "passage": "But so far, only about half of all missions have abided by this 25-year goal, says Holger Krag, head of the European Space Agency's space-debris office in Darmstadt, Germany.", "prompt": "Manakah pernyataan yang paling setara maknanya dengan kutipan tersebut?", "options": ["To date, roughly 50% of space missions have failed to meet the 25-year guideline.", "Almost all space missions have completely ignored the 25-year guideline.", "Exactly 50% of missions have exceeded the 25-year goal by 25 years.", "Only half of future missions are expected to follow the 25-year rule."], "correctIndex": 0, "correctDisplay": "To date, roughly 50% of missions have failed to meet the guideline.", "coreProp": "Komplemen dari 'sekitar setengah mematuhi' adalah 'sekitar setengah belum mematuhi'.", "semanticDecomp": "<em>so far</em> = to date | <em>about half</em> = roughly 50% | positif→negatif: <em>abided by</em> (~50%) → <em>failed to meet</em> (~50%).", "logicalRel": "Complementary Quantifier Equivalence (50% patuh ≡ 50% tidak patuh).", "paraphraseAnalysis": "Ini contoh <strong>positive-negative transformation</strong> yang menjaga kebenaran proporsi (~50%).", "whyWrong": "Opsi B memperbesar 'half' menjadi 'almost all'. Opsi C memaksa presisi 'exactly'. Opsi D menggeser waktu <em>so far</em> menjadi masa depan (<em>future</em>).", "whyRight": "Opsi A menjaga waktu (<em>to date</em>), pendekatan (<em>roughly</em>), dan proporsi (50%).", "learningPoint": "Saat memparafrase proporsi 'only about half have done X', padanan negatifnya adalah 'roughly half have not done X'.", "transfer": "<em>Only about half of applicants passed.</em> ≡ <em>Roughly half of applicants did not pass.</em>"}, {"id": "Q15", "subskill": "SLI3", "difficulty": "Intermediate", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 19, Test 1, Passage 3 (The persistence and peril of misinformation), p. 26, Par. 2", "format": "Lexical Similarity Trap", "bottlenecks": ["S8", "S7"], "passage": "Such programs, although laudable and useful, do not keep false advertising off the airwaves. In addition, even misinformation that is successfully corrected can continue to affect attitudes.", "prompt": "Pilih opsi yang merupakan <strong>paraphrase akurat</strong> dari kalimat kedua (<em>even misinformation that is successfully corrected can continue to affect attitudes</em>).", "options": ["Correcting inaccurate information does not always eliminate its lingering influence on people's views.", "Successfully corrected misinformation immediately loses all impact on public attitudes.", "Most misinformation can never be corrected once it affects attitudes.", "Programs that keep false advertising off the airwaves always change attitudes."], "correctIndex": 0, "correctDisplay": "Koreksi informasi salah tidak selalu menghapus pengaruh lanjutan terhadap sikap.", "coreProp": "Meski koreksi berhasil dilakukan, jejak pengaruh misinformasi pada sikap masih bisa bertahan.", "semanticDecomp": "<em>misinformation ... corrected</em> = inaccurate information (corrected) | <em>can continue to affect</em> = does not always eliminate lingering influence | <em>attitudes</em> = people's views.", "logicalRel": "Concession (<em>even ...</em>).", "paraphraseAnalysis": "<em>can continue to affect</em> (kemungkinan berlanjut) setara dengan <em>does not always eliminate</em> (tidak selalu menghilangkan).", "whyWrong": "Opsi B mengulang kata persis (<em>successfully corrected, attitudes</em>) tetapi membalik artinya 180°. Opsi C mengubah modalitas menjadi ketidakmungkinan koreksi.", "whyRight": "Opsi A menangkap nuansa modalitas (<em>can</em> → <em>does not always</em>) dan maknanya secara utuh.", "learningPoint": "Waspadai distractor yang menyalin kata persis dari teks tetapi membalik verba utamanya (<em>continue to affect</em> vs <em>loses all impact</em>).", "transfer": "<em>A resolved bug can still slow down the system.</em> ≡ <em>Fixing the bug does not always remove its effect on performance.</em>"}, {"id": "Q16", "subskill": "SLI3", "difficulty": "Advanced", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 18, Test 1, Passage 1 (Urban farming), p. 17, Par. 4", "format": "Compare Two Similar Statements", "bottlenecks": ["S7", "S8"], "passage": "Produce grown this way typically sells at prices that, while generally higher than those of classic intensive agriculture, are lower than soil-based organic growers.", "prompt": "Manakah urutan harga (dari <strong>termurah ke termahal</strong>) dan paraphrase yang benar berdasarkan kalimat tersebut?", "options": ["Classic intensive < Urban aeroponic < Soil-based organic; hasil pertanian kota ini umumnya berada di antara keduanya.", "Urban aeroponic < Classic intensive < Soil-based organic; hasil pertanian kota adalah yang paling murah.", "Soil-based organic < Urban aeroponic < Classic intensive; pertanian organik berbasis tanah paling murah.", "Classic intensive = Urban aeroponic < Soil-based organic."], "correctIndex": 0, "correctDisplay": "Intensive < Urban aeroponic < Soil-based organic", "coreProp": "Harga produk aeroponik kota umumnya lebih tinggi dari pertanian intensif klasik namun lebih rendah dari pertanian organik berbasis tanah.", "semanticDecomp": "<em>higher than intensive</em> → Intensive < Aeroponic | <em>lower than soil-based organic</em> → Aeroponic < Organic.", "logicalRel": "Double Comparison + Concession (<em>while generally higher..., are lower than...</em>).", "paraphraseAnalysis": "Menerjemahkan klausa sisipan <em>while</em> menjadi urutan skalar mencegah kebingungan akibat jarak subjek dan predikat utama.", "whyWrong": "Opsi B dan C membalik arah perbandingan <em>higher than / lower than</em>.", "whyRight": "Opsi A secara tepat mengurutkan ketiga kategori berdasarkan dua relasi perbandingan dalam teks.", "learningPoint": "<strong>Structural support (ringkas — B5/B11):</strong> saat ada klausa sisipan <em>while...</em> di tengah perbandingan, gambar garis skala <code>A &lt; B &lt; C</code>.", "transfer": "<em>Electric buses, while pricier than diesel models, cost less than hydrogen equivalents.</em> → Diesel < Electric < Hydrogen."}, {"id": "Q17", "subskill": "SLI3", "difficulty": "Advanced", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 19, Test 4, Passage 2 (Deep-sea mining), p. 89, Sec. D", "format": "Metaphor / Comparison Paraphrase", "bottlenecks": ["S7", "S14"], "passage": "The surface of the Moon, Mars and even Venus have all been mapped and studied in much greater detail, leading marine scientists to commonly remark that, with respect to the deep sea, 'We don't yet know what we need to know'.", "prompt": "Paraphrase manakah yang paling tepat menyampaikan makna pernyataan di atas?", "options": ["Scientists currently possess more detailed knowledge of several planetary surfaces than of the deep ocean floor, leaving major gaps in marine understanding.", "Marine scientists believe exploring Venus is more urgent than studying Earth's oceans.", "The deep seabed has already been completely mapped, unlike Mars and the Moon.", "Researchers know everything necessary about the deep sea before beginning mining."], "correctIndex": 0, "correctDisplay": "Permukaan planet lain dipetakan lebih rinci dibanding laut dalam, menandakan besarnya kesenjangan pengetahuan kelautan.", "coreProp": "Pengetahuan tentang dasar laut dalam masih sangat terbatas dibandingkan pemetaan permukaan planet/bulan.", "semanticDecomp": "<em>Moon, Mars, Venus mapped in greater detail</em> > deep sea | Kutipan: <em>don't yet know what we need to know</em> = kesenjangan pengetahuan besar.", "logicalRel": "Comparison → Result/Remark (<em>leading ... to remark</em>).", "paraphraseAnalysis": "Menerjemahkan ungkapan idiomatik <em>don't yet know what we need to know</em> menjadi 'leaving major gaps in marine understanding'.", "whyWrong": "Opsi B menambahkan penilaian urgensi yang tidak ada di teks. Opsi C dan D bertentangan langsung dengan teks.", "whyRight": "Opsi A akurat secara proporsi perbandingan sekaligus menangkap makna tersirat kutipan.", "learningPoint": "Pada paraphrase akademik, kutipan singkat bernada retoris harus diterjemahkan ke <strong>makna proposisional literalnya</strong>.", "transfer": "<em>We have better maps of the highway network than of underground pipes.</em> → Pengetahuan jaringan pipa bawah tanah masih tertinggal."}, {"id": "Q18", "subskill": "SLI3", "difficulty": "Advanced", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 20, Test 3, Passage 3 (Robots and us), PDF p. 88, Par. 2", "format": "Partial Overlap vs Full Equivalence", "bottlenecks": ["S7", "S8", "S10"], "passage": "Similarly, while there may be misuses of robotics in the near future, the benefits that they will bring are likely to outweigh these negative aspects.", "prompt": "Pilih kalimat yang menjaga <strong>makna dan derajat kepastian</strong> secara penuh (bukan <em>partial overlap</em> atau distorsi).", "options": ["Although robotics could be misused in the coming years, its advantages will probably exceed those drawbacks.", "Because robotics will certainly be misused, its drawbacks will cancel out its advantages.", "Robotics has no foreseeable risks and will definitely deliver purely positive outcomes.", "In the near future, people will avoid using robotics due to expected negative aspects."], "correctIndex": 0, "correctDisplay": "Although robotics could be misused..., its advantages will probably exceed those drawbacks.", "coreProp": "Meski ada potensi penyalahgunaan robotika, manfaatnya diperkirakan lebih besar daripada dampak negatifnya.", "semanticDecomp": "<em>while there may be misuses</em> → <em>Although ... could be misused</em> | <em>likely to outweigh</em> → <em>will probably exceed</em>.", "logicalRel": "Concession + Probabilistic Balance (<em>while ... may ... likely to outweigh</em>).", "paraphraseAnalysis": "Opsi A mempertahankan hedging di kedua klausa: <em>may → could</em> dan <em>likely → probably</em>.", "whyWrong": "Opsi B dan C menghapus hedging dan membalik perbandingan positif vs negatif.", "whyRight": "Opsi A satu-satunya kalimat yang setara baik secara isi maupun kekuatan klaim.", "learningPoint": "<strong>True paraphrase</strong> tidak hanya menyamakan topik, tetapi juga wajib mempertahankan <strong>modalitas</strong> (<em>may/likely</em> ≠ <em>will/certainly</em>).", "transfer": "<em>While early adoption may incur costs, long-term savings are likely to surpass them.</em>"}, {"id": "Q19", "subskill": "SLI4", "difficulty": "Basic", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 18, Test 1, Passage 2 (Forest management in Pennsylvania), p. 21, Sec. G", "format": "Negation & Quantifier Scope", "bottlenecks": ["S9", "S11"], "passage": "It is also important to remember that not all small trees are low-use. For example, many species like hawthorn provide food for wildlife.", "prompt": "Apa makna logis yang tepat dari ungkapan <em>not all small trees are low-use</em>?", "options": ["Sebagian pohon kecil tidak termasuk kategori low-use (memiliki nilai guna, misalnya bagi satwa liar).", "Tidak ada satu pun pohon kecil yang termasuk kategori low-use.", "Semua pohon kecil pasti bermanfaat bagi satwa liar.", "Sebagian besar pohon besar termasuk kategori low-use."], "correctIndex": 0, "correctDisplay": "Some small trees are NOT low-use (partial negation).", "coreProp": "Negasi parsial: kategori 'pohon kecil' tidak seluruhnya identik dengan 'low-use'.", "semanticDecomp": "<em>not all A are B</em> ≡ <em>some A are not B</em> (bukan <em>no A are B</em>!).", "logicalRel": "Claim + Supporting Exemplification (<em>For example, hawthorn...</em>).", "paraphraseAnalysis": "Perhatikan perbedaan kritis antara <strong>not all</strong> (tidak semua = sebagian ya, sebagian tidak) dan <strong>none</strong> (tidak satu pun).", "whyWrong": "Opsi B menyamakan <em>not all</em> dengan <em>none</em> (kesalahan logika klasik). Opsi C membalik ke absolutisme 'semua'.", "whyRight": "Opsi A secara tepat menerjemahkan negasi parsial <em>not all</em>.", "learningPoint": "Hafalkan pasangan logika: <code>not all = some ... not</code>; <code>none = 0%</code>; <code>not always = sometimes not</code>.", "transfer": "<em>Not all coastal reefs are bleaching.</em> → Beberapa terumbu karang tidak mengalami pemutihan."}, {"id": "Q20", "subskill": "SLI4", "difficulty": "Basic", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 20, Test 3, Passage 3 (Robots and us), PDF p. 88, Par. 3", "format": "Partial Negation & Contrast", "bottlenecks": ["S9", "S11"], "passage": "In fact, she went on, 'Not all fear [robots]; many people welcome machine intelligence.'", "prompt": "Manakah pernyataan yang <strong>bertentangan langsung</strong> dengan kutipan Profesor Richardson?", "options": ["Everyone is afraid of robots and rejects machine intelligence.", "Some people do not feel afraid of robots.", "A large number of people respond positively to machine intelligence.", "Fear of robots is not universal."], "correctIndex": 0, "correctDisplay": "Everyone is afraid of robots and rejects machine intelligence.", "coreProp": "Ketakutan terhadap robot tidak bersifat universal karena banyak orang justru menyambut kecerdasan mesin.", "semanticDecomp": "<em>Not all fear</em> + <em>many welcome</em> → menolak generalisasi universal 'semua takut'.", "logicalRel": "Partial Negation + Reinforcement.", "paraphraseAnalysis": "Opsi B, C, dan D semuanya konsisten dengan teks; hanya opsi A yang mengklaim 100% (<em>Everyone</em>).", "whyWrong": "Jika Anda memilih B/C/D, periksa lagi kata perintah soal: mencari pernyataan yang <strong>bertentangan langsung</strong>.", "whyRight": "Satu pengecualian saja sudah mematahkan klaim <em>Everyone</em> — apalagi teks menyebut <em>many people welcome</em>.", "learningPoint": "Dalam soal IELTS True/False/Not Given, klaim absolut (<em>all, everyone, never</em>) sangat mudah dipatahkan oleh pernyataan parsial (<em>not all, many</em>).", "transfer": "<em>Not all drivers prefer automatic cars.</em> bertentangan dengan <em>Every driver prefers automatic cars.</em>"}, {"id": "Q21", "subskill": "SLI4", "difficulty": "Intermediate", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 19, Test 4, Passage 1 (Climate change on butterflies in Britain), p. 85, Par. 3", "format": "Identify Modality & Hedging", "bottlenecks": ["S10", "S11"], "passage": "This suggests that climate change, while undoubtedly not the sole cause, might have played a part in the downfall of this species.", "prompt": "Seberapa kuat klaim penulis tentang peran <em>climate change</em> dalam penurunan spesies kupu-kupu tersebut?", "options": ["Sangat berhati-hati (hedged): perubahan iklim mungkin turut berkontribusi, tetapi pasti bukan satu-satunya penyebab.", "Kepastian penuh bahwa perubahan iklim adalah penyebab tunggal kepunahan.", "Menyangkal sepenuhnya bahwa perubahan iklim punya pengaruh sedikit pun.", "Menyatakan bukti ilmiah masih melarang penyebutan perubahan iklim sama sekali."], "correctIndex": 0, "correctDisplay": "Hedging ganda: mungkin berkontribusi + pasti bukan penyebab tunggal.", "coreProp": "Penulis menggabungkan kepastian negatif (<em>undoubtedly not the sole cause</em>) dengan kemungkinan positif (<em>might have played a part</em>).", "semanticDecomp": "<em>suggests</em> (tentatif) | <em>undoubtedly not the sole cause</em> (membatasi peran) | <em>might have played a part</em> (kemungkinan kontribusi parsial).", "logicalRel": "Concession inside hedging (<em>while ... not the sole cause</em>).", "paraphraseAnalysis": "<em>played a part</em> = berkontribusi sebagian (bukan penyebab tunggal).", "whyWrong": "Opsi B mengabaikan tiga penanda pelemahan klaim sekaligus (<em>suggests, not the sole cause, might have</em>).", "whyRight": "Opsi A menangkap keseimbangan presisi antara kepastian 'bukan satu-satunya' dan tentativitas 'mungkin berkontribusi'.", "learningPoint": "Perhatikan kombinasi <strong>hedging</strong>: <code>suggests + might have + not the sole cause</code> adalah ciri khas klaim akademik hati-hati di IELTS.", "transfer": "<em>The data indicates that diet, though certainly not the only factor, could have influenced recovery.</em>"}, {"id": "Q22", "subskill": "SLI4", "difficulty": "Intermediate", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 18, Test 1, Passage 3 (Space junk), p. 26, Sec. E", "format": "Scope of Negation & Tracking", "bottlenecks": ["S9", "S11"], "passage": "Not all objects in orbit are known, and even those included in databases are not tracked consistently.", "prompt": "Pilih kesimpulan yang <strong>paling tepat</strong> mengenai cakupan pelacakan objek di orbit.", "options": ["Ada objek orbit yang belum diketahui sama sekali, dan bahkan objek yang sudah tercatat pun tidak semuanya dilacak secara konsisten.", "Tidak ada satu pun objek orbit yang tercatat di dalam basis data.", "Semua objek yang tercatat dalam basis data dilacak dengan akurasi sempurna.", "Seluruh objek di orbit sudah diketahui tetapi sengaja tidak dilacak."], "correctIndex": 0, "correctDisplay": "Sebagian objek tidak diketahui + objek tercatat pun tidak dilacak konsisten.", "coreProp": "Terdapat dua lapis keterbatasan: keterbatasan identifikasi (<em>not all known</em>) dan keterbatasan konsistensi pelacakan (<em>not tracked consistently</em>).", "semanticDecomp": "Lapis 1: <em>Not all objects are known</em> | Lapis 2 (<em>even those</em>): subset yang sudah masuk DB → <em>not tracked consistently</em>.", "logicalRel": "Addition with Escalation (<em>and even</em>).", "paraphraseAnalysis": "<em>even those included in databases</em> mempersempit fokus ke kelompok objek yang sudah diketahui, lalu menunjukkan kelemahan di kelompok itu juga.", "whyWrong": "Opsi B dan D mengubah <em>not all</em> menjadi 0% atau 100%.", "whyRight": "Opsi A menjaga kedua lapis negasi dan cakupan subjeknya.", "learningPoint": "Kata <strong>even</strong> sering menandakan bahwa keterbatasan tersebut berlaku <em>bahkan pada kasus terbaik/yang sudah tercatat</em>.", "transfer": "<em>Not all cases are reported, and even documented ones are not always audited thoroughly.</em>"}, {"id": "Q23", "subskill": "SLI4", "difficulty": "Advanced", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 18, Test 2, Passage 2 (AI), p. 44, Par. 4", "format": "Modality & Qualification Shift", "bottlenecks": ["S10", "S9"], "passage": "Loss of freedom to behave badly isn't always a bad thing, of course: denying ourselves the freedom to put children to work in factories, or to smoke in restaurants are signs of progress.", "prompt": "Perubahan satu kata mana yang paling <strong>merusak makna</strong> proposisi <em>'Loss of freedom to behave badly isn't always a bad thing'</em>?", "options": ["Mengganti 'isn't always' menjadi 'is never' (mengubah kualifikasi parsial menjadi penolakan mutlak).", "Mengganti 'isn't always' menjadi 'is not invariably'.", "Mengganti 'bad thing' menjadi 'negative outcome'.", "Mengganti 'loss of freedom' menjadi 'restriction of liberty'."], "correctIndex": 0, "correctDisplay": "Mengganti 'isn't always' → 'is never' mengubah klaim parsial menjadi absolut.", "coreProp": "Membatasi keburukan terkadang berdampak positif — tidak selalu buruk, tetapi bukan berarti tidak pernah buruk.", "semanticDecomp": "<em>isn't always</em> = sometimes it isn't (partial) | <em>is never</em> = 0% of the time (absolute).", "logicalRel": "Qualification followed by exemplification (<em>:</em>).", "paraphraseAnalysis": "Opsi B, C, dan D semuanya adalah sinonim/ekuivalen yang menjaga kekuatan klaim.", "whyWrong": "<em>not invariably</em> sama persis dengan <em>not always</em>; keduanya mempertahankan fleksibilitas kualifikasi.", "whyRight": "<em>is never</em> menghapus kemungkinan adanya situasi di mana hilangnya kebebasan justru bersifat buruk.", "learningPoint": "<code>not always</code> (= terkadang tidak) berada jauh di spektrum berbeda dari <code>never</code> (= tidak pernah sama sekali).", "transfer": "<em>Higher taxes are not always harmful</em> ≠ <em>Higher taxes are never harmful.</em>"}, {"id": "Q24", "subskill": "SLI4", "difficulty": "Advanced", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 20, Test 4, Passage 3 (A new role for livestock guard dogs), PDF p. 119, Sec. E", "format": "Upper Bound & Source Qualification", "bottlenecks": ["S9", "S10", "S11"], "passage": "Looking at all the published evidence, Bethany Smith at Nottingham Trent University in the UK found that up to 88 per cent of farmers said they no longer killed predators after using dogs – but warned that such self-reported results must be taken with a pinch of salt.", "prompt": "Dua kualifikasi penting yang membatasi kekuatan angka <strong>88 per cent</strong> dalam kalimat ini adalah...", "options": ["'up to' (batas atas maksimum, bukan rata-rata/pasti 88%) dan sifat data 'self-reported' yang dinilai perlu disikapi dengan skeptis.", "'up to' berarti minimal 88% dan 'published evidence' menjamin akurasi 100%.", "Angka 88% berlaku bagi semua peternak di seluruh dunia tanpa pengecualian.", "Bethany Smith membuktikan seluruh peternak berbohong."], "correctIndex": 0, "correctDisplay": "Batas atas ('up to 88%') + peringatan skeptis atas data 'self-reported'.", "coreProp": "Persentase 88% adalah batas tertinggi dari klaim yang dilaporkan sendiri oleh peternak dan tidak boleh diperlakukan sebagai angka pasti atau mutlak.", "semanticDecomp": "<em>up to 88%</em> = ≤ 88% | <em>said they... / self-reported</em> = sumber subjektif | <em>taken with a pinch of salt</em> = perlu kehati-hatian.", "logicalRel": "Reporting + Caution/Qualification (<em>– but warned that...</em>).", "paraphraseAnalysis": "<em>taken with a pinch of salt</em> = tidak boleh ditelan mentah-mentah / perlu diragukan keakuratannya secara penuh.", "whyWrong": "Opsi B membalik <em>up to</em> (≤) menjadi 'minimal' (≥). Opsi D terlalu ekstrem (skeptis ≠ menuduh seluruhnya berbohong).", "whyRight": "Opsi A mengidentifikasi kedua pembatas semantik (angka dan reliabilitas sumber).", "learningPoint": "<strong>Up to X%</strong> selalu berarti <em>paling banyak X%</em> (bukan rata-rata atau minimal X%). Selalu gabungkan dengan catatan kualitas bukti (<em>self-reported</em>).", "transfer": "<em>Up to 70% of respondents claimed they recycled weekly, though the authors noted potential survey bias.</em>"}, {"id": "Q25", "subskill": "SLI5", "difficulty": "Basic", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 18, Test 1, Passage 1 (Urban farming), p. 16, Par. 2", "format": "Select the Most Defensible Inference", "bottlenecks": ["S12", "S13"], "passage": "'We're not ever, obviously, going to feed the whole city this way,' cautions Hardy. 'In the urban environment you're working with very significant practical constraints, clearly, on what you can do and where. But if enough unused space can be developed like this, there's no reason why you shouldn't eventually target maybe between 5% and 10% of consumption.'", "prompt": "Kesimpulan tersirat manakah yang <strong>paling didukung</strong> oleh pernyataan Pascal Hardy?", "options": ["Pertanian atap perkotaan dipandang sebagai pelengkap pasokan pangan kota, bukan pengganti total bagi pasokan dari luar kota.", "Paris berencana menghapus seluruh impor makanan dari pedesaan dalam waktu dekat.", "Target 5–10% konsumsi sudah tercapai di seluruh distrik Paris saat ini.", "Pertanian atap tidak memiliki batasan ruang ataupun teknis di lingkungan perkotaan."], "correctIndex": 0, "correctDisplay": "Urban rooftop farming bersifat pelengkap (5–10%), bukan pengganti penuh.", "coreProp": "Hardy menegaskan pertanian kota tidak akan memberi makan seluruh kota namun berpotensi menyumbang sekitar 5–10% konsumsi jika cukup ruang dimanfaatkan.", "semanticDecomp": "<em>not ever ... whole city</em> + <em>significant practical constraints</em> + <em>eventually target 5%–10%</em>.", "logicalRel": "Limitation → Potential realistic contribution (<em>But if...</em>).", "paraphraseAnalysis": "Jika sebuah metode maksimal menyasar 5–10% kebutuhan dan tidak bisa memberi makan seluruh kota, implikasi logisnya ia berfungsi sebagai pelengkap (<em>supplement</em>).", "whyWrong": "Opsi B dan D bertentangan langsung dengan teks. Opsi C mengubah rencana masa depan bersyarat (<em>if enough ... eventually</em>) menjadi capaian saat ini.", "whyRight": "Opsi A adalah implikasi logis langsung tanpa melampaui bukti teks.", "learningPoint": "<strong>Valid inference</strong> hanya menyimpulkan apa yang *harus masuk akal* dari kombinasi kalimat teks, tanpa menambah prediksi di luar bukti.", "transfer": "<em>Solar roofs won't power the entire factory, but could cover 15% of daytime demand.</em> → Pelengkap sumber energi utama."}, {"id": "Q26", "subskill": "SLI5", "difficulty": "Intermediate", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 18, Test 4, Passage 2 (The growth mindset), p. 89, Par. 5", "format": "Explicit vs Supported Inference", "bottlenecks": ["S13", "S12"], "passage": "The growth mindset appears to be a viable construct in the lab, which, when administered in the classroom via targeted interventions, doesn't seem to work.", "prompt": "Apa kesimpulan yang <strong>dapat ditarik secara logis</strong> dari kalimat di atas?", "options": ["Keberhasilan suatu konsep psikologis dalam kondisi laboratorium terkendali tidak otomatis menjamin efektivitasnya saat diterapkan di ruang kelas nyata.", "Penelitian di laboratorium pasti menggunakan data palsu.", "Seluruh intervensi pendidikan di sekolah telah dilarang pemerintah.", "Konsep growth mindset juga gagal total di dalam lingkungan laboratorium."], "correctIndex": 0, "correctDisplay": "Ada kesenjangan antara validitas laboratorium dan efektivitas penerapan di kelas.", "coreProp": "Sebuah gagasan yang tampak valid secara eksperimental di lab bisa gagal saat diterjemahkan menjadi intervensi langsung di kelas.", "semanticDecomp": "Lab: <em>appears to be a viable construct</em> (+) | Classroom: <em>doesn't seem to work</em> (−).", "logicalRel": "Implicit Contrast (<em>viable in the lab</em> vs <em>doesn't work in the classroom</em>).", "paraphraseAnalysis": "Implikasi langsung dari perbedaan hasil lab vs kelas adalah tidak adanya jaminan transferabilitas otomatis.", "whyWrong": "Opsi B adalah tuduhan tidak berdasar (speculation). Opsi C tidak ada di teks. Opsi D bertentangan dengan <em>viable construct in the lab</em>.", "whyRight": "Opsi A merangkum implikasi metodologis yang persis didukung kontras kedua klausa.", "learningPoint": "Uji setiap inference dengan pertanyaan: <em>'Apakah pernyataan ini tetap benar tanpa harus mengasumsikan hal baru di luar kalimat sumber?'</em>", "transfer": "<em>The drug lowered markers in mice trials yet produced no measurable benefit in human patients.</em>"}, {"id": "Q27", "subskill": "SLI5", "difficulty": "Intermediate", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 17, Test 3, Passage 2 (Palm oil), p. 64, Sec. F", "format": "Contextual Inference", "bottlenecks": ["S14", "S12"], "passage": "Of course, if you're cutting down virgin forest it's terrible – that's what's happening in Indonesia and Malaysia, it's been allowed to get out of hand. But if it's replacing rice, for example, it might actually sequester more carbon.", "prompt": "Berdasarkan konteks paragraf tersebut, dapat disimpulkan bahwa menurut Profesor Shankar...", "options": ["Dampak karbon perkebunan kelapa sawit sangat bergantung pada jenis lahan yang digantikannya, bukan semata-mata tanaman sawit itu sendiri.", "Kelapa sawit selalu lebih buruk bagi iklim daripada tanaman apa pun di dunia dalam kondisi apa pun.", "Mengganti sawah menjadi kebun sawit dijamin sepenuhnya bebas emisi karbon.", "Penebangan hutan primer di Indonesia dan Malaysia tidak berdampak pada keanekaragaman hayati."], "correctIndex": 0, "correctDisplay": "Dampak karbon bergantung pada baseline lahan yang digantikan (hutan primer vs lahan pertanian seperti padi).", "coreProp": "Menilai sawit secara lingkungan memerlukan perbandingan dengan penggunaan lahan sebelumnya.", "semanticDecomp": "Skenario 1: mengganti <em>virgin forest</em> → <em>terrible</em> | Skenario 2: mengganti <em>rice</em> → <em>might sequester more carbon</em>.", "logicalRel": "Conditional Contrast (<em>if virgin forest ... But if replacing rice ...</em>).", "paraphraseAnalysis": "Dua skenario berlawanan pada komoditas yang sama menghasilkan kesimpulan logis bahwa variabel penentunya adalah lahan yang digantikan.", "whyWrong": "Opsi B dan C menggunakan bahasa absolut (<em>selalu / dijamin sepenuhnya</em>) yang merusak nuansa kondisional dan hedging <em>might</em>.", "whyRight": "Opsi A secara tepat menyimpulkan prinsip umum di balik kedua kasus yang dibandingkan.", "learningPoint": "Saat teks memberi dua hasil berbeda dari <em>Subjek yang sama</em> dalam dua kondisi berbeda, kesimpulannya selalu mengarah pada <strong>peran faktor kondisi</strong> tersebut.", "transfer": "<em>Hydroelectric dams cut emissions compared to coal, yet flood valleys if built across dense forests.</em>"}, {"id": "Q28", "subskill": "SLI5", "difficulty": "Intermediate", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 20, Test 1, Passage 3 (How stress affects our judgement), PDF p. 19, Par. 3", "format": "Identify Unsupported Conclusion", "bottlenecks": ["S12", "S13"], "passage": "The fact that stress increases the likelihood that we will focus more on alarming messages, together with the fact that it spreads extremely rapidly, can create collective fear that is not always justified.", "prompt": "Pernyataan manakah yang <strong>TIDAK didukung (unsupported conclusion)</strong> oleh kalimat di atas?", "options": ["Rasa takut kolektif yang muncul saat stres selalu sepenuhnya tanpa dasar nyata.", "Stres dapat memperbesar perhatian orang terhadap informasi yang mengkhawatirkan.", "Stres mampu menyebar dengan sangat cepat antarindividu.", "Kombinasi fokus pada pesan berbahaya dan penyebaran stres cepat berpotensi memicu ketakutan bersama."], "correctIndex": 0, "correctDisplay": "Unsupported: 'Rasa takut kolektif SELALU tanpa dasar nyata.'", "coreProp": "Teks mengatakan <em>not always justified</em> (tidak selalu berdasar), bukan <em>always unjustified</em> (selalu tanpa dasar).", "semanticDecomp": "<em>not always justified</em> = terkadang berlebihan / terkadang berdasar | <em>can create</em> = kemungkinan, bukan kepastian.", "logicalRel": "Causal Combination (<em>X together with Y → can create Z</em>).", "paraphraseAnalysis": "Opsi B, C, dan D semuanya parafrase setia dari informasi eksplisit dan terdukung dalam teks.", "whyWrong": "Memilih B/C/D berarti melewatkan kata perintah soal: mencari kesimpulan yang <strong>TIDAK didukung</strong>.", "whyRight": "Melompat dari <em>not always justified</em> ke <em>selalu sepenuhnya tanpa dasar</em> adalah kesalahan klasik over-generalisation.", "learningPoint": "<strong>Not always X</strong> tidak pernah boleh disimpulkan sebagai <strong>always not-X</strong>.", "transfer": "<em>High-cost treatments are not always more effective</em> ≠ <em>always ineffective.</em>"}, {"id": "Q29", "subskill": "SLI5", "difficulty": "Advanced", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 20, Test 2, Passage 2 (Procrastination), PDF p. 48–49, Sec. D & E", "format": "Integrate Cross-Paragraph Evidence", "bottlenecks": ["S14", "S15", "S6"], "passage": "In fact, in one US survey of over 22,000 employees, participants who said they regularly procrastinated had less annual income and less employment stability. ... In one study of over 700 people, I found people prone to procrastination had a 63% greater risk of poor heart health after accounting for other personality traits and demographics.", "prompt": "Berdasarkan integrasi kedua hasil penelitian tersebut, inference manakah yang <strong>paling defensible (aman dan berdasar)</strong>?", "options": ["Menunda pekerjaan secara kronis berkaitan dengan dampak negatif yang melampaui produktivitas kerja semata, mencakup aspek stabilitas ekonomi dan kesehatan fisik.", "Menunda pekerjaan secara kronis telah terbukti secara mutlak langsung menyebabkan serangan jantung pada 63% karyawan AS.", "Semua karyawan berpenghasilan rendah pasti memiliki kebiasaan menunda pekerjaan.", "Penelitian membuktikan tidak ada faktor kepribadian atau demografis lain yang memengaruhi kesehatan jantung."], "correctIndex": 0, "correctDisplay": "Penundaan kronis berkorelasi dengan dampak negatif lintas ranah (ekonomi & kesehatan).", "coreProp": "Gabungan studi ekonomi (22.000 pekerja) dan studi kesehatan (700 orang) menunjukkan kaitan luas antara prokrastinasi kronis dan hasil hidup negatif.", "semanticDecomp": "Bukti 1 (D): lower income + lower stability | Bukti 2 (E): 63% greater risk of poor heart health (after controlling other traits).", "logicalRel": "Multi-paragraph Evidence Synthesis (<em>in addition / cross-domain pattern</em>).", "paraphraseAnalysis": "Opsi A menjaga kehati-hatian metodologis (<em>berkaitan dengan</em>) dan mengintegrasikan kedua domain bukti.", "whyWrong": "Opsi B mencampur sampel 22.000 karyawan AS dengan studi kesehatan 700 orang serta mengubah <em>greater risk</em> menjadi 'mutlak menyebabkan'. Opsi C membalik arah implikasi.", "whyRight": "Opsi A tepat secara cakupan lintas paragraf tanpa melanggar batas korelasi vs kausalitas.", "learningPoint": "Saat mengintegrasikan dua studi berbeda, <strong>jangan pernah mencampurkan angka/sampel dari Studi A ke dalam kesimpulan Studi B</strong>.", "transfer": "<em>Study A links long commutes to lower job satisfaction; Study B links them to elevated blood pressure.</em> → Dampak negatif lintas aspek."}, {"id": "Q30", "subskill": "SLI5", "difficulty": "Advanced", "source": "Cambridge Authentic", "sourceRef": "Cambridge IELTS 19, Test 4, Passage 2 (Deep-sea mining), p. 88, Sec. B", "format": "Necessary Implication & Timing", "bottlenecks": ["S12", "S15"], "passage": "Upton estimates it could take up to a decade for a newly discovered antibiotic to become a medicine – but the race towards commercial mining in the ocean abyss has already begun.", "prompt": "Implikasi utama apa yang paling didukung oleh kontras waktu pada kalimat terakhir paragraf tersebut?", "options": ["Eksploitasi tambang laut dalam berpotensi merusak sumber daya biologis sebelum potensi medisnya sempat dikembangkan menjadi obat yang siap pakai.", "Antibiotik baru dari laut dalam sudah diproduksi secara massal saat ini.", "Perusahaan tambang telah sepakat menunda seluruh operasi komersial selama sepuluh tahun.", "Pengembangan obat baru selalu lebih cepat daripada dimulainya proyek pertambangan."], "correctIndex": 0, "correctDisplay": "Tambang komersial bergerak jauh lebih cepat daripada waktu pengembangan obat (~10 tahun).", "coreProp": "Ada ketidaksesuaian waktu (mismatch) yang berisiko antara lambatnya pengembangan obat dan cepatnya laju penambangan komersial laut dalam.", "semanticDecomp": "Durasi obat: <em>up to a decade</em> (lambat, masa depan) | Status tambang: <em>race ... has already begun</em> (cepat, sedang berjalan).", "logicalRel": "Temporal Contrast / Urgency (<em>but</em>).", "paraphraseAnalysis": "Dengan mempertentangkan '10 tahun untuk jadi obat' dan 'perlombaan tambang sudah dimulai', penulis menyiratkan risiko kehilangan potensi medis sebelum sempat dimanfaatkan.", "whyWrong": "Opsi B dan C bertentangan langsung dengan fakta teks. Opsi D membalik perbandingan kecepatan.", "whyRight": "Opsi A adalah implikasi logis paling akurat dari kontras dua linimasa tersebut.", "learningPoint": "Perhatikan kalimat berstruktur <code>[Durasi lambat X] – but [Aksi cepat Y sudah dimulai]</code>: ini hampir selalu membawa implikasi <strong>risiko terlambat/hilangnya peluang</strong>.", "transfer": "<em>Restoring a peatland takes decades – yet drainage permits are being issued immediately.</em>"}], "bottlenecks": {"S1": {"name": "Gagal mengidentifikasi main proposition", "lesson": "Singkirkan dulu detail waktu, contoh, dan nama lembaga. Tanyakan: 'Siapa melakukan/mengalami apa, dan hasil intinya apa?' Selalu pasangkan angka/perbandingan dengan variabel yang tepat.", "drills": [{"level": "Intermediate", "prompt": "Pilih proposisi inti kalimat ini:", "sentence": "The upgraded rail line reduced freight travel times by 40% without increasing ticket prices.", "options": ["Jalur kereta baru memangkas waktu tempuh kargo 40% pada harga tiket yang tetap.", "Harga tiket kereta turun sebesar 40%.", "Penumpang sekarang berjalan 40% lebih lambat.", "Jalur baru menghapus biaya angkutan barang."], "correct": 0, "explain": "40% merujuk ke waktu tempuh kargo, bukan harga tiket."}, {"level": "Advanced", "prompt": "Apa klaim utama paragraf mini ini?", "sentence": "Solar panels generate power quietly and cheaply once installed. However, it is the lack of affordable large-scale storage that currently limits their night-time reliability.", "options": ["Keterbatasan penyimpanan energi berskala besar yang terjangkau adalah hambatan utama keandalan panel surya di malam hari.", "Panel surya tidak pernah bekerja di siang hari.", "Panel surya mahal saat dioperasikan.", "Energi surya harus dilarang."], "correct": 0, "explain": "Kalimat 'However' menegaskan isu utama (penyimpanan) setelah detail pengantar."}]}, "S2": {"name": "Salah memahami semantic roles", "lesson": "Petakan dengan jelas Agent (pelaku), Action (tindakan), Patient (yang dikenai tindakan), dan Instrument (alat) — terutama saat kalimat membandingkan dua tokoh atau teori berbeda.", "drills": [{"level": "Intermediate", "prompt": "Manakah peran semantik yang tepat?", "sentence": "Unlike Model A, which filters noise before recording, Model B records raw audio and removes noise afterwards.", "options": ["Model A: filter dulu → rekam; Model B: rekam dulu → filter.", "Keduanya memfilter sesudah merekam.", "Model B tidak pernah menghilangkan kebisingan.", "Model A hanya merekam kebisingan."], "correct": 0, "explain": "Perbedaan urutan peran kognitif/teknis antara dua subjek harus dipetakan satu per satu."}, {"level": "Advanced", "prompt": "Siapa yang terdampak langsung?", "sentence": "The policy reduced subsidies for industrial farms while expanding grants aimed at smallholder growers.", "options": ["Pertanian industri kehilangan sebagian subsidi; petani kecil mendapat tambahan hibah.", "Petani kecil kehilangan seluruh subsidi.", "Pertanian industri menerima lebih banyak hibah.", "Keduanya tidak berubah."], "correct": 0, "explain": "Jaga pemisahan recipient/patient pada masing-masing klausa."}]}, "S3": {"name": "Tidak mampu memisahkan main claim dan supporting details", "lesson": "Contoh (for example, such as, King Midas), angka ilustrasi, dan analogi berfungsi membuktikan klaim umum — bukan menggantikannya.", "drills": [{"level": "Intermediate", "prompt": "Apa fungsi penyebutan 'Singapore' di sini?", "sentence": "Congestion pricing can ease downtown traffic. Singapore, for example, cut peak-hour entries shortly after introducing automated tolls.", "options": ["Contoh pendukung untuk klaim utama tentang manfaat congestion pricing.", "Klaim utama bahwa hanya Singapura yang punya kemacetan.", "Bukti bahwa tol otomatis gagal.", "Saran agar seluruh kota meniru budaya Singapura."], "correct": 0, "explain": "Singapore adalah ilustrasi spesifik dari proposisi umum kalimat pertama."}, {"level": "Advanced", "prompt": "Mana yang merupakan klaim utama penulis?", "sentence": "While the jury is out on whether remote work boosts creativity, what is clear is that it lowers daily commuting costs for most staff.", "options": ["Kerja jarak jauh jelas menurunkan biaya perjalanan harian bagi sebagian besar staf.", "Kreativitas pekerja pasti turun saat bekerja dari rumah.", "Tidak ada staf yang bepergian lagi.", "Riset tentang kreativitas sudah selesai."], "correct": 0, "explain": "Klaim pasti diletakkan setelah 'what is clear is that...'."}]}, "S4": {"name": "Salah mengenali hubungan cause-effect", "lesson": "Pisahkan faktor pendorong utama, kondisi penghambat (blocker), dan arah kausal (A→B vs B→A). Jangan mudah menyimpulkan efek hanya karena dua hal terjadi bersamaan.", "drills": [{"level": "Intermediate", "prompt": "Identifikasi fungsi klausa 'unless' di sini:", "sentence": "Higher wages improve retention rates unless workplace safety remains poor.", "options": ["Kondisi penghambat yang dapat menggagalkan efek positif kenaikan upah.", "Penyebab utama kenaikan upah.", "Bukti bahwa keselamatan kerja selalu buruk.", "Tujuan dari kenaikan upah."], "correct": 0, "explain": "'unless' membatasi keberlakuan hubungan sebab-akibat."}, {"level": "Advanced", "prompt": "Hubungan apa yang ditegaskan?", "sentence": "Cities with more libraries show higher literacy, yet longitudinal studies suggest wealthy districts invest in libraries after literacy is already high.", "options": ["Korelasi tidak otomatis berarti perpustakaan penyebab tunggal literasi; arah kausal bisa berbalik.", "Perpustakaan tidak berguna.", "Literasi rendah menciptakan perpustakaan.", "Semua kota kaya wajib punya perpustakaan."], "correct": 0, "explain": "Urutan waktu menunjukkan investasi perpustakaan sering menyusul tingkat literasi yang sudah tinggi."}]}, "S5": {"name": "Salah memahami contrast, concession, atau condition", "lesson": "Concession (although, despite, even if) mempertemukan fakta A dengan hasil B yang tak terduga. Condition (if, unless, only as long as) membatasi kapan sebuah klaim benar.", "drills": [{"level": "Intermediate", "prompt": "Hubungan logis kalimat berikut adalah...", "sentence": "Despite stringent emission standards, regional air quality deteriorated during the drought.", "options": ["Concession (hasil berlawanan dengan ekspektasi meski aturan ketat ada).", "Cause-effect (aturan ketat menyebabkan udara memburuk).", "Purpose.", "Equivalence."], "correct": 0, "explain": "'Despite' selalu menandakan konsesi, bukan sebab-akibat."}, {"level": "Advanced", "prompt": "Apa makna 'Even if we halved emissions'?", "sentence": "Even if we halved emissions immediately, sea levels would still keep rising for decades.", "options": ["Bahkan pada skenario pengurangan drastis sekalipun, kenaikan muka laut tetap berlanjut beberapa dekade.", "Kita pasti akan memotong emisi separuh besok.", "Kenaikan muka laut tidak pernah bisa berhenti.", "Mengurangi emisi sama sekali tidak penting."], "correct": 0, "explain": "'Even if + past, would...' menekankan konsekuensi yang tetap berjalan meski syarat ekstrem dipenuhi."}]}, "S6": {"name": "Menganggap correlation sebagai causation", "lesson": "Kata seperti 'linked to', 'associated with', 'correlates with', atau 'had less X' hanya menunjukkan keterkaitan. Tanpa bukti kausal langsung, jangan menyimpulkan X menyebabkan Y.", "drills": [{"level": "Intermediate", "prompt": "Kesimpulan manakah yang paling aman?", "sentence": "Employees who skip lunch report higher stress levels.", "options": ["Melewatkan makan siang berkaitan dengan tingkat stres lebih tinggi (arah kausal belum pasti).", "Tidak makan siang pasti menyebabkan stres berat.", "Stres tidak mungkin memengaruhi nafsu makan.", "Semua karyawan makan siang tepat waktu."], "correct": 0, "explain": "Bisa jadi stres tinggi justru membuat karyawan melewatkan makan siang."}, {"level": "Advanced", "prompt": "Arah efek dominan kalimat ini adalah...", "sentence": "Confidence and skill correlate strongly, but studies suggest skill development drives confidence more strongly than confidence drives skill.", "options": ["Keterampilan → kepercayaan diri lebih kuat daripada arah sebaliknya.", "Kepercayaan diri adalah satu-satunya penyebab keterampilan.", "Tidak ada korelasi.", "Keduanya sama persis."], "correct": 0, "explain": "Perhatikan frasa pembanding 'more strongly than...'."}]}, "S7": {"name": "Tidak mengenali true paraphrase", "lesson": "Paraphrase sejati mengubah kosakata & struktur (aktif-pasif, nominalisasi, positif-negatif) sambil mempertahankan proposisi, kuantifier, dan modalitas secara utuh.", "drills": [{"level": "Intermediate", "prompt": "Pilih true paraphrase:", "sentence": "Only about half of participants completed the follow-up survey.", "options": ["Roughly 50% of participants did not finish the follow-up survey.", "Nearly everyone skipped the survey.", "Exactly half dropped out before starting.", "Most participants finished the survey."], "correct": 0, "explain": "Komplemen positif-negatif: ~50% selesai ≡ ~50% tidak selesai."}, {"level": "Advanced", "prompt": "Pilih kalimat setara secara makna dan modalitas:", "sentence": "While the policy may cause short-term disruption, its long-term gains are likely to outweigh the costs.", "options": ["Although short-term disruption could occur, the eventual benefits will probably exceed the expenses.", "The policy will certainly disrupt everything permanently.", "There are no risks associated with the policy.", "Long-term costs outweigh the gains."], "correct": 0, "explain": "Modalitas 'may→could' dan 'likely→probably' sama-sama terjaga."}]}, "S8": {"name": "Terjebak lexical similarity tanpa memeriksa kesetaraan makna", "lesson": "Distractor IELTS sering memakai kata persis dari passage tetapi membalik verba, negasi, atau derajatnya. Abaikan kata kembar — uji kebenaran proposisinya.", "drills": [{"level": "Intermediate", "prompt": "Mana paraphrase yang benar?", "sentence": "Even corrected rumours can continue to shape public opinion.", "options": ["Fixing false claims does not always erase their lingering effect on views.", "Corrected rumours immediately lose all influence on public opinion.", "Rumours can never be corrected.", "Public opinion creates all rumours."], "correct": 0, "explain": "Opsi B menyalin kata 'corrected rumours' & 'public opinion' namun membalik maknanya."}, {"level": "Advanced", "prompt": "Mana pernyataan yang TIDAK mengubah makna?", "sentence": "Unlike traditional steel, the alloy resists corrosion without extra coating.", "options": ["The alloy does not require an additional layer to prevent rust, whereas conventional steel does.", "Traditional steel resists corrosion better without coating.", "Both require extra coating against corrosion.", "The alloy corrodes rapidly without steel."], "correct": 0, "explain": "Jaga arah kontras antara kedua material."}]}, "S9": {"name": "Salah memahami quantifiers dan degree", "lesson": "Bedakan dengan tegas: all (100%), most (>50%), many (banyak, belum tentu >50%), some (>0%), few (sedikit), not all (sebagian tidak), up to X (≤X), dan none (0%).", "drills": [{"level": "Intermediate", "prompt": "Apa makna 'not all electric cars are cheaper to maintain'?", "sentence": "Not all electric cars are cheaper to maintain than petrol vehicles.", "options": ["Some electric cars are NOT cheaper to maintain.", "No electric cars are cheaper to maintain.", "Every electric car costs more.", "Petrol vehicles never need maintenance."], "correct": 0, "explain": "'not all' adalah negasi parsial (some ... not)."}, {"level": "Advanced", "prompt": "Apa batas angka pada 'up to 60%'?", "sentence": "Up to 60% of households reported lower heating bills.", "options": ["60% adalah batas maksimum yang dilaporkan (≤60%), bukan minimal 60%.", "Minimal 60% rumah tangga mengalami penurunan.", "Tepat 60% secara global.", "Rata-rata 60%."], "correct": 0, "explain": "'up to' selalu menyatakan batas atas."}]}, "S10": {"name": "Salah memahami modality dan tingkat kepastian", "lesson": "Skala kepastian: may/might/could (kemungkinan) < likely/probably (probabilitas) < will/must/certainly (kepastian/keharusan). Jangan pernah menaikkan level hedging penulis.", "drills": [{"level": "Intermediate", "prompt": "Mana yang mempertahankan modalitas teks?", "sentence": "Sleep loss might contribute to memory lapses.", "options": ["Lack of sleep is a possible factor in memory lapses.", "Sleep loss definitely causes total amnesia.", "Memory lapses never relate to sleep.", "Sleep loss always prevents memory formation."], "correct": 0, "explain": "'might contribute' = 'possible factor'."}, {"level": "Advanced", "prompt": "Perubahan kata mana yang merusak makna?", "sentence": "Strict regulation isn't always harmful to innovation.", "options": ["Mengganti 'isn't always' menjadi 'is never'.", "Mengganti 'isn't always' menjadi 'is not invariably'.", "Mengganti 'harmful' menjadi 'damaging'.", "Mengganti 'strict' menjadi 'stringent'."], "correct": 0, "explain": "'isn't always' ≠ 'is never'."}]}, "S11": {"name": "Salah memahami scope dan limiting expressions", "lesson": "Kata pembatas seperti 'only', 'mainly', 'exclusively', 'as long as', 'sole cause' menentukan batas berlakunya sebuah pernyataan. Hapus satu kata ini saja dan pernyataan berubah menjadi salah.", "drills": [{"level": "Intermediate", "prompt": "Apa batasan utama klaim ini?", "sentence": "The discount applies only to off-peak journeys.", "options": ["Perjalanan pada jam sibuk tidak mendapatkan diskon.", "Semua perjalanan mendapat diskon.", "Diskon tidak berlaku untuk siapa pun.", "Perjalanan off-peak selalu gratis."], "correct": 0, "explain": "'only' membatasi cakupan secara eksklusif."}, {"level": "Advanced", "prompt": "Makna tepat kalimat ini adalah...", "sentence": "Even registered devices are not monitored continuously.", "options": ["Perangkat yang sudah terdaftar sekalipun tidak dipantau terus-menerus.", "Tidak ada perangkat yang terdaftar.", "Semua perangkat terdaftar dipantau 24/7.", "Perangkat tidak terdaftar dipantau terus-menerus."], "correct": 0, "explain": "Perhatikan kombinasi cakupan 'even registered' + negasi parsial 'not ... continuously'."}]}, "S12": {"name": "Mengambil kesimpulan yang tidak didukung teks", "lesson": "Bedakan fakta yang *harus benar* menurut teks dari asumsi yang *hanya terdengar masuk akal di dunia nyata*. Jika melampaui bukti teks, tolak.", "drills": [{"level": "Intermediate", "prompt": "Mana kesimpulan yang TERLALU JAUH (unsupported)?", "sentence": "The library stayed open two hours later and evening visits rose by 15%.", "options": ["Library staff received double pay for working evenings.", "Evening attendance increased after opening hours were extended.", "Longer hours coincided with more evening visitors.", "The library previously closed two hours earlier."], "correct": 0, "explain": "Tidak ada info apa pun tentang gaji staf di teks."}, {"level": "Advanced", "prompt": "Mana yang TIDAK didukung kalimat ini?", "sentence": "Rapid urbanization is not always accompanied by rising incomes.", "options": ["Rapid urbanization always makes cities poorer.", "Some rapidly growing cities may not see income gains.", "Urban growth does not guarantee higher earnings.", "Income growth and urban expansion do not invariably move together."], "correct": 0, "explain": "'not always X' tidak boleh diubah menjadi 'always opposite of X'."}]}, "S13": {"name": "Gagal membedakan explicit information dan inference", "lesson": "Explicit = tertulis langsung dalam teks. Inference = implikasi logis wajib dari kalimat teks. Speculation = tebakan di luar batas teks.", "drills": [{"level": "Intermediate", "prompt": "Dari kalimat ini, mana yang merupakan valid inference?", "sentence": "The method worked reliably in controlled trials, but failed to deliver results in crowded schools.", "options": ["Keberhasilan di uji terkendali tidak otomatis menjamin hasil serupa di lingkungan nyata yang kompleks.", "Metode tersebut tidak pernah berhasil di mana pun.", "Peneliti memalsukan hasil uji terkendali.", "Sekolah padat akan ditutup."], "correct": 0, "explain": "Implikasi metodologis langsung dari kontras dua lingkungan."}, {"level": "Advanced", "prompt": "Mana yang merupakan pernyataan EXPLICIT?", "sentence": "Because the tunnel lies below the water table, pumps must operate around the clock.", "options": ["Pompa harus bekerja sepanjang waktu.", "Biaya listrik terowongan sangat tinggi.", "Terowongan dibangun abad ke-19.", "Air akan segera mengering."], "correct": 0, "explain": "'pumps must operate around the clock' dinyatakan langsung."}]}, "S14": {"name": "Mengabaikan konteks paragraf", "lesson": "Kalimat transisi atau kutipan sering merujuk ke perbandingan/skenario sebelumnya dalam paragraf yang sama. Jangan pernah menafsirkan satu kalimat terisolasi.", "drills": [{"level": "Intermediate", "prompt": "Apa yang dibandingkan oleh kutipan ini?", "sentence": "Compared with wind turbines, maintenance demands are minimal, prompting engineers to say 'We can focus on expansion instead of repairs'.", "options": ["Perawatan yang jauh lebih minim memungkinkan fokus pada ekspansi dibanding perbaikan.", "Turbin angin tidak pernah diperbaiki.", "Ekspansi sudah berhenti.", "Biaya awal nol."], "correct": 0, "explain": "Konteks klausa pembuka menjelaskan maksud kutipan insinyur."}, {"level": "Advanced", "prompt": "Apa kesimpulan konteks paragraf berikut?", "sentence": "On degraded land, biofuels cut carbon. On cleared rainforest, they trigger massive emissions.", "options": ["Dampak iklim biofuel bergantung pada kondisi awal lahan tempat ia ditanam.", "Biofuel selalu ramah lingkungan.", "Biofuel selalu merusak iklim.", "Hutan hujan tumbuh lebih cepat."], "correct": 0, "explain": "Dua skenario berlawanan menyimpulkan peran faktor konteks lahan."}]}, "S15": {"name": "Memahami kalimat secara terpisah tetapi gagal mengintegrasikan maknanya", "lesson": "Saat dua kalimat atau dua studi disandingkan, gabungkan tanpa mencampurkan sampel/angka dari satu studi ke studi lain — lalu rumuskan benang merah umumnya.", "drills": [{"level": "Intermediate", "prompt": "Apa benang merah dua kalimat ini?", "sentence": "Developing a vaccine typically takes eight years. However, the seasonal outbreak has already reached peak transmission.", "options": ["Ada kesenjangan waktu antara lamanya pengembangan vaksin dan kecepatan puncak wabah.", "Vaksin sudah selesai diproduksi.", "Wabah tidak akan pernah menyebar.", "Pengembangan vaksin lebih cepat dari wabah."], "correct": 0, "explain": "Integrasi dua linimasa menghasilkan kesimpulan mismatch waktu."}, {"level": "Advanced", "prompt": "Pilih sintesis yang paling akurat (tanpa mencampur sampel):", "sentence": "Study A (5,000 drivers) linked night shifts to higher fatigue. Study B (400 nurses) found night-shift workers showed slower reaction times.", "options": ["Dua studi terpisah menunjukkan kaitan antara kerja malam dan penurunan kesiagaan (kelelahan/reaksi).", "5.000 pengemudi terbukti menjadi perawat.", "Kerja malam menyebabkan reaksi lambat pada tepat 5.000 perawat.", "Hanya perawat yang merasa lelah."], "correct": 0, "explain": "Satukan temuan lintas studi di tingkat pola tanpa mencampur sampel."}]}}};
+    const SUBSKILLS = DATA.subskills;
+    const QUESTIONS = DATA.questions;
+    const BOTTLENECKS = DATA.bottlenecks;
+    const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+    const STORAGE_KEY = 'ielts_sli_diagnostic_30_v1';
+
+    function defaultState() {
+      return {
+        activeTab: 'intro',
+        currentIndex: 0,
+        answers: {},       // { [qId]: { firstIndex, firstCorrect, currentIndex, currentCorrect, revisions: [{from, to, correct, mode, ts}], feedbackViewed, submittedAt } }
+        drafts: {},        // { [qId]: number } selected option before submit
+        editingId: null,   // currently editing qId
+        editSelection: null,
+        editMode: 'after_feedback', // 'after_feedback' | 'independent'
+        showFeedbackMap: {}, // { [qId]: boolean }
+        remedialDrills: {},  // { [bCode]: { [drillIdx]: { selected, correct, checked } } }
+        showAllBottlenecks: false,
+        filterSubskill: 'ALL',
+        errorFilter: 'ALL'
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return Object.assign(defaultState(), parsed);
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // ignore storage quota / sandbox errors
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ---- Diagnostic & Metrics Computation ----
+    function getQuestionState(q) {
+      const rec = state.answers[q.id];
+      if (!rec) return 'unanswered';
+      if (rec.firstCorrect && rec.currentCorrect) return 'correct_first';
+      if (!rec.firstCorrect && rec.currentCorrect) {
+        const lastRev = rec.revisions && rec.revisions[rec.revisions.length - 1];
+        if (lastRev && lastRev.mode === 'independent') return 'correct_independent';
+        return 'correct_feedback';
+      }
+      return 'incorrect';
+    }
+
+    function statusMeta(st) {
+      switch (st) {
+        case 'correct_first':
+          return { label: 'Benar Percobaan 1', short: '1st', cls: 'bg-emerald-100 text-emerald-800 border-emerald-200', nav: 'bg-emerald-600 text-white border-emerald-600' };
+        case 'correct_feedback':
+          return { label: 'Benar Setelah Feedback', short: 'Rev', cls: 'bg-sky-100 text-sky-800 border-sky-200', nav: 'bg-sky-500 text-white border-sky-500' };
+        case 'correct_independent':
+          return { label: 'Benar Revisi Mandiri', short: 'Ind', cls: 'bg-indigo-100 text-indigo-800 border-indigo-200', nav: 'bg-indigo-600 text-white border-indigo-600' };
+        case 'incorrect':
+          return { label: 'Masih Salah', short: 'Salah', cls: 'bg-rose-100 text-rose-800 border-rose-200', nav: 'bg-rose-500 text-white border-rose-500' };
+        default:
+          return { label: 'Belum Dijawab', short: '—', cls: 'bg-slate-100 text-slate-600 border-slate-200', nav: 'bg-white text-slate-700 border-slate-200 hover:border-brand-400' };
+      }
+    }
+
+    function computeMetrics() {
+      const total = QUESTIONS.length;
+      let answered = 0;
+      let firstCorrect = 0;
+      let finalCorrect = 0;
+      const statusCounts = {
+        correct_first: 0,
+        correct_feedback: 0,
+        correct_independent: 0,
+        incorrect: 0,
+        unanswered: 0
+      };
+
+      const bySubskill = {};
+      SUBSKILLS.forEach(s => {
+        bySubskill[s.id] = { id: s.id, name: s.name, total: 0, answered: 0, firstCorrect: 0, finalCorrect: 0, incorrectNow: 0 };
+      });
+
+      const byDifficulty = {
+        Basic: { total: 0, answered: 0, firstCorrect: 0, finalCorrect: 0 },
+        Intermediate: { total: 0, answered: 0, firstCorrect: 0, finalCorrect: 0 },
+        Advanced: { total: 0, answered: 0, firstCorrect: 0, finalCorrect: 0 }
+      };
+
+      const bottleneckFirstHits = {}; // count of Qs missed on first attempt tagged with bCode
+      const bottleneckCurrentHits = {}; // count of Qs currently wrong tagged with bCode
+      const bottleneckQuestions = {};
+      Object.keys(BOTTLENECKS).forEach(k => {
+        bottleneckFirstHits[k] = 0;
+        bottleneckCurrentHits[k] = 0;
+        bottleneckQuestions[k] = [];
+      });
+
+      QUESTIONS.forEach(q => {
+        const st = getQuestionState(q);
+        statusCounts[st]++;
+        const rec = state.answers[q.id];
+        bySubskill[q.subskill].total++;
+        byDifficulty[q.difficulty].total++;
+
+        if (rec) {
+          answered++;
+          bySubskill[q.subskill].answered++;
+          byDifficulty[q.difficulty].answered++;
+          if (rec.firstCorrect) {
+            firstCorrect++;
+            bySubskill[q.subskill].firstCorrect++;
+            byDifficulty[q.difficulty].firstCorrect++;
+          } else {
+            (q.bottlenecks || []).forEach(b => {
+              if (bottleneckFirstHits[b] !== undefined) {
+                bottleneckFirstHits[b]++;
+                bottleneckQuestions[b].push(q.id);
+              }
+            });
+          }
+          if (rec.currentCorrect) {
+            finalCorrect++;
+            bySubskill[q.subskill].finalCorrect++;
+            byDifficulty[q.difficulty].finalCorrect++;
+          } else {
+            bySubskill[q.subskill].incorrectNow++;
+            (q.bottlenecks || []).forEach(b => {
+              if (bottleneckCurrentHits[b] !== undefined) {
+                bottleneckCurrentHits[b]++;
+              }
+            });
+          }
+        }
+      });
+
+      const firstAcc = answered > 0 ? Math.round((firstCorrect / answered) * 100) : 0;
+      const finalAcc = answered > 0 ? Math.round((finalCorrect / answered) * 100) : 0;
+      const totalFirstPct = Math.round((firstCorrect / total) * 100);
+      const totalFinalPct = Math.round((finalCorrect / total) * 100);
+
+      const recurring = Object.keys(BOTTLENECKS)
+        .filter(k => bottleneckFirstHits[k] >= 2)
+        .sort((a, b) => bottleneckFirstHits[b] - bottleneckFirstHits[a]);
+
+      const unresolvedRecurring = recurring.filter(k => bottleneckCurrentHits[k] > 0);
+      const bottleneckRank = Object.keys(BOTTLENECKS)
+        .map(k => ({
+          code: k,
+          name: BOTTLENECKS[k].name,
+          firstHits: bottleneckFirstHits[k],
+          currentHits: bottleneckCurrentHits[k],
+          qIds: bottleneckQuestions[k],
+          isRecurring: bottleneckFirstHits[k] >= 2
+        }))
+        .filter(x => x.firstHits > 0)
+        .sort((a, b) => b.firstHits - a.firstHits || b.currentHits - a.currentHits);
+
+      return {
+        total,
+        answered,
+        unanswered: total - answered,
+        firstCorrect,
+        finalCorrect,
+        firstAcc,
+        finalAcc,
+        totalFirstPct,
+        totalFinalPct,
+        statusCounts,
+        bySubskill,
+        byDifficulty,
+        bottleneckFirstHits,
+        bottleneckCurrentHits,
+        recurring,
+        unresolvedRecurring,
+        bottleneckRank
+      };
+    }
+
+    // ---- Rendering ----
+    function setTab(tab) {
+      state.activeTab = tab;
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateHeader(metrics) {
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.dataset.tab === state.activeTab;
+        btn.className = active
+          ? 'nav-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-brand-600 text-white shadow-sm'
+          : 'nav-tab px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition flex items-center gap-1.5 text-slate-600 hover:bg-slate-100';
+      });
+      document.getElementById('hdrAnswered').textContent = `${metrics.answered}/${metrics.total}`;
+      document.getElementById('hdrFirstAcc').textContent = metrics.answered > 0 ? `Awal ${metrics.firstAcc}%` : 'Awal —';
+
+      const rb = document.getElementById('remedialBadge');
+      if (metrics.recurring.length > 0) {
+        rb.textContent = String(metrics.recurring.length);
+        rb.classList.remove('hidden');
+      } else {
+        rb.classList.add('hidden');
+      }
+    }
+
+    function renderIntro(metrics) {
+      const container = document.getElementById('view-intro');
+      const started = metrics.answered > 0;
+      const cardsHtml = SUBSKILLS.map(s => {
+        const st = metrics.bySubskill[s.id];
+        const accTxt = st.answered > 0 ? `${Math.round((st.firstCorrect / st.answered) * 100)}% awal` : '6 soal';
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between hover:border-brand-300 transition shadow-sm">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2 py-0.5 rounded-md bg-brand-50 text-brand-700 text-[11px] font-bold">${s.id}</span>
+                <span class="text-[11px] font-medium text-slate-500">${accTxt}</span>
+              </div>
+              <h3 class="text-sm font-bold text-slate-900 leading-snug">${escapeHtml(s.name)}</h3>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${escapeHtml(s.desc)}</p>
+              <div class="flex flex-wrap gap-1.5 mt-3">
+                ${s.focus.map(f => `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-medium">${escapeHtml(f)}</span>`).join('')}
+              </div>
+            </div>
+            <button data-jump-subskill="${s.id}" class="mt-4 w-full py-2 px-3 rounded-lg bg-slate-50 hover:bg-brand-50 text-slate-700 hover:text-brand-700 border border-slate-200 hover:border-brand-200 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+              <span>Latih ${s.id}</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="space-y-6">
+          <!-- Hero -->
+          <div class="bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-md">
+            <div class="max-w-3xl">
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold text-indigo-100 mb-4">
+                <i data-lucide="target" class="w-3.5 h-3.5"></i>
+                <span>Program Diagnostik &amp; Latihan Adaptif &bull; Bahasa Indonesia + Teks Cambridge Asli</span>
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">IELTS Reading: Semantic &amp; Logical Interpretation</h1>
+              <p class="text-sm sm:text-base text-slate-200 mt-3 leading-relaxed">
+                Sistem diagnostik 30 soal untuk menguji pemahaman makna akademik, relasi logis antaride, paraphrase sejati vs jebakan kemiripan kata, modalitas &amp; scope, serta inferensi berbasis bukti teks.
+              </p>
+              <div class="flex flex-wrap items-center gap-3 mt-6">
+                <button id="startQuizBtn" class="px-5 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-indigo-50 text-sm font-bold transition flex items-center gap-2 shadow">
+                  <span>${started ? 'Lanjutkan Diagnostik' : 'Mulai Diagnostik 30 Soal'}</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+                <button data-goto-tab="dashboard" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold transition border border-white/15">
+                  Lihat Dashboard (${metrics.answered}/30)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Prior Context & Rules -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+              <div class="flex items-center gap-2 text-xs font-bold text-emerald-700 mb-1.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                <span>Baseline Structural Decoding</span>
+              </div>
+              <div class="text-xl font-extrabold text-slate-900">91% <span class="text-xs font-medium text-slate-500">(58/64 awal &bull; 100% revisi)</span></div>
+              <p class="text-xs text-slate-600 mt-1.5">Stabil — tidak diulang intensif. Pemantauan ringan sesekali untuk <strong>B5</strong> (attachment), <strong>B6</strong> (noun complement vs relative clause), dan <strong>B11</strong> (rekonstruksi).</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+              <div class="flex items-center gap-2 text-xs font-bold text-amber-700 mb-1.5">
+                <i data-lucide="activity" class="w-4 h-4"></i>
+                <span>Baseline Awal SLI</span>
+              </div>
+              <div class="text-xl font-extrabold text-slate-900">2/5 <span class="text-xs font-medium text-slate-500">(40%)</span></div>
+              <p class="text-xs text-slate-600 mt-1.5">Hanya patokan awal. Program ini melakukan diagnostik ulang seimbang pada 5 subskill (6 soal masing-masing; 20% Basic, 40% Intermediate, 40% Advanced).</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+              <div class="flex items-center gap-2 text-xs font-bold text-brand-700 mb-1.5">
+                <i data-lucide="sliders" class="w-4 h-4"></i>
+                <span>Aturan Diagnostik &amp; Revisi</span>
+              </div>
+              <ul class="text-xs text-slate-600 space-y-1 leading-relaxed">
+                <li>&bull; <strong>Akurasi Percobaan Pertama</strong> tidak pernah tertimpa revisi.</li>
+                <li>&bull; Jawaban boleh diedit kapan saja melalui tombol <strong>Edit Jawaban</strong>.</li>
+                <li>&bull; Feedback 12 poin tampil <strong>hanya setelah submit</strong>.</li>
+                <li>&bull; Bottleneck <strong>S1–S15</strong> (&ge;2 kali) otomatis membuka mini-lesson + 2 drill.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 5 Subskills Grid -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-base font-bold text-slate-900">Peta 5 Subskill (30 Soal Seimbang)</h2>
+              <span class="text-xs text-slate-500">29 Cambridge Authentic &bull; 1 AI-Generated (Q13)</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              ${cardsHtml}
+            </div>
+          </div>
+        </div>
+      `;
+
+      container.querySelector('#startQuizBtn').addEventListener('click', () => setTab('quiz'));
+      container.querySelectorAll('[data-goto-tab]').forEach(b => b.addEventListener('click', () => setTab(b.dataset.gotoTab)));
+      container.querySelectorAll('[data-jump-subskill]').forEach(b => {
+        b.addEventListener('click', () => {
+          const idx = QUESTIONS.findIndex(q => q.subskill === b.dataset.jumpSubskill);
+          if (idx >= 0) state.currentIndex = idx;
+          setTab('quiz');
+        });
+      });
+    }
+
+    function renderQuiz(metrics) {
+      const container = document.getElementById('view-quiz');
+      const q = QUESTIONS[state.currentIndex];
+      const rec = state.answers[q.id];
+      const qSt = getQuestionState(q);
+      const stMeta = statusMeta(qSt);
+      const isEditing = state.editingId === q.id;
+      const selectedIdx = isEditing
+        ? state.editSelection
+        : (rec ? rec.currentIndex : (state.drafts[q.id] ?? null));
+      const feedbackVisible = rec && (state.showFeedbackMap[q.id] !== false);
+
+      // Navigator grouped by subskill
+      const navGroups = SUBSKILLS.map(s => {
+        const qs = QUESTIONS.map((item, idx) => ({ item, idx })).filter(x => x.item.subskill === s.id);
+        const sStat = metrics.bySubskill[s.id];
+        return `
+          <div class="mb-3">
+            <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 mb-1.5">
+              <span>${s.id}</span>
+              <span>${sStat.answered}/${sStat.total}</span>
+            </div>
+            <div class="grid grid-cols-6 gap-1.5">
+              ${qs.map(({ item, idx }) => {
+                const m = statusMeta(getQuestionState(item));
+                const isCur = idx === state.currentIndex;
+                return `<button data-nav-idx="${idx}" title="${item.id} (${item.difficulty}) — ${m.label}" class="h-8 rounded-lg border text-[11px] font-bold transition ${m.nav} ${isCur ? 'ring-2 ring-offset-1 ring-brand-600 scale-105' : ''}">${idx + 1}</button>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const diffCls = q.difficulty === 'Basic'
+        ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+        : q.difficulty === 'Intermediate'
+          ? 'bg-amber-50 text-amber-700 border-amber-200'
+          : 'bg-purple-50 text-purple-700 border-purple-200';
+
+      const srcCls = q.source === 'Cambridge Authentic'
+        ? 'bg-blue-50 text-blue-700 border-blue-200'
+        : 'bg-slate-100 text-slate-700 border-slate-300';
+
+      const sourceRefDisplay = q.sourceRef && q.sourceRef.trim()
+        ? q.sourceRef
+        : 'AI-Generated Contrastive Item (Anchor Soal Paraphrase Dasar)';
+
+      const optionsHtml = q.options.map((opt, idx) => {
+        const isSelected = selectedIdx === idx;
+        const isCorrectOpt = idx === q.correctIndex;
+        let cls = 'border-slate-200 bg-white hover:border-brand-400 hover:bg-brand-50/30';
+        let letterCls = 'bg-slate-100 text-slate-700';
+
+        if (!rec || isEditing) {
+          if (isSelected) {
+            cls = 'border-brand-600 bg-brand-50 ring-1 ring-brand-600';
+            letterCls = 'bg-brand-600 text-white';
+          }
+        } else {
+          // submitted & not editing
+          if (feedbackVisible) {
+            if (isCorrectOpt) {
+              cls = 'border-emerald-500 bg-emerald-50';
+              letterCls = 'bg-emerald-600 text-white';
+            } else if (isSelected && !isCorrectOpt) {
+              cls = 'border-rose-400 bg-rose-50';
+              letterCls = 'bg-rose-600 text-white';
+            } else {
+              cls = 'border-slate-200 bg-slate-50/60 text-slate-500';
+            }
+          } else {
+            if (isSelected) {
+              cls = 'border-brand-600 bg-brand-50';
+              letterCls = 'bg-brand-600 text-white';
+            }
+          }
+        }
+
+        const clickable = (!rec || isEditing);
+        return `
+          <button type="button" ${clickable ? `data-opt-idx="${idx}"` : 'disabled'} class="w-full text-left p-3.5 rounded-xl border transition flex items-start gap-3 ${cls} ${clickable ? 'cursor-pointer' : 'cursor-default'}">
+            <span class="w-6 h-6 rounded-md text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${letterCls}">${LETTERS[idx]}</span>
+            <span class="text-sm leading-relaxed">${escapeHtml(opt)}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Revision history block
+      let historyHtml = '';
+      if (rec && rec.revisions && rec.revisions.length > 0) {
+        historyHtml = `
+          <div class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-bold text-slate-700 uppercase tracking-wide mb-2 flex items-center gap-1.5">
+              <i data-lucide="history" class="w-3.5 h-3.5"></i> Riwayat Revisi Jawaban
+            </div>
+            <div class="space-y-1.5 text-xs text-slate-600">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-800 font-semibold text-[10px]">Percobaan 1</span>
+                <span>Opsi <strong>${LETTERS[rec.firstIndex]}</strong> &rarr; <span class="${rec.firstCorrect ? 'text-emerald-700 font-semibold' : 'text-rose-700 font-semibold'}">${rec.firstCorrect ? 'Benar' : 'Salah'}</span></span>
+              </div>
+              ${rec.revisions.map((r, i) => `
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-1.5 py-0.5 rounded bg-brand-100 text-brand-800 font-semibold text-[10px]">Revisi ${i + 1}</span>
+                  <span>Opsi ${LETTERS[r.from]} &rarr; <strong>${LETTERS[r.to]}</strong> (<span class="${r.correct ? 'text-emerald-700 font-semibold' : 'text-rose-700 font-semibold'}">${r.correct ? 'Benar' : 'Salah'}</span>)</span>
+                  <span class="text-[10px] text-slate-400">&bull; ${r.mode === 'independent' ? 'Revisi Mandiri' : 'Setelah Feedback'}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // 12-Point Diagnostic Feedback (ONLY after submit!)
+      let feedbackHtml = '';
+      if (rec && !isEditing) {
+        const bottleneckTags = (q.bottlenecks || []).map(b => {
+          const info = BOTTLENECKS[b];
+          const hits = metrics.bottleneckFirstHits[b] || 0;
+          const isRec = hits >= 2;
+          return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border ${isRec ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-amber-50 text-amber-800 border-amber-200'}">${b} — ${escapeHtml(info ? info.name : b)}${isRec ? ` (${hits}x Recurring)` : ''}</span>`;
+        }).join(' ');
+
+        if (!feedbackVisible) {
+          feedbackHtml = `
+            <div class="mt-5 p-4 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-between gap-3">
+              <div class="text-xs text-slate-600">Feedback diagnostik 12 poin sedang disembunyikan (mode latihan mandiri).</div>
+              <button id="toggleFeedbackBtn" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition">Tampilkan Feedback</button>
+            </div>
+          `;
+        } else {
+          feedbackHtml = `
+            <div class="mt-6 rounded-2xl border ${rec.currentCorrect ? 'border-emerald-200 bg-emerald-50/40' : 'border-rose-200 bg-rose-50/40'} p-4 sm:p-5 fade-in">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b ${rec.currentCorrect ? 'border-emerald-200' : 'border-rose-200'}">
+                <div class="flex items-center gap-2">
+                  <div class="w-7 h-7 rounded-full flex items-center justify-center ${rec.currentCorrect ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">
+                    <i data-lucide="${rec.currentCorrect ? 'check' : 'x'}" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <div class="text-sm font-bold ${rec.currentCorrect ? 'text-emerald-900' : 'text-rose-900'}">
+                      ${rec.currentCorrect ? 'Jawaban Saat Ini Benar!' : 'Jawaban Saat Ini Belum Tepat'}
+                    </div>
+                    <div class="text-[11px] text-slate-600">Percobaan pertama: <strong>${rec.firstCorrect ? 'Benar' : 'Salah'} (${LETTERS[rec.firstIndex]})</strong> &bull; Analisis Diagnostik 12 Poin</div>
+                  </div>
+                </div>
+                <button id="toggleFeedbackBtn" class="px-2.5 py-1 rounded-lg bg-white/80 hover:bg-white border border-slate-200 text-[11px] font-semibold text-slate-600 transition">Sembunyikan</button>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                <div class="p-3 rounded-xl bg-white border border-slate-200">
+                  <div class="font-bold text-slate-500 text-[10px] uppercase tracking-wider mb-1">1. Pernyataan Asli</div>
+                  <div class="text-slate-700 leading-relaxed italic">&ldquo;${escapeHtml(q.passage)}&rdquo;</div>
+                </div>
+                <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-2">
+                  <div>
+                    <div class="font-bold text-slate-500 text-[10px] uppercase tracking-wider mb-0.5">2. Jawaban Saya (Terbaru)</div>
+                    <div class="${rec.currentCorrect ? 'text-emerald-700' : 'text-rose-700'} font-semibold">${LETTERS[rec.currentIndex]}. ${escapeHtml(q.options[rec.currentIndex])}</div>
+                  </div>
+                  <div>
+                    <div class="font-bold text-slate-500 text-[10px] uppercase tracking-wider mb-0.5">3. Jawaban Benar</div>
+                    <div class="text-emerald-800 font-semibold">${LETTERS[q.correctIndex]}. ${q.correctDisplay}</div>
+                  </div>
+                </div>
+                <div class="p-3 rounded-xl bg-white border border-slate-200">
+                  <div class="font-bold text-brand-700 text-[10px] uppercase tracking-wider mb-1">4. Proposisi Inti</div>
+                  <div class="text-slate-700 leading-relaxed">${q.coreProp}</div>
+                </div>
+                <div class="p-3 rounded-xl bg-white border border-slate-200">
+                  <div class="font-bold text-brand-700 text-[10px] uppercase tracking-wider mb-1">5. Dekomposisi Semantik</div>
+                  <div class="text-slate-700 leading-relaxed">${q.semanticDecomp}</div>
+                </div>
+                <div class="p-3 rounded-xl bg-white border border-slate-200">
+                  <div class="font-bold text-brand-700 text-[10px] uppercase tracking-wider mb-1">6. Hubungan Logis</div>
+                  <div class="text-slate-700 leading-relaxed">${q.logicalRel}</div>
+                </div>
+                <div class="p-3 rounded-xl bg-white border border-slate-200">
+                  <div class="font-bold text-brand-700 text-[10px] uppercase tracking-wider mb-1">7. Analisis Paraphrase</div>
+                  <div class="text-slate-700 leading-relaxed">${q.paraphraseAnalysis}</div>
+                </div>
+                <div class="p-3 rounded-xl bg-white border border-rose-200">
+                  <div class="font-bold text-rose-700 text-[10px] uppercase tracking-wider mb-1">8. Mengapa Opsi Lain / Jawaban Saya Keliru</div>
+                  <div class="text-slate-700 leading-relaxed">${q.whyWrong}</div>
+                </div>
+                <div class="p-3 rounded-xl bg-white border border-emerald-200">
+                  <div class="font-bold text-emerald-700 text-[10px] uppercase tracking-wider mb-1">9. Mengapa Jawaban Benar Tepat</div>
+                  <div class="text-slate-700 leading-relaxed">${q.whyRight}</div>
+                </div>
+                <div class="p-3 rounded-xl bg-white border border-slate-200 md:col-span-2">
+                  <div class="font-bold text-amber-700 text-[10px] uppercase tracking-wider mb-1.5">10. Diagnosis Bottleneck (S1–S15)</div>
+                  <div class="flex flex-wrap gap-1.5">${bottleneckTags}</div>
+                </div>
+                <div class="p-3 rounded-xl bg-indigo-50/60 border border-indigo-200">
+                  <div class="font-bold text-indigo-800 text-[10px] uppercase tracking-wider mb-1">11. Poin Pembelajaran</div>
+                  <div class="text-slate-800 leading-relaxed">${q.learningPoint}</div>
+                </div>
+                <div class="p-3 rounded-xl bg-sky-50/60 border border-sky-200">
+                  <div class="font-bold text-sky-800 text-[10px] uppercase tracking-wider mb-1">12. Latihan Transfer</div>
+                  <div class="text-slate-800 leading-relaxed">${q.transfer}</div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      const pctDone = Math.round((metrics.answered / metrics.total) * 100);
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Sidebar Navigator -->
+          <aside class="lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm lg:sticky lg:top-20">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-slate-900">Navigator Soal (1–30)</span>
+              <span class="text-[11px] font-semibold text-brand-700">${pctDone}%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden mb-4">
+              <div class="h-full bg-brand-600 transition-all duration-300" style="width:${pctDone}%"></div>
+            </div>
+            ${navGroups}
+            <div class="mt-3 pt-3 border-t border-slate-100 grid grid-cols-2 gap-1.5 text-[10px] text-slate-500">
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-emerald-600"></span>Benar 1st</div>
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-sky-500"></span>Rev. Feedback</div>
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-indigo-600"></span>Rev. Mandiri</div>
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-rose-500"></span>Masih Salah</div>
+            </div>
+          </aside>
+
+          <!-- Active Question Card -->
+          <div class="lg:col-span-9 bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm">
+            <!-- Meta Badges -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">${q.id} / 30</span>
+                <span class="px-2 py-1 rounded-lg bg-brand-50 text-brand-700 border border-brand-200 text-[11px] font-bold">${q.subskill}</span>
+                <span class="px-2 py-1 rounded-lg border text-[11px] font-semibold ${diffCls}">${q.difficulty}</span>
+                <span class="px-2 py-1 rounded-lg border text-[11px] font-semibold ${srcCls}">${q.source}</span>
+                <span class="px-2 py-1 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-medium hidden sm:inline">${escapeHtml(q.format)}</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-full border text-[11px] font-semibold ${stMeta.cls}">${stMeta.label}</span>
+            </div>
+
+            <!-- Excerpt -->
+            <div class="excerpt-quote pl-4 pr-3 py-3 bg-slate-50 rounded-r-xl mb-4">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1 flex items-center gap-1.5">
+                <i data-lucide="quote" class="w-3 h-3"></i>
+                <span>${escapeHtml(sourceRefDisplay)}</span>
+              </div>
+              <p class="text-sm sm:text-[15px] text-slate-800 leading-relaxed font-medium">${escapeHtml(q.passage)}</p>
+            </div>
+
+            <!-- Prompt -->
+            <div class="text-sm sm:text-base font-semibold text-slate-900 mb-3 leading-snug">${q.prompt}</div>
+
+            <!-- Options -->
+            <div class="space-y-2.5">${optionsHtml}</div>
+
+            <!-- Action Bar -->
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                ${!rec ? `
+                  <button id="submitAnswerBtn" ${selectedIdx === null ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 disabled:bg-slate-200 disabled:text-slate-400 text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+                    <i data-lucide="send" class="w-4 h-4"></i> Periksa Jawaban
+                  </button>
+                ` : (isEditing ? `
+                  <button id="saveRevisionBtn" ${state.editSelection === null ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-200 text-white text-xs font-bold transition flex items-center gap-1.5">
+                    <i data-lucide="check" class="w-4 h-4"></i> Simpan Revisi
+                  </button>
+                  <label class="inline-flex items-center gap-1.5 text-[11px] text-slate-600 px-2 py-1 rounded-lg bg-slate-100 cursor-pointer">
+                    <input type="checkbox" id="independentModeCheck" ${state.editMode === 'independent' ? 'checked' : ''} class="rounded text-brand-600" />
+                    <span>Tandai Revisi Mandiri</span>
+                  </label>
+                  <button id="cancelEditBtn" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Batal</button>
+                ` : `
+                  <button id="editAnswerBtn" class="px-4 py-2.5 rounded-xl bg-white hover:bg-brand-50 text-brand-700 border border-brand-200 text-xs font-bold transition flex items-center gap-1.5">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit Jawaban
+                  </button>
+                `)}
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button id="prevBtn" ${state.currentIndex === 0 ? 'disabled' : ''} class="px-3 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 transition flex items-center gap-1">
+                  <i data-lucide="chevron-left" class="w-4 h-4"></i> Sebelumnya
+                </button>
+                <button id="nextBtn" ${state.currentIndex === QUESTIONS.length - 1 ? 'disabled' : ''} class="px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold disabled:opacity-40 transition flex items-center gap-1">
+                  Selanjutnya <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            ${historyHtml}
+            ${feedbackHtml}
+          </div>
+        </div>
+      `;
+
+      // Wire Quiz events
+      container.querySelectorAll('[data-nav-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.currentIndex = Number(btn.dataset.navIdx);
+          state.editingId = null;
+          state.editSelection = null;
+          saveState();
+          renderAll();
+        });
+      });
+
+      container.querySelectorAll('[data-opt-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.optIdx);
+          if (state.editingId === q.id) {
+            state.editSelection = idx;
+          } else {
+            state.drafts[q.id] = idx;
+          }
+          saveState();
+          renderAll();
+        });
+      });
+
+      const subBtn = container.querySelector('#submitAnswerBtn');
+      if (subBtn) {
+        subBtn.addEventListener('click', () => {
+          const chosen = state.drafts[q.id];
+          if (chosen === undefined || chosen === null) return;
+          const isOk = chosen === q.correctIndex;
+          state.answers[q.id] = {
+            firstIndex: chosen,
+            firstCorrect: isOk,
+            currentIndex: chosen,
+            currentCorrect: isOk,
+            revisions: [],
+            feedbackViewed: true,
+            submittedAt: Date.now()
+          };
+          state.showFeedbackMap[q.id] = true;
+          delete state.drafts[q.id];
+          saveState();
+          renderAll();
+          showToast(isOk ? `${q.id}: Benar pada percobaan pertama!` : `${q.id}: Tersimpan — periksa analisis 12 poin di bawah.`);
+        });
+      }
+
+      const editBtn = container.querySelector('#editAnswerBtn');
+      if (editBtn) {
+        editBtn.addEventListener('click', () => {
+          state.editingId = q.id;
+          state.editSelection = state.answers[q.id].currentIndex;
+          state.editMode = state.showFeedbackMap[q.id] === false ? 'independent' : 'after_feedback';
+          renderAll();
+        });
+      }
+
+      const indCheck = container.querySelector('#independentModeCheck');
+      if (indCheck) {
+        indCheck.addEventListener('change', (e) => {
+          state.editMode = e.target.checked ? 'independent' : 'after_feedback';
+        });
+      }
+
+      const cancelBtn = container.querySelector('#cancelEditBtn');
+      if (cancelBtn) {
+        cancelBtn.addEventListener('click', () => {
+          state.editingId = null;
+          state.editSelection = null;
+          renderAll();
+        });
+      }
+
+      const saveRevBtn = container.querySelector('#saveRevisionBtn');
+      if (saveRevBtn) {
+        saveRevBtn.addEventListener('click', () => {
+          const recObj = state.answers[q.id];
+          const toIdx = state.editSelection;
+          if (toIdx === null || toIdx === undefined) return;
+          const fromIdx = recObj.currentIndex;
+          const newOk = toIdx === q.correctIndex;
+          recObj.revisions = recObj.revisions || [];
+          recObj.revisions.push({
+            from: fromIdx,
+            to: toIdx,
+            correct: newOk,
+            mode: state.editMode,
+            ts: Date.now()
+          });
+          recObj.currentIndex = toIdx;
+          recObj.currentCorrect = newOk;
+          // NOTE: firstIndex & firstCorrect are NEVER modified!
+          state.editingId = null;
+          state.editSelection = null;
+          saveState();
+          renderAll();
+          showToast(`${q.id}: Revisi disimpan (akurasi percobaan pertama tetap utuh).`);
+        });
+      }
+
+      const toggleFb = container.querySelector('#toggleFeedbackBtn');
+      if (toggleFb) {
+        toggleFb.addEventListener('click', () => {
+          state.showFeedbackMap[q.id] = !(state.showFeedbackMap[q.id] !== false);
+          saveState();
+          renderAll();
+        });
+      }
+
+      container.querySelector('#prevBtn').addEventListener('click', () => {
+        if (state.currentIndex > 0) {
+          state.currentIndex--;
+          state.editingId = null;
+          saveState();
+          renderAll();
+        }
+      });
+      container.querySelector('#nextBtn').addEventListener('click', () => {
+        if (state.currentIndex < QUESTIONS.length - 1) {
+          state.currentIndex++;
+          state.editingId = null;
+          saveState();
+          renderAll();
+        }
+      });
+    }
+
+    function renderDashboard(metrics) {
+      const container = document.getElementById('view-dashboard');
+
+      const subBars = SUBSKILLS.map(s => {
+        const d = metrics.bySubskill[s.id];
+        const firstPct = d.answered > 0 ? Math.round((d.firstCorrect / d.answered) * 100) : 0;
+        const finalPct = d.answered > 0 ? Math.round((d.finalCorrect / d.answered) * 100) : 0;
+        return `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <div class="text-xs font-bold text-slate-900">${s.id} — ${escapeHtml(s.name)}</div>
+              <div class="text-[11px] font-semibold text-slate-600">${d.answered}/${d.total} dijawab</div>
+            </div>
+            <div class="space-y-1.5 mt-2">
+              <div class="flex items-center gap-2 text-[10px]">
+                <span class="w-16 text-slate-500 font-medium">Awal</span>
+                <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-brand-600 transition-all" style="width:${firstPct}%"></div>
+                </div>
+                <span class="w-9 text-right font-bold text-brand-700">${d.answered > 0 ? firstPct + '%' : '—'}</span>
+              </div>
+              <div class="flex items-center gap-2 text-[10px]">
+                <span class="w-16 text-slate-500 font-medium">Revisi</span>
+                <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-emerald-500 transition-all" style="width:${finalPct}%"></div>
+                </div>
+                <span class="w-9 text-right font-bold text-emerald-700">${d.answered > 0 ? finalPct + '%' : '—'}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const errorItems = QUESTIONS.map((q, idx) => ({ q, idx, rec: state.answers[q.id], st: getQuestionState(q) }))
+        .filter(x => x.rec && (!x.rec.firstCorrect || !x.rec.currentCorrect));
+
+      const filteredErrors = state.errorFilter === 'STILL_WRONG'
+        ? errorItems.filter(x => !x.rec.currentCorrect)
+        : (state.errorFilter === 'REVISED' ? errorItems.filter(x => !x.rec.firstCorrect && x.rec.currentCorrect) : errorItems);
+
+      const errorListHtml = filteredErrors.length === 0
+        ? `<div class="text-xs text-slate-500 p-4 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200">${metrics.answered === 0 ? 'Belum ada soal yang dijawab. Mulai kuis untuk mengisi data kesalahan.' : 'Tidak ada kesalahan pada filter ini.'}</div>`
+        : filteredErrors.map(({ q, idx, st }) => {
+            const m = statusMeta(st);
+            return `
+              <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-white border border-slate-200">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="px-2 py-0.5 rounded bg-slate-900 text-white text-[11px] font-bold">${q.id}</span>
+                  <span class="text-xs font-semibold text-slate-800">${q.subskill}</span>
+                  <span class="text-[11px] text-slate-500 truncate">${escapeHtml(q.format)}</span>
+                  <span class="px-2 py-0.5 rounded-full border text-[10px] font-semibold ${m.cls}">${m.label}</span>
+                </div>
+                <button data-jump-q="${idx}" class="px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 hover:bg-brand-100 text-[11px] font-semibold transition">Buka Soal</button>
+              </div>
+            `;
+          }).join('');
+
+      const bRankHtml = metrics.bottleneckRank.length === 0
+        ? `<div class="text-xs text-slate-500 p-4 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200">Belum ada bottleneck terdeteksi dari jawaban salah percobaan pertama.</div>`
+        : metrics.bottleneckRank.map(b => `
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${b.isRecurring ? 'bg-rose-50 border-rose-200' : 'bg-white border-slate-200'}">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-bold ${b.isRecurring ? 'text-rose-800' : 'text-slate-900'}">${b.code}</span>
+                  ${b.isRecurring ? `<span class="px-1.5 py-0.5 rounded bg-rose-600 text-white text-[9px] font-bold uppercase">Recurring</span>` : ''}
+                </div>
+                <div class="text-[11px] text-slate-600 truncate">${escapeHtml(b.name)}</div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-xs font-extrabold ${b.isRecurring ? 'text-rose-700' : 'text-slate-800'}">${b.firstHits}x</div>
+                <div class="text-[10px] text-slate-500">${b.currentHits > 0 ? `${b.currentHits} belum tuntas` : 'tuntas'}</div>
+              </div>
+            </div>
+          `).join('');
+
+      container.innerHTML = `
+        <div class="space-y-5">
+          <!-- KPI Row -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+              <div class="text-[11px] font-semibold text-slate-500">Progres Soal</div>
+              <div class="text-2xl font-extrabold text-slate-900 mt-1">${metrics.answered}<span class="text-sm font-medium text-slate-400"> / ${metrics.total}</span></div>
+              <div class="text-[11px] text-slate-500 mt-1">${metrics.unanswered} soal belum dijawab</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-brand-200 p-4 shadow-sm">
+              <div class="text-[11px] font-semibold text-brand-700">Akurasi Percobaan Pertama</div>
+              <div class="text-2xl font-extrabold text-brand-700 mt-1">${metrics.answered > 0 ? metrics.firstAcc + '%' : '—'}</div>
+              <div class="text-[11px] text-slate-500 mt-1">${metrics.firstCorrect}/${metrics.answered} terjawab (tidak tertimpa)</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-emerald-200 p-4 shadow-sm">
+              <div class="text-[11px] font-semibold text-emerald-700">Akurasi Setelah Revisi</div>
+              <div class="text-2xl font-extrabold text-emerald-700 mt-1">${metrics.answered > 0 ? metrics.finalAcc + '%' : '—'}</div>
+              <div class="text-[11px] text-slate-500 mt-1">${metrics.finalCorrect}/${metrics.answered} benar saat ini</div>
+            </div>
+            <div class="bg-white rounded-2xl border ${metrics.recurring.length > 0 ? 'border-rose-200' : 'border-slate-200'} p-4 shadow-sm">
+              <div class="text-[11px] font-semibold ${metrics.recurring.length > 0 ? 'text-rose-700' : 'text-slate-500'}">Recurring Bottlenecks</div>
+              <div class="text-2xl font-extrabold ${metrics.recurring.length > 0 ? 'text-rose-700' : 'text-slate-900'} mt-1">${metrics.recurring.length}</div>
+              <div class="text-[11px] text-slate-500 mt-1">${metrics.unresolvedRecurring.length} masih belum tuntas</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Subskill bars -->
+            <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <h2 class="text-sm font-bold text-slate-900">Performa per Subskill (SLI1–SLI5)</h2>
+                <span class="text-[11px] text-slate-500">Target penguasaan: &ge;85% awal</span>
+              </div>
+              <div class="space-y-2.5">${subBars}</div>
+
+              <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-3 gap-2 text-center">
+                ${['Basic', 'Intermediate', 'Advanced'].map(lvl => {
+                  const d = metrics.byDifficulty[lvl];
+                  const pct = d.answered > 0 ? Math.round((d.firstCorrect / d.answered) * 100) : null;
+                  return `<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="text-[10px] font-bold text-slate-500 uppercase">${lvl}</div>
+                    <div class="text-sm font-extrabold text-slate-900 mt-0.5">${pct !== null ? pct + '%' : '—'}</div>
+                    <div class="text-[10px] text-slate-500">${d.answered}/${d.total} soal</div>
+                  </div>`;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Bottlenecks -->
+            <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <h2 class="text-sm font-bold text-slate-900">Bottlenecks Terdeteksi (S1–S15)</h2>
+                <button data-goto-remedial class="text-[11px] font-semibold text-brand-700 hover:underline">Buka Remedial &rarr;</button>
+              </div>
+              <div class="space-y-2 max-h-96 overflow-y-auto scrollbar-thin pr-1">${bRankHtml}</div>
+            </div>
+          </div>
+
+          <!-- Status breakdown + Error Review -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h2 class="text-sm font-bold text-slate-900">Tinjauan Kesalahan &amp; Revisi</h2>
+              <div class="flex items-center gap-1.5">
+                ${[['ALL', 'Semua'], ['STILL_WRONG', 'Masih Salah'], ['REVISED', 'Sudah Diperbaiki']].map(([k, lbl]) => `
+                  <button data-err-filter="${k}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${state.errorFilter === k ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${lbl}</button>
+                `).join('')}
+              </div>
+            </div>
+            <div class="space-y-2">${errorListHtml}</div>
+          </div>
+        </div>
+      `;
+
+      container.querySelectorAll('[data-jump-q]').forEach(b => {
+        b.addEventListener('click', () => {
+          state.currentIndex = Number(b.dataset.jumpQ);
+          state.editingId = null;
+          setTab('quiz');
+        });
+      });
+      container.querySelectorAll('[data-err-filter]').forEach(b => {
+        b.addEventListener('click', () => {
+          state.errorFilter = b.dataset.errFilter;
+          saveState();
+          renderAll();
+        });
+      });
+      const goRem = container.querySelector('[data-goto-remedial]');
+      if (goRem) goRem.addEventListener('click', () => setTab('remedial'));
+    }
+
+    function renderRemedial(metrics) {
+      const container = document.getElementById('view-remedial');
+      const recurringKeys = metrics.recurring;
+      const otherKeys = Object.keys(BOTTLENECKS).filter(k => !recurringKeys.includes(k));
+
+      function buildBottleneckCard(code, isRecurring) {
+        const info = BOTTLENECKS[code];
+        const hits = metrics.bottleneckFirstHits[code] || 0;
+        const drillStateMap = state.remedialDrills[code] || {};
+
+        const drillsHtml = info.drills.map((d, dIdx) => {
+          const ds = drillStateMap[dIdx] || {};
+          const checked = !!ds.checked;
+          const isOk = ds.selected === d.correct;
+          return `
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[10px] font-bold text-slate-700">Drill ${dIdx + 1} &bull; ${escapeHtml(d.level)}</span>
+                ${checked ? `<span class="text-[11px] font-bold ${isOk ? 'text-emerald-700' : 'text-rose-700'}">${isOk ? 'Benar ✓' : 'Coba Lagi'}</span>` : ''}
+              </div>
+              <div class="text-xs font-semibold text-slate-800 mb-1.5">${escapeHtml(d.prompt)}</div>
+              <div class="text-xs italic text-slate-600 bg-white p-2.5 rounded-lg border border-slate-200 mb-2.5">&ldquo;${escapeHtml(d.sentence)}&rdquo;</div>
+              <div class="space-y-1.5">
+                ${d.options.map((opt, oIdx) => {
+                  const sel = ds.selected === oIdx;
+                  let oCls = 'bg-white border-slate-200 hover:border-brand-300';
+                  if (checked && oIdx === d.correct) oCls = 'bg-emerald-50 border-emerald-500 text-emerald-900';
+                  else if (checked && sel && !isOk) oCls = 'bg-rose-50 border-rose-400 text-rose-900';
+                  else if (sel) oCls = 'bg-brand-50 border-brand-500';
+                  return `<button data-drill-opt="${code}|${dIdx}|${oIdx}" class="w-full text-left px-3 py-2 rounded-lg border text-xs transition flex items-start gap-2 ${oCls}">
+                    <span class="font-bold shrink-0">${LETTERS[oIdx]}.</span><span>${escapeHtml(opt)}</span>
+                  </button>`;
+                }).join('')}
+              </div>
+              <div class="mt-2.5 flex items-center justify-between gap-2">
+                <button data-drill-check="${code}|${dIdx}" ${ds.selected === undefined ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 disabled:bg-slate-200 disabled:text-slate-400 text-white text-[11px] font-bold transition">Periksa Drill</button>
+              </div>
+              ${checked ? `<div class="mt-2.5 p-2.5 rounded-lg text-[11px] leading-relaxed ${isOk ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'bg-rose-50 border border-rose-200 text-rose-900'}">${escapeHtml(d.explain)}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-white rounded-2xl border ${isRecurring ? 'border-rose-200 shadow-sm' : 'border-slate-200'} p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md text-xs font-bold ${isRecurring ? 'bg-rose-600 text-white' : 'bg-slate-900 text-white'}">${code}</span>
+                <h3 class="text-sm font-bold text-slate-900">${escapeHtml(info.name)}</h3>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${isRecurring ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-600'}">
+                ${isRecurring ? `Recurring (${hits}x kesalahan awal)` : `${hits}x kesalahan awal`}
+              </span>
+            </div>
+            <div class="p-3 rounded-xl bg-indigo-50/60 border border-indigo-100 text-xs text-slate-800 leading-relaxed mb-3">
+              <strong class="text-indigo-900">Mini-Lesson:</strong> ${escapeHtml(info.lesson)}
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${drillsHtml}</div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Pusat Remedial Adaptif (S1–S15)</h2>
+              <p class="text-xs text-slate-600 mt-0.5">Ketika suatu bottleneck terjadi <strong>&ge;2 kali</strong> pada percobaan pertama, sistem otomatis menandainya sebagai <strong>Recurring Bottleneck</strong> dan membuka Mini-Lesson + 2 drill konfirmasi bertingkat.</p>
+            </div>
+            <button id="toggleAllBottlenecksBtn" class="px-3.5 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition">
+              ${state.showAllBottlenecks ? 'Sembunyikan Kategori Non-Recurring' : 'Tampilkan Semua S1–S15'}
+            </button>
+          </div>
+
+          ${recurringKeys.length > 0 ? `
+            <div class="space-y-4">
+              <div class="text-xs font-bold uppercase tracking-wider text-rose-700 flex items-center gap-1.5">
+                <i data-lucide="alert-circle" class="w-4 h-4"></i> Recurring Bottlenecks Terbuka (${recurringKeys.length})
+              </div>
+              ${recurringKeys.map(k => buildBottleneckCard(k, true)).join('')}
+            </div>
+          ` : `
+            <div class="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+              <div class="text-sm font-bold text-emerald-900">Belum ada Recurring Bottleneck yang terpicu</div>
+              <p class="text-xs text-emerald-700 mt-1">Saat ini tidak ada kategori S1–S15 yang salah &ge;2 kali pada percobaan pertama. Anda tetap dapat membuka semua mini-lesson melalui tombol &ldquo;Tampilkan Semua S1–S15&rdquo; di atas.</p>
+            </div>
+          `}
+
+          ${state.showAllBottlenecks ? `
+            <div class="space-y-4 pt-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Semua Kategori Lainnya (${otherKeys.length})</div>
+              ${otherKeys.map(k => buildBottleneckCard(k, false)).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      container.querySelector('#toggleAllBottlenecksBtn').addEventListener('click', () => {
+        state.showAllBottlenecks = !state.showAllBottlenecks;
+        saveState();
+        renderAll();
+      });
+
+      container.querySelectorAll('[data-drill-opt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [code, dIdx, oIdx] = btn.dataset.drillOpt.split('|');
+          state.remedialDrills[code] = state.remedialDrills[code] || {};
+          state.remedialDrills[code][dIdx] = Object.assign({}, state.remedialDrills[code][dIdx], { selected: Number(oIdx), checked: false });
+          saveState();
+          renderAll();
+        });
+      });
+
+      container.querySelectorAll('[data-drill-check]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [code, dIdx] = btn.dataset.drillCheck.split('|');
+          const d = state.remedialDrills[code] && state.remedialDrills[code][dIdx];
+          if (!d || d.selected === undefined) return;
+          d.checked = true;
+          d.correct = d.selected === BOTTLENECKS[code].drills[Number(dIdx)].correct;
+          saveState();
+          renderAll();
+        });
+      });
+    }
+
+    function renderReport(metrics) {
+      const container = document.getElementById('view-report');
+      const complete = metrics.answered === metrics.total;
+      const mastered = complete && metrics.firstAcc >= 85 && metrics.unresolvedRecurring.length === 0;
+
+      const weakestSubskills = SUBSKILLS
+        .map(s => ({ s, st: metrics.bySubskill[s.id], acc: metrics.bySubskill[s.id].answered > 0 ? Math.round((metrics.bySubskill[s.id].firstCorrect / metrics.bySubskill[s.id].answered) * 100) : null }))
+        .filter(x => x.acc !== null)
+        .sort((a, b) => a.acc - b.acc);
+
+      const priorityPlan = weakestSubskills.filter(x => x.acc < 85);
+
+      const skillRows = SUBSKILLS.map(s => {
+        const d = metrics.bySubskill[s.id];
+        const fAcc = d.answered > 0 ? Math.round((d.firstCorrect / d.answered) * 100) : null;
+        const rAcc = d.answered > 0 ? Math.round((d.finalCorrect / d.answered) * 100) : null;
+        let status = 'Belum Lengkap';
+        let stCls = 'bg-slate-100 text-slate-600';
+        if (d.answered === d.total && fAcc >= 85) { status = 'Tercapai (Mastered)'; stCls = 'bg-emerald-100 text-emerald-800'; }
+        else if (d.answered > 0 && fAcc >= 70) { status = 'Stabil — Perlu Pemantapan'; stCls = 'bg-amber-100 text-amber-800'; }
+        else if (d.answered > 0) { status = 'Prioritas Remedial'; stCls = 'bg-rose-100 text-rose-800'; }
+        return `
+          <tr class="border-t border-slate-100">
+            <td class="py-2.5 px-3 text-xs font-bold text-slate-900">${s.id}</td>
+            <td class="py-2.5 px-3 text-xs text-slate-700">${escapeHtml(s.name)}</td>
+            <td class="py-2.5 px-3 text-xs text-center">${d.answered}/${d.total}</td>
+            <td class="py-2.5 px-3 text-xs text-center font-bold text-brand-700">${fAcc !== null ? fAcc + '%' : '—'}</td>
+            <td class="py-2.5 px-3 text-xs text-center font-bold text-emerald-700">${rAcc !== null ? rAcc + '%' : '—'}</td>
+            <td class="py-2.5 px-3 text-xs"><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${stCls}">${status}</span></td>
+          </tr>
+        `;
+      }).join('');
+
+      const rootCauseHtml = metrics.bottleneckRank.length === 0
+        ? `<p class="text-xs text-slate-600">Belum cukup data kesalahan percobaan pertama untuk menyusun analisis akar masalah. Selesaikan lebih banyak soal di tab Kuis.</p>`
+        : `<ul class="space-y-1.5 text-xs text-slate-700 leading-relaxed">
+            ${metrics.bottleneckRank.slice(0, 4).map(b => `
+              <li>&bull; <strong>${b.code} (${escapeHtml(b.name)})</strong> — terjadi <strong>${b.firstHits}x</strong> pada soal ${b.qIds.join(', ')}. ${b.isRecurring ? '<span class="text-rose-700 font-semibold">Berpola (Recurring) — wajib kerjakan 2 drill adaptif.</span>' : 'Masih sporadis — pantau saat membaca passage panjang.'}</li>
+            `).join('')}
+          </ul>`;
+
+      container.innerHTML = `
+        <div class="space-y-5">
+          <!-- Mastery Banner -->
+          <div class="rounded-2xl border p-5 ${mastered ? 'bg-emerald-50 border-emerald-200' : (complete ? 'bg-amber-50 border-amber-200' : 'bg-white border-slate-200')} shadow-sm flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider ${mastered ? 'text-emerald-700' : 'text-slate-500'}">Kriteria Penguasaan (Mastery Check)</div>
+              <h2 class="text-lg font-extrabold text-slate-900 mt-0.5">
+                ${mastered ? 'SLI Mastered — Siap ke Tahap Lanjutan!' : (complete ? 'Diagnostik Selesai — Remedial Terarah Diperlukan' : `Diagnostik Berjalan (${metrics.answered}/30 Selesai)`)}
+              </h2>
+              <p class="text-xs text-slate-600 mt-1">Syarat lulus: Akurasi percobaan pertama <strong>&ge;85%</strong> (saat ini: <strong>${metrics.answered > 0 ? metrics.firstAcc + '%' : '—'}</strong>) &amp; <strong>0</strong> recurring bottleneck yang belum tuntas (saat ini: <strong>${metrics.unresolvedRecurring.length}</strong>).</p>
+            </div>
+            <button id="copyReportBtn" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition flex items-center gap-1.5">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin Ringkasan Laporan
+            </button>
+          </div>
+
+          <!-- Skill Table -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-4 border-b border-slate-100">
+              <h3 class="text-sm font-bold text-slate-900">Ringkasan Performa per Subskill</h3>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-slate-50 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                  <tr>
+                    <th class="py-2.5 px-3">Kode</th>
+                    <th class="py-2.5 px-3">Subskill</th>
+                    <th class="py-2.5 px-3 text-center">Terjawab</th>
+                    <th class="py-2.5 px-3 text-center">Akurasi Awal</th>
+                    <th class="py-2.5 px-3 text-center">Akurasi Revisi</th>
+                    <th class="py-2.5 px-3">Status</th>
+                  </tr>
+                </thead>
+                <tbody>${skillRows}</tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Root Cause & Priority Plan -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+              <h3 class="text-sm font-bold text-slate-900 mb-2.5 flex items-center gap-1.5">
+                <i data-lucide="search" class="w-4 h-4 text-brand-600"></i> Analisis Akar Masalah (Root Cause)
+              </h3>
+              ${rootCauseHtml}
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+              <h3 class="text-sm font-bold text-slate-900 mb-2.5 flex items-center gap-1.5">
+                <i data-lucide="list-checks" class="w-4 h-4 text-emerald-600"></i> Rencana Prioritas Remedial (Terarah)
+              </h3>
+              ${priorityPlan.length > 0 ? `
+                <ol class="space-y-1.5 text-xs text-slate-700 list-decimal list-inside">
+                  ${priorityPlan.map(x => `<li><strong>${x.s.id} (${x.acc}% awal)</strong> — fokus latihan terarah 6–10 soal sebelum menambah volume besar.</li>`).join('')}
+                </ol>
+                <p class="text-[11px] text-slate-500 mt-3">Catatan: Jangan langsung melompat ke 100 soal sebelum bottleneck berulang di atas turun hingga 0.</p>
+              ` : `
+                <p class="text-xs text-slate-600">${metrics.answered === 0 ? 'Selesaikan kuis diagnostik 30 soal untuk menghasilkan urutan prioritas remedial.' : 'Seluruh subskill yang sudah dikerjakan berada di atas ambang 85% awal. Pertahankan konsistensi pada passage utuh.'}</p>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+
+      container.querySelector('#copyReportBtn').addEventListener('click', () => {
+        const lines = [
+          'LAPORAN DIAGNOSTIK — IELTS READING: SEMANTIC & LOGICAL INTERPRETATION (30 SOAL)',
+          `Terjawab: ${metrics.answered}/${metrics.total}`,
+          `Akurasi Percobaan Pertama: ${metrics.answered > 0 ? metrics.firstAcc + '%' : '—'} (${metrics.firstCorrect}/${metrics.answered})`,
+          `Akurasi Setelah Revisi: ${metrics.answered > 0 ? metrics.finalAcc + '%' : '—'} (${metrics.finalCorrect}/${metrics.answered})`,
+          `Recurring Bottlenecks (>=2x): ${metrics.recurring.length > 0 ? metrics.recurring.join(', ') : 'Tidak ada'}`,
+          '',
+          'Per Subskill:'
+        ];
+        SUBSKILLS.forEach(s => {
+          const d = metrics.bySubskill[s.id];
+          const f = d.answered > 0 ? Math.round((d.firstCorrect / d.answered) * 100) + '%' : '—';
+          const r = d.answered > 0 ? Math.round((d.finalCorrect / d.answered) * 100) + '%' : '—';
+          lines.push(`- ${s.id} (${s.name}): Awal ${f} | Revisi ${r} (${d.answered}/${d.total})`);
+        });
+        const text = lines.join('\n');
+        const fallbackCopy = () => {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); showToast('Ringkasan laporan disalin!'); }
+          catch (e) { showToast('Gagal menyalin laporan.'); }
+          document.body.removeChild(ta);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast('Ringkasan laporan disalin!')).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      });
+    }
+
+    function renderAll() {
+      const metrics = computeMetrics();
+      updateHeader(metrics);
+      ['intro', 'quiz', 'dashboard', 'remedial', 'report'].forEach(t => {
+        const el = document.getElementById('view-' + t);
+        if (t === state.activeTab) el.classList.remove('hidden');
+        else el.classList.add('hidden');
+      });
+      if (state.activeTab === 'intro') renderIntro(metrics);
+      else if (state.activeTab === 'quiz') renderQuiz(metrics);
+      else if (state.activeTab === 'dashboard') renderDashboard(metrics);
+      else if (state.activeTab === 'remedial') renderRemedial(metrics);
+      else if (state.activeTab === 'report') renderReport(metrics);
+
+      if (window.lucide && lucide.createIcons) lucide.createIcons();
+    }
+
+    // Top Navigation listeners
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => setTab(btn.dataset.tab));
+    });
+
+    // Reset modal listeners
+    const resetModal = document.getElementById('resetModal');
+    document.getElementById('openResetModalBtn').addEventListener('click', () => {
+      resetModal.classList.remove('hidden');
+      resetModal.classList.add('flex');
+    });
+    document.getElementById('cancelResetBtn').addEventListener('click', () => {
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+    });
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      state = defaultState();
+      saveState();
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+      renderAll();
+      showToast('Progres kuis telah direset.');
+    });
+
+    // Init
+    renderAll();
+  </script>
+</body>
+</html>
