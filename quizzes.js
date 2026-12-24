@@ -345,4 +345,13 @@ window.QUIZZES = [
     desc: "Sistem belajar parallel structure dari Basic sampai IELTS Band 8+.",
     file: "Sistem_Pembelajaran_Parallel_Structure_—_Basic_hingga_IELT.html"
   },
+  {
+    id: "semantic",
+    skill: "Reading",
+    type: "Kuis",
+    title: "IELTS Reading — Semantic & Logical Interpretation (30 Soal Diagnostik)",
+    desc: "Diagnostik pemahaman makna dan logika kalimat Reading, dengan revisi jawaban dan latihan hambatan.",
+    file: "B-Sematic-Diagnosa-awal.html",
+    total: 30
+  },
 ];

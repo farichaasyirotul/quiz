@@ -311,6 +311,18 @@
   })(["Advanced Grammar","Basic Grammar","IELTS Listening","IELTS Reading","IELTS Speaking","IELTS Writing","Intermediate Grammar","Super Advanced Grammar"],
     {"P1-01":1,"P1-02":1,"P1-03":1,"P1-04":1,"P1-05":1,"P1-06":1,"P1-07":1,"P1-08":1,"P1-09":1,"P1-10":1,"P1-11":1,"P1-12":1,"P1-13":1,"P1-14":1,"P1-15":1,"P1-16":1,"P1-17":1,"P1-18":1,"P1-19":1,"P1-20":1,"P2-01":6,"P2-02":6,"P2-03":6,"P2-04":6,"P2-05":6,"P2-06":6,"P2-07":6,"P2-08":6,"P2-09":6,"P2-10":6,"P2-11":6,"P2-12":6,"P2-13":6,"P2-14":6,"P2-15":6,"P2-16":6,"P2-17":6,"P2-18":6,"P2-19":6,"P2-20":6,"P2-21":6,"P2-22":6,"P2-23":6,"P2-24":6,"P3-01":0,"P3-02":0,"P3-03":0,"P3-04":0,"P3-05":0,"P3-06":0,"P3-07":0,"P3-08":0,"P3-09":0,"P3-10":0,"P3-11":0,"P3-12":0,"P3-13":0,"P3-14":0,"P3-15":0,"P3-16":0,"P3-17":0,"P3-18":0,"P3-19":0,"P3-20":0,"P3-21":0,"P3-22":0,"P3-23":0,"P3-24":0,"P4-01":7,"P4-02":7,"P4-03":7,"P4-04":7,"P4-05":7,"P4-06":7,"P4-07":7,"P4-08":7,"P4-09":7,"P4-10":7,"P4-11":7,"P4-12":7,"P4-13":7,"P4-14":7,"P4-15":7,"P4-16":7,"P4-17":7,"P4-18":7,"P4-19":7,"P4-20":7,"P4-21":7,"P4-22":7,"P5-01":3,"P5-02":3,"P5-03":3,"P5-04":3,"P5-05":3,"P5-06":3,"P5-07":3,"P5-08":3,"P5-09":3,"P5-10":3,"P5-11":3,"P5-12":3,"P5-13":3,"P5-14":3,"P5-15":3,"P5-16":3,"P5-17":3,"P5-18":3,"P6-01":2,"P6-02":2,"P6-03":2,"P6-04":2,"P6-05":2,"P6-06":2,"P6-07":2,"P6-08":2,"P6-09":2,"P6-10":2,"P6-11":2,"P6-12":2,"P6-13":2,"P6-14":2,"P7-01":5,"P7-02":5,"P7-03":5,"P7-04":5,"P7-05":5,"P7-06":5,"P7-07":5,"P7-08":5,"P7-09":5,"P7-10":5,"P7-11":5,"P7-12":5,"P7-13":5,"P7-14":5,"P8-01":4,"P8-02":4,"P8-03":4,"P8-04":4,"P8-05":4,"P8-06":4,"P8-07":4,"P8-08":4,"P8-09":4,"P8-10":4,"P8-11":4,"P8-12":4,"P8-13":4,"P8-14":4});
 
+  readers.semantic = (function (topics, map) {
+    return function () {
+      var s = (read("ielts_sli_diagnostic_30_v1") || {}).answers || {};
+      return summarize(Object.keys(s).filter(function (id) { return id in map; }),
+        function (id) { return s[id].currentCorrect; },
+        function (id) { return 1 + (s[id].revisions || []).length; },
+        function (id) { return !s[id].currentCorrect; },
+        function (id) { return topics[map[id]]; });
+    };
+  })(["Inference & Implication","Logical Relationships","Modality, Qualification & Scope","Proposition & Meaning Decomposition","Semantic Paraphrase Recognition"],
+    {"Q1":3,"Q2":3,"Q3":3,"Q4":3,"Q5":3,"Q6":3,"Q7":1,"Q8":1,"Q9":1,"Q10":1,"Q11":1,"Q12":1,"Q13":4,"Q14":4,"Q15":4,"Q16":4,"Q17":4,"Q18":4,"Q19":2,"Q20":2,"Q21":2,"Q22":2,"Q23":2,"Q24":2,"Q25":0,"Q26":0,"Q27":0,"Q28":0,"Q29":0,"Q30":0});
+
   function stats(id) {
     if (readers[id]) return readers[id]();
     var s = read("ielts_quiz_" + id) || {};
@@ -356,7 +368,7 @@
     var original = Storage.prototype.setItem;
     Storage.prototype.setItem = function (key, value) {
       original.call(this, key, value);
-      if (/^(ielts_grammar_300_v1|conditional_mastery_v1|vp-stats|ielts_causative_50_v1|ielts_100_quiz_answers_v1|ielts_complex_v1|ielts_diag_state_v1|ielts_verbals_quiz_v1|ielts_line_graph_300_state_v1|ielts_map_quiz_50_v1|ielts_process_100_v1|ielts_bottleneck_drill_v1|ielts_speaking_300_state_v1|ielts_task2_300_state_v1|ielts_grammar_error_map_v1|ielts_v2_300_competence_state|ielts_grammar_mc_100_v1|cleft_mastery_state_v1|es_mastery_100q_v1|ielts_matching_100_v2|ielts_gp200_state_v1|ielts_mcq_100_diag_v1|ielts_mcq_100_master_v1|ielts_diag_v1|ielts_sd_mod1_state_v1|ielts_sd_all_modules_v1|ielts_sd_remedial_64_v1|parallel_mastery_150_v1)$/.test(key)) sync();
+      if (/^(ielts_grammar_300_v1|conditional_mastery_v1|vp-stats|ielts_causative_50_v1|ielts_100_quiz_answers_v1|ielts_complex_v1|ielts_diag_state_v1|ielts_verbals_quiz_v1|ielts_line_graph_300_state_v1|ielts_map_quiz_50_v1|ielts_process_100_v1|ielts_bottleneck_drill_v1|ielts_speaking_300_state_v1|ielts_task2_300_state_v1|ielts_grammar_error_map_v1|ielts_v2_300_competence_state|ielts_grammar_mc_100_v1|cleft_mastery_state_v1|es_mastery_100q_v1|ielts_matching_100_v2|ielts_gp200_state_v1|ielts_mcq_100_diag_v1|ielts_mcq_100_master_v1|ielts_diag_v1|ielts_sd_mod1_state_v1|ielts_sd_all_modules_v1|ielts_sd_remedial_64_v1|parallel_mastery_150_v1|ielts_sli_diagnostic_30_v1)$/.test(key)) sync();
     };
     var back = document.createElement("a");
     back.href = "index.html";
