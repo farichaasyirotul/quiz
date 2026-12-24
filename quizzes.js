@@ -354,4 +354,13 @@ window.QUIZZES = [
     file: "B-Sematic-Diagnosa-awal.html",
     total: 30
   },
+  {
+    id: "semantic100",
+    skill: "Reading",
+    type: "Kuis",
+    title: "IELTS Reading SLI — 100-Question Diagnostic & Adaptive Training System",
+    desc: "Diagnostik 100 soal dan latihan adaptif untuk makna dan logika kalimat Reading, dengan revisi jawaban.",
+    file: "B-Sematic.html",
+    total: 100
+  },
 ];

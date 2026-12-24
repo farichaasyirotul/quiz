@@ -323,6 +323,18 @@
   })(["Inference & Implication","Logical Relationships","Modality, Qualification & Scope","Proposition & Meaning Decomposition","Semantic Paraphrase Recognition"],
     {"Q1":3,"Q2":3,"Q3":3,"Q4":3,"Q5":3,"Q6":3,"Q7":1,"Q8":1,"Q9":1,"Q10":1,"Q11":1,"Q12":1,"Q13":4,"Q14":4,"Q15":4,"Q16":4,"Q17":4,"Q18":4,"Q19":2,"Q20":2,"Q21":2,"Q22":2,"Q23":2,"Q24":2,"Q25":0,"Q26":0,"Q27":0,"Q28":0,"Q29":0,"Q30":0});
 
+  readers.semantic100 = (function (topics, map) {
+    return function () {
+      var s = (read("ielts_sli_diagnostic_100_v1") || {}).answers || {};
+      return summarize(Object.keys(s).filter(function (id) { return id in map; }),
+        function (id) { return s[id].currentCorrect; },
+        function (id) { return 1 + (s[id].revisions || []).length; },
+        function (id) { return !s[id].currentCorrect; },
+        function (id) { return topics[map[id]]; });
+    };
+  })(["Causality, Voice & Agency","Hedging & Epistemic Modals","Inference & Implication","Information Integration & Context","Logical Relationships","Negation & Logical Equivalence","Proposition & Meaning Decomposition","Quantifier & Modifier Scope","Relational Shifts","Semantic Paraphrase Recognition"],
+    {"Q1":6,"Q2":6,"Q3":6,"Q4":6,"Q5":6,"Q6":6,"Q7":6,"Q8":6,"Q9":6,"Q10":6,"Q11":0,"Q12":0,"Q13":0,"Q14":0,"Q15":0,"Q16":0,"Q17":0,"Q18":0,"Q19":0,"Q20":0,"Q21":4,"Q22":4,"Q23":4,"Q24":4,"Q25":4,"Q26":4,"Q27":4,"Q28":4,"Q29":4,"Q30":4,"Q31":5,"Q32":5,"Q33":5,"Q34":5,"Q35":5,"Q36":5,"Q37":5,"Q38":5,"Q39":5,"Q40":5,"Q41":1,"Q42":1,"Q43":1,"Q44":1,"Q45":1,"Q46":1,"Q47":1,"Q48":1,"Q49":1,"Q50":1,"Q51":7,"Q52":7,"Q53":7,"Q54":7,"Q55":7,"Q56":7,"Q57":7,"Q58":7,"Q59":7,"Q60":7,"Q61":8,"Q62":8,"Q63":8,"Q64":8,"Q65":8,"Q66":8,"Q67":8,"Q68":8,"Q69":8,"Q70":8,"Q71":9,"Q72":9,"Q73":9,"Q74":9,"Q75":9,"Q76":9,"Q77":9,"Q78":9,"Q79":9,"Q80":9,"Q81":2,"Q82":2,"Q83":2,"Q84":2,"Q85":2,"Q86":2,"Q87":2,"Q88":2,"Q89":2,"Q90":2,"Q91":3,"Q92":3,"Q93":3,"Q94":3,"Q95":3,"Q96":3,"Q97":3,"Q98":3,"Q99":3,"Q100":3});
+
   function stats(id) {
     if (readers[id]) return readers[id]();
     var s = read("ielts_quiz_" + id) || {};
@@ -368,7 +380,7 @@
     var original = Storage.prototype.setItem;
     Storage.prototype.setItem = function (key, value) {
       original.call(this, key, value);
-      if (/^(ielts_grammar_300_v1|conditional_mastery_v1|vp-stats|ielts_causative_50_v1|ielts_100_quiz_answers_v1|ielts_complex_v1|ielts_diag_state_v1|ielts_verbals_quiz_v1|ielts_line_graph_300_state_v1|ielts_map_quiz_50_v1|ielts_process_100_v1|ielts_bottleneck_drill_v1|ielts_speaking_300_state_v1|ielts_task2_300_state_v1|ielts_grammar_error_map_v1|ielts_v2_300_competence_state|ielts_grammar_mc_100_v1|cleft_mastery_state_v1|es_mastery_100q_v1|ielts_matching_100_v2|ielts_gp200_state_v1|ielts_mcq_100_diag_v1|ielts_mcq_100_master_v1|ielts_diag_v1|ielts_sd_mod1_state_v1|ielts_sd_all_modules_v1|ielts_sd_remedial_64_v1|parallel_mastery_150_v1|ielts_sli_diagnostic_30_v1)$/.test(key)) sync();
+      if (/^(ielts_grammar_300_v1|conditional_mastery_v1|vp-stats|ielts_causative_50_v1|ielts_100_quiz_answers_v1|ielts_complex_v1|ielts_diag_state_v1|ielts_verbals_quiz_v1|ielts_line_graph_300_state_v1|ielts_map_quiz_50_v1|ielts_process_100_v1|ielts_bottleneck_drill_v1|ielts_speaking_300_state_v1|ielts_task2_300_state_v1|ielts_grammar_error_map_v1|ielts_v2_300_competence_state|ielts_grammar_mc_100_v1|cleft_mastery_state_v1|es_mastery_100q_v1|ielts_matching_100_v2|ielts_gp200_state_v1|ielts_mcq_100_diag_v1|ielts_mcq_100_master_v1|ielts_diag_v1|ielts_sd_mod1_state_v1|ielts_sd_all_modules_v1|ielts_sd_remedial_64_v1|parallel_mastery_150_v1|ielts_sli_diagnostic_30_v1|ielts_sli_diagnostic_100_v1)$/.test(key)) sync();
     };
     var back = document.createElement("a");
     back.href = "index.html";
