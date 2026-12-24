@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Noun Phrase Interactive Quiz — 100 Soal</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    html, body { font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif; }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scroll-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm">NP</div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">IELTS Noun Phrase Mastery</h1>
+          <p class="text-[11px] text-slate-500">100 Soal · 75% Writing &amp; Speaking Production · 25% Reading &amp; Listening Transcripts</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <button id="btnCheatSheet" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition cursor-pointer">
+          Peta &amp; Preposisi
+        </button>
+        <button id="btnStats" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+          Statistik
+        </button>
+        <button id="btnResetAsk" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 transition cursor-pointer">
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Progress Strip -->
+    <div class="max-w-5xl mx-auto px-4 pb-2.5">
+      <div class="flex items-center justify-between text-[11px] text-slate-600 mb-1">
+        <span id="progressText">Dijawab: 0 / 100</span>
+        <span class="flex items-center gap-3">
+          <span id="scoreText" class="font-semibold text-emerald-700">Benar: 0</span>
+          <span id="streakText" class="font-semibold text-amber-600">Streak: 0</span>
+        </span>
+      </div>
+      <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+        <div id="progressBar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-5xl mx-auto w-full px-4 py-5 flex-1">
+
+    <!-- Filter Chips -->
+    <div class="flex flex-wrap items-center gap-1.5 mb-4" id="filterBar">
+      <button data-filter="ALL" class="filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-slate-900 text-white">Semua (100)</button>
+      <button data-filter="PROD" class="filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Produksi 75% (75)</button>
+      <button data-filter="NOTICE" class="filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Noticing 25% (25)</button>
+      <button data-filter="A" class="filter-btn px-2.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-white border border-slate-200 text-slate-600 hover:bg-slate-100">A: Preposisi (20)</button>
+      <button data-filter="B" class="filter-btn px-2.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-white border border-slate-200 text-slate-600 hover:bg-slate-100">B: Suffix (20)</button>
+      <button data-filter="C" class="filter-btn px-2.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-white border border-slate-200 text-slate-600 hover:bg-slate-100">C: Writing (15)</button>
+      <button data-filter="D" class="filter-btn px-2.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-white border border-slate-200 text-slate-600 hover:bg-slate-100">D: Speaking (15)</button>
+      <button data-filter="E" class="filter-btn px-2.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-white border border-slate-200 text-slate-600 hover:bg-slate-100">E: Peta 9 (5)</button>
+      <button data-filter="F" class="filter-btn px-2.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-white border border-slate-200 text-slate-600 hover:bg-slate-100">F: Reading (13)</button>
+      <button data-filter="G" class="filter-btn px-2.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-white border border-slate-200 text-slate-600 hover:bg-slate-100">G: Transcripts (12)</button>
+      <button data-filter="WRONG" class="filter-btn px-2.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-white border border-rose-200 text-rose-600 hover:bg-rose-50">Perlu Ulang</button>
+    </div>
+
+    <!-- Layout Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- Left / Center Question Card -->
+      <div class="lg:col-span-8 space-y-4">
+        <div id="questionCard" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 fade-in">
+          <!-- Meta row -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="qNumberBadge" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-600 text-white">Soal #1</span>
+              <span id="qSkillBadge" class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Production</span>
+              <span id="qCategoryBadge" class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-600">Preposition</span>
+            </div>
+            <button id="btnBookmark" class="text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-200 text-slate-500 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-200 transition cursor-pointer">
+              ☆ Tandai
+            </button>
+          </div>
+
+          <!-- Context Instruction -->
+          <p id="qContext" class="text-xs sm:text-sm text-slate-500 mb-3"></p>
+
+          <!-- Reading / Transcript Inline Reference Box (Module F & G only) -->
+          <div id="sourcePanel" class="hidden mb-4 bg-slate-50 border border-slate-200 rounded-xl p-4 max-h-60 overflow-y-auto scroll-thin">
+            <div class="flex items-center justify-between mb-2">
+              <span id="sourceTitle" class="text-xs font-bold uppercase tracking-wider text-indigo-700"></span>
+              <span class="text-[11px] text-slate-400">Sumber Teks Asli</span>
+            </div>
+            <div id="sourceBody" class="text-xs sm:text-sm leading-relaxed text-slate-700 space-y-2"></div>
+          </div>
+
+          <!-- Prompt -->
+          <div id="qPrompt" class="text-base sm:text-lg font-medium text-slate-900 leading-relaxed mb-5"></div>
+
+          <!-- Answer Area (dynamic: input or MCQ) -->
+          <div id="answerArea" class="space-y-3"></div>
+
+          <!-- Hint Box -->
+          <div id="hintBox" class="hidden mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900">
+            <strong>Petunjuk:</strong> <span id="hintText"></span>
+          </div>
+
+          <!-- Feedback Box -->
+          <div id="feedbackBox" class="hidden mt-4 p-4 rounded-xl border text-xs sm:text-sm"></div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mt-6 pt-4 border-t border-slate-100">
+            <div class="flex items-center gap-2">
+              <button id="btnHint" class="px-3 py-2 text-xs font-semibold rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100 transition cursor-pointer">
+                Petunjuk
+              </button>
+              <button id="btnPrev" class="px-3 py-2 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+                ← Sebelumnya
+              </button>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btnCheck" class="px-4 py-2 text-xs sm:text-sm font-bold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm transition cursor-pointer">
+                Periksa Jawaban
+              </button>
+              <button id="btnNext" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer">
+                Berikutnya →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Empty state for filtered list -->
+        <div id="emptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center">
+          <p class="text-sm font-semibold text-slate-700 mb-1">Tidak ada soal pada filter ini.</p>
+          <p class="text-xs text-slate-500 mb-4">Kembali ke semua soal untuk melanjutkan latihan.</p>
+          <button id="btnBackAll" class="px-4 py-2 text-xs font-semibold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 cursor-pointer">Tampilkan Semua 100 Soal</button>
+        </div>
+      </div>
+
+      <!-- Right Sidebar: Navigator Grid -->
+      <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-600">Navigasi Soal</h2>
+          <span id="navCount" class="text-[11px] font-medium text-slate-400">100 item</span>
+        </div>
+        <div id="navGrid" class="grid grid-cols-10 gap-1.5 max-h-80 overflow-y-auto scroll-thin pr-1"></div>
+        <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap gap-3 text-[11px] text-slate-500">
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span>Benar</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span>Salah</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span>Ditandai</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-200"></span>Belum</span>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Modal: Cheat Sheet (Peta 9 + Preposisi) -->
+  <div id="modalCheat" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-3xl w-full max-h-[85vh] overflow-y-auto scroll-thin p-5 sm:p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-bold text-slate-900">Peta Post-Modifiers &amp; Uji Cepat Preposisi</h3>
+        <button id="closeCheat" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 font-bold cursor-pointer">×</button>
+      </div>
+
+      <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-700 mb-2">5 Preposisi Paling Umum Setelah Noun</h4>
+      <div class="overflow-x-auto mb-5">
+        <table class="w-full text-xs text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 text-slate-700">
+              <th class="p-2 border border-slate-200">Preposisi</th>
+              <th class="p-2 border border-slate-200">Pertanyaan Uji Semantis</th>
+              <th class="p-2 border border-slate-200">Pasangan Umum</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="p-2 border border-slate-200 font-bold">OF</td><td class="p-2 border border-slate-200">Milik siapa? Berapa jumlahnya? Berisi apa?</td><td class="p-2 border border-slate-200">lack of, cause of, cost of, rate of</td></tr>
+            <tr><td class="p-2 border border-slate-200 font-bold">IN</td><td class="p-2 border border-slate-200">Perubahan pada apa? Di bidang apa?</td><td class="p-2 border border-slate-200">increase in, drop in, experience in, role in</td></tr>
+            <tr><td class="p-2 border border-slate-200 font-bold">FOR</td><td class="p-2 border border-slate-200">Dibutuhkan untuk apa? Apa alasannya?</td><td class="p-2 border border-slate-200">demand for, need for, reason for, reputation for</td></tr>
+            <tr><td class="p-2 border border-slate-200 font-bold">TO</td><td class="p-2 border border-slate-200">Solusi atas apa? Akses ke mana?</td><td class="p-2 border border-slate-200">solution to, access to, key to, threat to</td></tr>
+            <tr><td class="p-2 border border-slate-200 font-bold">WITH</td><td class="p-2 border border-slate-200">Punya ciri fisik apa? Dibandingkan dengan apa?</td><td class="p-2 border border-slate-200">town with [parks], difficulty with, comparison with</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-700 mb-2">9 Kategori Post-Modifiers &amp; Complements</h4>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+        <li class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>1. Prepositional Phrase:</strong> an abundance <em>of creatures</em></li>
+        <li class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>2. Past Participle (-ed, pasif):</strong> data <em>collected from sites</em></li>
+        <li class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>3. Present Participle (-ing, aktif):</strong> debris <em>lying on the floor</em></li>
+        <li class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>4. To-infinitive (tujuan):</strong> a decision <em>to expand</em></li>
+        <li class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>5. Relative Clause:</strong> the policy <em>that was introduced</em></li>
+        <li class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>6. That-clause (Complement):</strong> the fact <em>that Earth warms</em></li>
+        <li class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>7. Appositive Phrase:</strong> Dr. Tan, <em>a climate economist</em></li>
+        <li class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>8. Adverb Phrase:</strong> a cozy café <em>nearby</em></li>
+        <li class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 sm:col-span-2"><strong>9. Postpositive Adjective:</strong> something <em>meaningful</em></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Modal: Statistics -->
+  <div id="modalStats" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-xl w-full max-h-[85vh] overflow-y-auto p-5 sm:p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-bold text-slate-900">Ringkasan Progres per Modul</h3>
+        <button id="closeStats" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 font-bold cursor-pointer">×</button>
+      </div>
+      <div id="statsContent" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Reset Confirmation -->
+  <div id="modalReset" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-5">
+      <h3 class="text-base font-bold text-slate-900 mb-2">Hapus semua progres?</h3>
+      <p class="text-xs text-slate-600 mb-4">Semua jawaban tersimpan, skor, dan tanda ulasan akan dikembalikan ke nol.</p>
+      <div class="flex justify-end gap-2">
+        <button id="cancelReset" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Batal</button>
+        <button id="confirmReset" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-rose-600 text-white hover:bg-rose-700 cursor-pointer">Ya, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DATA = {"questions": [{"id": 1, "module": "A", "skill": "production", "type": "input", "category": "Preposition After Noun", "prompt": "There has been a sharp increase _____ remote work opportunities across Southeast Asia.", "context": "Lengkapi dengan satu preposisi yang tepat (of / in / for / on / to / with / at / between / about).", "answer": "in", "accepted": ["in"], "options": [], "hint": "Kata benda tren perubahan naik/turun (increase/rise/fall/drop).", "explanation": "Gunakan **in** setelah noun perubahan/tren untuk menunjukkan *pada bidang apa* perubahan terjadi.", "model": "There has been a sharp increase <strong>in</strong> remote work opportunities across Southeast Asia.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 2, "module": "A", "skill": "production", "type": "input", "category": "Preposition After Noun", "prompt": "Many rural villages still face a serious lack _____ reliable clean water.", "context": "Lengkapi dengan satu preposisi yang tepat (of / in / for / on / to / with / at / between / about).", "answer": "of", "accepted": ["of"], "options": [], "hint": "Kuantitas / kekurangan sesuatu (lack/shortage/amount).", "explanation": "Gunakan **of** setelah noun kuantitas/kekurangan (*a lack of*, *a shortage of*).", "model": "Many rural villages still face a serious lack <strong>of</strong> reliable clean water.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 3, "module": "A", "skill": "production", "type": "input", "category": "Preposition After Noun", "prompt": "Investing in public libraries is a long-term key _____ lifelong literacy.", "context": "Lengkapi dengan satu preposisi yang tepat (of / in / for / on / to / with / at / between / about).", "answer": "to", "accepted": ["to"], "options": [], "hint": "Arah menuju hasil / kunci / akses (key/solution/access).", "explanation": "Gunakan **to** untuk menunjukkan arah/target hasil (*the key to*, *a solution to*).", "model": "Investing in public libraries is a long-term key <strong>to</strong> lifelong literacy.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 4, "module": "A", "skill": "production", "type": "input", "category": "Preposition After Noun", "prompt": "The committee still could not identify the main reason _____ the sudden budget cut.", "context": "Lengkapi dengan satu preposisi yang tepat (of / in / for / on / to / with / at / between / about).", "answer": "for", "accepted": ["for"], "options": [], "hint": "Alasan / kebutuhan / tujuan (reason/need/demand).", "explanation": "Gunakan **for** setelah *reason* untuk menjawab *alasan atas apa?*.", "model": "The committee still could not identify the main reason <strong>for</strong> the sudden budget cut.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 5, "module": "A", "skill": "production", "type": "input", "category": "Preposition After Noun", "prompt": "During the conference, I met a software architect _____ remarkably clear presentation skills.", "context": "Lengkapi dengan satu preposisi yang tepat (of / in / for / on / to / with / at / between / about).", "answer": "with", "accepted": ["with"], "options": [], "hint": "Ciri / atribut yang melekat (setara relative clause *who has*).", "explanation": "Gunakan **with** untuk menyatakan kepemilikan ciri/atribut (*a person with skills* = *who has skills*).", "model": "During the conference, I met a software architect <strong>with</strong> remarkably clear presentation skills.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 6, "module": "A", "skill": "production", "type": "input", "category": "Preposition After Noun", "prompt": "Local authorities need to find a sustainable solution _____ urban plastic waste.", "context": "Lengkapi dengan satu preposisi yang tepat (of / in / for / on / to / with / at / between / about).", "answer": "to", "accepted": ["to"], "options": [], "hint": "Solusi atau jawaban atas suatu masalah.", "explanation": "Gunakan **to** setelah *solution*, *answer*, *response*, atau *approach*.", "model": "Local authorities need to find a sustainable solution <strong>to</strong> urban plastic waste.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 7, "module": "A", "skill": "production", "type": "input", "category": "Preposition After Noun", "prompt": "Consumers are showing growing demand _____ locally sourced organic produce.", "context": "Lengkapi dengan satu preposisi yang tepat (of / in / for / on / to / with / at / between / about).", "answer": "for", "accepted": ["for"], "options": [], "hint": "Permintaan atau kebutuhan akan sesuatu.", "explanation": "Gunakan **for** setelah *demand*, *need*, dan *appetite*.", "model": "Consumers are showing growing demand <strong>for</strong> locally sourced organic produce.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 8, "module": "A", "skill": "production", "type": "input", "category": "Preposition After Noun", "prompt": "The report measures the overall cost _____ building a high-speed rail link.", "context": "Lengkapi dengan satu preposisi yang tepat (of / in / for / on / to / with / at / between / about).", "answer": "of", "accepted": ["of"], "options": [], "hint": "Biaya / kepemilikan / bagian dari suatu hal.", "explanation": "Gunakan **of** untuk menyatakan nilai, biaya, tingkat, atau isi (*the cost of*, *the rate of*).", "model": "The report measures the overall cost <strong>of</strong> building a high-speed rail link.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 9, "module": "A", "skill": "production", "type": "input", "category": "Preposition After Noun", "prompt": "Her extensive experience _____ renewable energy engineering impressed the panel.", "context": "Lengkapi dengan satu preposisi yang tepat (of / in / for / on / to / with / at / between / about).", "answer": "in", "accepted": ["in"], "options": [], "hint": "Lingkup bidang / keahlian / topik.", "explanation": "Gunakan **in** setelah *experience*, *interest*, *expertise*, atau *role*.", "model": "Her extensive experience <strong>in</strong> renewable energy engineering impressed the panel.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 10, "module": "A", "skill": "production", "type": "input", "category": "Preposition After Noun", "prompt": "Students in the new dormitory have direct access _____ quiet study pods.", "context": "Lengkapi dengan satu preposisi yang tepat (of / in / for / on / to / with / at / between / about).", "answer": "to", "accepted": ["to"], "options": [], "hint": "Hak masuk / akses menuju sesuatu.", "explanation": "Gunakan **to** setelah *access* (*access to education/facilities*).", "model": "Students in the new dormitory have direct access <strong>to</strong> quiet study pods.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 11, "module": "A", "skill": "production", "type": "input", "category": "Preposition After Noun", "prompt": "Scientists warned about the long-term impact of air pollution _____ infant health.", "context": "Lengkapi dengan satu preposisi yang tepat (of / in / for / on / to / with / at / between / about).", "answer": "on", "accepted": ["on"], "options": [], "hint": "Dampak / pengaruh di atas suatu target.", "explanation": "Gunakan **on** setelah *impact*, *effect*, atau *influence* (*impact on health*).", "model": "Scientists warned about the long-term impact of air pollution <strong>on</strong> infant health.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 12, "module": "A", "skill": "production", "type": "input", "category": "Preposition After Noun", "prompt": "Researchers noticed a subtle difference _____ the morning and evening test results.", "context": "Lengkapi dengan satu preposisi yang tepat (of / in / for / on / to / with / at / between / about).", "answer": "between", "accepted": ["between"], "options": [], "hint": "Perbedaan yang melibatkan dua hal.", "explanation": "Gunakan **between** untuk membandingkan dua item (*difference between A and B*).", "model": "Researchers noticed a subtle difference <strong>between</strong> the morning and evening test results.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 13, "module": "A", "skill": "production", "type": "input", "category": "Preposition After Noun", "prompt": "Tourists often struggle with the small signposts _____ the corner of narrow alleys.", "context": "Lengkapi dengan satu preposisi yang tepat (of / in / for / on / to / with / at / between / about).", "answer": "on", "accepted": ["on", "at"], "options": [], "hint": "Lokasi fisik di sudut jalan.", "explanation": "**on the corner** (sudut jalan luar) atau **at the corner** (titik pertemuan) digunakan untuk lokasi fisik.", "model": "Tourists often struggle with the small signposts <strong>on</strong> the corner of narrow alleys.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 14, "module": "A", "skill": "production", "type": "input", "category": "Preposition After Noun", "prompt": "The documentary offers a realistic portrait _____ daily life inside a fishing village.", "context": "Lengkapi dengan satu preposisi yang tepat (of / in / for / on / to / with / at / between / about).", "answer": "of", "accepted": ["of"], "options": [], "hint": "Isi / penggambaran tentang sesuatu.", "explanation": "Gunakan **of** setelah *portrait*, *picture*, *example*, atau *number*.", "model": "The documentary offers a realistic portrait <strong>of</strong> daily life inside a fishing village.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 15, "module": "A", "skill": "production", "type": "input", "category": "Preposition After Noun", "prompt": "Despite his talent, he has constant difficulty _____ organizing tight deadlines.", "context": "Lengkapi dengan satu preposisi yang tepat (of / in / for / on / to / with / at / between / about).", "answer": "with", "accepted": ["with"], "options": [], "hint": "Masalah atau kesulitan terhadap sesuatu.", "explanation": "Gunakan **with** setelah *difficulty* atau *problem* (*difficulty with grammar/deadlines*).", "model": "Despite his talent, he has constant difficulty <strong>with</strong> organizing tight deadlines.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 16, "module": "A", "skill": "production", "type": "input", "category": "Preposition After Noun", "prompt": "A recent drop _____ tourist arrivals pushed the island to revise its marketing plan.", "context": "Lengkapi dengan satu preposisi yang tepat (of / in / for / on / to / with / at / between / about).", "answer": "in", "accepted": ["in"], "options": [], "hint": "Penurunan pada sektor/angka tertentu.", "explanation": "Gunakan **in** setelah kata perubahan turun (*drop in*, *decline in*, *fall in*).", "model": "A recent drop <strong>in</strong> tourist arrivals pushed the island to revise its marketing plan.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 17, "module": "A", "skill": "production", "type": "input", "category": "Preposition After Noun", "prompt": "The charity has earned an impressive reputation _____ transparent financial reporting.", "context": "Lengkapi dengan satu preposisi yang tepat (of / in / for / on / to / with / at / between / about).", "answer": "for", "accepted": ["for"], "options": [], "hint": "Reputasi atau alasan dikenalnya seseorang/lembaga.", "explanation": "Gunakan **for** setelah *reputation*, *respect*, atau *responsibility*.", "model": "The charity has earned an impressive reputation <strong>for</strong> transparent financial reporting.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 18, "module": "A", "skill": "production", "type": "input", "category": "Preposition After Noun", "prompt": "Heavy coastal storms pose a severe threat _____ low-lying agricultural land.", "context": "Lengkapi dengan satu preposisi yang tepat (of / in / for / on / to / with / at / between / about).", "answer": "to", "accepted": ["to"], "options": [], "hint": "Ancaman atau kerusakan terhadap target.", "explanation": "Gunakan **to** setelah *threat*, *damage*, atau *objection*.", "model": "Heavy coastal storms pose a severe threat <strong>to</strong> low-lying agricultural land.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 19, "module": "A", "skill": "production", "type": "input", "category": "Preposition After Noun", "prompt": "A direct comparison _____ last year's figures shows steady quarterly progress.", "context": "Lengkapi dengan satu preposisi yang tepat (of / in / for / on / to / with / at / between / about).", "answer": "with", "accepted": ["with"], "options": [], "hint": "Perbandingan berdampingan dengan data lain.", "explanation": "Gunakan **with** setelah *comparison* (*comparison with last year*).", "model": "A direct comparison <strong>with</strong> last year's figures shows steady quarterly progress.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 20, "module": "A", "skill": "production", "type": "input", "category": "Preposition After Noun", "prompt": "Parents need clear information _____ the updated school vaccination schedule.", "context": "Lengkapi dengan satu preposisi yang tepat (of / in / for / on / to / with / at / between / about).", "answer": "about", "accepted": ["about", "on"], "options": [], "hint": "Topik / perihal suatu informasi.", "explanation": "Gunakan **about** (atau **on** dalam register formal) setelah *information*, *advice*, atau *debate*.", "model": "Parents need clear information <strong>about</strong> the updated school vaccination schedule.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 21, "module": "B", "skill": "production", "type": "input", "category": "Suffix & Word Formation", "prompt": "The board made a sudden __________ to relocate the headquarters.", "context": "Ubah kata dasar dalam tanda kurung agar membentuk noun phrase alami: <strong>(decide)</strong>", "answer": "decision", "accepted": ["decision"], "options": [], "hint": "Ubah verb menjadi noun (akhiran -sion).", "explanation": "decide → **decision** (pola *a decision to + V1*, related verb: *decide to*).", "model": "The board made a sudden <strong>decision</strong> to relocate the headquarters.", "transcriptId": null, "readingRef": null, "rootWord": "decide"}, {"id": 22, "module": "B", "skill": "production", "type": "input", "category": "Suffix & Word Formation", "prompt": "Several hospitals reported an acute __________ of qualified nurses.", "context": "Ubah kata dasar dalam tanda kurung agar membentuk noun phrase alami: <strong>(short)</strong>", "answer": "shortage", "accepted": ["shortage"], "options": [], "hint": "Ubah adjective menjadi noun kuantitas (-age).", "explanation": "short → **shortage** (pola *a shortage of + noun*).", "model": "Several hospitals reported an acute <strong>shortage</strong> of qualified nurses.", "transcriptId": null, "readingRef": null, "rootWord": "short"}, {"id": 23, "module": "B", "skill": "production", "type": "input", "category": "Suffix & Word Formation", "prompt": "Economists highlighted the rapid __________ in electric vehicle sales.", "context": "Ubah kata dasar dalam tanda kurung agar membentuk noun phrase alami: <strong>(grow)</strong>", "answer": "growth", "accepted": ["growth"], "options": [], "hint": "Ubah verb menjadi noun tren (-th).", "explanation": "grow → **growth** (pola *growth in + bidang/sektor*).", "model": "Economists highlighted the rapid <strong>growth</strong> in electric vehicle sales.", "transcriptId": null, "readingRef": null, "rootWord": "grow"}, {"id": 24, "module": "B", "skill": "production", "type": "input", "category": "Suffix & Word Formation", "prompt": "Over-reliance creates a risky __________ on imported fossil fuels.", "context": "Ubah kata dasar dalam tanda kurung agar membentuk noun phrase alami: <strong>(depend)</strong>", "answer": "dependence", "accepted": ["dependence"], "options": [], "hint": "Ubah verb menjadi noun (-ence).", "explanation": "depend → **dependence** (pola *dependence on + noun*).", "model": "Over-reliance creates a risky <strong>dependence</strong> on imported fossil fuels.", "transcriptId": null, "readingRef": null, "rootWord": "depend"}, {"id": 25, "module": "B", "skill": "production", "type": "input", "category": "Suffix & Word Formation", "prompt": "Clean public transit is a practical __________ to chronic traffic jams.", "context": "Ubah kata dasar dalam tanda kurung agar membentuk noun phrase alami: <strong>(solve)</strong>", "answer": "solution", "accepted": ["solution"], "options": [], "hint": "Ubah verb menjadi noun (-tion).", "explanation": "solve → **solution** (pola *a solution to + problem*).", "model": "Clean public transit is a practical <strong>solution</strong> to chronic traffic jams.", "transcriptId": null, "readingRef": null, "rootWord": "solve"}, {"id": 26, "module": "B", "skill": "production", "type": "input", "category": "Suffix & Word Formation", "prompt": "The article stresses the __________ of early childhood reading habits.", "context": "Ubah kata dasar dalam tanda kurung agar membentuk noun phrase alami: <strong>(important)</strong>", "answer": "importance", "accepted": ["importance"], "options": [], "hint": "Ubah adjective menjadi noun (-ance).", "explanation": "important → **importance** (pola *the importance of + noun/V-ing*).", "model": "The article stresses the <strong>importance</strong> of early childhood reading habits.", "transcriptId": null, "readingRef": null, "rootWord": "important"}, {"id": 27, "module": "B", "skill": "production", "type": "input", "category": "Suffix & Word Formation", "prompt": "The chart compares annual water __________ across four industrial sectors.", "context": "Ubah kata dasar dalam tanda kurung agar membentuk noun phrase alami: <strong>(consume)</strong>", "answer": "consumption", "accepted": ["consumption"], "options": [], "hint": "Ubah verb menjadi noun (-ption).", "explanation": "consume → **consumption** (sering dipakai di IELTS Task 1!).", "model": "The chart compares annual water <strong>consumption</strong> across four industrial sectors.", "transcriptId": null, "readingRef": null, "rootWord": "consume"}, {"id": 28, "module": "B", "skill": "production", "type": "input", "category": "Suffix & Word Formation", "prompt": "The science lab lacks modern __________ for chemical analysis.", "context": "Ubah kata dasar dalam tanda kurung agar membentuk noun phrase alami: <strong>(equip)</strong>", "answer": "equipment", "accepted": ["equipment"], "options": [], "hint": "Ubah verb menjadi uncountable noun (-ment).", "explanation": "equip → **equipment** (uncountable, jangan tambah -s!).", "model": "The science lab lacks modern <strong>equipment</strong> for chemical analysis.", "transcriptId": null, "readingRef": null, "rootWord": "equip"}, {"id": 29, "module": "B", "skill": "production", "type": "input", "category": "Suffix & Word Formation", "prompt": "Marine __________ requires close cooperation between divers and local fishers.", "context": "Ubah kata dasar dalam tanda kurung agar membentuk noun phrase alami: <strong>(conserve)</strong>", "answer": "conservation", "accepted": ["conservation"], "options": [], "hint": "Ubah verb menjadi noun (-ation).", "explanation": "conserve → **conservation** (akhiran -ation untuk aksi/pelestarian).", "model": "Marine <strong>conservation</strong> requires close cooperation between divers and local fishers.", "transcriptId": null, "readingRef": null, "rootWord": "conserve"}, {"id": 30, "module": "B", "skill": "production", "type": "input", "category": "Suffix & Word Formation", "prompt": "Plastic __________ found along the shoreline harms nesting seabirds.", "context": "Ubah kata dasar dalam tanda kurung agar membentuk noun phrase alami: <strong>(pollute)</strong>", "answer": "pollution", "accepted": ["pollution"], "options": [], "hint": "Ubah verb menjadi noun (-tion).", "explanation": "pollute → **pollution** + *found along...* (past participle clause).", "model": "Plastic <strong>pollution</strong> found along the shoreline harms nesting seabirds.", "transcriptId": null, "readingRef": null, "rootWord": "pollute"}, {"id": 31, "module": "B", "skill": "production", "type": "input", "category": "Suffix & Word Formation", "prompt": "There has been a noticeable __________ in student writing accuracy.", "context": "Ubah kata dasar dalam tanda kurung agar membentuk noun phrase alami: <strong>(improve)</strong>", "answer": "improvement", "accepted": ["improvement"], "options": [], "hint": "Ubah verb menjadi noun (-ment).", "explanation": "improve → **improvement** (pola *an improvement in + bidang*).", "model": "There has been a noticeable <strong>improvement</strong> in student writing accuracy.", "transcriptId": null, "readingRef": null, "rootWord": "improve"}, {"id": 32, "module": "B", "skill": "production", "type": "input", "category": "Suffix & Word Formation", "prompt": "Public __________ of mental wellbeing has increased dramatically since 2020.", "context": "Ubah kata dasar dalam tanda kurung agar membentuk noun phrase alami: <strong>(aware)</strong>", "answer": "awareness", "accepted": ["awareness"], "options": [], "hint": "Ubah adjective menjadi noun (-ness).", "explanation": "aware → **awareness** (pola *awareness of + topik*).", "model": "Public <strong>awareness</strong> of mental wellbeing has increased dramatically since 2020.", "transcriptId": null, "readingRef": null, "rootWord": "aware"}, {"id": 33, "module": "B", "skill": "production", "type": "input", "category": "Suffix & Word Formation", "prompt": "Remote jobs offer greater __________ for working parents.", "context": "Ubah kata dasar dalam tanda kurung agar membentuk noun phrase alami: <strong>(flex)</strong>", "answer": "flexibility", "accepted": ["flexibility"], "options": [], "hint": "Bentuk noun abstrak (-ibility).", "explanation": "flexible → **flexibility** (pola *flexibility for + orang*).", "model": "Remote jobs offer greater <strong>flexibility</strong> for working parents.", "transcriptId": null, "readingRef": null, "rootWord": "flex"}, {"id": 34, "module": "B", "skill": "production", "type": "input", "category": "Suffix & Word Formation", "prompt": "The toxic chemicals __________ in old batteries must never enter landfills.", "context": "Ubah kata dasar dalam tanda kurung agar membentuk noun phrase alami: <strong>(contain)</strong>", "answer": "contained", "accepted": ["contained"], "options": [], "hint": "Makna pasif (*which are contained*) → pakai suffix **-ed**.", "explanation": "Past participle clause **contained** meringkas *which are contained* (pasif).", "model": "The toxic chemicals <strong>contained</strong> in old batteries must never enter landfills.", "transcriptId": null, "readingRef": null, "rootWord": "contain"}, {"id": 35, "module": "B", "skill": "production", "type": "input", "category": "Suffix & Word Formation", "prompt": "The ancient coins __________ beneath the temple floor date back to the 12th century.", "context": "Ubah kata dasar dalam tanda kurung agar membentuk noun phrase alami: <strong>(lie)</strong>", "answer": "lying", "accepted": ["lying"], "options": [], "hint": "Makna aktif (*which are lying*) → pakai suffix **-ing** (perhatikan ejaan!).", "explanation": "lie → **lying** (aktif: *which are lying*). Perhatikan perubahan *ie → y + ing*.", "model": "The ancient coins <strong>lying</strong> beneath the temple floor date back to the 12th century.", "transcriptId": null, "readingRef": null, "rootWord": "lie"}, {"id": 36, "module": "B", "skill": "production", "type": "input", "category": "Suffix & Word Formation", "prompt": "Supermarkets now label vegetables __________ on local organic farms.", "context": "Ubah kata dasar dalam tanda kurung agar membentuk noun phrase alami: <strong>(produce)</strong>", "answer": "produced", "accepted": ["produced"], "options": [], "hint": "Makna pasif (*which are produced*) → pakai suffix **-ed**.", "explanation": "Past participle clause **produced** meringkas *which are produced*.", "model": "Supermarkets now label vegetables <strong>produced</strong> on local organic farms.", "transcriptId": null, "readingRef": null, "rootWord": "produce"}, {"id": 37, "module": "B", "skill": "production", "type": "input", "category": "Suffix & Word Formation", "prompt": "The brochure provides helpful advice __________ student visa renewals.", "context": "Ubah kata dasar dalam tanda kurung agar membentuk noun phrase alami: <strong>(concern)</strong>", "answer": "concerning", "accepted": ["concerning"], "options": [], "hint": "Makna aktif setara *about / which concerns* → suffix **-ing**.", "explanation": "**concerning** berfungsi sebagai *present participle / preposition* bermakna *mengenai*.", "model": "The brochure provides helpful advice <strong>concerning</strong> student visa renewals.", "transcriptId": null, "readingRef": null, "rootWord": "concern"}, {"id": 38, "module": "B", "skill": "production", "type": "input", "category": "Suffix & Word Formation", "prompt": "The factory adopted cleaner filters, leading to lower emissions __________ in fresher air.", "context": "Ubah kata dasar dalam tanda kurung agar membentuk noun phrase alami: <strong>(result)</strong>", "answer": "resulting", "accepted": ["resulting"], "options": [], "hint": "Makna aktif akibat langsung (*which results in*) → suffix **-ing**.", "explanation": "**resulting in** meringkas *which results in* (aktif, sangat kuat untuk IELTS Task 1 & 2).", "model": "The factory adopted cleaner filters, leading to lower emissions <strong>resulting</strong> in fresher air.", "transcriptId": null, "readingRef": null, "rootWord": "result"}, {"id": 39, "module": "B", "skill": "production", "type": "input", "category": "Suffix & Word Formation", "prompt": "Consumers often compare bicycles __________ in Europe with budget imports.", "context": "Ubah kata dasar dalam tanda kurung agar membentuk noun phrase alami: <strong>(manufacture)</strong>", "answer": "manufactured", "accepted": ["manufactured"], "options": [], "hint": "Makna pasif (*which are manufactured*) → suffix **-ed**.", "explanation": "**manufactured** meringkas *which are manufactured* (pasif).", "model": "Consumers often compare bicycles <strong>manufactured</strong> in Europe with budget imports.", "transcriptId": null, "readingRef": null, "rootWord": "manufacture"}, {"id": 40, "module": "B", "skill": "production", "type": "input", "category": "Suffix & Word Formation", "prompt": "A rapidly __________ number of graduates prefer freelance careers.", "context": "Ubah kata dasar dalam tanda kurung agar membentuk noun phrase alami: <strong>(grow)</strong>", "answer": "growing", "accepted": ["growing"], "options": [], "hint": "Makna aktif berkelanjutan (*is growing*) → suffix **-ing**.", "explanation": "**growing** membentuk pre-modifier aktif pada frasa *a rapidly growing number of*.", "model": "A rapidly <strong>growing</strong> number of graduates prefer freelance careers.", "transcriptId": null, "readingRef": null, "rootWord": "grow"}, {"id": 41, "module": "C", "skill": "production", "type": "rewrite", "category": "Writing Task 1 (Participle -ed)", "prompt": "The chart displays __________ 500 households.", "context": "Gabungkan menjadi satu noun phrase: *The chart displays data. The data was gathered from 500 households.*", "answer": "data gathered from", "accepted": ["data gathered from", "the data gathered from", "data collected from"], "options": [], "hint": "Gunakan *past participle* (-ed) pasif tanpa *which was*.", "explanation": "Menghapus *which was* membuat kalimat Task 1 lebih padat: **data gathered from 500 households**.", "model": "The chart displays <strong>data gathered from</strong> 500 households.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 42, "module": "C", "skill": "production", "type": "rewrite", "category": "Writing Task 1 (Participle -ing)", "prompt": "The number of __________ is rising.", "context": "Gabungkan menjadi satu kalimat padat: *The number of commuters is rising. They travel by train.*", "answer": "commuters travelling by train", "accepted": ["commuters travelling by train", "commuters traveling by train", "people travelling by train", "people traveling by train"], "options": [], "hint": "Gunakan *present participle* (-ing) aktif untuk *who travel*.", "explanation": "**commuters travelling by train** (UK: *travelling*, US: *traveling*) jauh lebih ringkas daripada *commuters who travel by train*.", "model": "The number of <strong>commuters travelling by train</strong> is rising.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 43, "module": "C", "skill": "production", "type": "rewrite", "category": "Writing Task 2 (Noun + to-infinitive)", "prompt": "Governments need a careful __________ carbon emissions.", "context": "Ubah menjadi *noun + to-infinitive*: *Governments should plan carefully. The plan's purpose is to cut carbon emissions.*", "answer": "plan to cut", "accepted": ["plan to cut", "plan to reduce"], "options": [], "hint": "Gunakan *plan to + V1* untuk menyatakan tujuan/niat.", "explanation": "Verb *plan to* berubah menjadi noun phrase **a careful plan to cut/reduce carbon emissions**.", "model": "Governments need a careful <strong>plan to cut</strong> carbon emissions.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 44, "module": "C", "skill": "production", "type": "rewrite", "category": "Writing Task 1 (Noun + of)", "prompt": "Jakarta is the __________ Indonesia.", "context": "Ringkas dua kalimat: *Indonesia is home to Jakarta. Jakarta is the capital city.*", "answer": "capital city of", "accepted": ["capital city of"], "options": [], "hint": "Gunakan preposisi *of* untuk kepemilikan/relasi wilayah.", "explanation": "**the capital city of Indonesia** (bukan *Indonesia's capital city* dalam gaya formal tertentu).", "model": "Jakarta is the <strong>capital city of</strong> Indonesia.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 45, "module": "C", "skill": "production", "type": "rewrite", "category": "Writing Task 2 (Noun + that-clause)", "prompt": "Many policymakers ignore the __________ sea levels are rising.", "context": "Gabungkan memakai *that-clause complement*: *Many ignore a clear fact. Sea levels are rising.*", "answer": "fact that", "accepted": ["fact that"], "options": [], "hint": "Gunakan noun complement **fact + that**.", "explanation": "**the fact that sea levels are rising** adalah *that-clause complement* (berbeda dari relative clause karena *that* tidak menggantikan subjek).", "model": "Many policymakers ignore the <strong>fact that</strong> sea levels are rising.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 46, "module": "C", "skill": "production", "type": "rewrite", "category": "Writing Task 1 (Participle -ed)", "prompt": "Company X exports __________ recycled wood.", "context": "Gabungkan: *Company X exports furniture. The furniture is made from recycled wood.*", "answer": "furniture made from", "accepted": ["furniture made from"], "options": [], "hint": "Gunakan *past participle* pasif *made from*.", "explanation": "Bentuk padat: **furniture made from recycled wood** (*made from* dipakai saat bahan dasar berubah bentuk/asal).", "model": "Company X exports <strong>furniture made from</strong> recycled wood.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 47, "module": "C", "skill": "production", "type": "rewrite", "category": "Writing Task 1 (Participle -ing)", "prompt": "The graph shows __________ four age groups.", "context": "Gabungkan: *The graph shows proportions. The proportions represent four age groups.*", "answer": "proportions representing", "accepted": ["proportions representing", "the proportions representing"], "options": [], "hint": "Gunakan *present participle* (-ing) aktif.", "explanation": "**proportions representing four age groups** sangat khas untuk pembukaan IELTS Writing Task 1.", "model": "The graph shows <strong>proportions representing</strong> four age groups.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 48, "module": "C", "skill": "production", "type": "rewrite", "category": "Writing Task 2 (Preposition + V-ing)", "prompt": "Many citizens support the __________ single-use cups.", "context": "Ringkas: *Some people like the idea. They want to ban single-use cups.*", "answer": "idea of banning", "accepted": ["idea of banning"], "options": [], "hint": "Pola: *the idea + of + V-ing*.", "explanation": "Setelah *idea*, gunakan **of + gerund (-ing)**: **the idea of banning single-use cups**.", "model": "Many citizens support the <strong>idea of banning</strong> single-use cups.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 49, "module": "C", "skill": "production", "type": "rewrite", "category": "Writing Task 2 (Appositive Phrase)", "prompt": "Dr. Tan, __________, proposed a carbon rebate.", "context": "Ringkas dengan appositive: *Dr. Tan is a climate economist. He proposed a carbon rebate.*", "answer": "a climate economist", "accepted": ["a climate economist"], "options": [], "hint": "Appositive menjelaskan ulang noun tepat di sebelah kiri di antara koma.", "explanation": "**Dr. Tan, a climate economist,** adalah *appositive phrase* yang memberi konteks ahli dengan rapi.", "model": "Dr. Tan, <strong>a climate economist</strong>, proposed a carbon rebate.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 50, "module": "C", "skill": "production", "type": "rewrite", "category": "Writing Task 2 (Postpositive Adjective)", "prompt": "Society needs __________ to restore public trust.", "context": "Gunakan kata sifat setelah indefinite pronoun: *Society needs a change. It must be meaningful.*", "answer": "something meaningful", "accepted": ["something meaningful"], "options": [], "hint": "Setelah *something / anything / nothing*, letakkan adjective di belakang.", "explanation": "**something meaningful** adalah *postpositive adjective* yang alami dan idiomatis.", "model": "Society needs <strong>something meaningful</strong> to restore public trust.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 51, "module": "C", "skill": "production", "type": "rewrite", "category": "Writing Task 1 (Noun + -ed)", "prompt": "The survey counted only the __________ by mail.", "context": "Gabungkan: *The survey counted only the forms. The forms were returned by mail.*", "answer": "forms returned", "accepted": ["forms returned"], "options": [], "hint": "Gunakan past participle pasif (*returned*).", "explanation": "Hapus *which were* → **the forms returned by mail**.", "model": "The survey counted only the <strong>forms returned</strong> by mail.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 52, "module": "C", "skill": "production", "type": "rewrite", "category": "Writing Task 2 (Noun + -ing)", "prompt": "Students face __________ constant notifications.", "context": "Gabungkan: *Students face distractions. The distractions come from constant notifications.*", "answer": "distractions coming from", "accepted": ["distractions coming from"], "options": [], "hint": "Gunakan present participle aktif (*coming from*).", "explanation": "**distractions coming from constant notifications** lebih lancar daripada mengulang *which come from*.", "model": "Students face <strong>distractions coming from</strong> constant notifications.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 53, "module": "C", "skill": "production", "type": "rewrite", "category": "Writing Task 2 (Noun + to-infinitive)", "prompt": "Universities provide modern __________ research.", "context": "Gabungkan: *Universities provide facilities. Students use them to conduct research.*", "answer": "facilities to conduct", "accepted": ["facilities to conduct", "facilities to do"], "options": [], "hint": "Gunakan *to-infinitive* untuk fungsi/tujuan benda.", "explanation": "**facilities to conduct research** menunjukkan tujuan penggunaan secara singkat.", "model": "Universities provide modern <strong>facilities to conduct</strong> research.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 54, "module": "C", "skill": "production", "type": "rewrite", "category": "Writing Task 2 (Noun + with)", "prompt": "Cities thrive when they build __________ shaded walking paths.", "context": "Gabungkan: *Cities thrive when they build parks. The parks have shaded walking paths.*", "answer": "parks with", "accepted": ["parks with"], "options": [], "hint": "Gunakan *with* sebagai pengganti *which have*.", "explanation": "**parks with shaded walking paths** = *parks which have shaded walking paths*.", "model": "Cities thrive when they build <strong>parks with</strong> shaded walking paths.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 55, "module": "C", "skill": "production", "type": "rewrite", "category": "Writing Task 2 (Noun + on)", "prompt": "We must assess the __________ entry-level wages.", "context": "Gabungkan: *We must assess the effects of automation. Automation affects entry-level wages.*", "answer": "effects of automation on", "accepted": ["effects of automation on", "effect of automation on", "impact of automation on"], "options": [], "hint": "Kombinasikan *of* (sumber efek) dan *on* (target efek).", "explanation": "Pola ganda khas Band 8: **the effects of [source] on [target]**.", "model": "We must assess the <strong>effects of automation on</strong> entry-level wages.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 56, "module": "D", "skill": "production", "type": "speaking", "category": "Speaking Part 2 (Describe a trip)", "prompt": "I recently took an unforgettable trip to Bali __________.", "context": "Ganti kalimat kaku *'I went to Bali. I went with my cousins.'* menjadi 1 frasa lisan natural:", "answer": "with my cousins", "accepted": ["with my cousins"], "options": [], "hint": "Gunakan preposisi pendamping *with*.", "explanation": "Dalam Speaking Part 2, **a trip to Bali with my cousins** terdengar mengalir dan alami.", "model": "I recently took an unforgettable trip to Bali <strong>with my cousins</strong>.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 57, "module": "D", "skill": "production", "type": "speaking", "category": "Speaking Part 2 (Bus / Transport)", "prompt": "As we exited the airport, we saw a shuttle bus __________ to the villa.", "context": "Ringkas *'We saw a shuttle bus. It was waiting to take us to the villa.'*:", "answer": "waiting to take us", "accepted": ["waiting to take us"], "options": [], "hint": "Gunakan *present participle* (-ing) + *to-infinitive*.", "explanation": "**a shuttle bus waiting to take us** menggabungkan aksi aktif (-ing) dan tujuan (*to take*).", "model": "As we exited the airport, we saw a shuttle bus <strong>waiting to take us</strong> to the villa.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 58, "module": "D", "skill": "production", "type": "speaking", "category": "Speaking Part 2 (Hotel Views)", "prompt": "Our wooden cabin had lovely __________ the pine forest.", "context": "Ringkas *'The room had great views. The views were of the pine forest.'*:", "answer": "views of", "accepted": ["views of"], "options": [], "hint": "Gunakan preposisi isi/objek *of*.", "explanation": "**views of the pine forest** lebih ringkas daripada dua kalimat terpisah.", "model": "Our wooden cabin had lovely <strong>views of</strong> the pine forest.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 59, "module": "D", "skill": "production", "type": "speaking", "category": "Speaking Part 2 (Adverb Phrase)", "prompt": "Every morning we walked to a cozy __________.", "context": "Tambahkan *adverb phrase* di belakang noun: *'We stayed at a quiet café. It was located nearby.'*:", "answer": "cafe nearby", "accepted": ["cafe nearby", "café nearby", "coffee shop nearby"], "options": [], "hint": "Letakkan adverb *nearby* langsung setelah kata benda (*post-modifier*).", "explanation": "**a cozy café nearby** adalah contoh nyata *Noun + Adverb Phrase*.", "model": "Every morning we walked to a cozy <strong>cafe nearby</strong>.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 60, "module": "D", "skill": "production", "type": "speaking", "category": "Speaking Part 2 (To-infinitive)", "prompt": "There were plenty of local __________ there.", "context": "Ringkas *'There were plenty of activities. You could try them there.'*:", "answer": "activities to try", "accepted": ["activities to try", "things to try", "things to do"], "options": [], "hint": "Gunakan *quantity noun + to-infinitive*.", "explanation": "**plenty of activities to try** / **lots to do** adalah pola lisan sangat alami.", "model": "There were plenty of local <strong>activities to try</strong> there.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 61, "module": "D", "skill": "production", "type": "speaking", "category": "Speaking Part 2 (With + Feature)", "prompt": "It is a charming heritage __________ colorful wooden balconies.", "context": "Ringkas *'It is a heritage town. It has colorful wooden balconies.'*:", "answer": "town with", "accepted": ["town with"], "options": [], "hint": "Gunakan *with* menggantikan *which has*.", "explanation": "**a town with colorful wooden balconies** menghindari pengulangan *It has...*.", "model": "It is a charming heritage <strong>town with</strong> colorful wooden balconies.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 62, "module": "D", "skill": "production", "type": "speaking", "category": "Speaking Part 2 (Past Participle -ed)", "prompt": "We spotted a sleepy cat __________ on a warm bench.", "context": "Ringkas *'We spotted a cat. The cat was curled up on a warm bench.'*:", "answer": "curled up", "accepted": ["curled up"], "options": [], "hint": "Gunakan past participle (-ed) untuk posisi/kondisi.", "explanation": "**a sleepy cat curled up on a warm bench** memberi gambaran visual hidup (Band 8 lexical range!).", "model": "We spotted a sleepy cat <strong>curled up</strong> on a warm bench.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 63, "module": "D", "skill": "production", "type": "speaking", "category": "Speaking Part 2 (Present Participle -ing)", "prompt": "At dusk, I watched dozens of lanterns __________ in the river.", "context": "Ringkas *'I watched the lanterns. They were glowing in the river.'*:", "answer": "glowing", "accepted": ["glowing"], "options": [], "hint": "Gunakan present participle (-ing) aktif.", "explanation": "**dozens of lanterns glowing in the river** jauh lebih puitis dan kohesif.", "model": "At dusk, I watched dozens of lanterns <strong>glowing</strong> in the river.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 64, "module": "D", "skill": "production", "type": "speaking", "category": "Speaking Part 1 (Hometown)", "prompt": "I grew up in a lively neighborhood __________ street food stalls.", "context": "Perhalus jawaban *'I live in a neighborhood. It is full of street food stalls.'*:", "answer": "full of", "accepted": ["full of", "packed with", "filled with"], "options": [], "hint": "Bisa memakai *full of* atau past participle *filled with / packed with*.", "explanation": "Post-modifier **full of / filled with street food stalls** memberi detail cepat saat ditanya hometown.", "model": "I grew up in a lively neighborhood <strong>full of</strong> street food stalls.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 65, "module": "D", "skill": "production", "type": "speaking", "category": "Speaking Part 1 (Study / Work)", "prompt": "I'm currently taking a short __________ data visualization.", "context": "Perhalus *'I'm taking a course. The course teaches data visualization.'*:", "answer": "course in", "accepted": ["course in", "course on"], "options": [], "hint": "Gunakan preposisi bidang *in* atau topik *on*.", "explanation": "**a course in data visualization** terdengar natural dan idiomatis.", "model": "I'm currently taking a short <strong>course in</strong> data visualization.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 66, "module": "D", "skill": "production", "type": "speaking", "category": "Speaking Part 3 (Technology)", "prompt": "Many people have the __________ their phones right before bed.", "context": "Perkuat opini *'People have a habit. They check phones before sleeping.'*:", "answer": "habit of checking", "accepted": ["habit of checking"], "options": [], "hint": "Gunakan *noun + of + V-ing*.", "explanation": "**the habit of checking** menaikkan skor Grammatical Range di Part 3.", "model": "Many people have the <strong>habit of checking</strong> their phones right before bed.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 67, "module": "D", "skill": "production", "type": "speaking", "category": "Speaking Part 3 (Education)", "prompt": "Recorded lectures give students the __________ lessons at their own pace.", "context": "Perkuat opini *'Online classes give students freedom. They can review lessons anytime.'*:", "answer": "freedom to review", "accepted": ["freedom to review", "flexibility to review"], "options": [], "hint": "Gunakan *freedom/flexibility + to-infinitive*.", "explanation": "**the freedom to review lessons** sangat tepat untuk menjawab pertanyaan *advantages*.", "model": "Recorded lectures give students the <strong>freedom to review</strong> lessons at their own pace.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 68, "module": "D", "skill": "production", "type": "speaking", "category": "Speaking Part 3 (Environment)", "prompt": "One urgent challenge is plastic waste __________ in our rivers.", "context": "Perkuat opini *'The biggest challenge is plastic. It ends up in rivers.'*:", "answer": "ending up", "accepted": ["ending up"], "options": [], "hint": "Gunakan present participle (-ing) aktif.", "explanation": "**plastic waste ending up in our rivers** meringkas *which ends up in our rivers*.", "model": "One urgent challenge is plastic waste <strong>ending up</strong> in our rivers.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 69, "module": "D", "skill": "production", "type": "speaking", "category": "Speaking Part 2 (People)", "prompt": "She is an inspiring mentor __________ in Melbourne.", "context": "Ringkas *'She is a mentor. She was trained in Melbourne.'*:", "answer": "trained", "accepted": ["trained"], "options": [], "hint": "Gunakan past participle (-ed) pasif.", "explanation": "**a mentor trained in Melbourne** menghindari klausa relatif panjang di awal kalimat.", "model": "She is an inspiring mentor <strong>trained</strong> in Melbourne.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 70, "module": "D", "skill": "production", "type": "speaking", "category": "Speaking Part 3 (Society)", "prompt": "Older generations hold valuable wisdom __________ through decades of work.", "context": "Ringkas *'Older adults possess wisdom. They gained it through decades of work.'*:", "answer": "gained", "accepted": ["gained", "acquired"], "options": [], "hint": "Gunakan past participle (-ed) pasif (*gained/acquired*).", "explanation": "**wisdom gained through decades of work** ringkas, formal, dan presisi.", "model": "Older generations hold valuable wisdom <strong>gained</strong> through decades of work.", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 71, "module": "E", "skill": "production", "type": "mcq", "category": "Post-Modifier Map (9 Kategori)", "prompt": "Identifikasi jenis post-modifier pada bagian cetak tebal: *The policy **that was introduced in 2022** boosted recycling.*", "context": "Pilih kategori yang paling akurat berdasarkan Peta 9 Post-Modifier.", "answer": "Relative / Adjective Clause", "accepted": ["Relative / Adjective Clause"], "options": ["Prepositional Phrase", "Relative / Adjective Clause", "That-clause (Noun Complement)", "Appositive Phrase"], "hint": "Ada pronoun relatif *that* yang berperan sebagai subjek klausa.", "explanation": "**that was introduced in 2022** adalah *Relative / Adjective Clause* karena *that* menggantikan *the policy*.", "model": "Relative / Adjective Clause", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 72, "module": "E", "skill": "production", "type": "mcq", "category": "Post-Modifier Map (9 Kategori)", "prompt": "Identifikasi jenis post-modifier pada bagian cetak tebal: *Scientists accept the fact **that oceans absorb excess heat**.*", "context": "Pilih kategori yang paling akurat berdasarkan Peta 9 Post-Modifier.", "answer": "That-clause (Noun Complement)", "accepted": ["That-clause (Noun Complement)"], "options": ["Relative / Adjective Clause", "That-clause (Noun Complement)", "To-infinitive Clause", "Present Participle (-ing)"], "hint": "Apakah *that* bisa diganti *which*? Tidak bisa!", "explanation": "**that oceans absorb excess heat** adalah *That-clause (Noun Complement)* yang menjelaskan isi *fact*.", "model": "That-clause (Noun Complement)", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 73, "module": "E", "skill": "production", "type": "mcq", "category": "Post-Modifier Map (9 Kategori)", "prompt": "Identifikasi jenis post-modifier pada bagian cetak tebal: *Surabaya, **a bustling port city**, hosts major maritime trade.*", "context": "Pilih kategori yang paling akurat berdasarkan Peta 9 Post-Modifier.", "answer": "Appositive Phrase", "accepted": ["Appositive Phrase"], "options": ["Appositive Phrase", "Postpositive Adjective", "Adverb Phrase", "Past Participle (-ed)"], "hint": "Frasa kata benda diapit koma yang menamai ulang subjek.", "explanation": "**a bustling port city** adalah *Appositive Phrase* yang menjelaskan ulang *Surabaya*.", "model": "Appositive Phrase", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 74, "module": "E", "skill": "production", "type": "mcq", "category": "Post-Modifier Map (9 Kategori)", "prompt": "Identifikasi jenis post-modifier pada bagian cetak tebal: *An old lighthouse **nearby** guides ships after dark.*", "context": "Pilih kategori yang paling akurat berdasarkan Peta 9 Post-Modifier.", "answer": "Adverb Phrase", "accepted": ["Adverb Phrase"], "options": ["Prepositional Phrase", "Adverb Phrase", "Postpositive Adjective", "Appositive Phrase"], "hint": "*nearby* adalah kata keterangan tempat tanpa preposisi.", "explanation": "**nearby** adalah *Adverb Phrase* yang memodifikasi *lighthouse*.", "model": "Adverb Phrase", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 75, "module": "E", "skill": "production", "type": "mcq", "category": "Post-Modifier Map (9 Kategori)", "prompt": "Identifikasi jenis post-modifier pada bagian cetak tebal: *Travellers always search for something **authentic**.*", "context": "Pilih kategori yang paling akurat berdasarkan Peta 9 Post-Modifier.", "answer": "Postpositive Adjective", "accepted": ["Postpositive Adjective"], "options": ["Postpositive Adjective", "Adverb Phrase", "Appositive Phrase", "That-clause (Noun Complement)"], "hint": "Kata sifat yang muncul langsung setelah *something*.", "explanation": "**authentic** setelah *something* adalah *Postpositive Adjective*.", "model": "Postpositive Adjective", "transcriptId": null, "readingRef": null, "rootWord": null}, {"id": 76, "module": "F", "skill": "noticing", "type": "input", "category": "Reading Noticing (Paragraph A)", "prompt": "Pada *Paragraph A*, temukan contoh frasa **Noun + Prepositional Phrase (tren naik)** yang berarti *kenaikan tajam pada suhu lingkungan*:", "context": "Baca <strong>Paragraph A</strong> di panel bacaan, lalu ketik jawabannya.", "answer": "rise in ambient temperatures", "accepted": ["rise in ambient temperatures", "a marked rise in ambient temperatures", "marked rise in ambient temperatures"], "options": [], "hint": "Lihat kalimat pertama Paragraph A (*a marked ...*).", "explanation": "Di Paragraph A terdapat **a marked rise in ambient temperatures** — contoh klasik *noun + in* untuk tren perubahan.", "model": "rise in ambient temperatures", "transcriptId": null, "readingRef": "A", "rootWord": null}, {"id": 77, "module": "F", "skill": "noticing", "type": "mcq", "category": "Reading Noticing (Paragraph A)", "prompt": "Pada *Paragraph A*, apa fungsi tata bahasa bagian cetak tebal pada frasa: *a deliberate strategy **to moderate local climates***?", "context": "Baca <strong>Paragraph A</strong> di panel bacaan, lalu jawab pertanyaan berikut.", "answer": "To-infinitive Clause (tujuan)", "accepted": ["To-infinitive Clause (tujuan)"], "options": ["Prepositional Phrase", "Past Participle Clause (-ed)", "Present Participle Clause (-ing)", "To-infinitive Clause (tujuan)"], "hint": "Perhatikan kata *to + V1* setelah *strategy*.", "explanation": "**to moderate local climates** adalah *To-infinitive Clause* yang menjelaskan tujuan dari *strategy*.", "model": "To-infinitive Clause (tujuan)", "transcriptId": null, "readingRef": "A", "rootWord": null}, {"id": 78, "module": "F", "skill": "noticing", "type": "input", "category": "Reading Noticing (Paragraph A)", "prompt": "Pada *Paragraph A*, ketik **Noun + Present Participle (-ing)** yang berarti *lapisan tanah rekayasa yang menopang rerumputan*:", "context": "Baca <strong>Paragraph A</strong> di panel bacaan, lalu ketik jawabannya.", "answer": "layers of engineered soil supporting drought-tolerant grasses", "accepted": ["soil supporting drought-tolerant grasses", "engineered soil supporting drought-tolerant grasses", "layers of engineered soil supporting drought-tolerant grasses", "soil supporting"], "options": [], "hint": "Cari kata berakhiran *-ing* di belakang *soil*.", "explanation": "Frasa **engineered soil supporting drought-tolerant grasses** memakai present participle aktif (*supporting* = *which supports*).", "model": "layers of engineered soil supporting drought-tolerant grasses", "transcriptId": null, "readingRef": "A", "rootWord": null}, {"id": 79, "module": "F", "skill": "noticing", "type": "mcq", "category": "Reading Noticing (Paragraph A)", "prompt": "Pada *Paragraph A*, frasa *One practical response **adopted by municipal planners*** menggunakan bentuk post-modifier apa?", "context": "Baca <strong>Paragraph A</strong> di panel bacaan, lalu jawab pertanyaan berikut.", "answer": "Past Participle Clause (-ed)", "accepted": ["Past Participle Clause (-ed)"], "options": ["Past Participle Clause (-ed)", "Present Participle Clause (-ing)", "That-clause (Noun Complement)", "Appositive Phrase"], "hint": "Setara dengan *which is adopted by...* (pasif).", "explanation": "**adopted by municipal planners** adalah *Past Participle Clause (-ed)* bermakna pasif.", "model": "Past Participle Clause (-ed)", "transcriptId": null, "readingRef": "A", "rootWord": null}, {"id": 80, "module": "F", "skill": "noticing", "type": "mcq", "category": "Reading Comprehension (Paragraph B)", "prompt": "According to Paragraph B, why do vegetated rooftops stay cooler than conventional tar roofs?", "context": "Baca <strong>Paragraph B</strong> di panel bacaan, lalu jawab pertanyaan berikut.", "answer": "They release moisture from plant leaves into the air", "accepted": ["They release moisture from plant leaves into the air"], "options": ["They reflect sunlight using white painted stones", "They release moisture from plant leaves into the air", "They trap cold air inside steel drainage pipes", "They block all wind across the building roof"], "hint": "Periksa penjelasan *evapotranspiration* di awal Paragraph B.", "explanation": "Paragraph B menyebutkan *the release of moisture from plant leaves into surrounding air* (proses evapotranspiration).", "model": "They release moisture from plant leaves into the air", "transcriptId": null, "readingRef": "B", "rootWord": null}, {"id": 81, "module": "F", "skill": "noticing", "type": "input", "category": "Reading Noticing (Paragraph B)", "prompt": "Di *Paragraph B*, preposisi apa yang mengikuti kata benda *demand* pada frasa *the demand ___ indoor air conditioning*?", "context": "Baca <strong>Paragraph B</strong> di panel bacaan, lalu ketik jawabannya.", "answer": "for", "accepted": ["for"], "options": [], "hint": "Kebutuhan / permintaan akan sesuatu.", "explanation": "Teks menggunakan **the demand for indoor air conditioning** (*demand for* = permintaan akan).", "model": "for", "transcriptId": null, "readingRef": "B", "rootWord": null}, {"id": 82, "module": "F", "skill": "noticing", "type": "mcq", "category": "Reading Noticing (Paragraph B)", "prompt": "Pada *Paragraph B*, frasa *Measurements **collected from pilot buildings*** adalah contoh dari:", "context": "Baca <strong>Paragraph B</strong> di panel bacaan, lalu jawab pertanyaan berikut.", "answer": "Past Participle Clause (-ed)", "accepted": ["Past Participle Clause (-ed)"], "options": ["Past Participle Clause (-ed)", "Present Participle Clause (-ing)", "Prepositional Phrase", "To-infinitive Clause"], "hint": "Setara dengan *Measurements which were collected...*.", "explanation": "**collected from pilot buildings** adalah bentuk pasif ringkas (*Past Participle Clause*).", "model": "Past Participle Clause (-ed)", "transcriptId": null, "readingRef": "B", "rootWord": null}, {"id": 83, "module": "F", "skill": "noticing", "type": "mcq", "category": "Reading Noticing (Paragraph C)", "prompt": "Pada *Paragraph C*, apa fungsi frasa *the porous substrate **found on a rooftop garden***?", "context": "Baca <strong>Paragraph C</strong> di panel bacaan, lalu jawab pertanyaan berikut.", "answer": "Past Participle Clause (-ed) (makna pasif)", "accepted": ["Past Participle Clause (-ed) (makna pasif)"], "options": ["Past Participle Clause (-ed) (makna pasif)", "Present Participle Clause (-ing) (makna aktif)", "Appositive Phrase", "Postpositive Adjective"], "hint": "*found* = *which is found*.", "explanation": "Frasa **found on a rooftop garden** meringkas klausa pasif *which is found*.", "model": "Past Participle Clause (-ed) (makna pasif)", "transcriptId": null, "readingRef": "C", "rootWord": null}, {"id": 84, "module": "F", "skill": "noticing", "type": "mcq", "category": "Reading Noticing (Paragraph C)", "prompt": "Pada *Paragraph C*, frasa *Hydrologists **studying dense city districts*** meringkas klausa relatif mana?", "context": "Baca <strong>Paragraph C</strong> di panel bacaan, lalu jawab pertanyaan berikut.", "answer": "Hydrologists who study dense city districts", "accepted": ["Hydrologists who study dense city districts"], "options": ["Hydrologists who study dense city districts", "Hydrologists who were studied by districts", "Hydrologists to study dense city districts", "Hydrologists studied in city districts"], "hint": "Bentuk *-ing* menunjukkan makna aktif (*who study / who are studying*).", "explanation": "**studying dense city districts** adalah bentuk aktif ringkas dari *who study dense city districts*.", "model": "Hydrologists who study dense city districts", "transcriptId": null, "readingRef": "C", "rootWord": null}, {"id": 85, "module": "F", "skill": "noticing", "type": "mcq", "category": "Reading Noticing (Paragraph D)", "prompt": "Pada *Paragraph D*, frasa *the fact **that green roofs double the lifespan*** merupakan kategori:", "context": "Baca <strong>Paragraph D</strong> di panel bacaan, lalu jawab pertanyaan berikut.", "answer": "That-clause (Noun Complement)", "accepted": ["That-clause (Noun Complement)"], "options": ["That-clause (Noun Complement)", "Relative / Adjective Clause", "Prepositional Phrase", "Adverb Phrase"], "hint": "Menjelaskan isi dari kata benda abstrak *the fact*.", "explanation": "**the fact that...** adalah contoh buku teks dari *That-clause (Noun Complement)*.", "model": "That-clause (Noun Complement)", "transcriptId": null, "readingRef": "D", "rootWord": null}, {"id": 86, "module": "F", "skill": "noticing", "type": "input", "category": "Reading Noticing (Paragraph D)", "prompt": "Pada *Paragraph D*, ketik preposisi yang mengikuti *cost* dalam frasa *the substantial upfront cost ___ structural reinforcement*:", "context": "Baca <strong>Paragraph D</strong> di panel bacaan, lalu ketik jawabannya.", "answer": "of", "accepted": ["of"], "options": [], "hint": "Biaya dari suatu pekerjaan.", "explanation": "Teks asli memakai **the substantial upfront cost of structural reinforcement**.", "model": "of", "transcriptId": null, "readingRef": "D", "rootWord": null}, {"id": 87, "module": "F", "skill": "noticing", "type": "mcq", "category": "Reading Comprehension (Paragraph D)", "prompt": "What economic advantage do proponents cite to justify installing green roofs?", "context": "Baca <strong>Paragraph D</strong> di panel bacaan, lalu jawab pertanyaan berikut.", "answer": "They double the lifespan of waterproof membranes", "accepted": ["They double the lifespan of waterproof membranes"], "options": ["They eliminate all structural maintenance forever", "They double the lifespan of waterproof membranes", "They require no steel bracing on old warehouses", "They generate electricity directly from rainwater"], "hint": "Lihat kalimat ketiga Paragraph D.", "explanation": "Paragraph D menjelaskan bahwa green roofs *double the lifespan of underlying waterproof membranes*.", "model": "They double the lifespan of waterproof membranes", "transcriptId": null, "readingRef": "D", "rootWord": null}, {"id": 88, "module": "F", "skill": "noticing", "type": "mcq", "category": "Reading Noticing (Paragraph D)", "prompt": "Pada *Paragraph D*, frasa *Older warehouses **built without modern load-bearing calculations*** menggunakan bentuk:", "context": "Baca <strong>Paragraph D</strong> di panel bacaan, lalu jawab pertanyaan berikut.", "answer": "Past Participle Clause (-ed)", "accepted": ["Past Participle Clause (-ed)"], "options": ["Past Participle Clause (-ed)", "Present Participle Clause (-ing)", "To-infinitive Clause", "Postpositive Adjective"], "hint": "*built* = *which were built* (pasif).", "explanation": "**built without modern load-bearing calculations** adalah *Past Participle Clause (-ed)*.", "model": "Past Participle Clause (-ed)", "transcriptId": null, "readingRef": "D", "rootWord": null}, {"id": 89, "module": "G", "skill": "noticing", "type": "mcq", "category": "Listening Transcript 1 (Noticing)", "prompt": "Pada **Transcript 1**, bagaimana frasa *an alarming shortage ___ healthy mangrove seedlings* dilengkapi?", "context": "Gunakan transkrip tertulis (tanpa rekaman audio) di panel transkrip untuk *noticing* struktur noun phrase.", "answer": "of", "accepted": ["of"], "options": ["of", "in", "for", "to"], "hint": "Noun kuantitas/kekurangan.", "explanation": "Di transcript: **an alarming shortage of healthy mangrove seedlings** (*shortage of*).", "model": "of", "transcriptId": "T1", "readingRef": null, "rootWord": null}, {"id": 90, "module": "G", "skill": "noticing", "type": "mcq", "category": "Listening Transcript 1 (Noticing)", "prompt": "Di **Transcript 1**, kelompokkan frasa: *coastal estuaries **suffering from severe shoreline erosion***.", "context": "Gunakan transkrip tertulis (tanpa rekaman audio) di panel transkrip untuk *noticing* struktur noun phrase.", "answer": "noun + -ing (Present Participle)", "accepted": ["noun + -ing (Present Participle)"], "options": ["noun + preposition", "noun + -ed (Past Participle)", "noun + -ing (Present Participle)", "noun + to-infinitive"], "hint": "Akhiran *-ing* menyatakan proses aktif yang sedang dialami.", "explanation": "**suffering from...** = *which are suffering from...* (*noun + -ing*).", "model": "noun + -ing (Present Participle)", "transcriptId": "T1", "readingRef": null, "rootWord": null}, {"id": 91, "module": "G", "skill": "noticing", "type": "mcq", "category": "Listening Transcript 1 (Noticing)", "prompt": "Di **Transcript 1**, kelompokkan frasa: *biodegradable bamboo cages **designed to break wave energy***.", "context": "Gunakan transkrip tertulis (tanpa rekaman audio) di panel transkrip untuk *noticing* struktur noun phrase.", "answer": "noun + -ed (Past Participle)", "accepted": ["noun + -ed (Past Participle)"], "options": ["noun + preposition", "noun + -ed (Past Participle)", "noun + -ing (Present Participle)", "noun + to-infinitive"], "hint": "*designed* bermakna pasif (*which are designed*).", "explanation": "**designed to break wave energy** adalah *noun + past participle (-ed)*.", "model": "noun + -ed (Past Participle)", "transcriptId": "T1", "readingRef": null, "rootWord": null}, {"id": 92, "module": "G", "skill": "noticing", "type": "mcq", "category": "Listening Transcript 1 (Noticing)", "prompt": "Di **Transcript 1**, kelompokkan frasa: *a reliable method **to stabilize the tidal flats***.", "context": "Gunakan transkrip tertulis (tanpa rekaman audio) di panel transkrip untuk *noticing* struktur noun phrase.", "answer": "noun + to-infinitive", "accepted": ["noun + to-infinitive"], "options": ["noun + preposition", "noun + -ed (Past Participle)", "noun + -ing (Present Participle)", "noun + to-infinitive"], "hint": "Menunjukkan tujuan/cara (*to + V1*).", "explanation": "**a reliable method to stabilize** adalah *noun + to-infinitive*.", "model": "noun + to-infinitive", "transcriptId": "T1", "readingRef": null, "rootWord": null}, {"id": 93, "module": "G", "skill": "noticing", "type": "mcq", "category": "Listening Transcript 1 (Noticing)", "prompt": "Di **Transcript 1**, preposisi apa yang dipakai dalam frasa *a dramatic drop ___ sediment loss*?", "context": "Gunakan transkrip tertulis (tanpa rekaman audio) di panel transkrip untuk *noticing* struktur noun phrase.", "answer": "in", "accepted": ["in"], "options": ["in", "of", "on", "with"], "hint": "Noun tren penurunan.", "explanation": "**a dramatic drop in sediment loss** — gunakan *in* untuk perubahan naik/turun.", "model": "in", "transcriptId": "T1", "readingRef": null, "rootWord": null}, {"id": 94, "module": "G", "skill": "noticing", "type": "input", "category": "Listening Transcript 1 (Noticing)", "prompt": "Lengkapi sesuai **Transcript 1**: *The council approved a proposal __________ the replanting project across twelve additional kilometres.*", "context": "Gunakan transkrip tertulis (tanpa rekaman audio) untuk melengkapi frasa.", "answer": "to expand", "accepted": ["to expand"], "options": [], "hint": "Dua kata: *to + verb*.", "explanation": "Kalimat asli Transcript 1: **a proposal to expand the replanting project** (*noun + to-infinitive*).", "model": "to expand", "transcriptId": "T1", "readingRef": null, "rootWord": null}, {"id": 95, "module": "G", "skill": "noticing", "type": "mcq", "category": "Listening Transcript 2 (Noticing)", "prompt": "Di **Transcript 2**, kelompokkan frasa: *low concrete planters **filled with native shrubs***.", "context": "Gunakan transkrip tertulis (tanpa rekaman audio) di panel transkrip untuk *noticing* struktur noun phrase.", "answer": "noun + -ed (Past Participle)", "accepted": ["noun + -ed (Past Participle)"], "options": ["noun + preposition", "noun + -ed (Past Participle)", "noun + -ing (Present Participle)", "noun + to-infinitive"], "hint": "*filled* = *which are filled* (pasif).", "explanation": "**filled with native shrubs** adalah *noun + past participle (-ed)*.", "model": "noun + -ed (Past Participle)", "transcriptId": "T2", "readingRef": null, "rootWord": null}, {"id": 96, "module": "G", "skill": "noticing", "type": "mcq", "category": "Listening Transcript 2 (Noticing)", "prompt": "Di **Transcript 2**, preposisi apa yang tepat pada frasa *direct access ___ the underground rail platform*?", "context": "Gunakan transkrip tertulis (tanpa rekaman audio) di panel transkrip untuk *noticing* struktur noun phrase.", "answer": "to", "accepted": ["to"], "options": ["to", "for", "in", "with"], "hint": "Akses menuju lokasi.", "explanation": "**direct access to the underground rail platform**.", "model": "to", "transcriptId": "T2", "readingRef": null, "rootWord": null}, {"id": 97, "module": "G", "skill": "noticing", "type": "mcq", "category": "Listening Transcript 2 (Noticing)", "prompt": "Di **Transcript 2**, kelompokkan frasa: *workers **travelling from outer suburbs***.", "context": "Gunakan transkrip tertulis (tanpa rekaman audio) di panel transkrip untuk *noticing* struktur noun phrase.", "answer": "noun + -ing (Present Participle)", "accepted": ["noun + -ing (Present Participle)"], "options": ["noun + preposition", "noun + -ed (Past Participle)", "noun + -ing (Present Participle)", "noun + to-infinitive"], "hint": "Makna aktif (*who travel*).", "explanation": "**workers travelling from outer suburbs** = *noun + -ing*.", "model": "noun + -ing (Present Participle)", "transcriptId": "T2", "readingRef": null, "rootWord": null}, {"id": 98, "module": "G", "skill": "noticing", "type": "mcq", "category": "Listening Transcript 2 (Noticing)", "prompt": "Di **Transcript 2**, preposisi apa yang dipakai dalam *a strong demand ___ secure overnight storage*?", "context": "Gunakan transkrip tertulis (tanpa rekaman audio) di panel transkrip untuk *noticing* struktur noun phrase.", "answer": "for", "accepted": ["for"], "options": ["for", "of", "to", "in"], "hint": "Permintaan akan sesuatu.", "explanation": "**a strong demand for secure overnight storage**.", "model": "for", "transcriptId": "T2", "readingRef": null, "rootWord": null}, {"id": 99, "module": "G", "skill": "noticing", "type": "input", "category": "Listening Transcript 2 (Noticing)", "prompt": "Dari **Transcript 2**, ketik 1 kata *adverb post-modifier* yang mengikuti *the unused railway depot*:", "context": "Gunakan transkrip tertulis (tanpa rekaman audio) untuk melengkapi frasa.", "answer": "nearby", "accepted": ["nearby"], "options": [], "hint": "Kata keterangan lokasi di akhir noun phrase.", "explanation": "Transcript 2: *the unused railway depot **nearby*** (*Adverb Phrase*).", "model": "nearby", "transcriptId": "T2", "readingRef": null, "rootWord": null}, {"id": 100, "module": "G", "skill": "noticing", "type": "mcq", "category": "Listening Transcript 2 (Noticing)", "prompt": "Di **Transcript 2**, kelompokkan frasa: *a small kiosk **serving local coffee***.", "context": "Gunakan transkrip tertulis (tanpa rekaman audio) di panel transkrip untuk *noticing* struktur noun phrase.", "answer": "noun + -ing (Present Participle)", "accepted": ["noun + -ing (Present Participle)"], "options": ["noun + preposition", "noun + -ed (Past Participle)", "noun + -ing (Present Participle)", "noun + to-infinitive"], "hint": "Makna aktif (*which serves local coffee*).", "explanation": "**a small kiosk serving local coffee** = *noun + -ing* (*Present Participle Clause*).", "model": "noun + -ing (Present Participle)", "transcriptId": "T2", "readingRef": null, "rootWord": null}], "reading": {"title": "Urban Microclimates and Rooftop Ecosystems", "subtitle": "How vegetated roofs reshape city temperatures, rainwater management, and local biodiversity.", "paragraphs": [{"label": "Paragraph A", "text": "Rapid urban expansion over the past three decades has produced a marked rise in ambient temperatures across major metropolitan areas. Dark asphalt roads and concrete towers absorb solar radiation throughout the day, creating pockets of trapped heat commonly referred to as urban heat islands. One practical response adopted by municipal planners is the installation of vegetated rooftop ecosystems—layers of engineered soil supporting drought-tolerant grasses, mosses, and native wildflowers. Rather than merely decorating skyscrapers, these living roofs represent a deliberate strategy to moderate local climates and cut energy consumption."}, {"label": "Paragraph B", "text": "The cooling potential of green roofs stems largely from evapotranspiration, a natural process involving the release of moisture from plant leaves into surrounding air. Measurements collected from pilot buildings in temperate cities show that rooftop surfaces planted with dense foliage can remain up to twenty degrees cooler than conventional tar roofs during peak summer afternoons. This reduction in surface temperature lowers the demand for indoor air conditioning, bringing measurable savings to commercial tenants and easing strain on municipal power grids."}, {"label": "Paragraph C", "text": "Beyond temperature control, vegetated roofs perform an equally vital role in stormwater management. During intense cloudbursts, impermeable streets funnel vast quantities of runoff straight into ageing drainage tunnels, often triggering localized flooding. In contrast, the porous substrate found on a rooftop garden behaves like a giant sponge, holding back rainwater before releasing it slowly through evaporation or filtered drainage pipes. Hydrologists studying dense city districts note that widespread adoption of such roofs could reduce peak storm runoff by nearly half."}, {"label": "Paragraph D", "text": "Critics frequently question whether the benefits outweigh the substantial upfront cost of structural reinforcement and ongoing maintenance. Older warehouses built without modern load-bearing calculations often require expensive steel bracing to carry saturated soil after heavy rain. Yet proponents point to the fact that green roofs double the lifespan of underlying waterproof membranes by shielding them from ultraviolet light and extreme temperature swings. When evaluated across a forty-year building cycle, the economic case for rooftop vegetation becomes considerably more persuasive."}]}, "transcripts": {"T1": {"title": "Transcript 1 — Coastal Ecology Lecture (Section 4 Style)", "context": "Seorang peneliti kelautan menjelaskan proyek pemulihan hutan mangrove di muara pesisir.", "lines": [{"speaker": "Lecturer", "text": "Good morning, everyone. Today I want to discuss our three-year survey of coastal estuaries suffering from severe shoreline erosion."}, {"speaker": "Lecturer", "text": "When our team first arrived, we noticed an alarming shortage of healthy mangrove seedlings along the northern bank. Decades of unchecked construction had left behind stretches of muddy sediment lacking natural root systems."}, {"speaker": "Lecturer", "text": "Our initial priority was simple: we needed a reliable method to stabilize the tidal flats before the monsoon season arrived. Volunteers collected thousands of propagules grown in community nurseries and planted them inside biodegradable bamboo cages designed to break wave energy."}, {"speaker": "Lecturer", "text": "By month eighteen, the zones restored with young mangroves showed a dramatic drop in sediment loss. Even better, divers surveying the submerged roots recorded a surprising abundance of juvenile crabs and tiny reef fish seeking shelter from strong currents."}, {"speaker": "Lecturer", "text": "Based on those encouraging findings, the council has approved a proposal to expand the replanting project across twelve additional kilometres of coastline next year."}]}, "T2": {"title": "Transcript 2 — Urban Mobility Briefing (Section 2 Style)", "context": "Seorang perencana kota mempresentasikan pembaruan koridor sepeda dan taman publik.", "lines": [{"speaker": "Guide", "text": "Welcome to the city transport briefing. I'll outline the main improvements planned for the Eastside Cycling Corridor starting this autumn."}, {"speaker": "Guide", "text": "First, commuters riding along River Street will notice a wider bike lane separated from heavy traffic by low concrete planters filled with native shrubs. This barrier should eliminate the constant danger posed by double-parked delivery vans."}, {"speaker": "Guide", "text": "At the central junction, we are building a sheltered bike hub with electronic lockers, repair stands, and direct access to the underground rail platform. Surveys indicated a strong demand for secure overnight storage among workers travelling from outer suburbs."}, {"speaker": "Guide", "text": "Finally, the unused railway depot nearby will be transformed into an open-air plaza featuring shaded benches, drinking fountains, and a small kiosk serving local coffee. It's a genuine commitment to making everyday commuting calmer, safer, and far more enjoyable."}]}}};
+    const MODULE_NAMES = {
+      A: "A · Preposisi Setelah Noun",
+      B: "B · Suffix & Bentuk Kata",
+      C: "C · Writing Task 1 & 2",
+      D: "D · Speaking Part 1–3",
+      E: "E · Peta 9 Post-Modifiers",
+      F: "F · Reading Noticing",
+      G: "G · Listening Transcripts"
+    };
+
+    const STORAGE_KEY = "ielts_np_100_state_v1";
+    let state = {
+      answers: {},      // id -> { value, correct }
+      bookmarks: {},    // id -> true
+      streak: 0,
+      filter: "ALL",
+      currentIdx: 0     // index inside filteredQuestions
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === "object") {
+          state = Object.assign(state, parsed);
+        }
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function normalizeText(s) {
+      return String(s || "")
+        .toLowerCase()
+        .replace(/[.,!?;:"'()]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function formatInlineMd(text) {
+      return String(text || "")
+        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*(.*?)\*/g, "<em>$1</em>");
+    }
+
+    function getFilteredQuestions() {
+      const f = state.filter;
+      if (f === "ALL") return DATA.questions;
+      if (f === "PROD") return DATA.questions.filter(q => q.skill === "production");
+      if (f === "NOTICE") return DATA.questions.filter(q => q.skill === "noticing");
+      if (f === "WRONG") return DATA.questions.filter(q => (state.answers[q.id] && !state.answers[q.id].correct) || state.bookmarks[q.id]);
+      return DATA.questions.filter(q => q.module === f);
+    }
+
+    function updateHeaderMetrics() {
+      const total = DATA.questions.length;
+      const answeredIds = Object.keys(state.answers);
+      const correctCount = answeredIds.filter(id => state.answers[id].correct).length;
+      document.getElementById("progressText").textContent = `Dijawab: ${answeredIds.length} / ${total}`;
+      document.getElementById("scoreText").textContent = `Benar: ${correctCount}`;
+      document.getElementById("streakText").textContent = `Streak: ${state.streak}`;
+      document.getElementById("progressBar").style.width = `${(answeredIds.length / total) * 100}%`;
+    }
+
+    function renderFilterButtons() {
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        const active = btn.getAttribute("data-filter") === state.filter;
+        btn.className = "filter-btn px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer " +
+          (active
+            ? "bg-slate-900 text-white shadow-xs"
+            : btn.getAttribute("data-filter") === "WRONG"
+              ? "bg-white border border-rose-200 text-rose-600 hover:bg-rose-50"
+              : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100");
+      });
+    }
+
+    function renderNavGrid(list) {
+      const grid = document.getElementById("navGrid");
+      document.getElementById("navCount").textContent = `${list.length} item`;
+      grid.innerHTML = "";
+      list.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        const rec = state.answers[q.id];
+        const isCurrent = idx === state.currentIdx;
+        const isBM = !!state.bookmarks[q.id];
+        let cls = "bg-slate-100 text-slate-600 hover:bg-slate-200";
+        if (rec && rec.correct) cls = "bg-emerald-500 text-white";
+        else if (rec && !rec.correct) cls = "bg-rose-500 text-white";
+        else if (isBM) cls = "bg-amber-400 text-slate-900";
+        if (isCurrent) cls += " ring-2 ring-indigo-600 ring-offset-1 font-extrabold";
+        btn.className = `h-7 rounded-md text-[11px] font-semibold transition cursor-pointer ${cls}`;
+        btn.textContent = q.id;
+        btn.addEventListener("click", () => {
+          state.currentIdx = idx;
+          saveState();
+          render();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderSourcePanel(q) {
+      const panel = document.getElementById("sourcePanel");
+      const title = document.getElementById("sourceTitle");
+      const body = document.getElementById("sourceBody");
+      if (q.readingRef) {
+        panel.classList.remove("hidden");
+        const p = DATA.reading.paragraphs.find(item => item.label === "Paragraph " + q.readingRef);
+        title.textContent = `${DATA.reading.title} — ${p ? p.label : ""}`;
+        body.innerHTML = p ? `<p>${p.text}</p>` : "";
+      } else if (q.transcriptId && DATA.transcripts[q.transcriptId]) {
+        panel.classList.remove("hidden");
+        const tr = DATA.transcripts[q.transcriptId];
+        title.textContent = tr.title;
+        body.innerHTML = `<p class="italic text-slate-500 mb-2">${tr.context}</p>` +
+          tr.lines.map(l => `<p><strong class="text-slate-900">${l.speaker}:</strong> ${l.text}</p>`).join("");
+      } else {
+        panel.classList.add("hidden");
+      }
+    }
+
+    function renderFeedback(q, rec) {
+      const box = document.getElementById("feedbackBox");
+      if (!rec) {
+        box.classList.add("hidden");
+        return;
+      }
+      box.classList.remove("hidden");
+      if (rec.correct) {
+        box.className = "mt-4 p-4 rounded-xl border text-xs sm:text-sm bg-emerald-50 border-emerald-200 text-emerald-900";
+        box.innerHTML = `<div class="font-bold mb-1">✓ Tepat!</div>
+          <p class="mb-1.5">${formatInlineMd(q.explanation)}</p>
+          <p class="text-emerald-800/90"><strong>Model:</strong> ${q.model}</p>`;
+      } else {
+        box.className = "mt-4 p-4 rounded-xl border text-xs sm:text-sm bg-rose-50 border-rose-200 text-rose-900";
+        box.innerHTML = `<div class="font-bold mb-1">✕ Kurang tepat (Jawaban kamu: <em>${rec.value || "(kosong)"}</em>)</div>
+          <p class="mb-1.5"><strong>Kunci utama:</strong> ${q.answer}</p>
+          <p class="mb-1.5">${formatInlineMd(q.explanation)}</p>
+          <p class="text-rose-800/90"><strong>Model:</strong> ${q.model}</p>`;
+      }
+    }
+
+    function render() {
+      updateHeaderMetrics();
+      renderFilterButtons();
+      const list = getFilteredQuestions();
+      renderNavGrid(list);
+
+      const card = document.getElementById("questionCard");
+      const empty = document.getElementById("emptyState");
+      if (list.length === 0) {
+        card.classList.add("hidden");
+        empty.classList.remove("hidden");
+        return;
+      }
+      card.classList.remove("hidden");
+      empty.classList.add("hidden");
+      if (state.currentIdx >= list.length) state.currentIdx = 0;
+      if (state.currentIdx < 0) state.currentIdx = list.length - 1;
+
+      const q = list[state.currentIdx];
+      const rec = state.answers[q.id];
+
+      document.getElementById("qNumberBadge").textContent = `Soal #${q.id}`;
+      const skillBadge = document.getElementById("qSkillBadge");
+      if (q.skill === "production") {
+        skillBadge.textContent = "Writing / Speaking Production";
+        skillBadge.className = "px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200";
+      } else {
+        skillBadge.textContent = "Noticing (Reading / Listening)";
+        skillBadge.className = "px-2.5 py-0.5 rounded-md text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200";
+      }
+      document.getElementById("qCategoryBadge").textContent = q.category;
+
+      const bmBtn = document.getElementById("btnBookmark");
+      if (state.bookmarks[q.id]) {
+        bmBtn.textContent = "★ Ditandai";
+        bmBtn.className = "text-xs font-semibold px-2.5 py-1 rounded-lg border border-amber-300 bg-amber-50 text-amber-700 cursor-pointer";
+      } else {
+        bmBtn.textContent = "☆ Tandai";
+        bmBtn.className = "text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-200 text-slate-500 hover:bg-amber-50 hover:text-amber-700 transition cursor-pointer";
+      }
+
+      document.getElementById("qContext").innerHTML = formatInlineMd(q.context);
+      document.getElementById("qPrompt").innerHTML = formatInlineMd(q.prompt);
+      renderSourcePanel(q);
+
+      document.getElementById("hintBox").classList.add("hidden");
+      document.getElementById("hintText").innerHTML = formatInlineMd(q.hint);
+
+      const area = document.getElementById("answerArea");
+      area.innerHTML = "";
+      const checkBtn = document.getElementById("btnCheck");
+
+      if (q.type === "mcq") {
+        checkBtn.classList.add("hidden");
+        q.options.forEach(opt => {
+          const b = document.createElement("button");
+          const selected = rec && rec.value === opt;
+          let cls = "w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm font-medium transition cursor-pointer ";
+          if (rec) {
+            if (opt === q.answer) cls += "bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold";
+            else if (selected && !rec.correct) cls += "bg-rose-50 border-rose-400 text-rose-900";
+            else cls += "bg-slate-50 border-slate-200 text-slate-500";
+          } else {
+            cls += "bg-white border-slate-200 text-slate-800 hover:border-indigo-400 hover:bg-indigo-50/40";
+          }
+          b.className = cls;
+          b.textContent = opt;
+          b.addEventListener("click", () => {
+            const isCorrect = opt === q.answer;
+            state.answers[q.id] = { value: opt, correct: isCorrect };
+            state.streak = isCorrect ? state.streak + 1 : 0;
+            saveState();
+            render();
+          });
+          area.appendChild(b);
+        });
+      } else {
+        checkBtn.classList.remove("hidden");
+        const input = document.createElement("input");
+        input.type = "text";
+        input.id = "textAnswerInput";
+        input.placeholder = q.type === "speaking" ? "Ketik frasa lisan terbaikmu..." : "Ketik jawabanmu di sini lalu tekan Enter...";
+        input.value = rec ? rec.value : "";
+        input.className = "w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition";
+        input.addEventListener("keydown", e => {
+          if (e.key === "Enter") checkCurrentAnswer();
+        });
+        area.appendChild(input);
+
+        // Quick preposition chips for Module A
+        if (q.module === "A") {
+          const chipRow = document.createElement("div");
+          chipRow.className = "flex flex-wrap gap-1.5 pt-1";
+          ["of", "in", "for", "on", "to", "with", "at", "between", "about"].forEach(prep => {
+            const c = document.createElement("button");
+            c.type = "button";
+            c.className = "px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-indigo-100 hover:text-indigo-700 transition cursor-pointer";
+            c.textContent = prep;
+            c.addEventListener("click", () => {
+              input.value = prep;
+              input.focus();
+            });
+            chipRow.appendChild(c);
+          });
+          area.appendChild(chipRow);
+        }
+      }
+
+      renderFeedback(q, rec);
+    }
+
+    function checkCurrentAnswer() {
+      const list = getFilteredQuestions();
+      if (!list.length) return;
+      const q = list[state.currentIdx];
+      if (q.type === "mcq") return;
+      const input = document.getElementById("textAnswerInput");
+      if (!input) return;
+      const val = input.value.trim();
+      const norm = normalizeText(val);
+      const isCorrect = q.accepted.some(acc => normalizeText(acc) === norm);
+      state.answers[q.id] = { value: val, correct: isCorrect };
+      state.streak = isCorrect ? state.streak + 1 : 0;
+      saveState();
+      render();
+    }
+
+    function renderStatsModal() {
+      const container = document.getElementById("statsContent");
+      container.innerHTML = "";
+      Object.keys(MODULE_NAMES).forEach(mod => {
+        const items = DATA.questions.filter(q => q.module === mod);
+        const answered = items.filter(q => state.answers[q.id]).length;
+        const correct = items.filter(q => state.answers[q.id] && state.answers[q.id].correct).length;
+        const pct = items.length ? Math.round((correct / items.length) * 100) : 0;
+        const row = document.createElement("div");
+        row.className = "p-3 rounded-xl bg-slate-50 border border-slate-200";
+        row.innerHTML = `
+          <div class="flex justify-between text-xs font-semibold text-slate-800 mb-1.5">
+            <span>${MODULE_NAMES[mod]}</span>
+            <span>${correct}/${items.length} benar (${answered} dijawab)</span>
+          </div>
+          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div class="h-full bg-indigo-600 rounded-full transition-all" style="width:${pct}%"></div>
+          </div>`;
+        container.appendChild(row);
+      });
+    }
+
+    // Wire events
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.getAttribute("data-filter");
+        state.currentIdx = 0;
+        saveState();
+        render();
+      });
+    });
+
+    document.getElementById("btnBackAll").addEventListener("click", () => {
+      state.filter = "ALL";
+      state.currentIdx = 0;
+      saveState();
+      render();
+    });
+
+    document.getElementById("btnCheck").addEventListener("click", checkCurrentAnswer);
+
+    document.getElementById("btnNext").addEventListener("click", () => {
+      const list = getFilteredQuestions();
+      if (!list.length) return;
+      state.currentIdx = (state.currentIdx + 1) % list.length;
+      saveState();
+      render();
+    });
+
+    document.getElementById("btnPrev").addEventListener("click", () => {
+      const list = getFilteredQuestions();
+      if (!list.length) return;
+      state.currentIdx = (state.currentIdx - 1 + list.length) % list.length;
+      saveState();
+      render();
+    });
+
+    document.getElementById("btnHint").addEventListener("click", () => {
+      document.getElementById("hintBox").classList.toggle("hidden");
+    });
+
+    document.getElementById("btnBookmark").addEventListener("click", () => {
+      const list = getFilteredQuestions();
+      if (!list.length) return;
+      const q = list[state.currentIdx];
+      if (state.bookmarks[q.id]) delete state.bookmarks[q.id];
+      else state.bookmarks[q.id] = true;
+      saveState();
+      render();
+    });
+
+    // Modals
+    document.getElementById("btnCheatSheet").addEventListener("click", () => document.getElementById("modalCheat").classList.remove("hidden"));
+    document.getElementById("closeCheat").addEventListener("click", () => document.getElementById("modalCheat").classList.add("hidden"));
+    document.getElementById("btnStats").addEventListener("click", () => {
+      renderStatsModal();
+      document.getElementById("modalStats").classList.remove("hidden");
+    });
+    document.getElementById("closeStats").addEventListener("click", () => document.getElementById("modalStats").classList.add("hidden"));
+    document.getElementById("btnResetAsk").addEventListener("click", () => document.getElementById("modalReset").classList.remove("hidden"));
+    document.getElementById("cancelReset").addEventListener("click", () => document.getElementById("modalReset").classList.add("hidden"));
+    document.getElementById("confirmReset").addEventListener("click", () => {
+      state.answers = {};
+      state.bookmarks = {};
+      state.streak = 0;
+      state.currentIdx = 0;
+      saveState();
+      document.getElementById("modalReset").classList.add("hidden");
+      render();
+    });
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>
