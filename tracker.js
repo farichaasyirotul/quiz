@@ -335,6 +335,18 @@
   })(["Causality, Voice & Agency","Hedging & Epistemic Modals","Inference & Implication","Information Integration & Context","Logical Relationships","Negation & Logical Equivalence","Proposition & Meaning Decomposition","Quantifier & Modifier Scope","Relational Shifts","Semantic Paraphrase Recognition"],
     {"Q1":6,"Q2":6,"Q3":6,"Q4":6,"Q5":6,"Q6":6,"Q7":6,"Q8":6,"Q9":6,"Q10":6,"Q11":0,"Q12":0,"Q13":0,"Q14":0,"Q15":0,"Q16":0,"Q17":0,"Q18":0,"Q19":0,"Q20":0,"Q21":4,"Q22":4,"Q23":4,"Q24":4,"Q25":4,"Q26":4,"Q27":4,"Q28":4,"Q29":4,"Q30":4,"Q31":5,"Q32":5,"Q33":5,"Q34":5,"Q35":5,"Q36":5,"Q37":5,"Q38":5,"Q39":5,"Q40":5,"Q41":1,"Q42":1,"Q43":1,"Q44":1,"Q45":1,"Q46":1,"Q47":1,"Q48":1,"Q49":1,"Q50":1,"Q51":7,"Q52":7,"Q53":7,"Q54":7,"Q55":7,"Q56":7,"Q57":7,"Q58":7,"Q59":7,"Q60":7,"Q61":8,"Q62":8,"Q63":8,"Q64":8,"Q65":8,"Q66":8,"Q67":8,"Q68":8,"Q69":8,"Q70":8,"Q71":9,"Q72":9,"Q73":9,"Q74":9,"Q75":9,"Q76":9,"Q77":9,"Q78":9,"Q79":9,"Q80":9,"Q81":2,"Q82":2,"Q83":2,"Q84":2,"Q85":2,"Q86":2,"Q87":2,"Q88":2,"Q89":2,"Q90":2,"Q91":3,"Q92":3,"Q93":3,"Q94":3,"Q95":3,"Q96":3,"Q97":3,"Q98":3,"Q99":3,"Q100":3});
 
+  readers.nounphrase100 = (function (topics, map) {
+    return function () {
+      var s = (read("ielts_np_100_state_v1") || {}).answers || {};
+      return summarize(Object.keys(s).filter(function (id) { return id in map; }),
+        function (id) { return s[id].correct; },
+        function (id) { return 1; },
+        function (id) { return !s[id].correct; },
+        function (id) { return topics[map[id]]; });
+    };
+  })(["A · Preposisi Setelah Noun","B · Suffix & Bentuk Kata","C · Writing Task 1 & 2","D · Speaking Part 1–3","E · Peta 9 Post-Modifiers","F · Reading Noticing","G · Listening Transcripts"],
+    {"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0,"8":0,"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"16":0,"17":0,"18":0,"19":0,"20":0,"21":1,"22":1,"23":1,"24":1,"25":1,"26":1,"27":1,"28":1,"29":1,"30":1,"31":1,"32":1,"33":1,"34":1,"35":1,"36":1,"37":1,"38":1,"39":1,"40":1,"41":2,"42":2,"43":2,"44":2,"45":2,"46":2,"47":2,"48":2,"49":2,"50":2,"51":2,"52":2,"53":2,"54":2,"55":2,"56":3,"57":3,"58":3,"59":3,"60":3,"61":3,"62":3,"63":3,"64":3,"65":3,"66":3,"67":3,"68":3,"69":3,"70":3,"71":4,"72":4,"73":4,"74":4,"75":4,"76":5,"77":5,"78":5,"79":5,"80":5,"81":5,"82":5,"83":5,"84":5,"85":5,"86":5,"87":5,"88":5,"89":6,"90":6,"91":6,"92":6,"93":6,"94":6,"95":6,"96":6,"97":6,"98":6,"99":6,"100":6});
+
   function stats(id) {
     if (readers[id]) return readers[id]();
     var s = read("ielts_quiz_" + id) || {};
@@ -380,7 +392,7 @@
     var original = Storage.prototype.setItem;
     Storage.prototype.setItem = function (key, value) {
       original.call(this, key, value);
-      if (/^(ielts_grammar_300_v1|conditional_mastery_v1|vp-stats|ielts_causative_50_v1|ielts_100_quiz_answers_v1|ielts_complex_v1|ielts_diag_state_v1|ielts_verbals_quiz_v1|ielts_line_graph_300_state_v1|ielts_map_quiz_50_v1|ielts_process_100_v1|ielts_bottleneck_drill_v1|ielts_speaking_300_state_v1|ielts_task2_300_state_v1|ielts_grammar_error_map_v1|ielts_v2_300_competence_state|ielts_grammar_mc_100_v1|cleft_mastery_state_v1|es_mastery_100q_v1|ielts_matching_100_v2|ielts_gp200_state_v1|ielts_mcq_100_diag_v1|ielts_mcq_100_master_v1|ielts_diag_v1|ielts_sd_mod1_state_v1|ielts_sd_all_modules_v1|ielts_sd_remedial_64_v1|parallel_mastery_150_v1|ielts_sli_diagnostic_30_v1|ielts_sli_diagnostic_100_v1)$/.test(key)) sync();
+      if (/^(ielts_grammar_300_v1|conditional_mastery_v1|vp-stats|ielts_causative_50_v1|ielts_100_quiz_answers_v1|ielts_complex_v1|ielts_diag_state_v1|ielts_verbals_quiz_v1|ielts_line_graph_300_state_v1|ielts_map_quiz_50_v1|ielts_process_100_v1|ielts_bottleneck_drill_v1|ielts_speaking_300_state_v1|ielts_task2_300_state_v1|ielts_grammar_error_map_v1|ielts_v2_300_competence_state|ielts_grammar_mc_100_v1|cleft_mastery_state_v1|es_mastery_100q_v1|ielts_matching_100_v2|ielts_gp200_state_v1|ielts_mcq_100_diag_v1|ielts_mcq_100_master_v1|ielts_diag_v1|ielts_sd_mod1_state_v1|ielts_sd_all_modules_v1|ielts_sd_remedial_64_v1|parallel_mastery_150_v1|ielts_sli_diagnostic_30_v1|ielts_sli_diagnostic_100_v1|ielts_np_100_state_v1)$/.test(key)) sync();
     };
     var back = document.createElement("a");
     back.href = "index.html";

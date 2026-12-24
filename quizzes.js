@@ -363,4 +363,13 @@ window.QUIZZES = [
     file: "B-Sematic.html",
     total: 100
   },
+  {
+    id: "nounphrase100",
+    skill: "Grammar",
+    type: "Kuis",
+    title: "IELTS Noun Phrase Interactive Quiz — 100 Soal",
+    desc: "Information that comes after the noun: post-modifiers untuk IELTS (preposisi, suffix, Writing, Speaking, Reading, Listening).",
+    file: "after-noun-NP.html",
+    total: 100
+  },
 ];
