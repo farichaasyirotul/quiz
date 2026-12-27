@@ -347,6 +347,18 @@
   })(["A · Preposisi Setelah Noun","B · Suffix & Bentuk Kata","C · Writing Task 1 & 2","D · Speaking Part 1–3","E · Peta 9 Post-Modifiers","F · Reading Noticing","G · Listening Transcripts"],
     {"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0,"8":0,"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"16":0,"17":0,"18":0,"19":0,"20":0,"21":1,"22":1,"23":1,"24":1,"25":1,"26":1,"27":1,"28":1,"29":1,"30":1,"31":1,"32":1,"33":1,"34":1,"35":1,"36":1,"37":1,"38":1,"39":1,"40":1,"41":2,"42":2,"43":2,"44":2,"45":2,"46":2,"47":2,"48":2,"49":2,"50":2,"51":2,"52":2,"53":2,"54":2,"55":2,"56":3,"57":3,"58":3,"59":3,"60":3,"61":3,"62":3,"63":3,"64":3,"65":3,"66":3,"67":3,"68":3,"69":3,"70":3,"71":4,"72":4,"73":4,"74":4,"75":4,"76":5,"77":5,"78":5,"79":5,"80":5,"81":5,"82":5,"83":5,"84":5,"85":5,"86":5,"87":5,"88":5,"89":6,"90":6,"91":6,"92":6,"93":6,"94":6,"95":6,"96":6,"97":6,"98":6,"99":6,"100":6});
 
+  readers.ellipsis2 = (function (topics, map) {
+    return function () {
+      var s = (read("es_mastery_state_v1") || {}).answers || {};
+      return summarize(Object.keys(s).filter(function (id) { return id in map && (s[id].revealed || s[id].isCorrect); }),
+        function (id) { return s[id].isCorrect; },
+        function (id) { return s[id].attempts || 1; },
+        function (id) { return !s[id].isCorrect; },
+        function (id) { return topics[map[id]]; });
+    };
+  })(["Basic Grammar","Intermediate Grammar","Advanced Grammar","Super Advanced Grammar","Integrated Ellipsis & Substitution","IELTS Reading Application","IELTS Listening Application","IELTS Writing Application","IELTS Speaking Application"],
+    {"P1-01":0,"P1-02":0,"P1-03":0,"P1-04":0,"P1-05":0,"P1-06":0,"P1-07":0,"P1-08":0,"P1-09":0,"P1-10":0,"P2-01":1,"P2-02":1,"P2-03":1,"P2-04":1,"P2-05":1,"P2-06":1,"P2-07":1,"P2-08":1,"P2-09":1,"P2-10":1,"P2-11":1,"P2-12":1,"P2-13":1,"P2-14":1,"P2-15":1,"P3-01":2,"P3-02":2,"P3-03":2,"P3-04":2,"P3-05":2,"P3-06":2,"P3-07":2,"P3-08":2,"P3-09":2,"P3-10":2,"P3-11":2,"P3-12":2,"P3-13":2,"P3-14":2,"P3-15":2,"P4-01":3,"P4-02":3,"P4-03":3,"P4-04":3,"P4-05":3,"P4-06":3,"P4-07":3,"P4-08":3,"P4-09":3,"P4-10":3,"P4-11":3,"P4-12":3,"P4-13":3,"P4-14":3,"P4-15":3,"P5-01":4,"P5-02":4,"P5-03":4,"P5-04":4,"P5-05":4,"P5-06":4,"P5-07":4,"P5-08":4,"P5-09":4,"P5-10":4,"P5-11":4,"P5-12":4,"P5-13":4,"P5-14":4,"P5-15":4,"P6-01":5,"P6-02":5,"P6-03":5,"P6-04":5,"P6-05":5,"P6-06":5,"P6-07":5,"P6-08":5,"P7-01":6,"P7-02":6,"P7-03":6,"P7-04":6,"P7-05":6,"P8-01":7,"P8-02":7,"P8-03":7,"P8-04":7,"P8-05":7,"P8-06":7,"P8-07":7,"P8-08":7,"P8-09":7,"P8-10":7,"P8-11":7,"P8-12":7,"P9-01":8,"P9-02":8,"P9-03":8,"P9-04":8,"P9-05":8});
+
   function stats(id) {
     if (readers[id]) return readers[id]();
     var s = read("ielts_quiz_" + id) || {};
@@ -392,7 +404,7 @@
     var original = Storage.prototype.setItem;
     Storage.prototype.setItem = function (key, value) {
       original.call(this, key, value);
-      if (/^(ielts_grammar_300_v1|conditional_mastery_v1|vp-stats|ielts_causative_50_v1|ielts_100_quiz_answers_v1|ielts_complex_v1|ielts_diag_state_v1|ielts_verbals_quiz_v1|ielts_line_graph_300_state_v1|ielts_map_quiz_50_v1|ielts_process_100_v1|ielts_bottleneck_drill_v1|ielts_speaking_300_state_v1|ielts_task2_300_state_v1|ielts_grammar_error_map_v1|ielts_v2_300_competence_state|ielts_grammar_mc_100_v1|cleft_mastery_state_v1|es_mastery_100q_v1|ielts_matching_100_v2|ielts_gp200_state_v1|ielts_mcq_100_diag_v1|ielts_mcq_100_master_v1|ielts_diag_v1|ielts_sd_mod1_state_v1|ielts_sd_all_modules_v1|ielts_sd_remedial_64_v1|parallel_mastery_150_v1|ielts_sli_diagnostic_30_v1|ielts_sli_diagnostic_100_v1|ielts_np_100_state_v1)$/.test(key)) sync();
+      if (/^(ielts_grammar_300_v1|conditional_mastery_v1|vp-stats|ielts_causative_50_v1|ielts_100_quiz_answers_v1|ielts_complex_v1|ielts_diag_state_v1|ielts_verbals_quiz_v1|ielts_line_graph_300_state_v1|ielts_map_quiz_50_v1|ielts_process_100_v1|ielts_bottleneck_drill_v1|ielts_speaking_300_state_v1|ielts_task2_300_state_v1|ielts_grammar_error_map_v1|ielts_v2_300_competence_state|ielts_grammar_mc_100_v1|cleft_mastery_state_v1|es_mastery_100q_v1|ielts_matching_100_v2|ielts_gp200_state_v1|ielts_mcq_100_diag_v1|ielts_mcq_100_master_v1|ielts_diag_v1|ielts_sd_mod1_state_v1|ielts_sd_all_modules_v1|ielts_sd_remedial_64_v1|parallel_mastery_150_v1|ielts_sli_diagnostic_30_v1|ielts_sli_diagnostic_100_v1|ielts_np_100_state_v1|es_mastery_state_v1)$/.test(key)) sync();
     };
     var back = document.createElement("a");
     back.href = "index.html";

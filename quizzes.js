@@ -372,4 +372,21 @@ window.QUIZZES = [
     file: "after-noun-NP.html",
     total: 100
   },
+  {
+    id: "ellipsis2",
+    skill: "Grammar",
+    type: "Kuis",
+    title: "Ellipsis & Substitution Mastery — Academic & IELTS 16–20",
+    desc: "Latihan 100 soal ellipsis dan substitution, dari dasar sampai penerapan di Reading, Listening, Writing, dan Speaking.",
+    file: "ellipsis_substitution_mastery_academic_ielts_16_20.html",
+    total: 100
+  },
+  {
+    id: "ellipsis-dossier",
+    skill: "Materi",
+    type: "Materi",
+    title: "Ellipsis & Substitution Mastery — Dossier Sintaksis & IELTS",
+    desc: "Dossier sintaksis ellipsis dan substitution untuk dibaca sebelum atau sesudah latihan.",
+    file: "Ellipsis___Substitution_Mastery_—_Dossier_Sintaksis___IELT.html"
+  },
 ];
