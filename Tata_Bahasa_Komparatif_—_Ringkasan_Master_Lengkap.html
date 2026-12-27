@@ -1,0 +1,3089 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Tata Bahasa Komparatif — Ringkasan Master Lengkap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Tinted soft tokens derived for semantic badges/highlights */
+      --tag-warm-bg: #f5e6c4;
+      --tag-teal-bg: #e5eff2;
+      --tag-pine-bg: #e5f0eb;
+      --tag-error-bg: #fbeae8;
+      --btn-secondary-border: #c8c4b8;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Geist Mono', ui-monospace, monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 2. Shared semantic & focus tokens */
+      --positive: #2b6e52;
+      --warning: #d99000;
+      --focus: #1f4e5f;
+
+      /* 3. Narrative type scale */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.6rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* 4. Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* 5. Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout Grid */
+    .page-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px;
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Masthead */
+    .masthead {
+      margin-bottom: var(--space-2xl);
+    }
+
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.1875rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+      max-width: 22ch;
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xl);
+      max-width: 65ch;
+    }
+
+    /* Overview KPI / Pillar Grid */
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .figure-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+    }
+
+    .figure-card-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .figure-card-text {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Sidebar Dossier Index */
+    .sidebar {
+      position: sticky;
+      top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    .aside-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .progress-readout {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: var(--space-xs);
+    }
+
+    .progress-num {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.5rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--secondary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--outline-variant);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      margin-bottom: var(--space-md);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: 0.375rem var(--space-sm);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .toc-link:hover {
+      background: var(--surface-container-high);
+    }
+
+    .toc-link-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-width: 0;
+    }
+
+    .toc-link-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toc-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1.5px solid var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+
+    .toc-status-dot.done {
+      background: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* Mobile TOC strip */
+    .mobile-toc {
+      display: none;
+      margin-bottom: var(--space-xl);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    /* Narrative Chapters */
+    .narrative-main {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+
+    .chapter {
+      padding-top: var(--space-sm);
+    }
+
+    .chapter-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .chapter-header-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .chapter-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .chapter-deck {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg);
+      max-width: 65ch;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+
+    .sub-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: var(--space-lg) 0 var(--space-sm);
+      letter-spacing: -0.01em;
+    }
+
+    /* Mastery Toggle Button */
+    .mastery-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.3125rem 0.65rem;
+      min-height: 36px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--btn-secondary-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .mastery-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .mastery-btn[aria-pressed="true"] {
+      background: var(--positive);
+      color: var(--on-error);
+      border-color: var(--positive);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      margin: var(--space-md) 0 var(--space-lg);
+    }
+
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    table.briefing-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: 0.75rem var(--space-md);
+      white-space: nowrap;
+    }
+
+    table.briefing-table tbody td {
+      padding: 0.75rem var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    table.briefing-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Syntax & Example Styling */
+    .en-ex {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.03em;
+      color: var(--on-surface);
+    }
+
+    .en-highlight {
+      font-weight: 700;
+      font-style: normal;
+      color: var(--secondary);
+    }
+
+    .syntax-formula {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      display: inline-block;
+    }
+
+    .tag-chip {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+      background: var(--tag-warm-bg);
+      color: var(--tertiary);
+    }
+
+    .tag-chip.teal {
+      background: var(--tag-teal-bg);
+      color: var(--secondary);
+    }
+
+    .tag-chip.pine {
+      background: var(--tag-pine-bg);
+      color: var(--positive);
+    }
+
+    .tag-chip.error {
+      background: var(--tag-error-bg);
+      color: var(--error);
+    }
+
+    /* Two-column comparison cards */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0 var(--space-lg);
+    }
+
+    .rule-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .rule-card-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    .rule-card-label.danger {
+      color: var(--error);
+    }
+
+    .rule-card-label.success {
+      color: var(--positive);
+    }
+
+    .rule-list {
+      margin: var(--space-sm) 0 0;
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: 0.9375rem;
+    }
+
+    /* Callout band */
+    .callout-band {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+      margin: var(--space-md) 0 var(--space-lg);
+      max-width: 68ch;
+    }
+
+    .callout-band.warning {
+      border-left-color: var(--data-2);
+    }
+
+    .callout-band-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .callout-band.warning .callout-band-title {
+      color: var(--tertiary);
+    }
+
+    /* Interactive Lab Panels */
+    .lab-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 2px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .lab-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .lab-eyebrow {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+    }
+
+    .lab-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Controls inside Labs */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      flex: 1 1 180px;
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    .field-select,
+    .field-input {
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--btn-secondary-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      width: 100%;
+    }
+
+    .field-select {
+      padding-right: 2rem;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--btn-secondary-border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+
+    .btn-chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .chip-btn {
+      min-height: 40px;
+      padding: 0.375rem 0.85rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--btn-secondary-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .chip-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .chip-btn[aria-pressed="true"],
+    .chip-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Lab Output Boxes */
+    .lab-output {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .morphology-triplet {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .morph-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .morph-box-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .morph-box-word {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--secondary);
+    }
+
+    /* Syntax Constituent Diagram */
+    .constituent-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+
+    .constituent-node {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top-width: 3px;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      flex: 1 1 160px;
+    }
+
+    .constituent-node.mod {
+      border-top-color: var(--data-2);
+    }
+
+    .constituent-node.head {
+      border-top-color: var(--data-1);
+    }
+
+    .constituent-node.comp {
+      border-top-color: var(--data-3);
+    }
+
+    .constituent-role {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .constituent-text {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+    }
+
+    /* Range Slider */
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    /* Ellipsis X-Ray */
+    .ellipsis-sentence {
+      font-family: var(--font-headline);
+      font-size: 1.3125rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .ellipsis-ghost {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-style: normal;
+      font-weight: 600;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0.05rem 0.45rem;
+      border-radius: var(--badge-radius);
+      margin: 0 0.15rem;
+      vertical-align: baseline;
+    }
+
+    .ellipsis-ghost.hidden-mode {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: 1px dashed var(--btn-secondary-border);
+    }
+
+    /* Chart / SVG Wrap */
+    .svg-stage {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 170px;
+      margin: var(--space-sm) 0 var(--space-md);
+    }
+
+    /* Upgrader Steps */
+    .upgrade-stage-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .band-badge {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--badge-radius);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Diagnostic Quiz */
+    .quiz-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+
+    .quiz-prompt {
+      font-weight: 600;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt {
+      min-height: 44px;
+      text-align: left;
+      padding: 0.55rem 0.85rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--btn-secondary-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt:hover {
+      background: var(--surface-container);
+    }
+
+    .quiz-opt.selected-correct {
+      background: var(--tag-pine-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    .quiz-opt.selected-wrong {
+      background: var(--tag-error-bg);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 600;
+    }
+
+    .quiz-feedback {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      background: var(--surface-container);
+    }
+
+    .quiz-feedback.ok {
+      border-left: 3px solid var(--positive);
+    }
+
+    .quiz-feedback.err {
+      border-left: 3px solid var(--error);
+    }
+
+    .sources-footer {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-lg);
+      border-top: var(--section-rule);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        display: none;
+      }
+      .mobile-toc {
+        display: block;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+      }
+      .lab-card {
+        padding: var(--space-md);
+      }
+      .controls-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">RINGKASAN MASTER</span>
+          <span class="dossier-meta">TATA BAHASA KOMPARATIF · SINTAKSIS, SEMANTIK &amp; IELTS</span>
+        </div>
+        <span class="dossier-meta" id="header-progress-meta">10 MODUL · 0/10 DIKUASAI</span>
+      </div>
+
+      <h1 class="display-title">Tata Bahasa Komparatif: Panduan Lengkap Struktur &amp; Makna</h1>
+      <p class="standfirst">
+        Konstruksi komparatif membandingkan tingkat kualitas, kuantitas, cara, atau perubahan antara dua atau lebih entitas. Ringkasan ini membedah arsitektur frasa, klausa, elipsis, korelasi proporsional, hingga penerapannya untuk IELTS Writing &amp; Speaking Band 7.0–8.5+.
+      </p>
+
+      <div class="pillar-grid">
+        <article class="figure-card">
+          <div class="figure-card-head">
+            <span class="index-num">PRINSIP 01</span>
+            <span class="tag-chip teal">SINTAKSIS</span>
+          </div>
+          <h2 class="figure-card-title">Bukan Fungsi Sintaksis Baru</h2>
+          <p class="figure-card-text">
+            Bentuk <em>comparative</em> dan <em>superlative</em> adalah perubahan morfologis dari kelas kata <em>adjective</em> atau <em>adverb</em> yang tetap mengisi fungsi predikatif setelah <em>linking verb</em>, penjelas frasa benda, atau adverbial.
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <div class="figure-card-head">
+            <span class="index-num">PRINSIP 02</span>
+            <span class="tag-chip pine">PARALELISME</span>
+          </div>
+          <h2 class="figure-card-title">Kesetaraan Unsur Pembanding</h2>
+          <p class="figure-card-text">
+            Konjungsi <em>than</em> dan <em>as…as</em> menuntut elemen di kedua sisi setara secara bentuk dan logika: bandingkan <em>to be rich</em> dengan <em>to be poor</em>, serta <em>sales in Asia</em> dengan <em>those in Europe</em>.
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <div class="figure-card-head">
+            <span class="index-num">PRINSIP 03</span>
+            <span class="tag-chip">PRAGMATIK &amp; IELTS</span>
+          </div>
+          <h2 class="figure-card-title">Spektrum Presisi Derajat</h2>
+          <p class="figure-card-text">
+            Penguasaan modifier derajat (<em>slightly</em> vs <em>considerably</em>), negasi pragmatis (<em>not better</em> vs <em>no better</em>), dan elipsis terukur membedakan kalimat datar Band 6 dari tulisan akurat Band 8+.
+          </p>
+        </article>
+      </div>
+
+      <!-- Mobile Index -->
+      <nav class="mobile-toc" aria-label="Daftar Isi Modul">
+        <h2 class="aside-title">Navigasi 10 Modul &amp; Evaluasi</h2>
+        <div class="controls-row" style="margin-bottom: 0;">
+          <div class="field-group">
+            <label for="mobile-jump-select" class="field-label">Lompat ke Bagian</label>
+            <select id="mobile-jump-select" class="field-select" onchange="jumpToSection(this.value)">
+              <option value="sec-01">01. Comparative Adjective — Dasar</option>
+              <option value="sec-02">02. Comparative Adjective Phrase (AdjP)</option>
+              <option value="sec-03">03. Negative Comparative AdjP</option>
+              <option value="sec-04">04. Comparative Adverb</option>
+              <option value="sec-05">05. Comparative Clauses</option>
+              <option value="sec-06">06. Comparative Ellipsis</option>
+              <option value="sec-07">07. Correlative Comparative</option>
+              <option value="sec-08">08. Double Comparative</option>
+              <option value="sec-09">09. Quantifiers &amp; Determiners</option>
+              <option value="sec-10">10. Konstruksi Lanjutan &amp; IELTS</option>
+              <option value="sec-quiz">Evaluasi: Kuis Diagnostik (10 Soal)</option>
+            </select>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- MAIN TWO-COLUMN LAYOUT -->
+    <div class="page-grid">
+      <main class="narrative-main">
+
+        <!-- =========================================================
+             MODUL 01: COMPARATIVE ADJECTIVE — BASIC
+        ========================================================== -->
+        <section id="sec-01" class="chapter">
+          <div class="chapter-header">
+            <div class="chapter-header-meta">
+              <span class="dossier-pill">MODUL 01</span>
+              <span class="dossier-meta">MORFOLOGI &amp; BENTUK DASAR</span>
+            </div>
+            <button type="button" class="mastery-btn" id="btn-master-01" aria-pressed="false" onclick="toggleModuleMastered('01')">
+              Tandai Dikuasai
+            </button>
+          </div>
+
+          <h2 class="chapter-title">Comparative Adjective — Dasar Pembentukan</h2>
+          <p class="chapter-deck">
+            Membandingkan tingkat suatu sifat antara dua entitas menggunakan infleksi akhiran <em>-er</em>, perifrastik <em>more/less</em>, atau pola kesetaraan <em>as…as</em>.
+          </p>
+
+          <p class="prose">
+            Dalam bahasa Inggris, derajat kualitas terbagi menjadi tiga tingkat: <strong>Positive Degree</strong> (tanpa perbandingan, mis. <em>slow, happy</em>), <strong>Comparative Degree</strong> (membandingkan dua hal, mis. <em>slower, happier</em>), dan <strong>Superlative Degree</strong> (membandingkan tiga hal atau lebih untuk menunjukkan batas tertinggi/terendah, mis. <em>slowest, happiest</em>).
+          </p>
+
+          <div class="table-wrap">
+            <table class="briefing-table">
+              <thead>
+                <tr>
+                  <th>Struktur</th>
+                  <th>Pola Gramatikal</th>
+                  <th>Contoh</th>
+                  <th>Makna &amp; Fungsi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Inferior/Superior 1 Suku Kata</strong></td>
+                  <td><span class="syntax-formula">Adj + -er + than</span></td>
+                  <td><span class="en-ex"><span class="en-highlight">taller than</span></span></td>
+                  <td>Lebih tinggi daripada (kata sifat pendek)</td>
+                </tr>
+                <tr>
+                  <td><strong>Multi-suku Kata (Lebih)</strong></td>
+                  <td><span class="syntax-formula">more + Adj + than</span></td>
+                  <td><span class="en-ex"><span class="en-highlight">more expensive than</span></span></td>
+                  <td>Lebih mahal daripada (2+ suku kata)</td>
+                </tr>
+                <tr>
+                  <td><strong>Multi-suku Kata (Kurang)</strong></td>
+                  <td><span class="syntax-formula">less + Adj + than</span></td>
+                  <td><span class="en-ex"><span class="en-highlight">less effective than</span></span></td>
+                  <td>Kurang efektif daripada (kebalikan <em>more</em>)</td>
+                </tr>
+                <tr>
+                  <td><strong>Kesetaraan (Equality)</strong></td>
+                  <td><span class="syntax-formula">as + Adj + as</span></td>
+                  <td><span class="en-ex"><span class="en-highlight">as tall as</span></span></td>
+                  <td>Sama tingginya dengan (derajat setara)</td>
+                </tr>
+                <tr>
+                  <td><strong>Ketidaksetaraan (Inequality)</strong></td>
+                  <td><span class="syntax-formula">not as/so + Adj + as</span></td>
+                  <td><span class="en-ex"><span class="en-highlight">not as tall as</span></span></td>
+                  <td>Tidak setinggi (<em>not so…as</em> lebih jarang/formal)</td>
+                </tr>
+                <tr>
+                  <td><strong>Bentuk Tidak Beraturan</strong></td>
+                  <td><span class="syntax-formula">Irregular + than</span></td>
+                  <td><span class="en-ex"><span class="en-highlight">better, worse, farther</span></span></td>
+                  <td>Berubah akar kata tanpa <em>-er</em> atau <em>more</em></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-heading">Kaidah Suku Kata, Pengejaan &amp; Bentuk Irregular</h3>
+          <div class="split-grid">
+            <div class="rule-card">
+              <span class="rule-card-label">Aturan Suku Kata &amp; Ejaan</span>
+              <ul class="rule-list">
+                <li><strong>1 suku kata:</strong> Tambah <em>-er/-est</em> (<span class="en-ex">low → lower → lowest</span>).</li>
+                <li><strong>Pola CVC (Konsonan-Vokal-Konsonan):</strong> Gandakan konsonan akhir (<span class="en-ex">big → bigger</span>, <span class="en-ex">hot → hotter</span>).</li>
+                <li><strong>2 suku kata berakhiran -y:</strong> Ubah <em>-y</em> menjadi <em>-i</em> lalu tambah <em>-er/-est</em> (<span class="en-ex">healthy → healthier</span>, <span class="en-ex">happy → happier</span>).</li>
+                <li><strong>2 suku kata berakhiran -ow, -er, -le, -et:</strong> Umumnya mengambil <em>-er</em> (<span class="en-ex">narrower, cleverer, simpler, quieter</span>).</li>
+                <li><strong>2+ suku kata lainnya:</strong> Gunakan <em>more/less</em> (<span class="en-ex">more handsome, more careful, more comfortable</span>).</li>
+              </ul>
+            </div>
+
+            <div class="rule-card">
+              <span class="rule-card-label">Daftar Irregular Wajib Hafal</span>
+              <ul class="rule-list">
+                <li><strong>good / well:</strong> <span class="en-ex">better → best</span></li>
+                <li><strong>bad / badly:</strong> <span class="en-ex">worse → worst</span></li>
+                <li><strong>far:</strong> <span class="en-ex">farther / further → farthest / furthest</span> (<em>further</em> lebih umum untuk makna abstrak/tambahan).</li>
+                <li><strong>little:</strong> <span class="en-ex">less → least</span></li>
+                <li><strong>much / many:</strong> <span class="en-ex">more → most</span></li>
+                <li><strong>old:</strong> <span class="en-ex">older / elder → oldest / eldest</span> (<em>elder/eldest</em> khusus hubungan keluarga, tanpa <em>than</em>).</li>
+                <li><strong>late:</strong> <span class="en-ex">later → latest</span> (waktu/urutan).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout-band warning">
+            <h4 class="callout-band-title">Jebakan Klasik: Satu Penanda Perbandingan Saja</h4>
+            <p class="prose" style="margin-bottom: var(--space-xs);">
+              Jangan pernah menggabungkan <em>more</em> dengan akhiran <em>-er</em> atau bentuk irregular (*double marking*), dan bedakan konjungsi <strong>than</strong> (perbandingan) dengan adverbia waktu <strong>then</strong> (lalu/kemudian).
+            </p>
+            <p class="prose" style="margin-bottom: 0;">
+              <span class="tag-chip error">SALAH</span> <span class="en-ex">This one is more better. / She is taller then me.</span><br>
+              <span class="tag-chip pine">BENAR</span> <span class="en-ex">This one is better. / She is taller than me.</span>
+            </p>
+          </div>
+
+          <!-- INTERACTIVE LAB 1 -->
+          <div class="lab-card" id="lab-01">
+            <div class="lab-header">
+              <div class="lab-title-group">
+                <span class="lab-eyebrow">LABORATORIUM MORFOLOGI 01</span>
+                <h3 class="lab-title">Penguji Pembentukan Comparative &amp; Detektor Jebakan</h3>
+              </div>
+              <span class="tag-chip teal">INTERAKTIF</span>
+            </div>
+
+            <div class="controls-row">
+              <div class="field-group">
+                <label for="morph-select" class="field-label">Pilih Kata Sifat Uji</label>
+                <select id="morph-select" class="field-select" onchange="renderMorphologyLab()">
+                  <option value="tall">tall (1 suku kata standar)</option>
+                  <option value="big">big (1 suku kata CVC doubling)</option>
+                  <option value="healthy">healthy (2 suku kata -y → -ier)</option>
+                  <option value="narrow">narrow (2 suku kata -ow)</option>
+                  <option value="simple">simple (2 suku kata -le)</option>
+                  <option value="vain">vain (1 suku kata: jebakan *more vain)</option>
+                  <option value="expensive">expensive (3 suku kata)</option>
+                  <option value="good">good (irregular)</option>
+                  <option value="bad">bad (irregular)</option>
+                  <option value="far">far (irregular ganda)</option>
+                  <option value="old">old (older vs elder)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="lab-output" id="morph-output">
+              <div class="morphology-triplet">
+                <div class="morph-box">
+                  <span class="morph-box-label">Positive</span>
+                  <span class="morph-box-word" id="m-pos">tall</span>
+                </div>
+                <div class="morph-box">
+                  <span class="morph-box-label">Comparative</span>
+                  <span class="morph-box-word" id="m-comp">taller</span>
+                </div>
+                <div class="morph-box">
+                  <span class="morph-box-label">Superlative</span>
+                  <span class="morph-box-word" id="m-super">the tallest</span>
+                </div>
+              </div>
+              <p class="prose" id="m-rule" style="margin-bottom: var(--space-xs);"></p>
+              <p class="prose" id="m-examples" style="margin-bottom: 0;"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             MODUL 02: COMPARATIVE ADJECTIVE PHRASE (AdjP)
+        ========================================================== -->
+        <section id="sec-02" class="chapter">
+          <div class="chapter-header">
+            <div class="chapter-header-meta">
+              <span class="dossier-pill">MODUL 02</span>
+              <span class="dossier-meta">STRUKTUR FRASA ADJEKTIVA</span>
+            </div>
+            <button type="button" class="mastery-btn" id="btn-master-02" aria-pressed="false" onclick="toggleModuleMastered('02')">
+              Tandai Dikuasai
+            </button>
+          </div>
+
+          <h2 class="chapter-title">Comparative Adjective Phrase (AdjP)</h2>
+          <p class="chapter-deck">
+            Frasa adjektiva komparatif tidak berhenti pada kata sifatnya saja, melainkan dibangun oleh pengubah derajat di depan inti dan komplemen pembanding di belakangnya.
+          </p>
+
+          <p class="prose">
+            Secara sintaksis, inti (<strong>Head</strong>) sebuah Adjective Phrase dapat berada di awal, tengah, atau akhir frasa, dikelilingi oleh <em>dependents</em> berupa <strong>Degree Modifier</strong> (adverbia penguat/pelemah) dan <strong>Comparative Complement</strong> (frasa preposisional <em>than + NP</em> atau klausa <em>than + S + V</em>). Pada frasa <span class="en-ex">considerably more expensive than before</span>, kata sifat <em>expensive</em> (bersama penanda komparatif <em>more</em>) berfungsi sebagai Head, <em>considerably</em> sebagai Pre-Modifier derajat, dan <em>than before</em> sebagai Complement.
+          </p>
+
+          <div class="table-wrap">
+            <table class="briefing-table">
+              <thead>
+                <tr>
+                  <th>Tingkat Selisih</th>
+                  <th>Degree Modifier (Pre-M)</th>
+                  <th>Pola Target</th>
+                  <th>Contoh Kalimat Akademik &amp; Alami</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="tag-chip pine">SELISIH BESAR</span></td>
+                  <td><span class="syntax-formula">much, far, a lot, considerably, significantly, way, a good deal, quite</span></td>
+                  <td>+ Comparative (<span class="en-ex">-er / more / less</span>)</td>
+                  <td><span class="en-ex">The journey is <span class="en-highlight">far longer</span> than I anticipated.</span><br><span class="en-ex">Public transport is <span class="en-highlight">considerably cheaper</span> than driving.</span></td>
+                </tr>
+                <tr>
+                  <td><span class="tag-chip pine">SELISIH BESAR (EQ)</span></td>
+                  <td><span class="syntax-formula">nowhere near, not nearly, not at all</span></td>
+                  <td>+ <span class="en-ex">as + Adj + as</span></td>
+                  <td><span class="en-ex">The new restaurant is <span class="en-highlight">nowhere near as crowded as</span> the one downtown.</span></td>
+                </tr>
+                <tr>
+                  <td><span class="tag-chip pine">PUNCAK KELOMPOK</span></td>
+                  <td><span class="syntax-formula">by far</span></td>
+                  <td>+ Superlative</td>
+                  <td><span class="en-ex">He is <span class="en-highlight">by far the most</span> talented musician in the band.</span></td>
+                </tr>
+                <tr>
+                  <td><span class="tag-chip">SELISIH TIPIS</span></td>
+                  <td><span class="syntax-formula">a bit, a little, slightly, marginally, not much</span></td>
+                  <td>+ Comparative (<span class="en-ex">-er / more / less</span>)</td>
+                  <td><span class="en-ex">The coffee is <span class="en-highlight">slightly colder</span> than I prefer.</span><br><span class="en-ex">This option is <span class="en-highlight">not much cheaper</span> than yours.</span></td>
+                </tr>
+                <tr>
+                  <td><span class="tag-chip teal">HAMPIR / SAMA</span></td>
+                  <td><span class="syntax-formula">almost, nearly, not quite, roughly, more or less, just, exactly</span></td>
+                  <td>+ <span class="en-ex">as + Adj + as</span> / <span class="en-ex">the same as</span></td>
+                  <td><span class="en-ex">The flavour is <span class="en-highlight">not quite as spicy as</span> I expected.</span><br><span class="en-ex">Boulders are <span class="en-highlight">just as effective as</span> seawalls.</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout-band">
+            <h4 class="callout-band-title">Catatan Penting Modifier "Very" &amp; Adjektiva Tanpa Jamak</h4>
+            <p class="prose" style="margin-bottom: 0;">
+              Adverbia <strong>very</strong> hanya memodifikasi bentuk dasar (<em>very expensive</em>), bukan bentuk komparatif (*<em>very more expensive</em> salah — gunakan <em>much</em> atau <em>far</em>). Selain itu, kata sifat bahasa Inggris tidak pernah berbentuk jamak (*<em>favourites shoes</em> salah, wajib <em>favourite shoes</em>).
+            </p>
+          </div>
+
+          <!-- INTERACTIVE LAB 2 -->
+          <div class="lab-card" id="lab-02">
+            <div class="lab-header">
+              <div class="lab-title-group">
+                <span class="lab-eyebrow">LABORATORIUM SINTAKSIS 02</span>
+                <h3 class="lab-title">Anatomi Konstituen AdjP &amp; Skala Derajat Selisih</h3>
+              </div>
+              <span class="tag-chip teal">INTERAKTIF</span>
+            </div>
+
+            <div class="controls-row">
+              <div class="field-group">
+                <label for="adjp-degree-select" class="field-label">1. Tingkat Selisih</label>
+                <select id="adjp-degree-select" class="field-select" onchange="renderAdjpLab()">
+                  <option value="big-pos">Selisih Besar (Superior: considerably / far)</option>
+                  <option value="big-neg">Selisih Besar (Inferior: nowhere near)</option>
+                  <option value="small">Selisih Tipis (slightly / marginally)</option>
+                  <option value="near-eq">Hampir Setara (almost / not quite)</option>
+                  <option value="exact-eq">Setara Persis (just / exactly)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="adjp-topic-select" class="field-label">2. Konteks Kalimat</label>
+                <select id="adjp-topic-select" class="field-select" onchange="renderAdjpLab()">
+                  <option value="cost">Biaya Proyek vs Estimasi</option>
+                  <option value="method">Metode Baru vs Tradisional</option>
+                  <option value="system">Performa Sistem vs Ekspektasi</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="lab-output">
+              <p class="ellipsis-sentence" id="adjp-full-sentence" style="font-size: 1.2rem;"></p>
+              <div class="constituent-strip" id="adjp-constituents"></div>
+              <div class="svg-stage" style="min-height: 110px;">
+                <svg id="adjp-scale-svg" viewBox="0 0 600 90" width="100%" height="90" aria-label="Skala selisih perbandingan">
+                  <line x1="40" y1="45" x2="560" y2="45" stroke="var(--data-context)" stroke-width="3" stroke-linecap="round"></line>
+                  <circle cx="150" cy="45" r="8" fill="var(--data-context)"></circle>
+                  <text x="150" y="75" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface-variant)">PEMBANDING (B)</text>
+                  <line id="adjp-gap-line" x1="150" y1="45" x2="450" y2="45" stroke="var(--data-1)" stroke-width="5"></line>
+                  <circle id="adjp-dot-a" cx="450" cy="45" r="10" fill="var(--data-1)"></circle>
+                  <text id="adjp-label-a" x="450" y="22" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--data-1)">SUBJEK (A)</text>
+                </svg>
+              </div>
+              <p class="prose" id="adjp-note" style="margin-bottom: 0; font-size: 0.9375rem;"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             MODUL 03: NEGATIVE COMPARATIVE ADJECTIVE PHRASE
+        ========================================================== -->
+        <section id="sec-03" class="chapter">
+          <div class="chapter-header">
+            <div class="chapter-header-meta">
+              <span class="dossier-pill">MODUL 03</span>
+              <span class="dossier-meta">SEMANTIK &amp; PRAGMATIK NEGASI</span>
+            </div>
+            <button type="button" class="mastery-btn" id="btn-master-03" aria-pressed="false" onclick="toggleModuleMastered('03')">
+              Tandai Dikuasai
+            </button>
+          </div>
+
+          <h2 class="chapter-title">Negative Comparative Adjective Phrase</h2>
+          <p class="chapter-deck">
+            Menempatkan <em>not</em> versus <em>no</em> di depan bentuk komparatif menghasilkan perbedaan nuansa pragmatis yang tajam: sekadar menyangkal keunggulan versus menyamakan dua hal pada titik rendah.
+          </p>
+
+          <p class="prose">
+            Dalam wacana analitis, konstruksi negatif komparatif digunakan untuk membatasi klaim, menolak keunggulan, atau menegaskan kesetaraan kualitas secara retoris. Perhatikan bahwa <strong>not + comparative</strong> bekerja secara netral-logis (menyangkal derajat lebih), sedangkan <strong>no + comparative</strong> bersifat empatik dan sering membawa penilaian pragmatis pembicara bahwa kedua entitas berada pada level yang sama (sering kali sama-sama kurang atau sama-sama penting).
+          </p>
+
+          <div class="table-wrap">
+            <table class="briefing-table">
+              <thead>
+                <tr>
+                  <th>Struktur</th>
+                  <th>Contoh</th>
+                  <th>Makna Literal &amp; Implikasi Pragmatis</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="syntax-formula">not + comparative</span></td>
+                  <td><span class="en-ex">not better than</span></td>
+                  <td>Tidak lebih baik (bisa sama baiknya atau lebih buruk; netral menyangkal keunggulan).</td>
+                </tr>
+                <tr>
+                  <td><span class="syntax-formula">no + comparative</span></td>
+                  <td><span class="en-ex">no better than</span></td>
+                  <td>Sama sekali tidak lebih baik (sering menyiratkan keduanya sama-sama buruk/medioker).</td>
+                </tr>
+                <tr>
+                  <td><span class="syntax-formula">not worse than</span></td>
+                  <td><span class="en-ex">not worse than</span></td>
+                  <td>Tidak lebih buruk daripada (batas bawah aman; bisa sama atau lebih baik).</td>
+                </tr>
+                <tr>
+                  <td><span class="syntax-formula">no worse than</span></td>
+                  <td><span class="en-ex">no worse than</span></td>
+                  <td>Tidak lebih buruk sama sekali (menegaskan kesetaraan pada sisi kekurangan atau risiko).</td>
+                </tr>
+                <tr>
+                  <td><span class="syntax-formula">not more + Adj</span></td>
+                  <td><span class="en-ex">not more effective than</span></td>
+                  <td>Tidak lebih efektif (maksimal sama efektifnya, atau kurang efektif).</td>
+                </tr>
+                <tr>
+                  <td><span class="syntax-formula">no more + Adj</span></td>
+                  <td><span class="en-ex">no more effective than</span></td>
+                  <td>Sama-sama tidak efektif / mengimplikasikan kesamaan tingkat efektivitas yang rendah.</td>
+                </tr>
+                <tr>
+                  <td><span class="syntax-formula">less + Adj</span></td>
+                  <td><span class="en-ex">less reliable than</span></td>
+                  <td>Kurang dapat diandalkan daripada (murni menyatakan derajat lebih rendah).</td>
+                </tr>
+                <tr>
+                  <td><span class="syntax-formula">no less + Adj + than</span></td>
+                  <td><span class="en-ex">no less important than</span></td>
+                  <td>Tidak kalah penting daripada (retorika positif yang menyetarakan bobot kedua hal).</td>
+                </tr>
+                <tr>
+                  <td><span class="syntax-formula">not any + comparative</span></td>
+                  <td><span class="en-ex">not any better than</span></td>
+                  <td>Tidak sedikit pun lebih baik; padanan <em>no better than</em> ketika verba kalimat berbentuk negatif (<span class="en-ex">wasn't any better than</span>).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- INTERACTIVE LAB 3 -->
+          <div class="lab-card" id="lab-03">
+            <div class="lab-header">
+              <div class="lab-title-group">
+                <span class="lab-eyebrow">LABORATORIUM PRAGMATIK 03</span>
+                <h3 class="lab-title">Pembedah Nuansa: <em>Not</em> vs <em>No</em> vs <em>Not Any</em></h3>
+              </div>
+              <span class="tag-chip teal">INTERAKTIF</span>
+            </div>
+
+            <div class="btn-chip-group" role="group" aria-label="Pilih Pasangan Minimal">
+              <button type="button" class="chip-btn active" id="neg-pair-0" onclick="selectNegPair(0)">not better vs no better</button>
+              <button type="button" class="chip-btn" id="neg-pair-1" onclick="selectNegPair(1)">not more effective vs no more effective</button>
+              <button type="button" class="chip-btn" id="neg-pair-2" onclick="selectNegPair(2)">less important vs no less important</button>
+              <button type="button" class="chip-btn" id="neg-pair-3" onclick="selectNegPair(3)">no better vs not any better</button>
+            </div>
+
+            <div class="split-grid" style="margin-bottom: 0;">
+              <div class="rule-card" id="neg-left-card"></div>
+              <div class="rule-card" id="neg-right-card"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             MODUL 04: COMPARATIVE ADVERB
+        ========================================================== -->
+        <section id="sec-04" class="chapter">
+          <div class="chapter-header">
+            <div class="chapter-header-meta">
+              <span class="dossier-pill">MODUL 04</span>
+              <span class="dossier-meta">MODIFIKASI TINDAKAN &amp; VERBA</span>
+            </div>
+            <button type="button" class="mastery-btn" id="btn-master-04" aria-pressed="false" onclick="toggleModuleMastered('04')">
+              Tandai Dikuasai
+            </button>
+          </div>
+
+          <h2 class="chapter-title">Comparative Adverb</h2>
+          <p class="chapter-deck">
+            Membandingkan cara, kecepatan, frekuensi, atau tingkat efisiensi terjadinya suatu tindakan yang mengisi fungsi Adverbial (A) dalam klausa.
+          </p>
+
+          <p class="prose">
+            Berbeda dengan adjective yang memodifikasi nomina atau melengkapi <em>linking verb</em>, <strong>Comparative Adverb</strong> memodifikasi kata kerja (<em>verb</em>). Bentuk ini dibentuk dengan dua mekanisme utama:
+          </p>
+
+          <div class="split-grid">
+            <div class="rule-card">
+              <span class="rule-card-label success">1. Adverbia Pendek / Irregular (-er)</span>
+              <p class="prose" style="font-size: 0.9375rem; margin-bottom: var(--space-xs);">
+                Adverbia yang memiliki bentuk sama dengan kata sifat 1 suku kata atau tidak beraturan menggunakan akhiran <em>-er</em> atau akar baru:
+              </p>
+              <ul class="rule-list">
+                <li><span class="en-ex">She works <span class="en-highlight">faster than</span> her colleagues.</span> (<em>fast → faster</em>)</li>
+                <li><span class="en-ex">He plays <span class="en-highlight">better than</span> him.</span> (<em>well → better</em>)</li>
+                <li><span class="en-ex">Please arrive <span class="en-highlight">sooner than</span> 8 a.m.</span> (<em>soon → sooner</em>)</li>
+              </ul>
+            </div>
+
+            <div class="rule-card">
+              <span class="rule-card-label">2. Adverbia Akhiran -ly (more / less)</span>
+              <p class="prose" style="font-size: 0.9375rem; margin-bottom: var(--space-xs);">
+                Semua adverbia cara (<em>adverbs of manner</em>) yang dibentuk dari adjektiva + <em>-ly</em> wajib menggunakan <strong>more</strong> atau <strong>less</strong>, tidak pernah <em>-lier</em>:
+              </p>
+              <ul class="rule-list">
+                <li><span class="en-ex">The system operates <span class="en-highlight">more efficiently than</span> before.</span></li>
+                <li><span class="en-ex">The company performs <span class="en-highlight">less effectively than</span> expected.</span></li>
+                <li><span class="tag-chip error">HINDARI</span> <span class="en-ex">quietlier / slowlier</span> → gunakan <span class="en-ex">more quietly / more slowly</span>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout-band">
+            <h4 class="callout-band-title">Posisi Adverbial &amp; Kejernihan Modifikasi (Adjunct Placement)</h4>
+            <p class="prose" style="margin-bottom: 0;">
+              Frasa adverbial komparatif biasanya menempati posisi akhir setelah objek/verba. Waspadai penempatan adverbia di antara dua verba agar tidak ambigu—misalnya pada <span class="en-ex">Cycling uphill quickly strengthens your calf muscles</span>, tidak jelas apakah <em>quickly</em> memodifikasi <em>cycling uphill</em> atau <em>strengthens</em>. Tempatkan frasa adverbia komparatif langsung di dekat verba yang dibandingkan.
+            </p>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             MODUL 05: COMPARATIVE CLAUSES
+        ========================================================== -->
+        <section id="sec-05" class="chapter">
+          <div class="chapter-header">
+            <div class="chapter-header-meta">
+              <span class="dossier-pill">MODUL 05</span>
+              <span class="dossier-meta">SINTAKSIS KLAUSA SUBORDINAT</span>
+            </div>
+            <button type="button" class="mastery-btn" id="btn-master-05" aria-pressed="false" onclick="toggleModuleMastered('05')">
+              Tandai Dikuasai
+            </button>
+          </div>
+
+          <h2 class="chapter-title">Comparative Clauses</h2>
+          <p class="chapter-deck">
+            Di balik kata <em>than</em> dan <em>as</em> tersimpan klausa subordinat utuh (<em>finite comparative clause</em>) yang menentukan relasi subjek, objek, kasus pronomina, dan paralelisme kalimat.
+          </p>
+
+          <p class="prose">
+            Ketika <em>than</em> atau <em>as</em> diikuti oleh Subjek + Verba, keduanya berfungsi sebagai <strong>subordinating conjunction</strong> yang membuka <em>adverbial clause of comparison</em>. Memahami struktur klausa utuh ini mencegah kesalahan kasus pronomina (<em>he</em> vs <em>him</em>) dan ambiguitas makna antara perbandingan subjek versus perbandingan objek.
+          </p>
+
+          <div class="table-wrap">
+            <table class="briefing-table">
+              <thead>
+                <tr>
+                  <th>Aspek Sintaksis</th>
+                  <th>Contoh Kalimat</th>
+                  <th>Penjelasan Struktural</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Finite Than-Clause</strong></td>
+                  <td><span class="en-ex">The company is more profitable <span class="en-highlight">than it was last year</span>.</span></td>
+                  <td>Klausa lengkap dengan subjek <em>it</em> dan verba finit <em>was</em> untuk membandingkan kondisi lintas waktu.</td>
+                </tr>
+                <tr>
+                  <td><strong>Finite As-Clause</strong></td>
+                  <td><span class="en-ex">This system is as effective <span class="en-highlight">as we expected</span>.</span></td>
+                  <td>Membandingkan efektivitas aktual dengan ekspektasi predikasi klausa <em>we expected</em>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Subject vs Object Comparison</strong></td>
+                  <td>
+                    <span class="en-ex">She helps Leo more than <span class="en-highlight">I [do]</span>.</span><br>
+                    <span class="en-ex">She helps Leo more than <span class="en-highlight">[she helps] me</span>.</span>
+                  </td>
+                  <td>Kalimat 1 membandingkan dua subjek pelaku (<em>She</em> vs <em>I</em>); kalimat 2 membandingkan dua objek penerima (<em>Leo</em> vs <em>me</em>).</td>
+                </tr>
+                <tr>
+                  <td><strong>Case Distinction (Formal vs Kasual)</strong></td>
+                  <td>
+                    <span class="en-ex">She runs faster than <span class="en-highlight">he does</span> / <span class="en-highlight">than he</span>.</span> (Formal)<br>
+                    <span class="en-ex">She runs faster than <span class="en-highlight">him</span>.</span> (Kasual)
+                  </td>
+                  <td>Dalam tulisan akademik dan tes IELTS/TOEFL formal, gunakan pronomina subjek + auxiliary (<em>than he does</em>, <em>than I am</em>) daripada pronomina objek tunggal.</td>
+                </tr>
+                <tr>
+                  <td><strong>Clause Reduction</strong></td>
+                  <td><span class="en-ex">Finding a new factory was more difficult <span class="en-highlight">than predicted</span>.</span></td>
+                  <td>Reduksi dari <em>than it had been predicted</em>; subjek dan auxiliary dilesapkan saat merujuk pada proposisi utama.</td>
+                </tr>
+                <tr>
+                  <td><strong>Parallel Structure (Wajib)</strong></td>
+                  <td>
+                    <span class="tag-chip error">SALAH</span> <span class="en-ex">To be rich is better than being poor.</span><br>
+                    <span class="tag-chip pine">BENAR</span> <span class="en-ex">To be rich is better than <span class="en-highlight">to be poor</span>.</span>
+                  </td>
+                  <td>Bentuk frasa atau klausa di kedua sisi <em>than</em> / <em>as…as</em> harus sejajar (infinitive vs infinitive, gerund vs gerund).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             MODUL 06: COMPARATIVE ELLIPSIS
+        ========================================================== -->
+        <section id="sec-06" class="chapter">
+          <div class="chapter-header">
+            <div class="chapter-header-meta">
+              <span class="dossier-pill">MODUL 06</span>
+              <span class="dossier-meta">ELIPSIS &amp; PEMULIHAN KONSTITUEN</span>
+            </div>
+            <button type="button" class="mastery-btn" id="btn-master-06" aria-pressed="false" onclick="toggleModuleMastered('06')">
+              Tandai Dikuasai
+            </button>
+          </div>
+
+          <h2 class="chapter-title">Comparative Ellipsis</h2>
+          <p class="chapter-deck">
+            Bahasa Inggris menghindari pengulangan kata yang redundan dalam klausa komparatif melalui pelesapan terstruktur yang tetap dapat dipulihkan dari konteks induknya.
+          </p>
+
+          <p class="prose">
+            Syarat utama <strong>Comparative Ellipsis</strong> adalah <em>recoverability</em>: setiap konstituen yang dilesapkan harus dapat dipulihkan secara akurat dari klausa pertama. Sering kali kata kerja bantu dibiarkan menggantung di akhir kalimat (<strong>Stranded Auxiliary</strong>) seperti pada <span class="en-ex">She is taller than I am</span>, atau kata benda diganti dengan pronomina substitusi seperti <span class="en-ex">that of</span> / <span class="en-ex">those in</span> agar perbandingan tetap logis.
+          </p>
+
+          <!-- INTERACTIVE LAB 4: X-RAY ELLIPSIS -->
+          <div class="lab-card" id="lab-04">
+            <div class="lab-header">
+              <div class="lab-title-group">
+                <span class="lab-eyebrow">LABORATORIUM SINTAKSIS 04</span>
+                <h3 class="lab-title">X-Ray Pemulih Elipsis Komparatif</h3>
+              </div>
+              <button type="button" class="btn btn-primary" id="ellipsis-toggle-btn" onclick="toggleEllipsisReveal()">
+                Tampilkan Unsur Tersembunyi
+              </button>
+            </div>
+
+            <div class="btn-chip-group" role="group" aria-label="Pilih Kalimat Elipsis">
+              <button type="button" class="chip-btn active" id="el-btn-0" onclick="selectEllipsisCase(0)">1. Stranded Auxiliary</button>
+              <button type="button" class="chip-btn" id="el-btn-1" onclick="selectEllipsisCase(1)">2. VP Ellipsis (do/does)</button>
+              <button type="button" class="chip-btn" id="el-btn-2" onclick="selectEllipsisCase(2)">3. Possessive Ellipsis</button>
+              <button type="button" class="chip-btn" id="el-btn-3" onclick="selectEllipsisCase(3)">4. Case &amp; Full Deletion</button>
+              <button type="button" class="chip-btn" id="el-btn-4" onclick="selectEllipsisCase(4)">5. Substitution (those)</button>
+            </div>
+
+            <div class="lab-output">
+              <p class="ellipsis-sentence" id="el-sentence-display"></p>
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+                <span class="tag-chip teal" id="el-type-tag"></span>
+                <span class="tag-chip" id="el-register-tag"></span>
+              </div>
+              <p class="prose" id="el-explanation" style="margin-bottom: 0; font-size: 0.9375rem;"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             MODUL 07: CORRELATIVE COMPARATIVE
+        ========================================================== -->
+        <section id="sec-07" class="chapter">
+          <div class="chapter-header">
+            <div class="chapter-header-meta">
+              <span class="dossier-pill">MODUL 07</span>
+              <span class="dossier-meta">KOVARIASI PROPORSIONAL</span>
+            </div>
+            <button type="button" class="mastery-btn" id="btn-master-07" aria-pressed="false" onclick="toggleModuleMastered('07')">
+              Tandai Dikuasai
+            </button>
+          </div>
+
+          <h2 class="chapter-title">Correlative Comparative (<em>The … , the …</em>)</h2>
+          <p class="chapter-deck">
+            Konstruksi dua klausa sejajar yang menyatakan bahwa perubahan intensitas satu variabel menyebabkan perubahan proporsional pada variabel kedua ("semakin…, semakin…").
+          </p>
+
+          <p class="prose">
+            Pola dasar konstruksi ini adalah <span class="syntax-formula">The + comparative (+ NP) + S + V, the + comparative (+ NP) + S + V</span>. Kata <em>the</em> di sini secara historis bukan artikel definit, melainkan penanda derajat adverbial ("seberapa banyak"). Ada empat pola variasi utama:
+          </p>
+
+          <div class="split-grid">
+            <div class="rule-card">
+              <span class="rule-card-label">Korelasi Searah &amp; Berlawanan</span>
+              <ul class="rule-list">
+                <li><strong>Searah naik (<em>The more…, the more…</em>):</strong> <span class="en-ex">The more people use digital banking, the more familiar they become with financial technology.</span></li>
+                <li><strong>Searah turun (<em>The less…, the less…</em>):</strong> <span class="en-ex">The less time you spend revising, the less confident you will feel.</span></li>
+                <li><strong>Berlawanan (<em>The more…, the less…</em>):</strong> <span class="en-ex">The more active you are, the fewer cardiovascular problems you will have.</span> / <span class="en-ex">The higher the price, the lower the demand.</span></li>
+              </ul>
+            </div>
+
+            <div class="rule-card">
+              <span class="rule-card-label">Penempatan Subjek, Predikat &amp; Elipsis</span>
+              <ul class="rule-list">
+                <li><strong>Adjektiva dikedepankan (<em>fronting</em>):</strong> <span class="en-ex">The more reliable the system becomes, the greater customer satisfaction becomes.</span></li>
+                <li><strong>Perhatikan suku kata tunggal:</strong> <span class="en-ex">The more admired a person is, the <span class="en-highlight">vainer</span> he or she becomes</span> (bukan *<em>the more vain</em>).</li>
+                <li><strong>Bentuk ringkas eliptis:</strong> <span class="en-ex">The higher the mountain, the colder the temperature.</span> / <span class="en-ex">The stronger, the better.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- INTERACTIVE LAB 5: CORRELATIVE SIMULATOR -->
+          <div class="lab-card" id="lab-05">
+            <div class="lab-header">
+              <div class="lab-title-group">
+                <span class="lab-eyebrow">LABORATORIUM KORELATIF 05</span>
+                <h3 class="lab-title">Simulator Hubungan Proporsional</h3>
+              </div>
+              <span class="tag-chip teal">INTERAKTIF</span>
+            </div>
+
+            <div class="controls-row">
+              <div class="field-group">
+                <label for="corr-scenario" class="field-label">Pilih Skenario Kovariasi</label>
+                <select id="corr-scenario" class="field-select" onchange="updateCorrelativeLab()">
+                  <option value="fintech">Penggunaan Digital Banking (+) → Familiaritas FinTech (+)</option>
+                  <option value="reliability">Keandalan Sistem (+) → Kepuasan Pelanggan (+)</option>
+                  <option value="price">Kenaikan Harga (+) → Permintaan Pasar (-)</option>
+                  <option value="active">Aktivitas Fisik (+) → Masalah Kardiovaskular (-)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="corr-slider" class="field-label">Intensitas Variabel X: <span id="corr-slider-val">65%</span></label>
+                <input type="range" id="corr-slider" min="10" max="100" value="65" oninput="updateCorrelativeLab()">
+              </div>
+            </div>
+
+            <div class="lab-output">
+              <p class="ellipsis-sentence" id="corr-sentence" style="font-size: 1.1875rem; margin-bottom: var(--space-sm);"></p>
+              <div class="svg-stage" style="min-height: 120px;">
+                <svg id="corr-svg" viewBox="0 0 600 105" width="100%" height="105" aria-label="Grafik batang proporsional X dan Y">
+                  <text x="10" y="30" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">VARIABEL X (SEBAB)</text>
+                  <rect x="175" y="16" width="360" height="18" rx="2" fill="var(--surface-container)"></rect>
+                  <rect id="corr-bar-x" x="175" y="16" width="234" height="18" rx="2" fill="var(--data-1)"></rect>
+                  <text id="corr-pct-x" x="548" y="30" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--data-1)">65%</text>
+
+                  <text x="10" y="75" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">VARIABEL Y (AKIBAT)</text>
+                  <rect x="175" y="61" width="360" height="18" rx="2" fill="var(--surface-container)"></rect>
+                  <rect id="corr-bar-y" x="175" y="61" width="234" height="18" rx="2" fill="var(--data-2)"></rect>
+                  <text id="corr-pct-y" x="548" y="75" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--tertiary)">65%</text>
+                </svg>
+              </div>
+              <p class="prose" id="corr-note" style="margin-bottom: 0; font-size: 0.9375rem;"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             MODUL 08: DOUBLE COMPARATIVE
+        ========================================================== -->
+        <section id="sec-08" class="chapter">
+          <div class="chapter-header">
+            <div class="chapter-header-meta">
+              <span class="dossier-pill">MODUL 08</span>
+              <span class="dossier-meta">PROGRESI &amp; PERUBAHAN BERTAHAP</span>
+            </div>
+            <button type="button" class="mastery-btn" id="btn-master-08" aria-pressed="false" onclick="toggleModuleMastered('08')">
+              Tandai Dikuasai
+            </button>
+          </div>
+
+          <h2 class="chapter-title">Double Comparative</h2>
+          <p class="chapter-deck">
+            Menggambarkan tren atau perubahan karakteristik suatu entitas yang terus meningkat atau menurun secara bertahap seiring berjalannya waktu.
+          </p>
+
+          <p class="prose">
+            Jangan tertukar antara <strong>Double Comparative</strong> dan <em>Correlative Comparative</em>. Jika <em>Correlative Comparative</em> menghubungkan dua variabel berbeda (<em>The more…, the more…</em>), maka <strong>Double Comparative</strong> mengulang satu komparatif dengan konjungsi <strong>and</strong> untuk menunjukkan eskalasi progresif ("semakin lama semakin…"), umumnya dipasangkan dengan verba perubahan seperti <em>get, become, grow</em> dalam bentuk <em>continuous</em>.
+          </p>
+
+          <div class="table-wrap">
+            <table class="briefing-table">
+              <thead>
+                <tr>
+                  <th>Pola</th>
+                  <th>Contoh</th>
+                  <th>Catatan Penggunaan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="syntax-formula">Comp(-er) + and + Comp(-er)</span></td>
+                  <td><span class="en-ex">The situation is getting <span class="en-highlight">worse and worse</span>.</span></td>
+                  <td>Untuk kata sifat 1 suku kata atau irregular (<span class="en-ex">better and better, harder and harder</span>).</td>
+                </tr>
+                <tr>
+                  <td><span class="syntax-formula">more and more + Adj/Adv</span></td>
+                  <td><span class="en-ex">Digital banking is becoming <span class="en-highlight">more and more popular</span>.</span></td>
+                  <td>Untuk kata sifat/adverbia panjang; hindari mengulang kata sifatnya (*<em>more popular and more popular</em>).</td>
+                </tr>
+                <tr>
+                  <td><span class="syntax-formula">less and less + Adj/Adv</span></td>
+                  <td><span class="en-ex">Housing is becoming <span class="en-highlight">less and less affordable</span>.</span></td>
+                  <td>Menunjukkan penurunan bertahap suatu kualitas dari waktu ke waktu.</td>
+                </tr>
+                <tr>
+                  <td><span class="syntax-formula">increasingly + Adj</span> (Akademik)</td>
+                  <td><span class="en-ex">The economy is becoming <span class="en-highlight">increasingly competitive</span>.</span></td>
+                  <td>Alternatif lebih ringkas dan formal untuk <em>more and more</em> dalam esai IELTS Task 2.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             MODUL 09: COMPARATIVE WITH QUANTIFIERS AND DETERMINERS
+        ========================================================== -->
+        <section id="sec-09" class="chapter">
+          <div class="chapter-header">
+            <div class="chapter-header-meta">
+              <span class="dossier-pill">MODUL 09</span>
+              <span class="dossier-meta">KUANTITAS, COUNTABILITY &amp; PENGALI</span>
+            </div>
+            <button type="button" class="mastery-btn" id="btn-master-09" aria-pressed="false" onclick="toggleModuleMastered('09')">
+              Tandai Dikuasai
+            </button>
+          </div>
+
+          <h2 class="chapter-title">Comparative with Quantifiers and Determiners</h2>
+          <p class="chapter-deck">
+            Membandingkan jumlah, proporsi, serta kelipatan numerik dengan memperhatikan jenis nomina (<em>countable</em> vs <em>uncountable</em>) dan posisi determiner.
+          </p>
+
+          <p class="prose">
+            Akurasi pada level kuantitas sangat krusial dalam laporan data (seperti IELTS Writing Task 1). Pemilihan antara <strong>fewer</strong> dan <strong>less</strong> ditentukan oleh apakah nomina dapat dihitung atau tidak, sementara perbandingan kelipatan menggunakan kerangka <em>as…as</em> atau komparatif numerik.
+          </p>
+
+          <div class="table-wrap">
+            <table class="briefing-table">
+              <thead>
+                <tr>
+                  <th>Kategori</th>
+                  <th>Aturan Determiner / Kuantifier</th>
+                  <th>Contoh Tepat</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Countable Plural</strong></td>
+                  <td>Gunakan <span class="syntax-formula">more</span> (lebih banyak) atau <span class="syntax-formula">fewer</span> (lebih sedikit) + Plural Noun</td>
+                  <td><span class="en-ex"><span class="en-highlight">More students</span> than expected.</span><br><span class="en-ex"><span class="en-highlight">Fewer transactions</span> than last year.</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Uncountable Noun</strong></td>
+                  <td>Gunakan <span class="syntax-formula">more</span> (lebih banyak) atau <span class="syntax-formula">less</span> (lebih sedikit) + Uncountable Noun</td>
+                  <td><span class="en-ex"><span class="en-highlight">Less money</span> than before.</span><br><span class="en-ex">There is <span class="en-highlight">not much more effort</span> required.</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Pengali + Countable/Uncountable</strong></td>
+                  <td><span class="syntax-formula">twice / three times + as many / much (+ N) + as</span></td>
+                  <td><span class="en-ex">More than <span class="en-highlight">twice as many customers</span> as in 2020.</span><br><span class="en-ex">Sales in Asia were <span class="en-highlight">twice as high as</span> those in Europe.</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Pengali + Adjective / Comp</strong></td>
+                  <td><span class="syntax-formula">three times as + Adj + as</span> atau <span class="syntax-formula">six times + Comp + than</span></td>
+                  <td><span class="en-ex"><span class="en-highlight">Three times as expensive as</span> the alternative.</span><br><span class="en-ex">Six times greater than the baseline.</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Pecahan (Fractions)</strong></td>
+                  <td><span class="syntax-formula">half as + Adj/Adv/many/much + as</span></td>
+                  <td><span class="en-ex">The new model costs <span class="en-highlight">half as much as</span> the previous one.</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Artikel <em>a/an</em> dalam <em>as…as</em></strong></td>
+                  <td><span class="syntax-formula">not as + Adj + a/an + Singular Noun + as</span></td>
+                  <td><span class="en-ex">2018 was <span class="en-highlight">not as difficult a year as</span> 2019.</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- INTERACTIVE LAB 6: QUANTIFIER & MULTIPLIER CALCULATOR -->
+          <div class="lab-card" id="lab-06">
+            <div class="lab-header">
+              <div class="lab-title-group">
+                <span class="lab-eyebrow">LABORATORIUM KUANTITAS 06</span>
+                <h3 class="lab-title">Kalkulator Kuantifier &amp; Perbandingan Pengali</h3>
+              </div>
+              <span class="tag-chip teal">INTERAKTIF</span>
+            </div>
+
+            <div class="controls-row">
+              <div class="field-group">
+                <label for="q-noun-type" class="field-label">Jenis Nomina</label>
+                <select id="q-noun-type" class="field-select" onchange="updateQuantifierLab()">
+                  <option value="countable">Countable Plural (transactions / customers)</option>
+                  <option value="uncountable">Uncountable (funding / water / money)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="q-val-a" class="field-label">Nilai Kelompok A</label>
+                <input type="number" id="q-val-a" class="field-input" value="120" min="10" max="1000" step="10" oninput="updateQuantifierLab()">
+              </div>
+              <div class="field-group">
+                <label for="q-val-b" class="field-label">Nilai Kelompok B (Pembanding)</label>
+                <input type="number" id="q-val-b" class="field-input" value="40" min="10" max="1000" step="10" oninput="updateQuantifierLab()">
+              </div>
+            </div>
+
+            <div class="lab-output" id="q-output">
+              <p class="ellipsis-sentence" id="q-sentence-primary" style="font-size: 1.1875rem; margin-bottom: var(--space-xs);"></p>
+              <p class="prose" id="q-sentence-secondary" style="margin-bottom: var(--space-xs); color: var(--secondary); font-weight: 600;"></p>
+              <p class="prose" id="q-explanation" style="margin-bottom: 0; font-size: 0.9375rem;"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             MODUL 10: ADVANCED COMPARATIVE & IELTS MASTERY
+        ========================================================== -->
+        <section id="sec-10" class="chapter">
+          <div class="chapter-header">
+            <div class="chapter-header-meta">
+              <span class="dossier-pill">MODUL 10</span>
+              <span class="dossier-meta">KONSTRUKSI LANJUTAN &amp; APLIKASI IELTS</span>
+            </div>
+            <button type="button" class="mastery-btn" id="btn-master-10" aria-pressed="false" onclick="toggleModuleMastered('10')">
+              Tandai Dikuasai
+            </button>
+          </div>
+
+          <h2 class="chapter-title">Konstruksi Komparatif Lanjutan &amp; Strategi IELTS</h2>
+          <p class="chapter-deck">
+            Memperkaya sintaksis dengan konektor kontras, pemeringkatan superlatif kompleks, pelunakan kritik akademik (<em>hedging</em>), dan rutinitas peningkatan kalimat Band 6 ke Band 8.5.
+          </p>
+
+          <p class="prose">
+            Untuk meraih skor <strong>Grammatical Range and Accuracy</strong> dan <strong>Lexical Resource</strong> Band 7.0–8.5+ dalam IELTS Academic Writing (Task 1 &amp; Task 2) maupun Speaking, pembelajar perlu mengombinasikan pola komparatif dasar dengan konstruksi transisi, peringkat, dan batas derajat berikut:
+          </p>
+
+          <div class="table-wrap">
+            <table class="briefing-table">
+              <thead>
+                <tr>
+                  <th>Kategori Konstruksi</th>
+                  <th>Pola Kunci</th>
+                  <th>Contoh Siap Pakai (IELTS Task 1 &amp; Task 2)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Perbandingan Preposisional</strong></td>
+                  <td><span class="syntax-formula">compared to / with</span><br><span class="syntax-formula">in comparison with</span></td>
+                  <td><span class="en-ex"><span class="en-highlight">In comparison with</span> other urban areas, tourist cities face overcrowding.</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Kontras Klausa &amp; Frasa</strong></td>
+                  <td><span class="syntax-formula">whereas / while / in contrast to / unlike / by contrast</span></td>
+                  <td><span class="en-ex"><span class="en-highlight">In contrast to</span> men, women spent more on books.</span><br><span class="en-ex">Spending rose, <span class="en-highlight">whereas</span> saving declined sharply.</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Pemeringkatan &amp; Superlatif Kompleks</strong></td>
+                  <td><span class="syntax-formula">ahead of / followed by</span><br><span class="syntax-formula">one of the + Sup + Plural N</span><br><span class="syntax-formula">ordinal + superlative</span></td>
+                  <td><span class="en-ex">Japan ranked first, <span class="en-highlight">followed by</span> Korea.</span><br><span class="en-ex">Our team was <span class="en-highlight">the third best</span> in the competition.</span><br><span class="en-ex">This is the biggest show I <span class="en-highlight">have ever seen</span>.</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Academic Hedging (Kritik Halus)</strong></td>
+                  <td><span class="syntax-formula">less + positive adjective</span></td>
+                  <td><span class="en-ex">The view put forward by Homan seems <span class="en-highlight">less convincing than</span> that of Seager.</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Batas Derajat &amp; Konsekuensi</strong></td>
+                  <td><span class="syntax-formula">so + Adj/Adv + that</span><br><span class="syntax-formula">such + NP + that</span><br><span class="syntax-formula">too + Adj + to / Adj + enough + to</span></td>
+                  <td><span class="en-ex">This tea is <span class="en-highlight">so good that</span> I will have another cup.</span><br><span class="en-ex">This is <span class="en-highlight">such good tea that</span> I want more.</span><br><span class="en-ex">She isn't <span class="en-highlight">tall enough to</span> reach.</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-heading">Apa yang Membatasi Skor di Band 6 vs Menembus Band 8?</h3>
+          <div class="split-grid">
+            <div class="rule-card">
+              <span class="rule-card-label danger">Ciri Penulisan Band 6 (Perlu Dihindari)</span>
+              <ul class="rule-list">
+                <li><strong>Preposisi keliru setelah perbandingan/verba:</strong> *<em>similar with</em> (seharusnya <em>similar to</em>), *<em>discuss about</em> (tanpa <em>about</em>), *<em>prices rose with 5%</em> (seharusnya <em>rose by 5%</em>).</li>
+                <li><strong>Referensi pronomina ambigu:</strong> <em>Pollution and traffic are rising, and it is a problem</em> (apa itu <em>it</em>? Ubah menjadi <em>this combination</em>).</li>
+                <li><strong>Perbandingan tidak setara:</strong> *<em>Sales in Asia were higher than Europe</em> (membandingkan penjualan dengan benua, bukan <em>those in Europe</em>).</li>
+              </ul>
+            </div>
+
+            <div class="rule-card">
+              <span class="rule-card-label success">Strategi Band 7.5–8.5+</span>
+              <ul class="rule-list">
+                <li><strong>Gunakan <em>those/that</em> sebagai substitusi paralel:</strong> <em>higher than those in Europe</em>.</li>
+                <li><strong>Sertakan Degree Modifier spesifik:</strong> <em>considerably higher</em>, <em>marginally lower</em>, <em>twice as high as</em>.</li>
+                <li><strong>Variasikan sintaksis dalam satu paragraf:</strong> Gabungkan komparatif biasa, <em>whereas</em>, dan pola korelatif <em>The more…, the more…</em> secara natural tanpa konektor mekanis berulang.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- INTERACTIVE LAB 7: IELTS SENTENCE UPGRADER -->
+          <div class="lab-card" id="lab-07">
+            <div class="lab-header">
+              <div class="lab-title-group">
+                <span class="lab-eyebrow">LABORATORIUM IELTS 07</span>
+                <h3 class="lab-title">Rutinitas Upgrade Kalimat: Band 6 → Band 8.5</h3>
+              </div>
+              <span class="band-badge" id="up-band-badge">BAND 6.0</span>
+            </div>
+
+            <div class="controls-row">
+              <div class="field-group">
+                <label for="up-case-select" class="field-label">Pilih Kasus Kalimat</label>
+                <select id="up-case-select" class="field-select" onchange="selectUpgradeCase(this.value)">
+                  <option value="0">Task 1: Penjualan Asia vs Eropa</option>
+                  <option value="1">Task 2: Transportasi Umum vs Mobil</option>
+                  <option value="2">Task 1: Perbandingan Tren Pengeluaran</option>
+                  <option value="3">Task 2: Kritik Argumen Riset Akademik</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="upgrade-stage-bar" role="group" aria-label="Tahap Upgrade IELTS">
+              <button type="button" class="chip-btn active" id="up-stage-0" onclick="setUpgradeStage(0)">Tahap 0: Draf Awal (Band 6)</button>
+              <button type="button" class="chip-btn" id="up-stage-1" onclick="setUpgradeStage(1)">Tahap 1: Akurasi &amp; Paralelisme (Band 7)</button>
+              <button type="button" class="chip-btn" id="up-stage-2" onclick="setUpgradeStage(2)">Tahap 2: Presisi &amp; Sintaksis Lanjut (Band 8.5)</button>
+            </div>
+
+            <div class="lab-output">
+              <p class="ellipsis-sentence" id="up-sentence" style="font-size: 1.2rem; margin-bottom: var(--space-sm);"></p>
+              <p class="prose" id="up-analysis" style="margin-bottom: 0; font-size: 0.9375rem;"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             DIAGNOSTIC QUIZ (10 SOAL KOMPREHENSIF)
+        ========================================================== -->
+        <section id="sec-quiz" class="chapter">
+          <div class="chapter-header">
+            <div class="chapter-header-meta">
+              <span class="dossier-pill">EVALUASI</span>
+              <span class="dossier-meta">KUIS DIAGNOSTIK LINTAS 10 MODUL</span>
+            </div>
+            <button type="button" class="btn btn-secondary" id="quiz-reset-btn" onclick="handleQuizReset(this)">
+              Reset Kuis
+            </button>
+          </div>
+
+          <h2 class="chapter-title">Uji Pemahaman Tata Bahasa Komparatif</h2>
+          <p class="chapter-deck">
+            Sepuluh soal diagnostik untuk menguji ketepatan morfologi, frasa, negasi pragmatis, elipsis, korelasi, dan standar IELTS. Skor dan jawaban Anda tersimpan otomatis.
+          </p>
+
+          <div class="figure-card" style="margin-bottom: var(--space-lg); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md);">
+            <div>
+              <span class="index-num">SKOR DIAGNOSTIK</span>
+              <div style="font-family: var(--font-headline); font-weight: 700; font-size: 1.75rem; font-variant-numeric: tabular-nums; color: var(--secondary);" id="quiz-score-display">0 / 10 Benar</div>
+            </div>
+            <span class="dossier-meta" id="quiz-answered-meta">0 dari 10 soal dijawab</span>
+          </div>
+
+          <div id="quiz-container"></div>
+        </section>
+
+        <!-- SOURCES FOOTER -->
+        <footer class="sources-footer">
+          <strong>Sumber Materi &amp; Rujukan Tata Bahasa:</strong> Disusun dari ringkasan materi <em>Review Grammar (Test-English A1–B2: Comparatives, Superlatives, Modifying Comparatives, The…the… Comparatives, Adjective &amp; Adverb Phrases)</em>, <em>Grammar Monster (Degrees of Comparison, Adjuncts)</em>, <em>Betty S. Azar — Understanding and Using English Grammar (Parallel Structure, So/Such…That, Ellipsis)</em>, <em>Improve Your Grammar (Comparing &amp; Contrasting, Academic Hedging)</em>, <em>From Grammar to Band 7 Plus</em>, <em>IELTS Academic: From Accurate to Natural</em>, <em>Grammar Guide (Common Errors)</em>, serta modul <em>TOEFL &amp; IELTS Buddy (Skill 26–29)</em>.
+        </footer>
+      </main>
+
+      <!-- DESKTOP STICKY SIDEBAR -->
+      <aside class="sidebar" aria-label="Indeks dan Kemajuan Belajar">
+        <div class="aside-box">
+          <h2 class="aside-title">Progres Penguasaan</h2>
+          <div class="progress-readout">
+            <span class="progress-num" id="sidebar-progress-num">0/10</span>
+            <span class="dossier-meta" id="sidebar-progress-pct">0% SELESAI</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="sidebar-progress-bar"></div>
+          </div>
+
+          <h2 class="aside-title" style="margin-top: var(--space-md);">Daftar Modul</h2>
+          <ul class="toc-list" id="sidebar-toc-list">
+            <li><a class="toc-link" href="#sec-01"><span class="toc-link-left"><span class="index-num">01</span><span class="toc-link-label">Comparative Adj — Dasar</span></span><span class="toc-status-dot" id="dot-01"></span></a></li>
+            <li><a class="toc-link" href="#sec-02"><span class="toc-link-left"><span class="index-num">02</span><span class="toc-link-label">Comparative AdjP</span></span><span class="toc-status-dot" id="dot-02"></span></a></li>
+            <li><a class="toc-link" href="#sec-03"><span class="toc-link-left"><span class="index-num">03</span><span class="toc-link-label">Negative Comparative</span></span><span class="toc-status-dot" id="dot-03"></span></a></li>
+            <li><a class="toc-link" href="#sec-04"><span class="toc-link-left"><span class="index-num">04</span><span class="toc-link-label">Comparative Adverb</span></span><span class="toc-status-dot" id="dot-04"></span></a></li>
+            <li><a class="toc-link" href="#sec-05"><span class="toc-link-left"><span class="index-num">05</span><span class="toc-link-label">Comparative Clauses</span></span><span class="toc-status-dot" id="dot-05"></span></a></li>
+            <li><a class="toc-link" href="#sec-06"><span class="toc-link-left"><span class="index-num">06</span><span class="toc-link-label">Comparative Ellipsis</span></span><span class="toc-status-dot" id="dot-06"></span></a></li>
+            <li><a class="toc-link" href="#sec-07"><span class="toc-link-left"><span class="index-num">07</span><span class="toc-link-label">Correlative (The…the…)</span></span><span class="toc-status-dot" id="dot-07"></span></a></li>
+            <li><a class="toc-link" href="#sec-08"><span class="toc-link-left"><span class="index-num">08</span><span class="toc-link-label">Double Comparative</span></span><span class="toc-status-dot" id="dot-08"></span></a></li>
+            <li><a class="toc-link" href="#sec-09"><span class="toc-link-left"><span class="index-num">09</span><span class="toc-link-label">Quantifiers &amp; Pengali</span></span><span class="toc-status-dot" id="dot-09"></span></a></li>
+            <li><a class="toc-link" href="#sec-10"><span class="toc-link-left"><span class="index-num">10</span><span class="toc-link-label">Lanjutan &amp; IELTS</span></span><span class="toc-status-dot" id="dot-10"></span></a></li>
+            <li><a class="toc-link" href="#sec-quiz"><span class="toc-link-left"><span class="index-num">QZ</span><span class="toc-link-label">Kuis Diagnostik</span></span><span class="toc-status-dot" id="dot-quiz"></span></a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    const APP_STATE = {
+      masteredModules: [],
+      quizAnswers: {}
+    };
+
+    const MORPH_DATA = {
+      tall: {
+        pos: `tall`,
+        comp: `taller`,
+        super: `the tallest`,
+        rule: `Aturan 1 suku kata standar: tambahkan akhiran -er dan -est secara langsung.`,
+        good: `My brother is taller than I am.`,
+        bad: `My brother is more tall than me. / taller then me.`
+      },
+      big: {
+        pos: `big`,
+        comp: `bigger`,
+        super: `the biggest`,
+        rule: `Aturan 1 suku kata berpola CVC (konsonan-vokal-konsonan): gandakan huruf konsonan terakhir (g → gg) sebelum -er/-est.`,
+        good: `This is going to be the biggest show you have ever seen.`,
+        bad: `This show is biger than last year.`
+      },
+      healthy: {
+        pos: `healthy`,
+        comp: `healthier`,
+        super: `the healthiest`,
+        rule: `Aturan 2 suku kata berakhiran -y: ubah -y menjadi -i, lalu tambahkan -er atau -est.`,
+        good: `White meat is healthier than red meat.`,
+        bad: `White meat is more healthy or healthyer than red meat.`
+      },
+      narrow: {
+        pos: `narrow`,
+        comp: `narrower`,
+        super: `the narrowest`,
+        rule: `Aturan 2 suku kata berakhiran -ow, -er, -le, atau -et: langsung menggunakan -er/-est.`,
+        good: `The country lane was narrower than we expected.`,
+        bad: `The country lane was more narrow than expected.`
+      },
+      simple: {
+        pos: `simple`,
+        comp: `simpler`,
+        super: `the simplest`,
+        rule: `Aturan 2 suku kata berakhiran -le: langsung tambahkan -r / -st (atau more simple pada beberapa konteks, tetapi simpler lebih ringkas dan standar).`,
+        good: `This explanation is simpler than the previous version.`,
+        bad: `This explanation is more simpler than the previous version.`
+      },
+      vain: {
+        pos: `vain`,
+        comp: `vainer`,
+        super: `the vainest`,
+        rule: `Jebakan umum! Meskipun terdengar formal, vain hanya memiliki 1 suku kata sehingga bentuk komparatifnya adalah vainer (bukan *more vain).`,
+        good: `The more admired a person is, the vainer he or she becomes.`,
+        bad: `The more admired a person is, the more vain he becomes.`
+      },
+      expensive: {
+        pos: `expensive`,
+        comp: `more expensive`,
+        super: `the most expensive`,
+        rule: `Aturan 3+ suku kata (multi-syllable): wajib memakai more/less untuk komparatif dan the most/the least untuk superlatif.`,
+        good: `Travelling by train is more expensive than taking a bus.`,
+        bad: `Travelling by train is expensiver than taking a bus.`
+      },
+      good: {
+        pos: `good`,
+        comp: `better`,
+        super: `the best`,
+        rule: `Irregular adjective: berubah total menjadi better dan best. Dilarang menggabungkan more + better.`,
+        good: `Your performance is better than mine.`,
+        bad: `This one is more better than the old model.`
+      },
+      bad: {
+        pos: `bad`,
+        comp: `worse`,
+        super: `the worst`,
+        rule: `Irregular adjective: berubah menjadi worse (komparatif) dan worst (superlatif). Perhatikan ejaan: worse vs worst.`,
+        good: `The traffic today is much worse than yesterday.`,
+        bad: `The traffic today is badder / more worse than yesterday.`
+      },
+      far: {
+        pos: `far`,
+        comp: `farther / further`,
+        super: `the farthest / furthest`,
+        rule: `Irregular adjective: farther/farthest untuk jarak fisik, sedangkan further/furthest dapat dipakai untuk jarak fisik maupun makna abstrak ("lebih lanjut").`,
+        good: `We need further research before making a decision.`,
+        bad: `We need farer research before deciding.`
+      },
+      old: {
+        pos: `old`,
+        comp: `older / elder`,
+        super: `the oldest / eldest`,
+        rule: `Gunakan older untuk perbandingan umum dan saat memakai than. Gunakan elder/eldest khusus untuk urutan usia anggota keluarga.`,
+        good: `My elder brother is three years older than me.`,
+        bad: `My brother is elder than me.`
+      }
+    };
+
+    const ADJP_TOPICS = {
+      cost: {
+        subject: `The new model`,
+        verb: `is`,
+        adjBase: `expensive`,
+        adjComp: `more expensive`,
+        compTarget: `than the previous one`,
+        eqTarget: `as the previous one`
+      },
+      method: {
+        subject: `This approach`,
+        verb: `is`,
+        adjBase: `effective`,
+        adjComp: `more effective`,
+        compTarget: `than traditional methods`,
+        eqTarget: `as traditional methods`
+      },
+      system: {
+        subject: `The system`,
+        verb: `performed`,
+        adjBase: `good`,
+        adjComp: `better`,
+        compTarget: `than we expected`,
+        eqTarget: `as we expected`
+      }
+    };
+
+    const ADJP_DEGREES = {
+      'big-pos': {
+        mod: `considerably`,
+        mode: `comp`,
+        cxA: 480,
+        note: `Modifikator considerably / far / much / a good deal menandakan selisih positif yang sangat signifikan antara subjek dan pembanding.`
+      },
+      'big-neg': {
+        mod: `nowhere near`,
+        mode: `eq-neg`,
+        cxA: 70,
+        note: `Nowhere near / not nearly + as…as menegaskan bahwa subjek tertinggal sangat jauh di bawah pembanding.`
+      },
+      'small': {
+        mod: `slightly`,
+        mode: `comp`,
+        cxA: 215,
+        note: `Modifikator slightly / a bit / marginally / a little menunjukkan bahwa selisih antara kedua entitas tergolong kecil atau tipis.`
+      },
+      'near-eq': {
+        mod: `almost`,
+        mode: `eq`,
+        cxA: 170,
+        note: `Almost / nearly / not quite + as…as menggambarkan selisih yang nyaris tidak ada (hampir setara).`
+      },
+      'exact-eq': {
+        mod: `just`,
+        mode: `eq`,
+        cxA: 150,
+        note: `Just / exactly + as…as menegaskan bahwa tingkat kedua entitas identik atau sama persis.`
+      }
+    };
+
+    const NEG_PAIRS = [
+      {
+        leftLabel: `NETRAL / MENYANGKAL KEUNGGULAN`,
+        leftTitle: `not better than`,
+        leftExample: `Plan A is not better than Plan B.`,
+        leftMeaning: `Secara logis hanya menyangkal bahwa A > B. Nilainya bisa sama baiknya (A = B) atau lebih buruk (A < B), tanpa otomatis menghakimi keduanya buruk.`,
+        rightLabel: `EMFATIK / SAMA-SAMA KURANG`,
+        rightTitle: `no better than`,
+        rightExample: `Plan A is no better than Plan B.`,
+        rightMeaning: `Menegaskan A sama sekali tidak unggul atas B. Secara pragmatis sering menyiratkan keduanya sama-sama medioker atau mengecewakan.`
+      },
+      {
+        leftLabel: `BATAS ATAS LOGIS`,
+        leftTitle: `not more effective than`,
+        leftExample: `The new policy is not more effective than the old one.`,
+        leftMeaning: `Menyatakan efektivitas kebijakan baru tidak melampaui kebijakan lama (bisa setara atau lebih rendah).`,
+        rightLabel: `IMPLIKASI KESETARAAN RENDAH`,
+        rightTitle: `no more effective than`,
+        rightExample: `The new policy is no more effective than the old one.`,
+        rightMeaning: `Menekankan bahwa kebijakan baru sama-sama tidak efektifnya dengan kebijakan lama; menyamakan level keduanya.`
+      },
+      {
+        leftLabel: `DERAJAT LEBIH RENDAH`,
+        leftTitle: `less important than`,
+        leftExample: `Grammar is not less important than vocabulary.`,
+        leftMeaning: `Konstruksi less + adj menempatkan subjek di bawah pembanding dalam skala kepentingan.`,
+        rightLabel: `KESETARAAN BOBOT POSITIF`,
+        rightTitle: `no less important than`,
+        rightExample: `Coherence is no less important than grammatical accuracy.`,
+        rightMeaning: `Bermakna "tidak kalah penting" — secara retoris mengangkat bobot subjek agar setara tingginya dengan pembanding.`
+      },
+      {
+        leftLabel: `VERBA POSITIF + NO`,
+        leftTitle: `was no better than`,
+        leftExample: `Your performance was no better than mine.`,
+        rightLabel: `VERBA NEGATIF + ANY`,
+        rightTitle: `wasn't any better than`,
+        rightExample: `Your performance wasn't any better than mine.`,
+        leftMeaning: `Menggunakan determiner "no" langsung pada kalimat berverba positif (was) untuk menghindari negasi ganda.`,
+        rightMeaning: `Menggunakan "any" ketika verba sudah berbentuk negatif (wasn't) — maknanya identik: tidak sedikit pun lebih baik.`
+      }
+    ];
+
+    const ELLIPSIS_CASES = [
+      {
+        before: `She is taller than I am`,
+        ghost: `tall`,
+        after: `.`,
+        type: `Stranded Auxiliary + Adj Ellipsis`,
+        register: `Formal / Akademik`,
+        note: `Adjektiva "tall" dilesapkan karena sudah disebutkan di klausa induk, sedangkan kata kerja bantu "am" dipertahankan di akhir (stranded auxiliary) agar kalimat terasa utuh dan formal.`
+      },
+      {
+        before: `She runs faster than he does`,
+        ghost: `run fast`,
+        after: `.`,
+        type: `Verb Phrase (VP) Ellipsis`,
+        register: `Standar & Akademik`,
+        note: `Frasa verba "run fast" digantikan oleh pro-form auxiliary "does" agar tidak mengulang kata kerja utama.`
+      },
+      {
+        before: `Your performance was no better than mine`,
+        ghost: `was good`,
+        after: `.`,
+        type: `Possessive Pronoun + Clause Ellipsis`,
+        register: `Standar & Akademik`,
+        note: `Pronomina posesif "mine" merujuk pada "my performance", sementara predikat lengkap "[was good]" dilesapkan karena dapat dipulihkan dari konteks.`
+      },
+      {
+        before: `She is taller than I`,
+        ghost: `am tall`,
+        after: `.`,
+        type: `Subject Case + Full Predicate Ellipsis`,
+        register: `Sangat Formal / Sastra`,
+        note: `Baik auxiliary "am" maupun adjektiva "tall" dilesapkan. Karena pronomina subjek "I" tetap dipertahankan, kalimat ini sangat formal (dalam percakapan santai sering diganti "than me").`
+      },
+      {
+        before: `Sales in Asia were twice as high as those`,
+        ghost: `sales`,
+        after: `in Europe.`,
+        type: `Nominal Substitution (those / that)`,
+        register: `Wajib di IELTS Task 1`,
+        note: `Kata "those" menggantikan kata benda jamak "sales" (atau "that" untuk benda tunggal/uncountable) supaya kita tidak membandingkan angka penjualan Asia dengan benua Eropa secara keliru.`
+      }
+    ];
+
+    const CORR_SCENARIOS = {
+      fintech: {
+        dir: 1,
+        baseSentence: `The more people use digital banking, the more familiar they become with financial technology.`,
+        desc: `Korelasi positif searah: ketika intensitas penggunaan perbankan digital meningkat, tingkat familiaritas terhadap teknologi finansial ikut naik secara proporsional.`
+      },
+      reliability: {
+        dir: 1,
+        baseSentence: `The more reliable the system becomes, the greater customer satisfaction becomes.`,
+        desc: `Kovariasi kualitas layanan: keandalan sistem yang lebih tinggi berkorelasi langsung dengan kepuasan pelanggan yang lebih besar (perhatikan struktur fronted adjective).`
+      },
+      price: {
+        dir: -1,
+        baseSentence: `The higher the price rises, the lower the consumer demand becomes.`,
+        desc: `Korelasi berlawanan (inverse proportion): kenaikan harga di sisi kiri mendorong penurunan permintaan di sisi kanan.`
+      },
+      active: {
+        dir: -1,
+        baseSentence: `The more active you are, the fewer cardiovascular problems you will have.`,
+        desc: `Korelasi berlawanan dengan quantifier countable: "more active" meningkatkan kebugaran sehingga "fewer problems" (bukan *less problems) terjadi.`
+      }
+    };
+
+    const UPGRADE_CASES = [
+      {
+        stages: [
+          {
+            band: `BAND 6.0`,
+            sentence: `Sales in Asia were higher than Europe.`,
+            analysis: `Masalah: Perbandingan tidak logis dan tidak paralel (membandingkan "Sales in Asia" secara langsung dengan benua "Europe"), serta belum memiliki modifikasi derajat selisih.`
+          },
+          {
+            band: `BAND 7.0`,
+            sentence: `Sales in Asia were higher than those in Europe.`,
+            analysis: `Perbaikan: Menambahkan substitusi pronomina "those" (merujuk pada "sales") sehingga kedua entitas yang dibandingkan kini setara secara logis dan gramatikal.`
+          },
+          {
+            band: `BAND 8.5`,
+            sentence: `Sales in Asia were more than twice as high as those in Europe, standing considerably ahead of other regions.`,
+            analysis: `Keunggulan Band 8.5: Memadukan pengali numerik presisi ("more than twice as high as"), substitusi paralel ("those in Europe"), dan frasa peringkat partisipial ("standing considerably ahead of").`
+          }
+        ]
+      },
+      {
+        stages: [
+          {
+            band: `BAND 6.0`,
+            sentence: `Cars are more polluting than trains, so public transport is better.`,
+            analysis: `Masalah: Kosakata umum ("good/better") terlalu sederhana untuk IELTS Task 2 dan klausa kedua terasa kurang spesifik.`
+          },
+          {
+            band: `BAND 7.0`,
+            sentence: `Cars are far more polluting than trains, and public transport is significantly cheaper than driving.`,
+            analysis: `Perbaikan: Menggunakan Degree Modifiers ("far", "significantly") untuk memperjelas besaran selisih, serta membandingkan gerund "driving" secara paralel.`
+          },
+          {
+            band: `BAND 8.5`,
+            sentence: `Private cars are considerably more polluting than rail networks; consequently, the more governments invest in public transit, the fewer emissions urban areas will generate.`,
+            analysis: `Keunggulan Band 8.5: Menggunakan modifier akademik ("considerably"), kohesi logis, struktur korelatif proporsional ("the more…, the fewer…"), dan quantifier tepat ("fewer emissions").`
+          }
+        ]
+      },
+      {
+        stages: [
+          {
+            band: `BAND 6.0`,
+            sentence: `Men spent less money on books compared with women who spent more.`,
+            analysis: `Masalah: Kalimat bertele-tele dan menumpuk "compared with" dengan klausa relatif yang berulang.`
+          },
+          {
+            band: `BAND 7.0`,
+            sentence: `In contrast to men, women spent significantly more on books.`,
+            analysis: `Perbaikan: Memakai frasa kontras pembuka ("In contrast to") yang ringkas serta menghapus pengulangan "who spent more".`
+          },
+          {
+            band: `BAND 8.5`,
+            sentence: `Whereas expenditure among men declined marginally, women spent nearly twice as much on books, making literature the fastest-growing category.`,
+            analysis: `Keunggulan Band 8.5: Menggabungkan kontras klausa ("Whereas"), adverbia derajat tipis ("marginally"), pengali rasio ("nearly twice as much"), dan superlatif majemuk.`
+          }
+        ]
+      },
+      {
+        stages: [
+          {
+            band: `BAND 6.0`,
+            sentence: `Homan's research is bad and not convincing like Seager's research.`,
+            analysis: `Masalah: Nada terlalu emosional/kasar ("bad") untuk tulisan akademik dan struktur perbandingan "like" di sini kurang tepat.`
+          },
+          {
+            band: `BAND 7.0`,
+            sentence: `The view put forward by Homan seems less convincing than that of Seager.`,
+            analysis: `Perbaikan: Menggunakan strategi academic hedging ("less + positive adjective") dan substitusi tunggal "that of" agar tetap objektif dan paralel.`
+          },
+          {
+            band: `BAND 8.5`,
+            sentence: `Arguably, Homan's methodology is far less rigorous than that of Seager, rendering his conclusions no more reliable than earlier estimates.`,
+            analysis: `Keunggulan Band 8.5: Menggabungkan hedging ("Arguably"), penguat komparatif ("far less rigorous"), substitusi paralel ("that of"), dan negasi pragmatis ("no more reliable than").`
+          }
+        ]
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `1. Manakah kalimat yang secara morfologis benar untuk kata sifat satu suku kata "vain"?`,
+        opts: [
+          `The more admired a person is, the more vain he becomes.`,
+          `The more admired a person is, the vainer he becomes.`,
+          `The more admired a person is, the more vainer he becomes.`,
+          `The admired a person is, the vainest he becomes.`
+        ],
+        correct: 1,
+        exp: `Kata "vain" hanya memiliki 1 suku kata, sehingga bentuk komparatifnya wajib menggunakan akhiran -er (vainer), bukan *more vain atau *more vainer.`
+      },
+      {
+        q: `2. Pilih frasa AdjP yang tepat untuk menyatakan selisih yang sangat tipis di bawah ekspektasi:`,
+        opts: [
+          `considerably better than expected`,
+          `nowhere near as good as expected`,
+          `not quite as good as expected`,
+          `very better than expected`
+        ],
+        correct: 2,
+        exp: `"Not quite as…as" (atau slightly / marginally) menyatakan selisih yang sangat kecil. "Nowhere near" untuk selisih besar, sedangkan "very" tidak boleh memodifikasi komparatif.`
+      },
+      {
+        q: `3. Apa perbedaan pragmatis utama antara "Method A is no better than Method B" dan "Method A is not better than Method B"?`,
+        opts: [
+          `"no better" berarti Method A jauh lebih unggul dari B`,
+          `"no better" bernada empatik dan sering menyiratkan keduanya sama-sama kurang baik`,
+          `"not better" hanya boleh dipakai dalam kalimat negatif dengan "any"`,
+          `Keduanya bermakna identik tanpa perbedaan nuansa`
+        ],
+        correct: 1,
+        exp: `"Not better" hanya menyangkal keunggulan secara logis, sedangkan "no better" menegaskan keduanya setara pada level rendah atau sama-sama mengecewakan.`
+      },
+      {
+        q: `4. Pilih bentuk Comparative Adverb yang paling tepat: "Could you please speak ___ during the exam?"`,
+        opts: [
+          `quietlier`,
+          `more quiet`,
+          `more quietly`,
+          `most quietly`
+        ],
+        correct: 2,
+        exp: `Adverbia cara yang dibentuk dari adjektiva + -ly (quietly) selalu menggunakan "more" untuk komparatif, bukan akhiran -lier.`
+      },
+      {
+        q: `5. Kalimat manakah yang memenuhi aturan Parallel Structure (Skill 26) dalam perbandingan?`,
+        opts: [
+          `To study abroad is often more challenging than studying locally.`,
+          `To study abroad is often more challenging than to study locally.`,
+          `Studying abroad is often more challenging than to study locally.`,
+          `Studying abroad is often more challenging then studying locally.`
+        ],
+        correct: 1,
+        exp: `Konjungsi pembanding menuntut kesetaraan bentuk gramatikal: frasa infinitif "To study abroad" harus dibandingkan dengan frasa infinitif "to study locally" (dan bukan "then").`
+      },
+      {
+        q: `6. Pada kalimat "Your performance wasn't ___ better than mine", kata apa yang tepat untuk melengkapi negasi tersebut?`,
+        opts: [
+          `no`,
+          `any`,
+          `less`,
+          `much more`
+        ],
+        correct: 1,
+        exp: `Karena verba sudah berbentuk negatif ("wasn't"), kita menggunakan "any" (not any better than), bukan "no" (yang dipakai bersama verba positif "was no better").`
+      },
+      {
+        q: `7. Lengkapi konstruksi Correlative Comparative berikut: "___ the mountain, the colder the temperature."`,
+        opts: [
+          `Higher`,
+          `The highest`,
+          `The higher`,
+          `More high`
+        ],
+        correct: 2,
+        exp: `Pola Correlative Comparative wajib diawali "The + comparative" di kedua klausa: "The higher…, the colder…".`
+      },
+      {
+        q: `8. Manakah kalimat yang menggunakan Double Comparative untuk perubahan bertahap dengan benar?`,
+        opts: [
+          `Digital banking is becoming more popular and more popular.`,
+          `Digital banking is becoming more and more popular.`,
+          `Digital banking is becoming the more and more popular.`,
+          `Digital banking is becoming popularer and popularer.`
+        ],
+        correct: 1,
+        exp: `Untuk adjektiva panjang (popular), pola Double Comparative adalah "more and more + adjective", tanpa mengulang adjektiva di bagian depan.`
+      },
+      {
+        q: `9. Pilih kalimat dengan Quantifier yang akurat secara gramatikal untuk IELTS Task 1:`,
+        opts: [
+          `There were less transactions in 2024 than in 2023.`,
+          `2018 was not as a difficult year as 2019.`,
+          `Online stores recorded fewer transactions than physical outlets.`,
+          `Sales in Asia were twice higher as those in Europe.`
+        ],
+        correct: 2,
+        exp: `"Transactions" adalah countable plural noun sehingga wajib menggunakan "fewer" (bukan "less"). Opsi B keliru menempatkan artikel (seharusnya "not as difficult a year as"), dan Opsi D mencampur "higher" dengan "as".`
+      },
+      {
+        q: `10. Kalimat IELTS Writing manakah yang bebas dari kesalahan perbandingan tidak logis & menggunakan hedging akademik?`,
+        opts: [
+          `Spending in France was higher than Germany.`,
+          `Homan's argument is less convincing than that of Seager.`,
+          `According to me, this solution is similar with the previous policy.`,
+          `Prices rose with 5% compared to last year.`
+        ],
+        correct: 1,
+        exp: `"Less convincing than that of Seager" menggunakan hedging halus ("less + positive adj") dan substitusi "that of" agar perbandingan tetap paralel dengan "Homan's argument".`
+      }
+    ];
+
+    let ellipsisRevealed = false;
+    let currentEllipsisIdx = 0;
+    let currentUpgradeCase = 0;
+    let currentUpgradeStage = 0;
+
+    // =========================================================================
+    // PERSISTENCE HELPERS (notebookAppApi)
+    // =========================================================================
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            masteredModules: APP_STATE.masteredModules,
+            quizAnswers: APP_STATE.quizAnswers
+          });
+        } catch (e) {
+          // Ignore persistence errors in standalone preview
+        }
+      }
+    }
+
+    async function loadAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.masteredModules)) {
+              APP_STATE.masteredModules = saved.masteredModules;
+            }
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') {
+              APP_STATE.quizAnswers = saved.quizAnswers;
+            }
+          }
+        } catch (e) {
+          // Ignore if unavailable
+        }
+      }
+    }
+
+    // =========================================================================
+    // NAVIGATION & PROGRESS
+    // =========================================================================
+    function jumpToSection(secId) {
+      const target = document.getElementById(secId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function toggleModuleMastered(modId) {
+      const idx = APP_STATE.masteredModules.indexOf(modId);
+      if (idx === -1) {
+        APP_STATE.masteredModules.push(modId);
+      } else {
+        APP_STATE.masteredModules.splice(idx, 1);
+      }
+      updateMasteryUI();
+      saveAppState();
+    }
+
+    function updateMasteryUI() {
+      const count = APP_STATE.masteredModules.length;
+      const pct = Math.round((count / 10) * 100);
+
+      const headerMeta = document.getElementById('header-progress-meta');
+      if (headerMeta) headerMeta.textContent = `10 MODUL · ${count}/10 DIKUASAI`;
+
+      const numEl = document.getElementById('sidebar-progress-num');
+      if (numEl) numEl.textContent = `${count}/10`;
+
+      const pctEl = document.getElementById('sidebar-progress-pct');
+      if (pctEl) pctEl.textContent = `${pct}% SELESAI`;
+
+      const barEl = document.getElementById('sidebar-progress-bar');
+      if (barEl) barEl.style.width = `${pct}%`;
+
+      for (let i = 1; i <= 10; i++) {
+        const id = i < 10 ? `0${i}` : `${i}`;
+        const isDone = APP_STATE.masteredModules.indexOf(id) !== -1;
+
+        const btn = document.getElementById(`btn-master-${id}`);
+        if (btn) {
+          btn.setAttribute('aria-pressed', isDone ? 'true' : 'false');
+          btn.textContent = isDone ? `Sudah Dikuasai` : `Tandai Dikuasai`;
+        }
+
+        const dot = document.getElementById(`dot-${id}`);
+        if (dot) {
+          if (isDone) dot.classList.add('done');
+          else dot.classList.remove('done');
+        }
+      }
+    }
+
+    // =========================================================================
+    // LAB 1: MORPHOLOGY LAB
+    // =========================================================================
+    function renderMorphologyLab() {
+      const sel = document.getElementById('morph-select');
+      if (!sel) return;
+      const item = MORPH_DATA[sel.value] || MORPH_DATA.tall;
+
+      const posEl = document.getElementById('m-pos');
+      const compEl = document.getElementById('m-comp');
+      const supEl = document.getElementById('m-super');
+      const ruleEl = document.getElementById('m-rule');
+      const exEl = document.getElementById('m-examples');
+
+      if (posEl) posEl.textContent = item.pos;
+      if (compEl) compEl.textContent = item.comp;
+      if (supEl) supEl.textContent = item.super;
+      if (ruleEl) ruleEl.innerHTML = `<strong>Aturan Morfologi:</strong> ${item.rule}`;
+      if (exEl) {
+        exEl.innerHTML = `<span class="tag-chip pine">BENAR</span> <span class="en-ex">${item.good}</span><br><span class="tag-chip error">HINDARI</span> <span class="en-ex">${item.bad}</span>`;
+      }
+    }
+
+    // =========================================================================
+    // LAB 2: ADJP CONSTITUENT ANATOMY
+    // =========================================================================
+    function renderAdjpLab() {
+      const degSel = document.getElementById('adjp-degree-select');
+      const topSel = document.getElementById('adjp-topic-select');
+      if (!degSel || !topSel) return;
+
+      const deg = ADJP_DEGREES[degSel.value] || ADJP_DEGREES['big-pos'];
+      const top = ADJP_TOPICS[topSel.value] || ADJP_TOPICS.cost;
+
+      let headText = ``;
+      let compText = ``;
+
+      if (deg.mode === `comp`) {
+        headText = top.adjComp;
+        compText = top.compTarget;
+      } else {
+        headText = `as ${top.adjBase}`;
+        compText = `as ${top.eqTarget.replace(/^as\s+/, '')}`;
+      }
+
+      const fullEl = document.getElementById('adjp-full-sentence');
+      if (fullEl) {
+        fullEl.innerHTML = `${top.subject} ${top.verb} <span class="en-highlight">${deg.mod} ${headText}</span> ${compText}.`;
+      }
+
+      const constEl = document.getElementById('adjp-constituents');
+      if (constEl) {
+        constEl.innerHTML = `
+          <div class="constituent-node mod">
+            <span class="constituent-role">Pre-Modifier (Degree)</span>
+            <span class="constituent-text">${deg.mod}</span>
+          </div>
+          <div class="constituent-node head">
+            <span class="constituent-role">Comparative Head</span>
+            <span class="constituent-text">${headText}</span>
+          </div>
+          <div class="constituent-node comp">
+            <span class="constituent-role">Complement (PP / Clause)</span>
+            <span class="constituent-text">${compText}</span>
+          </div>
+        `;
+      }
+
+      const noteEl = document.getElementById('adjp-note');
+      if (noteEl) noteEl.textContent = deg.note;
+
+      // Update SVG scale
+      const gapLine = document.getElementById('adjp-gap-line');
+      const dotA = document.getElementById('adjp-dot-a');
+      const labelA = document.getElementById('adjp-label-a');
+      if (gapLine && dotA && labelA) {
+        gapLine.setAttribute('x2', String(deg.cxA));
+        dotA.setAttribute('cx', String(deg.cxA));
+        labelA.setAttribute('x', String(deg.cxA));
+      }
+    }
+
+    // =========================================================================
+    // LAB 3: NEGATIVE COMPARATIVE PRAGMATIC COMPARATOR
+    // =========================================================================
+    function selectNegPair(idx) {
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`neg-pair-${i}`);
+        if (btn) {
+          btn.classList.toggle('active', i === idx);
+          btn.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+        }
+      }
+
+      const pair = NEG_PAIRS[idx] || NEG_PAIRS[0];
+      const leftCard = document.getElementById('neg-left-card');
+      const rightCard = document.getElementById('neg-right-card');
+
+      if (leftCard) {
+        leftCard.innerHTML = `
+          <span class="rule-card-label">${pair.leftLabel}</span>
+          <h4 style="font-family: var(--font-headline); font-size: 1.25rem; margin: 0 0 var(--space-xs);">${pair.leftTitle}</h4>
+          <p class="en-ex" style="margin: 0 0 var(--space-sm); color: var(--secondary);">${pair.leftExample}</p>
+          <p class="prose" style="margin: 0; font-size: 0.9375rem;">${pair.leftMeaning}</p>
+        `;
+      }
+
+      if (rightCard) {
+        rightCard.innerHTML = `
+          <span class="rule-card-label danger">${pair.rightLabel}</span>
+          <h4 style="font-family: var(--font-headline); font-size: 1.25rem; margin: 0 0 var(--space-xs);">${pair.rightTitle}</h4>
+          <p class="en-ex" style="margin: 0 0 var(--space-sm); color: var(--error);">${pair.rightExample}</p>
+          <p class="prose" style="margin: 0; font-size: 0.9375rem;">${pair.rightMeaning}</p>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // LAB 4: ELLIPSIS X-RAY
+    // =========================================================================
+    function selectEllipsisCase(idx) {
+      currentEllipsisIdx = idx;
+      for (let i = 0; i < ELLIPSIS_CASES.length; i++) {
+        const btn = document.getElementById(`el-btn-${i}`);
+        if (btn) {
+          btn.classList.toggle('active', i === idx);
+          btn.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+        }
+      }
+      renderEllipsisCase();
+    }
+
+    function toggleEllipsisReveal() {
+      ellipsisRevealed = !ellipsisRevealed;
+      const toggleBtn = document.getElementById('ellipsis-toggle-btn');
+      if (toggleBtn) {
+        toggleBtn.textContent = ellipsisRevealed ? `Sembunyikan Unsur Tersembunyi` : `Tampilkan Unsur Tersembunyi`;
+      }
+      renderEllipsisCase();
+    }
+
+    function renderEllipsisCase() {
+      const item = ELLIPSIS_CASES[currentEllipsisIdx] || ELLIPSIS_CASES[0];
+      const disp = document.getElementById('el-sentence-display');
+      const typeTag = document.getElementById('el-type-tag');
+      const regTag = document.getElementById('el-register-tag');
+      const expEl = document.getElementById('el-explanation');
+
+      if (disp) {
+        const ghostMarkup = ellipsisRevealed
+          ? `<span class="ellipsis-ghost">[${item.ghost}]</span>`
+          : `<span class="ellipsis-ghost hidden-mode">[…]</span>`;
+        disp.innerHTML = `${item.before} ${ghostMarkup} ${item.after}`;
+      }
+      if (typeTag) typeTag.textContent = item.type;
+      if (regTag) regTag.textContent = item.register;
+      if (expEl) expEl.textContent = item.note;
+    }
+
+    // =========================================================================
+    // LAB 5: CORRELATIVE SIMULATOR
+    // =========================================================================
+    function updateCorrelativeLab() {
+      const sel = document.getElementById('corr-scenario');
+      const slider = document.getElementById('corr-slider');
+      if (!sel || !slider) return;
+
+      const xVal = parseInt(slider.value, 10) || 65;
+      const scen = CORR_SCENARIOS[sel.value] || CORR_SCENARIOS.fintech;
+      const yVal = scen.dir === 1 ? xVal : Math.max(10, 110 - xVal);
+
+      const valLabel = document.getElementById('corr-slider-val');
+      if (valLabel) valLabel.textContent = `${xVal}%`;
+
+      const sentEl = document.getElementById('corr-sentence');
+      if (sentEl) sentEl.innerHTML = `<span class="en-ex">${scen.baseSentence}</span>`;
+
+      const noteEl = document.getElementById('corr-note');
+      if (noteEl) noteEl.textContent = scen.desc;
+
+      const barX = document.getElementById('corr-bar-x');
+      const barY = document.getElementById('corr-bar-y');
+      const pctX = document.getElementById('corr-pct-x');
+      const pctY = document.getElementById('corr-pct-y');
+
+      if (barX) barX.setAttribute('width', String(Math.round((xVal / 100) * 360)));
+      if (barY) barY.setAttribute('width', String(Math.round((yVal / 100) * 360)));
+      if (pctX) pctX.textContent = `${xVal}%`;
+      if (pctY) pctY.textContent = `${yVal}%`;
+    }
+
+    // =========================================================================
+    // LAB 6: QUANTIFIER & MULTIPLIER CALCULATOR
+    // =========================================================================
+    function updateQuantifierLab() {
+      const typeSel = document.getElementById('q-noun-type');
+      const inpA = document.getElementById('q-val-a');
+      const inpB = document.getElementById('q-val-b');
+      if (!typeSel || !inpA || !inpB) return;
+
+      const isCount = typeSel.value === `countable`;
+      const valA = Math.max(1, parseFloat(inpA.value) || 120);
+      const valB = Math.max(1, parseFloat(inpB.value) || 40);
+      const ratio = valA / valB;
+
+      const noun = isCount ? `transactions` : `funding`;
+      const verb = isCount ? `recorded` : `received`;
+      const qLess = isCount ? `fewer` : `less`;
+      const qManyMuch = isCount ? `many` : `much`;
+
+      let primary = ``;
+      let secondary = ``;
+      let exp = ``;
+
+      if (Math.abs(ratio - 1) < 0.05) {
+        primary = `Group A ${verb} just as ${qManyMuch} ${noun} as Group B (${valA} vs ${valB}).`;
+        secondary = `Pola kesetaraan kuantitas: as ${qManyMuch} + ${noun} + as.`;
+        exp = `Karena jumlah hampir identik, gunakan konstruksi kesetaraan dengan "${qManyMuch}" sesuai sifat nomina (${isCount ? 'countable plural' : 'uncountable'}).`;
+      } else if (ratio > 1) {
+        primary = `Group A ${verb} more ${noun} than Group B (${valA} vs ${valB}).`;
+        if (Math.abs(ratio - 2) < 0.15) {
+          secondary = `Ekspresi pengali tepat: Group A ${verb} twice as ${qManyMuch} ${noun} as Group B.`;
+        } else if (ratio >= 2.8 && ratio <= 3.2) {
+          secondary = `Ekspresi pengali tepat: Group A ${verb} three times as ${qManyMuch} ${noun} as Group B.`;
+        } else if (ratio > 2) {
+          secondary = `Ekspresi pengali: Group A ${verb} ${ratio.toFixed(1)} times as ${qManyMuch} ${noun} as Group B (more than twice as ${qManyMuch}).`;
+        } else {
+          secondary = `Ekspresi derajat: Group A ${verb} significantly more ${noun} than Group B (${ratio.toFixed(2)}× lebih besar).`;
+        }
+        exp = `Untuk jumlah lebih besar, gunakan "more ${noun}". Bila memakai pengali (twice/three times), wajib menyisipkan "${qManyMuch}" dalam bingkai as…as.`;
+      } else {
+        primary = `Group A ${verb} ${qLess} ${noun} than Group B (${valA} vs ${valB}).`;
+        if (Math.abs(ratio - 0.5) < 0.08) {
+          secondary = `Ekspresi pecahan tepat: Group A ${verb} half as ${qManyMuch} ${noun} as Group B.`;
+        } else {
+          secondary = `Ekspresi perbandingan negatif: Group A ${verb} nowhere near as ${qManyMuch} ${noun} as Group B.`;
+        }
+        exp = `PERHATIAN: Karena "${noun}" bersifat ${isCount ? 'countable plural, wajib memakai FEWER (bukan *less)' : 'uncountable, wajib memakai LESS (bukan *fewer)'}.`;
+      }
+
+      const pEl = document.getElementById('q-sentence-primary');
+      const sEl = document.getElementById('q-sentence-secondary');
+      const eEl = document.getElementById('q-explanation');
+      if (pEl) pEl.textContent = primary;
+      if (sEl) sEl.textContent = secondary;
+      if (eEl) eEl.textContent = exp;
+    }
+
+    // =========================================================================
+    // LAB 7: IELTS SENTENCE UPGRADER
+    // =========================================================================
+    function selectUpgradeCase(val) {
+      currentUpgradeCase = parseInt(val, 10) || 0;
+      currentUpgradeStage = 0;
+      renderUpgradeLab();
+    }
+
+    function setUpgradeStage(stage) {
+      currentUpgradeStage = stage;
+      renderUpgradeLab();
+    }
+
+    function renderUpgradeLab() {
+      for (let i = 0; i < 3; i++) {
+        const btn = document.getElementById(`up-stage-${i}`);
+        if (btn) {
+          btn.classList.toggle('active', i === currentUpgradeStage);
+          btn.setAttribute('aria-pressed', i === currentUpgradeStage ? 'true' : 'false');
+        }
+      }
+
+      const item = UPGRADE_CASES[currentUpgradeCase] || UPGRADE_CASES[0];
+      const st = item.stages[currentUpgradeStage] || item.stages[0];
+
+      const badge = document.getElementById('up-band-badge');
+      const sent = document.getElementById('up-sentence');
+      const anal = document.getElementById('up-analysis');
+
+      if (badge) badge.textContent = st.band;
+      if (sent) sent.innerHTML = `<span class="en-ex">${st.sentence}</span>`;
+      if (anal) anal.textContent = st.analysis;
+    }
+
+    // =========================================================================
+    // DIAGNOSTIC QUIZ
+    // =========================================================================
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      let html = ``;
+      for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        const qObj = QUIZ_QUESTIONS[i];
+        const chosen = APP_STATE.quizAnswers[i];
+        const hasAnswered = typeof chosen === 'number';
+
+        let optsHtml = ``;
+        for (let j = 0; j < qObj.opts.length; j++) {
+          let cls = `quiz-opt`;
+          if (hasAnswered) {
+            if (j === qObj.correct) cls += ` selected-correct`;
+            else if (j === chosen) cls += ` selected-wrong`;
+          }
+          optsHtml += `<button type="button" class="${cls}" onclick="answerQuiz(${i}, ${j})">${qObj.opts[j]}</button>`;
+        }
+
+        let fbHtml = ``;
+        if (hasAnswered) {
+          const isRight = chosen === qObj.correct;
+          fbHtml = `
+            <div class="quiz-feedback ${isRight ? 'ok' : 'err'}">
+              <strong>${isRight ? 'Tepat.' : 'Kurang tepat.'}</strong> ${qObj.exp}
+            </div>
+          `;
+        }
+
+        html += `
+          <div class="quiz-item">
+            <p class="quiz-prompt">${qObj.q}</p>
+            <div class="quiz-options">${optsHtml}</div>
+            ${fbHtml}
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+      updateQuizScore();
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      APP_STATE.quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function updateQuizScore() {
+      let answered = 0;
+      let correct = 0;
+      for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        if (typeof APP_STATE.quizAnswers[i] === 'number') {
+          answered++;
+          if (APP_STATE.quizAnswers[i] === QUIZ_QUESTIONS[i].correct) {
+            correct++;
+          }
+        }
+      }
+
+      const scoreEl = document.getElementById('quiz-score-display');
+      const metaEl = document.getElementById('quiz-answered-meta');
+      const dotQuiz = document.getElementById('dot-quiz');
+
+      if (scoreEl) scoreEl.textContent = `${correct} / ${QUIZ_QUESTIONS.length} Benar`;
+      if (metaEl) metaEl.textContent = `${answered} dari ${QUIZ_QUESTIONS.length} soal dijawab`;
+      if (dotQuiz) {
+        if (answered === QUIZ_QUESTIONS.length) dotQuiz.classList.add('done');
+        else dotQuiz.classList.remove('done');
+      }
+    }
+
+    function handleQuizReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Klik lagi untuk reset`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Reset Kuis`;
+      APP_STATE.quizAnswers = {};
+      renderQuiz();
+      saveAppState();
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    async function initApp() {
+      await loadAppState();
+      updateMasteryUI();
+      renderMorphologyLab();
+      renderAdjpLab();
+      selectNegPair(0);
+      renderEllipsisCase();
+      updateCorrelativeLab();
+      updateQuantifierLab();
+      renderUpgradeLab();
+      renderQuiz();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
