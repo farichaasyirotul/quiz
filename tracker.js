@@ -359,6 +359,18 @@
   })(["Basic Grammar","Intermediate Grammar","Advanced Grammar","Super Advanced Grammar","Integrated Ellipsis & Substitution","IELTS Reading Application","IELTS Listening Application","IELTS Writing Application","IELTS Speaking Application"],
     {"P1-01":0,"P1-02":0,"P1-03":0,"P1-04":0,"P1-05":0,"P1-06":0,"P1-07":0,"P1-08":0,"P1-09":0,"P1-10":0,"P2-01":1,"P2-02":1,"P2-03":1,"P2-04":1,"P2-05":1,"P2-06":1,"P2-07":1,"P2-08":1,"P2-09":1,"P2-10":1,"P2-11":1,"P2-12":1,"P2-13":1,"P2-14":1,"P2-15":1,"P3-01":2,"P3-02":2,"P3-03":2,"P3-04":2,"P3-05":2,"P3-06":2,"P3-07":2,"P3-08":2,"P3-09":2,"P3-10":2,"P3-11":2,"P3-12":2,"P3-13":2,"P3-14":2,"P3-15":2,"P4-01":3,"P4-02":3,"P4-03":3,"P4-04":3,"P4-05":3,"P4-06":3,"P4-07":3,"P4-08":3,"P4-09":3,"P4-10":3,"P4-11":3,"P4-12":3,"P4-13":3,"P4-14":3,"P4-15":3,"P5-01":4,"P5-02":4,"P5-03":4,"P5-04":4,"P5-05":4,"P5-06":4,"P5-07":4,"P5-08":4,"P5-09":4,"P5-10":4,"P5-11":4,"P5-12":4,"P5-13":4,"P5-14":4,"P5-15":4,"P6-01":5,"P6-02":5,"P6-03":5,"P6-04":5,"P6-05":5,"P6-06":5,"P6-07":5,"P6-08":5,"P7-01":6,"P7-02":6,"P7-03":6,"P7-04":6,"P7-05":6,"P8-01":7,"P8-02":7,"P8-03":7,"P8-04":7,"P8-05":7,"P8-06":7,"P8-07":7,"P8-08":7,"P8-09":7,"P8-10":7,"P8-11":7,"P8-12":7,"P9-01":8,"P9-02":8,"P9-03":8,"P9-04":8,"P9-05":8});
 
+  readers.comparative120 = (function (topics, map) {
+    return function () {
+      var s = (read("cmp_grammar_mastery_v1") || {}).answers || {};
+      return summarize(Object.keys(s).filter(function (id) { return id in map && (s[id].checked || s[id].isCorrect); }),
+        function (id) { return s[id].isCorrect; },
+        function (id) { return 1; },
+        function (id) { return !s[id].isCorrect; },
+        function (id) { return topics[map[id]]; });
+    };
+  })(["Basic Grammar","Intermediate Grammar","Advanced Grammar","Super Advanced Grammar","IELTS Reading Application","IELTS Listening Application","IELTS Writing Application","IELTS Speaking (Written)"],
+    {"P1-01":0,"P1-02":0,"P1-03":0,"P1-04":0,"P1-05":0,"P1-06":0,"P1-07":0,"P1-08":0,"P1-09":0,"P1-10":0,"P1-11":0,"P1-12":0,"P1-13":0,"P1-14":0,"P1-15":0,"P2-01":1,"P2-02":1,"P2-03":1,"P2-04":1,"P2-05":1,"P2-06":1,"P2-07":1,"P2-08":1,"P2-09":1,"P2-10":1,"P2-11":1,"P2-12":1,"P2-13":1,"P2-14":1,"P2-15":1,"P2-16":1,"P2-17":1,"P2-18":1,"P2-19":1,"P2-20":1,"P3-01":2,"P3-02":2,"P3-03":2,"P3-04":2,"P3-05":2,"P3-06":2,"P3-07":2,"P3-08":2,"P3-09":2,"P3-10":2,"P3-11":2,"P3-12":2,"P3-13":2,"P3-14":2,"P3-15":2,"P3-16":2,"P3-17":2,"P3-18":2,"P3-19":2,"P3-20":2,"P4-01":3,"P4-02":3,"P4-03":3,"P4-04":3,"P4-05":3,"P4-06":3,"P4-07":3,"P4-08":3,"P4-09":3,"P4-10":3,"P4-11":3,"P4-12":3,"P4-13":3,"P4-14":3,"P4-15":3,"P5-01":4,"P5-02":4,"P5-03":4,"P5-04":4,"P5-05":4,"P5-06":4,"P5-07":4,"P5-08":4,"P5-09":4,"P5-10":4,"P5-11":4,"P5-12":4,"P6-01":5,"P6-02":5,"P6-03":5,"P6-04":5,"P6-05":5,"P6-06":5,"P6-07":5,"P6-08":5,"P7-01":6,"P7-02":6,"P7-03":6,"P7-04":6,"P7-05":6,"P7-06":6,"P7-07":6,"P7-08":6,"P7-09":6,"P7-10":6,"P7-11":6,"P7-12":6,"P7-13":6,"P7-14":6,"P7-15":6,"P8-01":7,"P8-02":7,"P8-03":7,"P8-04":7,"P8-05":7,"P8-06":7,"P8-07":7,"P8-08":7,"P8-09":7,"P8-10":7,"P8-11":7,"P8-12":7,"P8-13":7,"P8-14":7,"P8-15":7});
+
   function stats(id) {
     if (readers[id]) return readers[id]();
     var s = read("ielts_quiz_" + id) || {};
@@ -404,7 +416,7 @@
     var original = Storage.prototype.setItem;
     Storage.prototype.setItem = function (key, value) {
       original.call(this, key, value);
-      if (/^(ielts_grammar_300_v1|conditional_mastery_v1|vp-stats|ielts_causative_50_v1|ielts_100_quiz_answers_v1|ielts_complex_v1|ielts_diag_state_v1|ielts_verbals_quiz_v1|ielts_line_graph_300_state_v1|ielts_map_quiz_50_v1|ielts_process_100_v1|ielts_bottleneck_drill_v1|ielts_speaking_300_state_v1|ielts_task2_300_state_v1|ielts_grammar_error_map_v1|ielts_v2_300_competence_state|ielts_grammar_mc_100_v1|cleft_mastery_state_v1|es_mastery_100q_v1|ielts_matching_100_v2|ielts_gp200_state_v1|ielts_mcq_100_diag_v1|ielts_mcq_100_master_v1|ielts_diag_v1|ielts_sd_mod1_state_v1|ielts_sd_all_modules_v1|ielts_sd_remedial_64_v1|parallel_mastery_150_v1|ielts_sli_diagnostic_30_v1|ielts_sli_diagnostic_100_v1|ielts_np_100_state_v1|es_mastery_state_v1)$/.test(key)) sync();
+      if (/^(ielts_grammar_300_v1|conditional_mastery_v1|vp-stats|ielts_causative_50_v1|ielts_100_quiz_answers_v1|ielts_complex_v1|ielts_diag_state_v1|ielts_verbals_quiz_v1|ielts_line_graph_300_state_v1|ielts_map_quiz_50_v1|ielts_process_100_v1|ielts_bottleneck_drill_v1|ielts_speaking_300_state_v1|ielts_task2_300_state_v1|ielts_grammar_error_map_v1|ielts_v2_300_competence_state|ielts_grammar_mc_100_v1|cleft_mastery_state_v1|es_mastery_100q_v1|ielts_matching_100_v2|ielts_gp200_state_v1|ielts_mcq_100_diag_v1|ielts_mcq_100_master_v1|ielts_diag_v1|ielts_sd_mod1_state_v1|ielts_sd_all_modules_v1|ielts_sd_remedial_64_v1|parallel_mastery_150_v1|ielts_sli_diagnostic_30_v1|ielts_sli_diagnostic_100_v1|ielts_np_100_state_v1|es_mastery_state_v1|cmp_grammar_mastery_v1)$/.test(key)) sync();
     };
     var back = document.createElement("a");
     back.href = "index.html";

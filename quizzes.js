@@ -389,4 +389,21 @@ window.QUIZZES = [
     desc: "Dossier sintaksis ellipsis dan substitution untuk dibaca sebelum atau sesudah latihan.",
     file: "Ellipsis___Substitution_Mastery_—_Dossier_Sintaksis___IELT.html"
   },
+  {
+    id: "comparative120",
+    skill: "Grammar",
+    type: "Kuis",
+    title: "Comparative Grammar Mastery & IELTS Application Quiz (120 Soal)",
+    desc: "Latihan 120 soal comparative grammar, dari dasar sampai penerapan di IELTS.",
+    file: "comparative_grammar_mastery_ielts_application_quiz_120_soal.html",
+    total: 120
+  },
+  {
+    id: "comparative-materi",
+    skill: "Materi",
+    type: "Materi",
+    title: "Tata Bahasa Komparatif — Ringkasan Master Lengkap",
+    desc: "Ringkasan master tata bahasa komparatif untuk dibaca sebelum atau sesudah latihan.",
+    file: "Tata_Bahasa_Komparatif_—_Ringkasan_Master_Lengkap.html"
+  },
 ];
