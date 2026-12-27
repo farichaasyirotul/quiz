@@ -1,0 +1,2181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Ellipsis &amp; Substitution Mastery — Dossier Sintaksis &amp; IELTS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-control: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-tint: #e7f0f3;
+      --tertiary: #785008;
+      --tertiary-tint: #f5e6c4;
+      --error: #b42318;
+      --error-tint: #fbeae8;
+      --on-error: #ffffff;
+
+      /* Data & syntactic highlight tokens */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Shared semantic & focus tokens */
+      --positive: #2b6e52;
+      --positive-tint: #e6f2ec;
+      --warning: #785008;
+      --warning-tint: #f8ecd2;
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.5rem + 3.6vw, 4.1rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.18rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --hairline-rule: 1px solid var(--outline-variant);
+      --card-border: 1px solid var(--outline-variant);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    html { scroll-behavior: smooth; }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+    }
+    p + p {
+      margin-top: var(--space-md);
+    }
+
+    /* Briefing Dossier Bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+      line-height: 1.3;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Masthead */
+    .masthead {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .title {
+      font-size: var(--display-size);
+      line-height: 1.08;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      max-width: 64ch;
+    }
+
+    /* Section Headings */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-heading {
+      font-size: var(--headline-size);
+      line-height: 1.14;
+    }
+    .section-lead {
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      max-width: 66ch;
+    }
+
+    /* Quick Index Navigation */
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-bottom: var(--hairline-rule);
+    }
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .jump-link:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Crisp White Figure Cards */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .figure-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .card-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .card-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--tertiary-tint);
+      color: var(--tertiary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .card-tag--slate {
+      background: var(--secondary-tint);
+      color: var(--secondary);
+    }
+    .card-tag--pine {
+      background: var(--positive-tint);
+      color: var(--positive);
+    }
+    .card-tag--error {
+      background: var(--error-tint);
+      color: var(--error);
+    }
+
+    /* Grids */
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .asym-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Warm Stone Sidebar / Callout */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .aside-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+    }
+
+    /* Linguistic Example Box */
+    .example-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .example-en {
+      font-family: var(--font-body);
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      line-height: 1.65;
+    }
+    .example-id {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Inline Linguistic Tokens */
+    .tok-ante {
+      background: var(--secondary-tint);
+      color: var(--secondary);
+      padding: 0.08rem 0.35rem;
+      border-radius: var(--badge-radius);
+      font-weight: 600;
+    }
+    .tok-site {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.85em;
+      font-weight: 600;
+      background: var(--positive-tint);
+      color: var(--positive);
+      padding: 0.05rem 0.4rem;
+      border-radius: var(--badge-radius);
+      border: 1px dashed var(--positive);
+      margin: 0 0.15rem;
+    }
+    .tok-sub {
+      background: var(--tertiary-tint);
+      color: var(--tertiary);
+      padding: 0.08rem 0.35rem;
+      border-radius: var(--badge-radius);
+      font-weight: 700;
+      border-bottom: 2px solid var(--data-2);
+    }
+    .tok-err {
+      background: var(--error-tint);
+      color: var(--error);
+      padding: 0.08rem 0.35rem;
+      border-radius: var(--badge-radius);
+      font-weight: 600;
+      text-decoration: line-through;
+    }
+    .restored-span {
+      color: var(--positive);
+      font-weight: 600;
+      background: var(--positive-tint);
+      padding: 0.05rem 0.35rem;
+      border-radius: var(--badge-radius);
+    }
+
+    /* Buttons */
+    .btn-primary, .btn-secondary, .btn-toggle {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9rem;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--border-control);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-toggle {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--border-control);
+      font-size: 0.85rem;
+    }
+    .btn-toggle:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-toggle[aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+    .briefing-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-md);
+      vertical-align: bottom;
+    }
+    .briefing-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline-rule);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .briefing-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .mono-cell {
+      font-family: var(--font-label);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    /* Interactive Anatomy Lab */
+    .lab-selector-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .lab-case-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-body);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .lab-case-btn:hover {
+      background: var(--surface-container);
+    }
+    .lab-case-btn.active {
+      background: var(--secondary-tint);
+      border-color: var(--secondary);
+      box-shadow: inset 3px 0 0 var(--secondary);
+    }
+    .lab-case-title {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .lab-case-type {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+    .anatomy-stage {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .anatomy-sentence {
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.55rem);
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+    .param-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .param-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .param-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .param-value {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.45;
+    }
+
+    /* Legend strip */
+    .legend-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+      align-items: center;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Reading Decoder Interactive Text */
+    .reading-passage {
+      font-family: var(--font-headline);
+      font-size: 1.12rem;
+      line-height: 1.85;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .decoder-trigger {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 700;
+      background: var(--tertiary-tint);
+      color: var(--tertiary);
+      border: 1px solid var(--data-2);
+      border-radius: var(--rounded);
+      padding: 0.15rem 0.45rem;
+      cursor: pointer;
+      min-height: 32px;
+      display: inline-block;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .decoder-trigger:hover, .decoder-trigger.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .decoder-output {
+      background: var(--surface-container);
+      border-left: 4px solid var(--primary-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Diagnostic Quiz */
+    .quiz-progress-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      border-top: var(--section-rule);
+    }
+    .quiz-stat {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.35rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      min-height: 48px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--border-control);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .quiz-opt-btn.correct {
+      background: var(--positive-tint);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .quiz-opt-btn.wrong {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+    .quiz-feedback.ok {
+      background: var(--positive-tint);
+      border-left: 4px solid var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-feedback.bad {
+      background: var(--error-tint);
+      border-left: 4px solid var(--error);
+      color: var(--on-surface);
+    }
+
+    /* Diagram container */
+    .diagram-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      overflow-x: auto;
+    }
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      min-width: 580px;
+      display: block;
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.88rem;
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.pre-reveal {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    /* Container queries for internal card layout */
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 520px) {
+      .dual-compare {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 519px) {
+      .dual-compare {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+      }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .asym-grid {
+        grid-template-columns: 1fr;
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Dossier Linguistik</span>
+        <span class="dossier-meta">Sintaksis Lanjutan &amp; Koherensi Wacana · Bahasa Inggris Akademik &amp; IELTS</span>
+      </div>
+      <h1 class="title">Ellipsis &amp; Substitution Mastery</h1>
+      <p class="standfirst">
+        Seni menghilangkan dan mengganti unsur kalimat tanpa kehilangan makna—dari klasifikasi sintaktis tingkat lanjut hingga strategi kohesi Band 7+ di Reading, Listening, Writing, dan Speaking.
+      </p>
+
+      <!-- Orientation KPI strip -->
+      <div class="card-grid-3">
+        <article class="figure-card">
+          <div class="figure-card-header">
+            <span class="index-num">01 · CORE 1</span>
+            <span class="card-tag card-tag--pine">Penghapusan [Ø]</span>
+          </div>
+          <div class="card-title">8 Tipe Ellipsis</div>
+          <p class="example-id">Menghapus konstituen berulang (nomina, verba, klausa, hingga konstruksi komparatif) yang maknanya pulih otomatis dari <em>antecedent</em>.</p>
+        </article>
+
+        <article class="figure-card">
+          <div class="figure-card-header">
+            <span class="index-num">02 · CORE 2</span>
+            <span class="card-tag">Pro-Form</span>
+          </div>
+          <div class="card-title">3 Lapisan Substitution</div>
+          <p class="example-id">Menempatkan penanda eksplisit (<em>one/ones</em>, <em>do so</em>, <em>so/not</em>) untuk menghindari repetisi mentah tanpa membuat struktur kalimat pincang.</p>
+        </article>
+
+        <article class="figure-card">
+          <div class="figure-card-header">
+            <span class="index-num">03 · APLIKASI</span>
+            <span class="card-tag card-tag--slate">IELTS Band 7+</span>
+          </div>
+          <div class="card-title">4 Keterampilan Akademik</div>
+          <p class="example-id">Mengurai rantai referensi di Reading, menangkap jawaban singkat di Listening, serta meningkatkan skor <em>Cohesion</em> di Writing &amp; Speaking.</p>
+        </article>
+      </div>
+
+      <!-- Quick Navigation -->
+      <nav class="jump-nav" aria-label="Navigasi Bagian Dossier">
+        <a class="jump-link" href="#core-1"><span class="index-num">01</span> Ellipsis (8 Jenis)</a>
+        <a class="jump-link" href="#core-2"><span class="index-num">02</span> Substitution</a>
+        <a class="jump-link" href="#core-3"><span class="index-num">03</span> Analisis Kontrastif</a>
+        <a class="jump-link" href="#core-4"><span class="index-num">04</span> Lab Bedah Sintaksis</a>
+        <a class="jump-link" href="#ielts-app"><span class="index-num">05</span> Aplikasi IELTS</a>
+        <a class="jump-link" href="#diagnostic"><span class="index-num">06</span> Uji Diagnostik</a>
+      </nav>
+    </header>
+
+    <!-- CONCEPTUAL DIAGRAM -->
+    <section class="section-block reveal-section" aria-label="Skema Mekanisme Ekonomi Bahasa">
+      <div class="diagram-box">
+        <div class="dossier-bar">
+          <span class="dossier-pill">Skema Mekanisme</span>
+          <span class="dossier-meta">Perbandingan Repetisi Mentah, Ellipsis, dan Substitution</span>
+        </div>
+        <svg class="diagram-svg" viewBox="0 0 860 220" role="img" aria-label="Diagram alur perbandingan kalimat repetitif, ellipsis, dan substitution">
+          <!-- Box 1: Full Repetitive -->
+          <rect x="10" y="20" width="250" height="175" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5" />
+          <text x="26" y="46" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--error)">01 · REPETISI MENTAH (TIDAK EFISIEN)</text>
+          <text x="26" y="78" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--on-surface)">“She likes coffee, but I don’t</text>
+          <text x="26" y="98" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--error)">like coffee.”</text>
+          <text x="26" y="132" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--on-surface)">“This approach is cheap, but</text>
+          <text x="26" y="152" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--error)">that approach is expensive.”</text>
+          <text x="26" y="180" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">Nilai kohesi rendah · Terdengar kaku</text>
+
+          <!-- Arrow 1 -->
+          <line x1="268" y1="108" x2="296" y2="108" stroke="var(--outline)" stroke-width="1.5" />
+          <polygon points="296,103 305,108 296,113" fill="var(--outline)" />
+
+          <!-- Box 2: Ellipsis -->
+          <rect x="312" y="20" width="256" height="175" rx="6" fill="var(--positive-tint)" stroke="var(--positive)" stroke-width="1.5" />
+          <text x="328" y="46" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--positive)">02 · ELLIPSIS (PENGHAPUSAN [Ø])</text>
+          <text x="328" y="78" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--on-surface)">“She likes coffee, but I don’t</text>
+          <rect x="328" y="85" width="46" height="20" rx="3" fill="var(--surface-container-low)" stroke="var(--positive)" stroke-dasharray="3,2" />
+          <text x="336" y="99" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--positive)">[Ø]</text>
+          <text x="380" y="99" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--on-surface)">.”</text>
+          <text x="328" y="132" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">Unsur dihapus total dari permukaan.</text>
+          <text x="328" y="150" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">Makna dipulihkan dari antecedent.</text>
+          <text x="328" y="180" font-family="var(--font-label)" font-size="10.5" fill="var(--positive)">Efisiensi maksimal · Alami</text>
+
+          <!-- Arrow 2 -->
+          <line x1="576" y1="108" x2="604" y2="108" stroke="var(--outline)" stroke-width="1.5" />
+          <polygon points="604,103 613,108 604,113" fill="var(--outline)" />
+
+          <!-- Box 3: Substitution -->
+          <rect x="620" y="20" width="230" height="175" rx="6" fill="var(--tertiary-tint)" stroke="var(--data-2)" stroke-width="1.5" />
+          <text x="634" y="46" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">03 · SUBSTITUTION (PRO-FORM)</text>
+          <text x="634" y="78" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--on-surface)">“This approach is cheap,</text>
+          <text x="634" y="98" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--on-surface)">but that</text>
+          <rect x="692" y="83" width="38" height="20" rx="3" fill="var(--primary-container)" />
+          <text x="699" y="97" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-primary-container)">one</text>
+          <text x="734" y="98" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--on-surface)">is expensive.”</text>
+          <text x="634" y="132" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">Kata diganti penanda leksikal:</text>
+          <text x="634" y="150" font-family="var(--font-label)" font-size="11.5" font-weight="600" fill="var(--tertiary)">one · ones · do so · so · not</text>
+          <text x="634" y="180" font-family="var(--font-label)" font-size="10.5" fill="var(--tertiary)">Struktur utuh · Kohesi akademik</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- CORE 1: ELLIPSIS -->
+    <section id="core-1" class="section-block reveal-section">
+      <div>
+        <div class="dossier-bar">
+          <span class="dossier-pill">Core 01</span>
+          <span class="dossier-meta">Ellipsis · Delapan Konstruksi Sintaktis</span>
+        </div>
+        <h2 class="section-heading">Delapan Mekanisme Ellipsis: Menghilangkan Unsur Tanpa Mengubah Makna</h2>
+        <p class="section-lead">
+          Dalam tata bahasa Inggris, <em>ellipsis</em> adalah penghilangan satu atau lebih kata yang sudah dapat dipastikan maknanya dari konteks sebelumnya (<em>antecedent</em>). Klik tombol pada tiap kartu di bawah untuk melihat bagaimana konstituen yang dilesapkan <span class="tok-site">[Ø]</span> dipulihkan kembali.
+        </p>
+      </div>
+
+      <div class="legend-strip">
+        <span class="legend-item"><span class="tok-ante">Antecedent</span> = Sumber makna awal</span>
+        <span class="legend-item"><span class="tok-site">[Ø]</span> = Lokasi ellipsis (unsur terhapus)</span>
+        <span class="legend-item"><span class="restored-span">[kata terpulihkan]</span> = Hasil rekonstruksi penuh</span>
+      </div>
+
+      <div class="card-grid-2">
+        <!-- 1. Nominal Ellipsis -->
+        <article class="figure-card">
+          <div class="figure-card-header">
+            <div>
+              <span class="index-num">01 / 08</span>
+              <h3 class="card-title">Nominal Ellipsis</h3>
+            </div>
+            <span class="card-tag card-tag--pine">Frasa Nomina</span>
+          </div>
+          <p>Menghilangkan kata benda inti (<em>head noun</em>) di dalam frasa benda, sehingga hanya menyisakan <em>determiner</em>, numeral, adjektiva, atau penanda posesif di depannya.</p>
+          <div class="example-box">
+            <p class="example-en" id="ex-el-1">
+              “There are two short-term <span class="tok-ante">solutions</span>. The first <span class="tok-site" data-restore="[solution]">[Ø]</span> involves converting empty properties.”
+            </p>
+            <p class="example-id">Juga berlaku pada numeral/kuantifier: <em>“Several schemes were tested, and the most successful [schemes] were adopted.”</em></p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-toggle" aria-pressed="false" onclick="toggleRestore('ex-el-1', this)">Tampilkan Unsur Hilang</button>
+          </div>
+        </article>
+
+        <!-- 2. Verbal Ellipsis -->
+        <article class="figure-card">
+          <div class="figure-card-header">
+            <div>
+              <span class="index-num">02 / 08</span>
+              <h3 class="card-title">Verbal Ellipsis</h3>
+            </div>
+            <span class="card-tag card-tag--pine">Frasa Verba</span>
+          </div>
+          <p>Menghilangkan kata kerja leksikal (<em>main verb</em>) beserta objek/komplemennya, sementara kata kerja bantu (<em>operator/auxiliary</em> seperti <em>do, be, have, modal</em>) dipertahankan.</p>
+          <div class="example-box">
+            <p class="example-en" id="ex-el-2">
+              “She <span class="tok-ante">likes it</span>, but I don’t <span class="tok-site" data-restore="[like it]">[Ø]</span>.”
+            </p>
+            <p class="example-id">Operator <em>don’t</em> memikul beban gramatikal negasi &amp; kala (<em>present tense</em>), sedangkan makna leksikal <em>like it</em> dipulihkan dari klausa pertama.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-toggle" aria-pressed="false" onclick="toggleRestore('ex-el-2', this)">Tampilkan Unsur Hilang</button>
+          </div>
+        </article>
+
+        <!-- 3. Clausal Ellipsis -->
+        <article class="figure-card">
+          <div class="figure-card-header">
+            <div>
+              <span class="index-num">03 / 08</span>
+              <h3 class="card-title">Clausal Ellipsis</h3>
+            </div>
+            <span class="card-tag card-tag--pine">Seluruh Klausa</span>
+          </div>
+          <p>Penghilangan seluruh klausa (subjek + predikat atau predikat lengkap) yang sangat umum dalam jawaban langsung (<em>short responses</em>) maupun pertukaran tanya-jawab.</p>
+          <div class="example-box">
+            <p class="example-en" id="ex-el-3">
+              “Who <span class="tok-ante">finished the grammar analysis yesterday</span>?” — “Daniel <span class="tok-site" data-restore="[finished the grammar analysis yesterday]">[Ø]</span>.”
+            </p>
+            <p class="example-id">Dalam dialog, mengulang keseluruhan klausa akan terasa tidak alami; cukup mempertahankan subjek yang ditanyakan (<em>subject-question response</em>).</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-toggle" aria-pressed="false" onclick="toggleRestore('ex-el-3', this)">Tampilkan Unsur Hilang</button>
+          </div>
+        </article>
+
+        <!-- 4. Gapping -->
+        <article class="figure-card">
+          <div class="figure-card-header">
+            <div>
+              <span class="index-num">04 / 08</span>
+              <h3 class="card-title">Gapping</h3>
+            </div>
+            <span class="card-tag card-tag--slate">Koordinasi Medial</span>
+          </div>
+          <p>Menghilangkan <em>finite verb</em> (verba terkonjugasi) di tengah klausa kedua dalam konstruksi koordinasi (<em>and, or, but</em>), menyisakan dua konstituen kontras (subjek dan objek/komplemen).</p>
+          <div class="example-box">
+            <p class="example-en" id="ex-el-4">
+              “Canada <span class="tok-ante">recorded</span> a 12% rise in rainfall, and Spain <span class="tok-site" data-restore="[recorded]">[Ø]</span> a 5% decline.”
+            </p>
+            <p class="example-id">Sangat produktif di IELTS Writing Task 1 untuk memadatkan dua tren paralel dalam satu kalimat kompleks.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-toggle" aria-pressed="false" onclick="toggleRestore('ex-el-4', this)">Tampilkan Unsur Hilang</button>
+          </div>
+        </article>
+
+        <!-- 5. Stripping -->
+        <article class="figure-card">
+          <div class="figure-card-header">
+            <div>
+              <span class="index-num">05 / 08</span>
+              <h3 class="card-title">Stripping (Bare Argument Ellipsis)</h3>
+            </div>
+            <span class="card-tag card-tag--slate">Konstituen Tunggal</span>
+          </div>
+          <p>Menghapus seluruh klausa kedua kecuali <strong>satu konstituen tunggal</strong> yang ditemani partikel fokus, adverbia, atau negasi (<em>not, too, either, only, especially</em>).</p>
+          <div class="example-box">
+            <p class="example-en" id="ex-el-5">
+              “<span class="tok-ante">I like</span> coffee, but not <span class="tok-site" data-restore="[I don’t like]">[Ø]</span> tea.”
+            </p>
+            <p class="example-id">Contoh lain: <em>“Rina submitted the essay early, and Kevin [submitted the essay early] too.”</em> Berbeda dengan <em>Gapping</em> yang menyisakan minimal dua konstituen.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-toggle" aria-pressed="false" onclick="toggleRestore('ex-el-5', this)">Tampilkan Unsur Hilang</button>
+          </div>
+        </article>
+
+        <!-- 6. Sluicing -->
+        <article class="figure-card">
+          <div class="figure-card-header">
+            <div>
+              <span class="index-num">06 / 08</span>
+              <h3 class="card-title">Sluicing</h3>
+            </div>
+            <span class="card-tag card-tag--slate">Klausa Wh-</span>
+          </div>
+          <p>Penghilangan seluruh klausa di belakang kata tanya (<em>wh-phrase</em>: <em>who, what, where, why, how, when</em>) dalam pertanyaan tidak langsung atau klarifikasi.</p>
+          <div class="example-box">
+            <p class="example-en" id="ex-el-6">
+              “<span class="tok-ante">Somebody robbed a bank yesterday</span>, but the police haven’t figured out who <span class="tok-site" data-restore="[robbed a bank yesterday]">[Ø]</span>.”
+            </p>
+            <p class="example-id">Secara sintaktis, <em>wh-word</em> bergerak ke posisi depan klausa tanya (<em>Spec-CP</em>), lalu keseluruhan badan klausa di bawahnya (<em>IP/TP</em>) dilesapkan.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-toggle" aria-pressed="false" onclick="toggleRestore('ex-el-6', this)">Tampilkan Unsur Hilang</button>
+          </div>
+        </article>
+
+        <!-- 7. Infinitival Ellipsis -->
+        <article class="figure-card">
+          <div class="figure-card-header">
+            <div>
+              <span class="index-num">07 / 08</span>
+              <h3 class="card-title">Infinitival Ellipsis (Reduced Infinitive)</h3>
+            </div>
+            <span class="card-tag card-tag--pine">Stranded “to”</span>
+          </div>
+          <p>Menghilangkan frasa verba setelah penanda infinitif <em>to</em>. Aturan emasnya: partikel <strong><em>to</em> wajib dipertahankan</strong> (<em>stranded</em>) dan tidak boleh ikut dihapus setelah verba seperti <em>want, decide, try, hope, expect</em>.</p>
+          <div class="example-box">
+            <p class="example-en" id="ex-el-7">
+              “Are you going to <span class="tok-ante">sell the car</span>?” — “No, I’ve decided not to <span class="tok-site" data-restore="[sell the car]">[Ø]</span>.”
+            </p>
+            <p class="example-id">Salah kaprah umum: <span class="tok-err">I really want.</span> → Yang benar: <em>“I shouldn’t go out tonight, but I really want to.”</em></p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-toggle" aria-pressed="false" onclick="toggleRestore('ex-el-7', this)">Tampilkan Unsur Hilang</button>
+          </div>
+        </article>
+
+        <!-- 8. Comparative Ellipsis -->
+        <article class="figure-card">
+          <div class="figure-card-header">
+            <div>
+              <span class="index-num">08 / 08</span>
+              <h3 class="card-title">Comparative Ellipsis</h3>
+            </div>
+            <span class="card-tag card-tag--slate">Klausa Perbandingan</span>
+          </div>
+          <p>Menghapus konstituen yang identik di dalam klausa komparatif setelah <em>than</em> atau <em>as</em> karena predikasi tingkat perbandingan sudah jelas dari klausa utama.</p>
+          <div class="example-box">
+            <p class="example-en" id="ex-el-8">
+              “Your performance <span class="tok-ante">was</span> no better than mine <span class="tok-site" data-restore="[was good]">[Ø]</span>.”
+            </p>
+            <p class="example-id">Perhatikan kesesuaian kasus &amp; fungsi: <em>“She runs faster than he [runs fast]”</em> (formal) vs <em>“than him”</em> (informal percakapan).</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-toggle" aria-pressed="false" onclick="toggleRestore('ex-el-8', this)">Tampilkan Unsur Hilang</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CORE 2: SUBSTITUTION -->
+    <section id="core-2" class="section-block reveal-section">
+      <div>
+        <div class="dossier-bar">
+          <span class="dossier-pill">Core 02</span>
+          <span class="dossier-meta">Substitution · Pro-Form Nominal, Verbal, Klausal</span>
+        </div>
+        <h2 class="section-heading">Tiga Lapisan Substitution: Menempatkan Penanda Eksplisit sebagai Pengganti</h2>
+        <p class="section-lead">
+          Berbeda dengan <em>ellipsis</em> yang mengosongkan posisi kata, <em>substitution</em> menempatkan kata pengganti eksplisit (<em>pro-form</em>) di dalam struktur kalimat agar sintaksis tetap lengkap dan ritme bacaan terjaga.
+        </p>
+      </div>
+
+      <!-- 2.1 Nominal Substitution -->
+      <article class="figure-card card-wrapper">
+        <div class="figure-card-header">
+          <div>
+            <span class="index-num">01 · NOMINAL SUBSTITUTION</span>
+            <h3 class="card-title">one &amp; ones</h3>
+          </div>
+          <span class="card-tag">Countable Nouns Only</span>
+        </div>
+        <div class="dual-compare">
+          <div>
+            <p><strong>Fungsi &amp; Aturan Distribusi:</strong></p>
+            <p><code>one</code> menggantikan kata benda dapat dihitung tunggal (<em>singular countable noun</em>), sedangkan <code>ones</code> menggantikan kata benda jamak (<em>plural countable nouns</em>) yang sudah diperkenalkan sebelumnya.</p>
+            <div class="example-box" style="margin-top: var(--space-sm);">
+              <p class="example-en">“This <span class="tok-ante">approach</span> is cheap, but that <span class="tok-sub">one</span> is expensive.”</p>
+              <p class="example-en">“Which <span class="tok-ante">cars</span> are electric? The blue <span class="tok-sub">ones</span>.”</p>
+            </div>
+          </div>
+          <div class="aside-box">
+            <span class="aside-label">Batas Gramatikal (Kapan Dilarang?)</span>
+            <p><strong>1. Uncountable Nouns:</strong> Jangan pernah gunakan <em>one</em> untuk benda tak terhitung.<br>
+            <span class="tok-err">I prefer fresh milk to condensed one.</span><br>
+            Yang benar: <em>“I prefer fresh milk to condensed [milk].”</em> (gunakan ellipsis).</p>
+            <p><strong>2. Setelah Possessive / Superlatif:</strong> Biasanya <em>one</em> tidak diperlukan dan lebih natural memakai nominal ellipsis: <em>“My phone is newer than Sarah’s [phone].”</em></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2.2 Verbal Substitution -->
+      <article class="figure-card">
+        <div class="figure-card-header">
+          <div>
+            <span class="index-num">02 · VERBAL SUBSTITUTION</span>
+            <h3 class="card-title">do, do so, do it, dan do that</h3>
+          </div>
+          <span class="card-tag card-tag--slate">Pro-Verb Phrases</span>
+        </div>
+        <p>Keempat bentuk ini sama-sama menggantikan frasa kata kerja (<em>verb phrase</em>), tetapi memiliki batasan register, jenis kata kerja, dan fokus makna yang berbeda.</p>
+        <div class="table-wrap">
+          <table class="briefing-table">
+            <thead>
+              <tr>
+                <th>Bentuk</th>
+                <th>Cakupan &amp; Register</th>
+                <th>Batasan Sintaktis</th>
+                <th>Contoh Autentik</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono-cell">do / does / did</td>
+                <td>Operator pengganti VP dalam perbandingan, pertanyaan, atau jawaban pendek (netral–formal).</td>
+                <td>Berdiri sebagai <em>auxiliary</em>; dapat dipakai juga untuk verba statis (<em>know, like</em>).</td>
+                <td>“She speaks faster than I <span class="tok-sub">do</span>.” / “Who signed the report?” — “Dr. Lim <span class="tok-sub">did</span>.”</td>
+              </tr>
+              <tr>
+                <td class="mono-cell">do so</td>
+                <td>Menggantikan seluruh verba aksi + objek/komplemen. Sangat dianjurkan di <strong>IELTS Writing</strong>.</td>
+                <td>Hanya untuk <strong>verba aksi volisional</strong> (memiliki pelaku). Dilarang untuk verba non-aksi (<span class="tok-err">He resembles his dad, and his sister does so</span>).</td>
+                <td>“Governments must <span class="tok-ante">regulate emissions</span>, and they must <span class="tok-sub">do so</span> quickly.”</td>
+              </tr>
+              <tr>
+                <td class="mono-cell">do it</td>
+                <td>Merujuk pada tindakan spesifik sebagai satu kesatuan tugas/kejadian tertentu (netral–percakapan).</td>
+                <td><em>It</em> menunjuk pada tindakan kongkret yang dilakukan oleh pelaku yang sengaja.</td>
+                <td>“He promised to <span class="tok-ante">submit the application</span>, and he <span class="tok-sub">did it</span> before five.”</td>
+              </tr>
+              <tr>
+                <td class="mono-cell">do that</td>
+                <td>Penekanan demonstratif/kontrastif terhadap tindakan yang baru terjadi atau dianggap tidak lazim.</td>
+                <td>Sering muncul dalam ekspresi keheranan, larangan, atau instruksi kontras.</td>
+                <td>“You <span class="tok-ante">deleted the entire dataset</span>? Why did you <span class="tok-sub">do that</span>?”</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- 2.3 Clausal Substitution -->
+      <article class="figure-card card-wrapper">
+        <div class="figure-card-header">
+          <div>
+            <span class="index-num">03 · CLAUSAL SUBSTITUTION</span>
+            <h3 class="card-title">so (Positif) &amp; not (Negatif)</h3>
+          </div>
+          <span class="card-tag card-tag--pine">Pengganti That-Clause</span>
+        </div>
+        <div class="dual-compare">
+          <div>
+            <p><strong>Menggantikan Klausa Penuh:</strong></p>
+            <p><code>so</code> menggantikan seluruh proposisi <em>that-clause</em> positif, sedangkan <code>not</code> menggantikan proposisi negatif. Umum mengikuti verba mental/pelaporan (<em>think, believe, hope, suppose, expect, guess, be afraid</em>) dan konjungsi bersyarat (<em>if</em>).</p>
+            <div class="example-box" style="margin-top: var(--space-sm);">
+              <p class="example-en">“<span class="tok-ante">Will public transport expand next year?</span>”<br>
+              — “Officials believe <span class="tok-sub">so</span>.” (= believe <em>that it will expand</em>)<br>
+              — “If <span class="tok-sub">so</span>, traffic congestion may drop; if <span class="tok-sub">not</span>, delays will worsen.”</p>
+            </div>
+          </div>
+          <div class="aside-box">
+            <span class="aside-label">Aturan Asimetri Negatif (Jebakan Umum)</span>
+            <p><strong>Kelompok A</strong> (<em>think, believe, suppose, expect</em>): dapat memakai <em>I don’t think so</em> (lebih alami) atau <em>I think not</em> (lebih formal).</p>
+            <p><strong>Kelompok B</strong> (<em>hope, be afraid, guess, suspect</em>): <strong>wajib</strong> memakai <em>not</em> di belakang dan <strong>tidak boleh</strong> menegasi kata kerjanya!<br>
+            <span class="tok-err">I don’t hope so.</span> → Benar: <em>“I hope <span class="tok-sub">not</span>.”</em><br>
+            <span class="tok-err">I’m not afraid so.</span> → Benar: <em>“I’m afraid <span class="tok-sub">not</span>.”</em></p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- CORE 3: CONTRASTIVE ANALYSIS -->
+    <section id="core-3" class="section-block reveal-section">
+      <div>
+        <div class="dossier-bar">
+          <span class="dossier-pill">Core 03</span>
+          <span class="dossier-meta">Analisis Kontrastif · Pemetaan Konstruksi Serupa</span>
+        </div>
+        <h2 class="section-heading">Membedah Garis Pemisah: Ellipsis, Substitution, Reduction, dan Reference</h2>
+        <p class="section-lead">
+          Keempat fenomena ini sama-sama meringkas kalimat, tetapi bekerja pada mekanisme sintaktis dan semantik yang berlainan. Gunakan matriks perbandingan serta panel interaktif di bawah untuk menguji perbedaan pasangan yang sering tertukar.
+        </p>
+      </div>
+
+      <!-- 3.1 Master Contrastive Table -->
+      <div class="table-wrap">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th>Dimensi Perbandingan</th>
+              <th>Ellipsis</th>
+              <th>Substitution</th>
+              <th>Reduction</th>
+              <th>Reference</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono-cell">Mekanisme Utama</td>
+              <td>Penghilangan kata/konstituen (<span class="tok-site">[Ø]</span>) tanpa meninggalkan penanda pengganti.</td>
+              <td>Penggantian konstituen dengan kata penanda leksiko-gramatikal (<em>one, do so, so</em>).</td>
+              <td>Pemadatan struktur internal dalam satu klausa (<em>participle, zero-that</em>).</td>
+              <td>Penunjukan langsung dengan pronomina atau demonstrativa (<em>it, they, this, that</em>).</td>
+            </tr>
+            <tr>
+              <td class="mono-cell">Ketergantungan Konteks</td>
+              <td>Bergantung pada <em>antecedent</em> di klausa/kalimat sebelumnya (anaphoric).</td>
+              <td>Bergantung pada <em>antecedent</em> sebelumnya untuk menentukan makna kelas kata.</td>
+              <td><strong>Independen</strong>; tidak membutuhkan <em>antecedent</em> sebelumnya.</td>
+              <td>Bergantung pada entitas rujukan (di dalam teks maupun situasi luar teks).</td>
+            </tr>
+            <tr>
+              <td class="mono-cell">Identitas Referen</td>
+              <td>Mengulang makna leksikal yang sama (biasanya entitas berbeda atau predikasi sama).</td>
+              <td>Merujuk pada <strong>jenis/kelas sama, tetapi entitas berbeda</strong> (<em>sense identity</em>).</td>
+              <td>Menyederhanakan bentuk finit menjadi non-finit atau menghapus <em>complementizer</em>.</td>
+              <td>Merujuk pada <strong>entitas fisik/konsep yang sama persis</strong> (<em>co-referential</em>).</td>
+            </tr>
+            <tr>
+              <td class="mono-cell">Contoh Kontras</td>
+              <td>“I bought the red coat, and she bought the blue <span class="tok-site">[Ø]</span>.”</td>
+              <td>“My old coat tore, so I bought a new <span class="tok-sub">one</span>.”</td>
+              <td>“<span class="tok-ante">Feeling tired</span>, she went to bed early.” (dari <em>Because she felt tired…</em>)</td>
+              <td>“I bought a coat yesterday, and <span class="tok-sub">it</span> keeps me warm.” (jaket yang sama)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Contrastive Pair Explorer -->
+      <article class="figure-card">
+        <div class="figure-card-header">
+          <div>
+            <span class="index-num">LABORATORIUM KONTRASTIF</span>
+            <h3 class="card-title">Uji Perbedaan Pasangan Konstruksi yang Mirip</h3>
+          </div>
+          <span class="card-tag card-tag--slate">4 Pasangan Kritis</span>
+        </div>
+
+        <div class="btn-row" role="tablist" aria-label="Pilih pasangan kontrastif">
+          <button type="button" class="btn-toggle" id="cbtn-0" aria-pressed="true" onclick="selectContrast(0)">1. Ellipsis vs Substitution</button>
+          <button type="button" class="btn-toggle" id="cbtn-1" aria-pressed="false" onclick="selectContrast(1)">2. Ellipsis vs Reduction</button>
+          <button type="button" class="btn-toggle" id="cbtn-2" aria-pressed="false" onclick="selectContrast(2)">3. Substitution vs Reference</button>
+          <button type="button" class="btn-toggle" id="cbtn-3" aria-pressed="false" onclick="selectContrast(3)">4. Jebakan Konstruksi Mirip</button>
+        </div>
+
+        <div id="contrast-stage" class="anatomy-stage" aria-live="polite">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </article>
+    </section>
+
+    <!-- CORE 4: STRUCTURAL & SEMANTIC ANALYSIS LAB -->
+    <section id="core-4" class="section-block reveal-section">
+      <div>
+        <div class="dossier-bar">
+          <span class="dossier-pill">Core 04</span>
+          <span class="dossier-meta">Analisis Struktural &amp; Semantik · 7 Parameter Bedah</span>
+        </div>
+        <h2 class="section-heading">Lab Bedah Kalimat: Dari Antecedent hingga Semantic Recoverability</h2>
+        <p class="section-lead">
+          Agar penggunaan <em>ellipsis</em> dan <em>substitution</em> tidak pernah menghasilkan kalimat ambigu atau cacat tata bahasa, setiap konstruksi harus memenuhi tujuh parameter sintaktis-semantis berikut.
+        </p>
+      </div>
+
+      <!-- 7 Parameter Reference Strip -->
+      <div class="card-grid-3">
+        <div class="aside-box">
+          <span class="aside-label">01 · Antecedent &amp; 02 · Ellipsis Site</span>
+          <p><strong>Antecedent</strong> adalah konstituen sumber utuh di klausa awal. <strong>Ellipsis Site</strong> adalah posisi tepat di mana unsur dilesapkan (<span class="tok-site">[Ø]</span>).</p>
+        </div>
+        <div class="aside-box">
+          <span class="aside-label">03 · Omitted Constituent &amp; 04 · Substitution Item</span>
+          <p><strong>Omitted Constituent</strong> menamai kategori gramatikal yang hilang (NP, VP, IP), sedangkan <strong>Substitution Item</strong> adalah penanda eksplisitnya (<em>one, do so, so</em>).</p>
+        </div>
+        <div class="aside-box">
+          <span class="aside-label">05 · Syntactic Function · 06 · Recoverability · 07 · Reconstruction</span>
+          <p><strong>Syntactic Function</strong> menentukan peran sisa unsur (Subjek/Objek/Predikat). <strong>Semantic Recoverability</strong> menjamin makna bisa dipulihkan utuh lewat <strong>Sentence Reconstruction</strong>.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Clause Anatomy Lab -->
+      <article class="figure-card">
+        <div class="figure-card-header">
+          <div>
+            <span class="index-num">INTERACTIVE ANATOMY LAB</span>
+            <h3 class="card-title">Pembedah Struktur Sintaksis &amp; Rekonstruksi Kalimat</h3>
+          </div>
+          <span class="card-tag card-tag--pine">8 Kasus Terkurasi</span>
+        </div>
+
+        <div class="asym-grid">
+          <div class="lab-selector-list" role="listbox" aria-label="Pilih kalimat untuk dibedah">
+            <button type="button" class="lab-case-btn active" id="lab-btn-0" onclick="selectLabCase(0)">
+              <span class="lab-case-title">01. Nominal Ellipsis</span>
+              <span class="lab-case-type">NP Deletion</span>
+            </button>
+            <button type="button" class="lab-case-btn" id="lab-btn-1" onclick="selectLabCase(1)">
+              <span class="lab-case-title">02. Gapping</span>
+              <span class="lab-case-type">Medial V-Del</span>
+            </button>
+            <button type="button" class="lab-case-btn" id="lab-btn-2" onclick="selectLabCase(2)">
+              <span class="lab-case-title">03. Sluicing</span>
+              <span class="lab-case-type">Wh-IP Del</span>
+            </button>
+            <button type="button" class="lab-case-btn" id="lab-btn-3" onclick="selectLabCase(3)">
+              <span class="lab-case-title">04. Infinitival Ellipsis</span>
+              <span class="lab-case-type">Stranded To</span>
+            </button>
+            <button type="button" class="lab-case-btn" id="lab-btn-4" onclick="selectLabCase(4)">
+              <span class="lab-case-title">05. Comparative Ellipsis</span>
+              <span class="lab-case-type">Than-Clause</span>
+            </button>
+            <button type="button" class="lab-case-btn" id="lab-btn-5" onclick="selectLabCase(5)">
+              <span class="lab-case-title">06. Nominal Substitution (ones)</span>
+              <span class="lab-case-type">Pro-NP</span>
+            </button>
+            <button type="button" class="lab-case-btn" id="lab-btn-6" onclick="selectLabCase(6)">
+              <span class="lab-case-title">07. Verbal Substitution (do so)</span>
+              <span class="lab-case-type">Pro-VP</span>
+            </button>
+            <button type="button" class="lab-case-btn" id="lab-btn-7" onclick="selectLabCase(7)">
+              <span class="lab-case-title">08. Clausal Substitution (so / not)</span>
+              <span class="lab-case-type">Pro-Clause</span>
+            </button>
+          </div>
+
+          <div class="anatomy-stage" id="anatomy-output" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- APPLICATION: ACADEMIC ENGLISH & IELTS -->
+    <section id="ielts-app" class="section-block reveal-section">
+      <div>
+        <div class="dossier-bar">
+          <span class="dossier-pill">Aplikasi IELTS</span>
+          <span class="dossier-meta">Reading · Listening · Writing · Speaking</span>
+        </div>
+        <h2 class="section-heading">Penerapan Praktis dalam Academic English &amp; Ujian IELTS</h2>
+        <p class="section-lead">
+          Penguasaan <em>ellipsis</em> dan <em>substitution</em> bukan sekadar teori tata bahasa—ia bekerja langsung sebagai penentu pemahaman di soal reseptif (Reading &amp; Listening) dan penentu skor kohesi di tes produktif (Writing &amp; Speaking).
+        </p>
+      </div>
+
+      <!-- 1. READING -->
+      <article class="figure-card">
+        <div class="figure-card-header">
+          <div>
+            <span class="index-num">MODUL 01 · IELTS READING</span>
+            <h3 class="card-title">Melacak Rantai Antecedent di Paragraf Akademik Padat</h3>
+          </div>
+          <span class="card-tag card-tag--slate">Dekoder Teks</span>
+        </div>
+        <p>Teks Reading akademik sering memadatkan klausa panjang agar informasi tidak berulang. Saat menjawab soal <em>True/False/Not Given</em> atau <em>Matching Features</em>, Anda harus cepat memulihkan subjek atau verba yang hilang di belakang penanda seperti <em>the former, the latter, ones, do so,</em> maupun konstruksi <em>gapping</em>. <strong>Klik empat penanda berwarna emas</strong> di paragraf berikut untuk melacak maknanya:</p>
+
+        <div class="reading-passage">
+          In municipal water management, two purification methods dominate urban infrastructure: chemical chlorination and ultraviolet filtration. <button type="button" class="decoder-trigger" id="rdec-0" onclick="decodeReading(0)">The former [Ø]</button> remains inexpensive to deploy at scale, whereas <button type="button" class="decoder-trigger" id="rdec-1" onclick="decodeReading(1)">the latter one</button> avoids altering the taste of drinking water. Several European cities attempted to replace aging pipe networks before 2020, yet rural municipalities lacked the budget to <button type="button" class="decoder-trigger" id="rdec-2" onclick="decodeReading(2)">do so</button>. Although membrane filters capture finer particles than sand <button type="button" class="decoder-trigger" id="rdec-3" onclick="decodeReading(3)">filters [Ø]</button>, maintenance costs remain substantially higher.
+        </div>
+
+        <div id="reading-decoder-panel" class="decoder-output" aria-live="polite">
+          <span class="aside-label">Hasil Pelacakan Sintaktis (Klik penanda di atas)</span>
+          <p id="reading-decoder-text">Pilih salah satu penanda di atas untuk membedah <em>antecedent</em>, jenis konstruksi, dan kalimat rekonstruksinya.</p>
+        </div>
+      </article>
+
+      <!-- 2. LISTENING -->
+      <article class="figure-card">
+        <div class="figure-card-header">
+          <div>
+            <span class="index-num">MODUL 02 · IELTS LISTENING</span>
+            <h3 class="card-title">Menangkap Jawaban Singkat &amp; Jebakan Distractor Negatif</h3>
+          </div>
+          <span class="card-tag card-tag--pine">Analisis Dialog</span>
+        </div>
+        <p>Di Section 1 dan Section 3, pembicara sering mengubah keputusan atau mengonfirmasi rincian lewat respons eliptis seperti <em>“I’d love to, but I can’t”</em>, <em>“I’ve decided not to”</em>, atau <em>“If so…”</em>. Tekan tombol di bawah untuk menyingkap makna penuh yang tersembunyi di balik respons cepat pembicara.</p>
+
+        <div class="card-grid-2">
+          <div class="example-box">
+            <span class="aside-label">Cuplikan Section 1 · Pemesanan Fasilitas</span>
+            <p class="example-en" id="ex-lis-1">
+              <strong>Receptionist:</strong> “Would you like to book the evening tennis court?”<br>
+              <strong>Caller:</strong> “I was planning to <span class="tok-site" data-restore="[book the evening tennis court]">[Ø]</span>, actually, but my partner can’t make it. Do you have an afternoon <span class="tok-sub">one</span>?”
+            </p>
+            <p class="example-id"><strong>Jebakan Distractor:</strong> Pendengar yang hanya menangkap <em>“planning to”</em> akan salah memilih jadwal malam. Kata <em>but</em> + <em>one</em> (= court) menggeser jawaban benar ke sesi siang.</p>
+            <div class="btn-row">
+              <button type="button" class="btn-toggle" aria-pressed="false" onclick="toggleRestore('ex-lis-1', this)">Singkap Makna Penuh</button>
+            </div>
+          </div>
+
+          <div class="example-box">
+            <span class="aside-label">Cuplikan Section 3 · Diskusi Riset Mahasiswa</span>
+            <p class="example-en" id="ex-lis-2">
+              <strong>Tutor:</strong> “Did the second survey yield clearer data than the first <span class="tok-sub">one</span>?”<br>
+              <strong>Student:</strong> “I thought it would <span class="tok-site" data-restore="[yield clearer data]">[Ø]</span>, yet it didn’t <span class="tok-site" data-restore="[yield clearer data]">[Ø]</span>—in fact, the responses were even vaguer.”
+            </p>
+            <p class="example-id"><strong>Kunci Pengenalan:</strong> Auxiliary <em>would</em> dan <em>didn’t</em> merangkum seluruh predikasi <em>yield clearer data</em> tanpa diucapkan ulang oleh penutur.</p>
+            <div class="btn-row">
+              <button type="button" class="btn-toggle" aria-pressed="false" onclick="toggleRestore('ex-lis-2', this)">Singkap Makna Penuh</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. WRITING -->
+      <article class="figure-card">
+        <div class="figure-card-header">
+          <div>
+            <span class="index-num">MODUL 03 · IELTS WRITING (TASK 1 &amp; TASK 2)</span>
+            <h3 class="card-title">Transformator Band 6 → Band 8: Menghilangkan Repetisi Leksikal</h3>
+          </div>
+          <span class="card-tag">Coherence &amp; Cohesion</span>
+        </div>
+        <p>Penguji IELTS menilai repetisi kata benda atau klausa yang identik sebagai ciri Band 5–6. Sebaliknya, penulis Band 8 memadukan <em>nominal substitution</em>, <em>do so</em>, dan <em>comparative ellipsis</em> secara terukur. Bandingkan versi repetitif dengan versi kohesif di bawah:</p>
+
+        <div class="btn-row" role="tablist" aria-label="Pilih skenario Writing IELTS">
+          <button type="button" class="btn-toggle" id="wbtn-0" aria-pressed="true" onclick="selectWritingCase(0)">Task 1 · Grafik Curah Hujan</button>
+          <button type="button" class="btn-toggle" id="wbtn-1" aria-pressed="false" onclick="selectWritingCase(1)">Task 2 · Kebijakan Pemerintah</button>
+          <button type="button" class="btn-toggle" id="wbtn-2" aria-pressed="false" onclick="selectWritingCase(2)">Task 2 · Argumen Perbandingan</button>
+        </div>
+
+        <div id="writing-stage" class="anatomy-stage" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </article>
+
+      <!-- 4. SPEAKING -->
+      <article class="figure-card">
+        <div class="figure-card-header">
+          <div>
+            <span class="index-num">MODUL 04 · IELTS SPEAKING (PART 1 &amp; PART 3)</span>
+            <h3 class="card-title">Simulator Respons Natural: Hindari Jawaban Buku Teks yang Kaku</h3>
+          </div>
+          <span class="card-tag card-tag--pine">Fluency &amp; Naturalness</span>
+        </div>
+        <p>Mengulang seluruh kalimat pertanyaan penguji membuat pembicaraan terdengar menghafal. Gunakan strategi pembuka respons eliptis atau <em>clausal substitution</em> terlebih dahulu, lalu lanjutkan dengan elaborasi alasan dan contoh.</p>
+
+        <div class="btn-row" role="tablist" aria-label="Pilih pertanyaan Speaking IELTS">
+          <button type="button" class="btn-toggle" id="sbtn-0" aria-pressed="true" onclick="selectSpeakingCase(0)">Part 1 · Hobi &amp; Kebiasaan</button>
+          <button type="button" class="btn-toggle" id="sbtn-1" aria-pressed="false" onclick="selectSpeakingCase(1)">Part 1 · Rencana Masa Depan</button>
+          <button type="button" class="btn-toggle" id="sbtn-2" aria-pressed="false" onclick="selectSpeakingCase(2)">Part 3 · Prediksi Sosial</button>
+          <button type="button" class="btn-toggle" id="sbtn-3" aria-pressed="false" onclick="selectSpeakingCase(3)">Part 3 · Kebijakan Publik</button>
+        </div>
+
+        <div id="speaking-stage" class="anatomy-stage" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </article>
+    </section>
+
+    <!-- DIAGNOSTIC & RECALL LAB -->
+    <section id="diagnostic" class="section-block reveal-section">
+      <div>
+        <div class="dossier-bar">
+          <span class="dossier-pill">Uji Diagnostik</span>
+          <span class="dossier-meta">8 Soal Evaluasi · Klasifikasi, Deteksi Cacat, &amp; Aplikasi IELTS</span>
+        </div>
+        <h2 class="section-heading">Latihan Diagnostik Terpadu: Uji Penguasaan Sintaksis &amp; Kohesi</h2>
+        <p class="section-lead">
+          Kerjakan delapan skenario di bawah ini tanpa merujuk ulang ke daftar definisi terlebih dahulu. Setiap pilihan langsung menampilkan alasan linguistik mengapa jawaban tersebut tepat atau keliru.
+        </p>
+      </div>
+
+      <article class="figure-card">
+        <div class="quiz-progress-bar">
+          <div>
+            <span class="aside-label">Kemajuan Uji Diagnostik</span>
+            <div class="quiz-stat" id="quiz-score-readout">0 / 8 Terjawab Benar</div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-secondary" id="quiz-reset-btn" onclick="resetQuiz(this)">Ulangi Semua Soal</button>
+          </div>
+        </div>
+
+        <div id="quiz-container" style="display: flex; flex-direction: column; gap: var(--space-lg);">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </article>
+    </section>
+
+    <!-- SOURCES FOOTER -->
+    <footer class="source-footer">
+      <div class="dossier-bar" style="margin-bottom: var(--space-xs);">
+        <span class="dossier-pill">Rujukan Sumber</span>
+        <span class="dossier-meta">Landasan Materi &amp; Korpus Contoh</span>
+      </div>
+      <p>Seluruh kaidah gramatika, batasan distribusi, contoh soal, dan strategi IELTS dalam dossier ini disusun dan disintesis dari bahan rujukan berikut: <em>Understanding and Using English Grammar</em> (Betty Azar), <em>From Grammar to Band 7+</em>, <em>IELTS Academic: From Accurate to Natural</em>, <em>Improve Your Grammar: The Essentials</em>, <em>IELTS Grammar Sheets</em> (Prepositions, Collocations &amp; Phrasal Verbs, Nominalisation), serta modul kompilasi <em>Review Grammar</em> (Test-English &amp; Grammar Monster) dan <em>IELTS Writing 1 &amp; 2</em>.</p>
+    </footer>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. INLINE TOGGLE RESTORE FOR CORE 1 & LISTENING EXAMPLES
+    // =========================================================================
+    function toggleRestore(containerId, btnEl) {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+      const isPressed = btnEl.getAttribute('aria-pressed') === 'true';
+      const sites = box.querySelectorAll('.tok-site');
+
+      sites.forEach(function(site) {
+        if (!isPressed) {
+          const fullText = site.getAttribute('data-restore');
+          if (fullText) {
+            site.setAttribute('data-orig', site.textContent);
+            site.textContent = fullText;
+            site.classList.remove('tok-site');
+            site.classList.add('restored-span');
+          }
+        }
+      });
+
+      if (isPressed) {
+        const restored = box.querySelectorAll('.restored-span');
+        restored.forEach(function(span) {
+          const orig = span.getAttribute('data-orig') || '[Ø]';
+          span.textContent = orig;
+          span.classList.remove('restored-span');
+          span.classList.add('tok-site');
+        });
+        btnEl.setAttribute('aria-pressed', 'false');
+        btnEl.textContent = containerId.indexOf('ex-lis') === 0 ? `Singkap Makna Penuh` : `Tampilkan Unsur Hilang`;
+      } else {
+        btnEl.setAttribute('aria-pressed', 'true');
+        btnEl.textContent = `Sembunyikan (Kembali ke [Ø])`;
+      }
+    }
+
+    // =========================================================================
+    // 2. CORE 3: INTERACTIVE CONTRASTIVE PAIR EXPLORER
+    // =========================================================================
+    const contrastData = [
+      {
+        title: `Ellipsis vs. Substitution: Penghapusan Kosong vs. Pengganti Eksplisit`,
+        leftLabel: `Ellipsis ([Ø])`,
+        leftDesc: `Menghapus total konstituen berulang tanpa meninggalkan kata ganti. Biasa dilakukan jika determiner, numeral, atau auxiliary di depannya mampu berdiri secara gramatikal.`,
+        leftExample: `“Two <span class="tok-ante">candidates</span> applied. The first <span class="tok-site">[Ø]</span> passed.” (Boleh karena ada numeral <em>the first</em>).`,
+        rightLabel: `Substitution (Pro-Form)`,
+        rightDesc: `Mengganti kata yang hilang dengan kata pengganti eksplisit (<em>one, ones, do so, so</em>). Wajib digunakan apabila kata sifat tunggal (<em>a/an + adj</em>) tidak bisa berdiri sendiri tanpa kepala frasa.`,
+        rightExample: `“My old <span class="tok-ante">phone</span> broke, so I bought a new <span class="tok-sub">one</span>.” (<span class="tok-err">a new [Ø]</span> tidak gramatikal untuk countable singular!).`,
+        takeaway: `Tes Cepat: Coba hilangkan kata pengganti. Jika kalimat menjadi cacat setelah artikel + adjektiva (seperti <em>“a red”</em> atau <em>“that expensive”</em>), Anda wajib memakai <strong>Substitution (one/ones)</strong>.`
+      },
+      {
+        title: `Ellipsis vs. Reduction: Ketergantungan Wacana vs. Pemadatan Klausa`,
+        leftLabel: `Ellipsis (Anaphoric Deletion)`,
+        leftDesc: `Penghapusan terjadi karena unsur yang sama <strong>sudah disebut sebelumnya</strong> (<em>antecedent</em>) dalam wacana. Tanpa konteks sebelumnya, kalimat eliptis terasa menggantung.`,
+        leftExample: `“She offered to <span class="tok-ante">help me</span>, and I wanted her to <span class="tok-site">[Ø]</span>.” (Unsur <em>help me</em> wajib dilacak ke klausa pertama).`,
+        rightLabel: `Reduction (Syntactic Compression)`,
+        rightDesc: `Pemadatan struktur gramatikal <strong>di dalam satu kalimat</strong> tanpa membutuhkan antecedent sebelumnya—misalnya mereduksi klausa relatif/adverbial menjadi frasa partisipial atau menghilangkan konjungsi <em>that</em> (<em>zero-that</em>).`,
+        rightExample: `“<span class="tok-ante">Feeling tired</span>, she went to bed early.” (Reduksi dari <em>Because she felt tired</em>) &amp; “The man <span class="tok-site">(who is)</span> standing there.”`,
+        takeaway: `Aturan Kritis Reduction: Berbeda dengan ellipsis, <em>omission of “that”</em> dilarang saat klausa nomina berada di posisi subjek kalimat (<em>“<strong>That</strong> he’s only 17 was shocking”</em>, bukan tanpa <em>that</em>).`
+      },
+      {
+        title: `Substitution vs. Reference: Kesamaan Jenis vs. Kesamaan Entitas`,
+        leftLabel: `Substitution (Sense Identity)`,
+        leftDesc: `Mengacu pada <strong>kelas atau jenis kata benda yang sama</strong>, tetapi merujuk kepada <strong>benda fisik atau kejadian yang berbeda</strong> dari antecedent-nya.`,
+        leftExample: `“This <span class="tok-ante">laptop</span> is too slow. I need a faster <span class="tok-sub">one</span>.” (<em>One</em> = laptop lain yang berbeda secara fisik).`,
+        rightLabel: `Reference (Referential Identity)`,
+        rightDesc: `Mengacu pada <strong>entitas tunggal yang persis sama</strong> dengan yang baru saja disebutkan melalui pronomina (<em>it, they, them, this, that</em>).`,
+        rightExample: `“This <span class="tok-ante">laptop</span> is great, and <span class="tok-sub">it</span> lasts ten hours.” (<em>It</em> = laptop yang sama persis).`,
+        takeaway: `Jebakan IELTS Writing: Menggunakan <em>it/they</em> secara kabur ketika ada dua subjek jamak (<em>“Parents and teachers help students, but <strong>they</strong> are busy”</em>) merusak kejelasan referensi—ganti dengan frasa nomina spesifik atau substitusi yang tepat.`
+      },
+      {
+        title: `Jebakan Konstruksi Mirip: Pasangan Bentuk Kembar`,
+        leftLabel: `Kasus A · “So” (Substitution vs. Conjunction) &amp; “Do so” vs. “Do it”`,
+        leftDesc: `<strong>1. “So” Substitution vs. Conjunction:</strong> Pada <em>“I think <span class="tok-sub">so</span>”</em>, <em>so</em> menggantikan seluruh klausa objek. Pada <em>“He worked all day, so he felt tired”</em>, <em>so</em> adalah konjungsi sebab-akibat.`,
+        leftExample: `<strong>2. “Do so” vs. “Do it”:</strong> <em>Do so</em> bersifat formal-akademik dan menggantikan VP penuh tanpa merujuk objek fisik terpisah; <em>do it</em> menyorot tindakan konkret sebagai objek tunggal.`,
+        rightLabel: `Kasus B · “Neither / Nor” vs. “Not… either” &amp; “One” Generik`,
+        rightDesc: `<strong>3. Negasi Paralel:</strong> <em>“She didn’t attend, and <span class="tok-sub">neither did</span> I”</em> (memicu inversi auxiliary + subjek) setara maknanya dengan <em>“and I didn’t <span class="tok-sub">either</span>”</em> (tanpa inversi).`,
+        rightExample: `<strong>4. “One” Substitusi vs. “One” Generik:</strong> <em>“The blue <span class="tok-sub">one</span>”</em> = substitusi nomina; <em>“<span class="tok-ante">One</span> must respect the law”</em> = pronomina impersonal generik (= seseorang secara umum).`,
+        takeaway: `Selalu cek posisi sintaktis dan pasangan verba di sekitarnya untuk membedakan apakah sebuah kata berfungsi sebagai penghubung, pronomina rujukan, atau <em>pro-form</em> substitusi.`
+      }
+    ];
+
+    function selectContrast(idx) {
+      const data = contrastData[idx];
+      const stage = document.getElementById('contrast-stage');
+      if (!data || !stage) return;
+
+      for (let i = 0; i < contrastData.length; i++) {
+        const b = document.getElementById(`cbtn-${i}`);
+        if (b) b.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+      }
+
+      stage.innerHTML = `
+        <h4 class="card-title">${data.title}</h4>
+        <div class="card-grid-2">
+          <div class="example-box">
+            <span class="aside-label">${data.leftLabel}</span>
+            <p>${data.leftDesc}</p>
+            <p class="example-en">${data.leftExample}</p>
+          </div>
+          <div class="example-box" style="border-left-color: var(--data-2);">
+            <span class="aside-label" style="color: var(--tertiary);">${data.rightLabel}</span>
+            <p>${data.rightDesc}</p>
+            <p class="example-en">${data.rightExample}</p>
+          </div>
+        </div>
+        <div class="aside-box">
+          <span class="aside-label">Kriteria Pembeda Utama</span>
+          <p>${data.takeaway}</p>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 3. CORE 4: INTERACTIVE CLAUSE ANATOMY LAB (7 PARAMETERS)
+    // =========================================================================
+    const labCases = [
+      {
+        title: `Nominal Ellipsis`,
+        taggedHtml: `“Two <span class="tok-ante">proposals</span> were submitted, and the second <span class="tok-site">[Ø]</span> received unanimous funding.”`,
+        reconstructedHtml: `“Two proposals were submitted, and the second <span class="restored-span">proposal</span> received unanimous funding.”`,
+        antecedent: `proposals (plural head noun pada NP pertama)`,
+        siteOrItem: `Ellipsis Site [Ø] tepat setelah ordinal numeral “the second”`,
+        omitted: `Head Noun: “proposal” (menyesuaikan jumlah tunggal dengan “the second”)`,
+        subItem: `Tidak ada (murni penghapusan tanpa pro-form)`,
+        functionRole: `Subjek dari klausa kedua (“the second [proposal]”)`,
+        recoverability: `Dipulihkan melalui ko-referensi himpunan dua elemen (“Two proposals”) dan kesesuaian angka tunggal (“second” → singular “proposal”).`
+      },
+      {
+        title: `Gapping`,
+        taggedHtml: `“My brother <span class="tok-ante">speaks</span> Japanese fluently, and my sister <span class="tok-site">[Ø]</span> Arabic.”`,
+        reconstructedHtml: `“My brother speaks Japanese fluently, and my sister <span class="restored-span">speaks</span> Arabic.”`,
+        antecedent: `speaks (finite lexical verb pada klausa pertama)`,
+        siteOrItem: `Ellipsis Site [Ø] di posisi medial antara subjek “my sister” dan objek “Arabic”`,
+        omitted: `Finite Verb (Predicator): “speaks” (+ adverbial “fluently” secara opsional)`,
+        subItem: `Tidak ada`,
+        functionRole: `Dua konstituen tersisa berfungsi sebagai Subjek (“my sister”) + Objek Langsung (“Arabic”)`,
+        recoverability: `Paralelisme struktural ketat pada koordinasi “and” memastikan verba transitif “speaks” dapat dipulihkan persis di celah medial.`
+      },
+      {
+        title: `Sluicing`,
+        taggedHtml: `“The committee <span class="tok-ante">rejected the budget</span>, yet nobody explained why <span class="tok-site">[Ø]</span>.”`,
+        reconstructedHtml: `“The committee rejected the budget, yet nobody explained why <span class="restored-span">the committee rejected the budget</span>.”`,
+        antecedent: `the committee rejected the budget (full clause / IP)`,
+        siteOrItem: `Ellipsis Site [Ø] tepat setelah kata tanya interogatif “why”`,
+        omitted: `Whole Inflected Clause (IP/TP): “the committee rejected the budget”`,
+        subItem: `Tidak ada (kata tanya “why” adalah sisa klausa tanya/remnant)`,
+        functionRole: `Klausa tanya tidak langsung berfungsi sebagai Objek Langsung verba “explained”`,
+        recoverability: `Proposisi klausa pertama menjadi latar eksistensial langsung bagi keterangan sebab (“why”) di klausa kedua.`
+      },
+      {
+        title: `Infinitival Ellipsis`,
+        taggedHtml: `“He promised to <span class="tok-ante">review the manuscript</span> tonight, even though he’s too tired to <span class="tok-site">[Ø]</span>.”`,
+        reconstructedHtml: `“He promised to review the manuscript tonight, even though he’s too tired to <span class="restored-span">review the manuscript</span>.”`,
+        antecedent: `review the manuscript (non-finite VP pada klausa utama)`,
+        siteOrItem: `Ellipsis Site [Ø] tepat setelah partikel infinitif “to”`,
+        omitted: `Infinitival Verb Phrase (VP): “review the manuscript (tonight)”`,
+        subItem: `Tidak ada (partikel “to” menjadi penanda sisa wajib/stranded marker)`,
+        functionRole: `Komplemen adjektiva dalam struktur derajat “too tired to [VP]”`,
+        recoverability: `Partikel “to” menandai keberadaan VP tersembunyi yang identik dengan VP infinitif sebelumnya.`
+      },
+      {
+        title: `Comparative Ellipsis`,
+        taggedHtml: `“Urban housing prices <span class="tok-ante">rose sharply</span> this decade, much faster than rural wages <span class="tok-site">[Ø]</span>.”`,
+        reconstructedHtml: `“Urban housing prices rose sharply this decade, much faster than rural wages <span class="restored-span">rose</span>.”`,
+        antecedent: `rose (sharply) — predikat verba pada klausa utama`,
+        siteOrItem: `Ellipsis Site [Ø] di akhir klausa perbandingan setelah “rural wages”`,
+        omitted: `Verb Phrase: “rose (this decade)”`,
+        subItem: `Tidak ada (alternatifnya bisa memakai verbal substitution “did”)`,
+        functionRole: `Subjek klausa komparatif (“rural wages”) berada dalam lingkup konjungsi “than”`,
+        recoverability: `Konjungsi perbandingan “than” mensyaratkan dua entitas dibandingkan pada skala aksi/kualitas yang sama (“rose”).`
+      },
+      {
+        title: `Nominal Substitution (ones)`,
+        taggedHtml: `“Old <span class="tok-ante">regulations</span> were vague, whereas recent <span class="tok-sub">ones</span> define strict penalties.”`,
+        reconstructedHtml: `“Old regulations were vague, whereas recent <span class="restored-span">regulations</span> define strict penalties.”`,
+        antecedent: `regulations (plural countable noun)`,
+        siteOrItem: `Tidak ada penghapusan; slot kepala nomina diisi oleh item substitusi`,
+        omitted: `Head Noun leksikal “regulations” diganti (tidak dikosongkan)`,
+        subItem: `“ones” (Nominal Pro-Form untuk kata benda jamak)`,
+        functionRole: `Kepala frasa nomina subjek (“recent ones”) pada klausa kontras`,
+        recoverability: `Morfem jamak “-s” pada “ones” mencocokkan fitur jamak dari antecedent “regulations” namun menunjuk subset regulasi terbaru.`
+      },
+      {
+        title: `Verbal Substitution (do so)`,
+        taggedHtml: `“Consumers ought to <span class="tok-ante">reduce single-use plastics</span>, and retailers must help them <span class="tok-sub">do so</span>.”`,
+        reconstructedHtml: `“Consumers ought to reduce single-use plastics, and retailers must help them <span class="restored-span">reduce single-use plastics</span>.”`,
+        antecedent: `reduce single-use plastics (agentive VP: verb + direct object)`,
+        siteOrItem: `Slot VP di belakang “help them” diisi oleh pro-VP`,
+        omitted: `Lexical Verb Phrase “reduce single-use plastics” digantikan oleh “do so”`,
+        subItem: `“do so” (Formal Verbal Substitution)`,
+        functionRole: `Bare infinitive VP complement dari verba kausatif “help”`,
+        recoverability: `“Reduce” adalah verba aksi volisional sehingga memenuhi syarat semantik “do so”; subjek tersirat “them” (= consumers) kompatibel penuh.`
+      },
+      {
+        title: `Clausal Substitution (so / not)`,
+        taggedHtml: `“Has <span class="tok-ante">the experiment confirmed our hypothesis</span>?” — “I believe <span class="tok-sub">so</span>, though my colleague thinks <span class="tok-sub">not</span>.”`,
+        reconstructedHtml: `“Has the experiment confirmed our hypothesis?” — “I believe <span class="restored-span">that it has confirmed our hypothesis</span>, though my colleague thinks <span class="restored-span">that it has not</span>.”`,
+        antecedent: `the experiment [has] confirmed our hypothesis (proposisi klausa penuh)`,
+        siteOrItem: `Slot objek langsung dari verba mental “believe” dan “thinks”`,
+        omitted: `Seluruh that-clause positif/negatif digantikan oleh item substitusi`,
+        subItem: `“so” (pro-form klausa positif) dan “not” (pro-form klausa negatif)`,
+        functionRole: `Direct Object / Clausal Complement dari verba kognitif`,
+        recoverability: `Proposisi lengkap pertanyaan sebelumnya menjadi konten proposisional yang diiyakan (“so”) atau disangkal (“not”).`
+      }
+    ];
+
+    let labShowReconstruction = false;
+    let currentLabIdx = 0;
+
+    function selectLabCase(idx) {
+      currentLabIdx = idx;
+      for (let i = 0; i < labCases.length; i++) {
+        const b = document.getElementById(`lab-btn-${i}`);
+        if (b) b.classList.toggle('active', i === idx);
+      }
+      renderLabCase();
+    }
+
+    function toggleLabReconstruction() {
+      labShowReconstruction = !labShowReconstruction;
+      renderLabCase();
+    }
+
+    function renderLabCase() {
+      const item = labCases[currentLabIdx];
+      const out = document.getElementById('anatomy-output');
+      if (!item || !out) return;
+
+      out.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+          <span class="aside-label">${item.title}</span>
+          <button type="button" class="btn-toggle" aria-pressed="${labShowReconstruction ? 'true' : 'false'}" onclick="toggleLabReconstruction()">
+            ${labShowReconstruction ? 'Kembali ke Bentuk Ringkas' : 'Rekonstruksi Kalimat Penuh'}
+          </button>
+        </div>
+        <div class="anatomy-sentence">
+          ${labShowReconstruction ? item.reconstructedHtml : item.taggedHtml}
+        </div>
+        <div class="param-grid">
+          <div class="param-item">
+            <span class="param-label">01 · Antecedent</span>
+            <span class="param-value">${item.antecedent}</span>
+          </div>
+          <div class="param-item">
+            <span class="param-label">02 · Ellipsis Site / Slot</span>
+            <span class="param-value">${item.siteOrItem}</span>
+          </div>
+          <div class="param-item">
+            <span class="param-label">03 · Omitted Constituent</span>
+            <span class="param-value">${item.omitted}</span>
+          </div>
+          <div class="param-item">
+            <span class="param-label">04 · Substitution Item</span>
+            <span class="param-value">${item.subItem}</span>
+          </div>
+          <div class="param-item">
+            <span class="param-label">05 · Syntactic Function</span>
+            <span class="param-value">${item.functionRole}</span>
+          </div>
+          <div class="param-item">
+            <span class="param-label">06 · Semantic Recoverability</span>
+            <span class="param-value">${item.recoverability}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 4. IELTS APPLICATION: READING DECODER
+    // =========================================================================
+    const readingNotes = [
+      {
+        marker: `The former [Ø]`,
+        type: `Nominal Ellipsis (Ordinal/Demonstrative Reference)`,
+        antecedent: `chemical chlorination (metode pertama dari pasangan “chemical chlorination and ultraviolet filtration”)`,
+        reconstruction: `The former <span class="restored-span">method (chemical chlorination)</span> remains inexpensive to deploy at scale…`,
+        tip: `Dalam soal IELTS Reading <em>Matching Features</em>, frasa “the former” hampir selalu mengunci item pertama yang disebut dalam daftar sebelumnya.`
+      },
+      {
+        marker: `the latter one`,
+        type: `Nominal Substitution (“one”)`,
+        antecedent: `ultraviolet filtration (metode kedua yang baru disebutkan)`,
+        reconstruction: `…whereas the latter <span class="restored-span">method (ultraviolet filtration)</span> avoids altering the taste of drinking water.`,
+        tip: `Kata <em>one</em> menggantikan kata benda <em>method</em> yang tersirat dari kalimat pertama (“two purification methods”), sementara <em>latter</em> menunjuk elemen terakhir.`
+      },
+      {
+        marker: `do so`,
+        type: `Verbal Substitution (Formal Pro-VP)`,
+        antecedent: `replace aging pipe networks`,
+        reconstruction: `…yet rural municipalities lacked the budget to <span class="restored-span">replace aging pipe networks</span>.`,
+        tip: `Saat membaca kalimat bertipe “yet/however … to do so”, selalu tarik mundur ke frasa kata kerja aksi di klausa sebelumnya untuk memahami aksi apa yang gagal dilakukan.`
+      },
+      {
+        marker: `filters [Ø]`,
+        type: `Comparative Ellipsis`,
+        antecedent: `capture finer particles`,
+        reconstruction: `Although membrane filters capture finer particles than sand filters <span class="restored-span">capture</span>, maintenance costs remain substantially higher.`,
+        tip: `Di sini verba <em>capture</em> dan objeknya dihilangkan setelah <em>than sand filters</em>; jangan keliru mengira <em>sand filters</em> adalah objek dari <em>capture</em>!`
+      }
+    ];
+
+    function decodeReading(idx) {
+      const note = readingNotes[idx];
+      const panel = document.getElementById('reading-decoder-text');
+      if (!note || !panel) return;
+
+      for (let i = 0; i < readingNotes.length; i++) {
+        const btn = document.getElementById(`rdec-${i}`);
+        if (btn) btn.classList.toggle('active', i === idx);
+      }
+
+      panel.innerHTML = `
+        <strong>${note.marker}</strong> — <span class="tok-ante">${note.type}</span><br>
+        <strong>Antecedent:</strong> ${note.antecedent}<br>
+        <strong>Makna Terpulihkan:</strong> <em>${note.reconstruction}</em><br>
+        <strong>Strategi Reading:</strong> ${note.tip}
+      `;
+    }
+
+    // =========================================================================
+    // 5. IELTS APPLICATION: WRITING TRANSFORMER (BAND 6 -> BAND 8)
+    // =========================================================================
+    const writingCases = [
+      {
+        label: `IELTS Writing Task 1 · Perbandingan Grafik Data`,
+        band6: `In August, the rainfall in Canada shot up to 40 mm. However, the rainfall in Spain fell to 15 mm. Overall, the rainfall in Canada surpassed the rainfall in Spain, and the rainfall in Canada remained higher than the rainfall in Spain.`,
+        band8: `In August, rainfall in Canada shot up to 40 mm, whereas <span class="tok-sub">that</span> of Spain fell to 15 mm. Overall, Canadian rainfall surpassed <span class="tok-sub">Spain’s</span> <span class="tok-site">[Ø]</span> and remained higher than <span class="tok-ante">earlier levels</span> <span class="tok-site">[Ø]</span>.`,
+        analysis: `Pengulangan frasa “the rainfall in…” sebanyak lima kali membatasi skor Lexical Resource di Band 6. Versi Band 8 memanfaatkan <em>demonstrative substitution</em> (“that of Spain”), <em>nominal ellipsis</em> (“Spain’s [rainfall]”), serta <em>comparative ellipsis</em> (“higher than earlier levels [were]”).`
+      },
+      {
+        label: `IELTS Writing Task 2 · Solusi & Peran Pemerintah`,
+        band6: `Governments should invest heavily in renewable energy infrastructure. If governments invest heavily in renewable energy infrastructure, carbon emissions will decline. However, many developing nations lack the funds to invest heavily in renewable energy infrastructure.`,
+        band8: `Governments should invest heavily in renewable energy infrastructure. If they <span class="tok-sub">do so</span>, carbon emissions will decline; however, many developing nations still lack the funds to <span class="tok-site">[Ø]</span> (or: <span class="tok-sub">do so</span>).`,
+        analysis: `Menghindari repetisi klausa tujuh kata (“invest heavily in renewable energy infrastructure”) memakai <em>verbal substitution</em> (“do so”) dan <em>infinitival ellipsis</em> (“lack the funds to [invest…]”) langsung melompatkan nilai <em>Coherence and Cohesion</em> ke rentang Band 8.`
+      },
+      {
+        label: `IELTS Writing Task 2 · Argumen Berimbang (Discussion Essay)`,
+        band6: `Some people prefer working in large corporations, while other people prefer working in small startups. Large corporations offer higher salaries, and small startups offer more flexible schedules.`,
+        band8: `Some individuals prefer working in large corporations, while others <span class="tok-site">[Ø]</span> favor small startups. The <span class="tok-sub">former</span> typically offer higher salaries, and the <span class="tok-sub">latter</span> <span class="tok-site">[Ø]</span> greater scheduling flexibility.`,
+        analysis: `Kombinasi <em>nominal substitution/ellipsis</em> (“others” = other individuals) dan <em>gapping</em> (“and the latter [offer] greater scheduling flexibility”) menciptakan prosa akademik yang ringkas, berwibawa, dan hemat kata.`
+      }
+    ];
+
+    function selectWritingCase(idx) {
+      const item = writingCases[idx];
+      const stage = document.getElementById('writing-stage');
+      if (!item || !stage) return;
+
+      for (let i = 0; i < writingCases.length; i++) {
+        const b = document.getElementById(`wbtn-${i}`);
+        if (b) b.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+      }
+
+      stage.innerHTML = `
+        <span class="aside-label">${item.label}</span>
+        <div class="card-grid-2">
+          <div class="example-box" style="border-left-color: var(--error);">
+            <span class="aside-label" style="color: var(--error);">Versi Band 6 (Repetisi Kaku)</span>
+            <p class="example-en">${item.band6}</p>
+          </div>
+          <div class="example-box" style="border-left-color: var(--positive);">
+            <span class="aside-label" style="color: var(--positive);">Versi Band 8 (Kohesif &amp; Ringkas)</span>
+            <p class="example-en">${item.band8}</p>
+          </div>
+        </div>
+        <div class="aside-box">
+          <span class="aside-label">Catatan Penilai IELTS</span>
+          <p>${item.analysis}</p>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. IELTS APPLICATION: SPEAKING NATURALNESS SWITCHER
+    // =========================================================================
+    const speakingCases = [
+      {
+        prompt: `Examiner (Part 1): “Do you enjoy reading printed books in your free time?”`,
+        robotic: `“Yes, I enjoy reading printed books in my free time. I enjoy reading printed books because printed books help me relax…”`,
+        natural: `“Yes, I <span class="tok-sub">do</span>, especially physical <span class="tok-sub">ones</span> before bed—though during busy weeks, I rarely get the chance to <span class="tok-site">[Ø]</span>.”`,
+        tip: `Menggabungkan <em>auxiliary ellipsis</em> (“Yes, I do”), <em>nominal substitution</em> (“physical ones”), dan <em>infinitival ellipsis</em> (“chance to [read]”) terdengar jauh lebih fasih daripada mengulang pertanyaan penguji kata demi kata.`
+      },
+      {
+        prompt: `Examiner (Part 1): “Are you planning to move to another city next year?”`,
+        robotic: `“No, I am not planning to move to another city next year. Actually, I have decided not to move to another city next year.”`,
+        natural: `“Actually, I’ve decided not to <span class="tok-site">[Ø]</span>. I used to want to <span class="tok-site">[Ø]</span>, but my current job keeps me grounded here.”`,
+        tip: `<em>Infinitival ellipsis</em> (“decided not to”, “want to”) adalah pola paling natural di percakapan penutur asli ketika merespons rencana.`
+      },
+      {
+        prompt: `Examiner (Part 3): “Do you think artificial intelligence will replace human teachers entirely?”`,
+        robotic: `“No, I do not think artificial intelligence will replace human teachers entirely. I hope artificial intelligence will not replace human teachers.”`,
+        natural: `“I certainly hope <span class="tok-sub">not</span>—or at least I don’t think <span class="tok-sub">so</span>. Tools can grade papers, yet they can’t build empathy the way human educators <span class="tok-sub">do</span>.”`,
+        tip: `Gunakan <em>clausal substitution</em> (“I hope not”, “I don’t think so”) sebagai pembuka respons cepat sambil menyiapkan argumen inti di kalimat berikutnya.`
+      },
+      {
+        prompt: `Examiner (Part 3): “Should local councils invest more in cycling lanes rather than wider roads?”`,
+        robotic: `“Yes, local councils should invest more in cycling lanes. If local councils invest more in cycling lanes, pollution will drop.”`,
+        natural: `“I believe <span class="tok-sub">so</span>. If they <span class="tok-sub">do</span>, urban pollution will drop; if <span class="tok-sub">not</span>, congestion is only going to worsen.”`,
+        tip: `Kombinasi “I believe so” + “If they do / if not” memberi jeda ritmis alami dan menunjukkan penguasaan struktur bersyarat ringkas (Band 7–8 Grammatical Range).`
+      }
+    ];
+
+    function selectSpeakingCase(idx) {
+      const item = speakingCases[idx];
+      const stage = document.getElementById('speaking-stage');
+      if (!item || !stage) return;
+
+      for (let i = 0; i < speakingCases.length; i++) {
+        const b = document.getElementById(`sbtn-${i}`);
+        if (b) b.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+      }
+
+      stage.innerHTML = `
+        <p style="font-weight: 700; color: var(--secondary);">${item.prompt}</p>
+        <div class="card-grid-2">
+          <div class="example-box" style="border-left-color: var(--error);">
+            <span class="aside-label" style="color: var(--error);">Respons Kaku (Terlalu Harfiah)</span>
+            <p class="example-en">${item.robotic}</p>
+          </div>
+          <div class="example-box" style="border-left-color: var(--positive);">
+            <span class="aside-label" style="color: var(--positive);">Respons Natural (Band 7–8)</span>
+            <p class="example-en">${item.natural}</p>
+          </div>
+        </div>
+        <div class="aside-box">
+          <span class="aside-label">Strategi Fluency</span>
+          <p>${item.tip}</p>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. DIAGNOSTIC QUIZ (8 ITEMS WITH INSTANT ANALYTICAL FEEDBACK)
+    // =========================================================================
+    const quizItems = [
+      {
+        tag: `Core 1 · Klasifikasi Ellipsis`,
+        q: `Manakah jenis ellipsis yang terjadi pada kalimat: “Someone left a notebook in the lab, but nobody knows who [Ø].”?`,
+        options: [
+          `Gapping`,
+          `Sluicing`,
+          `Stripping`,
+          `Nominal Ellipsis`
+        ],
+        correct: 1,
+        explain: `Benar! Penghapusan seluruh badan klausa di belakang kata tanya wh- (“who [left a notebook in the lab]”) disebut <strong>Sluicing</strong>.`
+      },
+      {
+        tag: `Core 1 · Aturan Infinitival Ellipsis`,
+        q: `Pilih lanjutan dialog yang secara gramatikal TEPAT: “Are you going to resign next month?” — “No, …”`,
+        options: [
+          `“…I’ve decided not.”`,
+          `“…I’ve decided to not.”`,
+          `“…I’ve decided not to.”`,
+          `“…I’ve decided don’t.”`
+        ],
+        correct: 2,
+        explain: `Pada <strong>Infinitival Ellipsis</strong>, penanda infinitif <em>to</em> wajib dipertahankan (<em>stranded</em>), dan negasinya diletakkan sebelum <em>to</em>: <em>“decided not to”</em>.`
+      },
+      {
+        tag: `Core 2 · Batas Nominal Substitution`,
+        q: `Mengapa kalimat “I prefer hot tea to iced one” TIDAK gramatikal dalam bahasa Inggris baku?`,
+        options: [
+          `Karena “tea” adalah kata benda tak terhitung (uncountable noun), sehingga tidak boleh diganti dengan “one”.`,
+          `Karena “iced” bukan kata sifat yang bisa diikuti oleh substitusi.`,
+          `Karena seharusnya menggunakan “ones” untuk minuman panas dan dingin.`,
+          `Karena substitusi hanya boleh berada di posisi subjek kalimat.`
+        ],
+        correct: 0,
+        explain: `Tepat! <em>One / ones</em> hanya menggantikan <em>countable nouns</em>. Untuk <em>uncountable nouns</em> seperti <em>tea, water, milk, information</em>, gunakan <strong>nominal ellipsis</strong>: <em>“hot tea to iced [tea]”</em>.`
+      },
+      {
+        tag: `Core 2 · Verbal Substitution (do so)`,
+        q: `Manakah kalimat yang PENGGUNAAN “do so”-nya SALAH secara semantis/sintaktis?`,
+        options: [
+          `“Companies must reduce waste, and many have already done so.”`,
+          `“He promised to apologize, yet he refused to do so.”`,
+          `“Sarah resembles her grandmother, and her younger sister does so too.”`,
+          `“If you wish to appeal the decision, you must do so within seven days.”`
+        ],
+        correct: 2,
+        explain: `<em>“Resembles”</em> adalah kata kerja statis/non-aksi (tidak ada pelaku volisional), sehingga <strong>tidak bisa</strong> digantikan dengan <em>do so</em>. Yang benar adalah operator <em>“does too”</em>.`
+      },
+      {
+        tag: `Core 2 · Clausal Substitution Negatif`,
+        q: `Lengkapi respons yang paling tepat untuk: “Do you think the flight will be delayed?” — “I’m afraid it might rain, so…”`,
+        options: [
+          `“…I don’t hope so.”`,
+          `“…I hope not.”`,
+          `“…I am not hoping so.”`,
+          `“…I hope no.”`
+        ],
+        correct: 1,
+        explain: `Verba <em>hope</em> (serta <em>be afraid</em>) tidak boleh dinegasi di depan untuk substitusi klausa (salah jika <em>“I don’t hope so”</em>); bentuk bakunya wajib <em>“I hope not”</em>.`
+      },
+      {
+        tag: `Core 3 · Ellipsis vs. Reduction`,
+        q: `Kalimat “Shocked by the news, he couldn’t speak” merupakan contoh dari fenomena apa?`,
+        options: [
+          `Clausal Ellipsis, karena ada antecedent di kalimat sebelumnya.`,
+          `Gapping, karena kata kerjanya berada di tengah klausa.`,
+          `Reduction (Participle Clause), karena memadatkan klausa “Because he was shocked…” tanpa perlu antecedent.`,
+          `Clausal Substitution, karena menggantikan klausa sebab akibat.`
+        ],
+        correct: 2,
+        explain: `Benar! Kalimat ini adalah <strong>Reduction</strong> (pemadatan klausa adverbial menjadi <em>past participle phrase</em>) di dalam satu kalimat—tidak bergantung pada <em>antecedent</em> sebelumnya.`
+      },
+      {
+        tag: `Core 3 · Substitution vs. Reference`,
+        q: `Bandingkan: (A) “My bike is broken, so I’ll borrow yours” vs (B) “My bike is broken, so I need a new one.” Apa fungsi “one” pada (B)?`,
+        options: [
+          `Reference, karena menunjuk sepeda lama yang persis sama.`,
+          `Substitution, karena menunjuk kelas benda yang sama (“sepeda”), tetapi unit fisik yang baru dan berbeda.`,
+          `Comparative Ellipsis, karena membandingkan dua sepeda.`,
+          `Sluicing, karena mengandaikan sepeda yang hilang.`
+        ],
+        correct: 1,
+        explain: `<em>One</em> pada (B) adalah <strong>Nominal Substitution</strong>: ia mempertahankan makna leksikal (“bike”) untuk entitas fisik yang berbeda dari sepeda yang rusak.`
+      },
+      {
+        tag: `Aplikasi IELTS · Writing Task 1 &amp; Gapping`,
+        q: `Manakah kalimat IELTS Writing Task 1 yang paling efisien dan bebas repetisi sekaligus tetap akurat secara tata bahasa?`,
+        options: [
+          `“In 2010, solar output reached 40%, while wind output reached 25%.”`,
+          `“In 2010, solar output reached 40%, while wind output did so 25%.”`,
+          `“In 2010, solar output reached 40%, and wind output [Ø] 25%.” (dengan Gapping: “and wind output 25%”)`,
+          `“In 2010, solar output reached 40%, while wind output one 25%.”`
+        ],
+        correct: 2,
+        explain: `Tepat! Konstruksi <strong>Gapping</strong> (<em>“solar output reached 40%, and wind output 25%”</em>) menghilangkan kata kerja berulang <em>reached</em> di klausa paralel kedua secara elegan—sangat disukai di IELTS Task 1. (Opsi B salah karena <em>do so</em> menggantikan seluruh VP termasuk objek 40%).`
+      }
+    ];
+
+    const quizAnswers = new Array(quizItems.length).fill(null);
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      container.innerHTML = quizItems.map(function(item, qIdx) {
+        const chosen = quizAnswers[qIdx];
+        const letters = ['A', 'B', 'C', 'D'];
+        const optionsHtml = item.options.map(function(opt, oIdx) {
+          let cls = 'quiz-opt-btn';
+          if (chosen !== null) {
+            if (oIdx === item.correct) cls += ' correct';
+            else if (oIdx === chosen) cls += ' wrong';
+          }
+          const disabledAttr = chosen !== null ? 'disabled' : '';
+          return `
+            <button type="button" class="${cls}" ${disabledAttr} onclick="answerQuiz(${qIdx}, ${oIdx})">
+              <span class="index-num">${letters[oIdx]}.</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join('');
+
+        let feedbackHtml = '';
+        if (chosen !== null) {
+          const isOk = chosen === item.correct;
+          feedbackHtml = `
+            <div class="quiz-feedback ${isOk ? 'ok' : 'bad'}">
+              <strong>${isOk ? 'Tepat:' : 'Kurang Tepat:'}</strong> ${item.explain}
+            </div>
+          `;
+        }
+
+        return `
+          <div class="example-box" style="border-left-color: var(--primary);">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-xs);">
+              <span class="aside-label">Soal 0${qIdx + 1} · ${item.tag}</span>
+            </div>
+            <p class="example-en" style="font-weight: 600;">${item.q}</p>
+            <div class="quiz-options">${optionsHtml}</div>
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join('');
+
+      updateQuizScore();
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      if (quizAnswers[qIdx] !== null) return;
+      quizAnswers[qIdx] = oIdx;
+      renderQuiz();
+    }
+
+    function updateQuizScore() {
+      const readout = document.getElementById('quiz-score-readout');
+      if (!readout) return;
+      let correctCount = 0;
+      let answeredCount = 0;
+      for (let i = 0; i < quizItems.length; i++) {
+        if (quizAnswers[i] !== null) {
+          answeredCount++;
+          if (quizAnswers[i] === quizItems[i].correct) correctCount++;
+        }
+      }
+      readout.textContent = `${correctCount} / ${quizItems.length} Benar (${answeredCount} terjawab)`;
+    }
+
+    function resetQuiz(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Klik Sekali Lagi untuk Reset`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Ulangi Semua Soal`;
+      for (let i = 0; i < quizAnswers.length; i++) {
+        quizAnswers[i] = null;
+      }
+      renderQuiz();
+    }
+
+    // =========================================================================
+    // 8. INIT & SCROLL REVEAL OBSERVER
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', function() {
+      selectContrast(0);
+      renderLabCase();
+      decodeReading(0);
+      selectWritingCase(0);
+      selectSpeakingCase(0);
+      renderQuiz();
+
+      // Progressive scroll reveal with IntersectionObserver (threshold 0.1, once per element)
+      if ('IntersectionObserver' in window) {
+        const sections = document.querySelectorAll('.reveal-section');
+        const observer = new IntersectionObserver(function(entries, obs) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove('pre-reveal');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+
+        sections.forEach(function(sec, idx) {
+          if (idx > 0) {
+            sec.classList.add('pre-reveal');
+            observer.observe(sec);
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
