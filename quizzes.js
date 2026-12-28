@@ -406,4 +406,12 @@ window.QUIZZES = [
     desc: "Ringkasan master tata bahasa komparatif untuk dibaca sebelum atau sesudah latihan.",
     file: "Tata_Bahasa_Komparatif_—_Ringkasan_Master_Lengkap.html"
   },
+  {
+    id: "anatomi-penjelas",
+    skill: "Materi",
+    type: "Materi",
+    title: "Anatomi Penjelas Kata Benda: Adjective, Phrase, Adjectival, & Clause",
+    desc: "Anatomi penjelas kata benda: adjective, phrase, adjectival, dan clause, untuk dibaca sebelum atau sesudah latihan.",
+    file: "Anatomi_Penjelas_Kata_Benda__Adjective,_Phrase,_Adjectival.html"
+  },
 ];
