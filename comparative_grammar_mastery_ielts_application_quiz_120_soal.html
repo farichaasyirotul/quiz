@@ -477,10 +477,36 @@
     `;
   }
 
+  function badgeClassForLabel(label) {
+    const l = String(label || '').toLowerCase();
+    if (l.includes('incorrect') || l.includes('wrong') || l.includes('error') || l.includes('trap') || l.includes('salah')) return 'err';
+    if (l.includes('neutral') || l.includes('emphatic') || l.includes('not any') || l.includes('informal') || l.includes('note')) return 'amber';
+    if (l.includes('correct') || l.includes('formal') || l.includes('cambridge') || l.includes('comparative') || l.includes('superlative') || l.includes('part ')) return 'ok';
+    return '';
+  }
+
   function renderCurriculum() {
     const mod = modById[state.activeModule] || DATA.modules[0];
     const phaseMods = DATA.modules.filter(m => m.phase === mod.phase);
     const isRead = !!state.readModules[mod.id];
+    const modQuestions = DATA.questions.filter(q => q.module === mod.id);
+    const phaseObj = phaseById[mod.phase];
+
+    const tableRows = Array.isArray(mod.table)
+      ? mod.table
+      : (mod.table && Array.isArray(mod.table.rows) ? mod.table.rows : []);
+    const tableHeaders = (mod.table && Array.isArray(mod.table.headers) && mod.table.headers.length)
+      ? mod.table.headers
+      : (tableRows.length && tableRows[0].length === 3
+          ? ['Bentuk / Pola', 'Kategori / Struktur', 'Makna & Fungsi']
+          : (tableRows.length && tableRows[0].length === 2
+              ? ['Pola / Bentuk', 'Makna & Fungsi']
+              : ['Kolom 1', 'Kolom 2', 'Kolom 3'].slice(0, tableRows.length ? tableRows[0].length : 3)));
+
+    const conceptText = mod.concept || mod.summary || '';
+    const refNote = mod.phase === 'p5' || mod.phase === 'p6'
+      ? 'Sumber primer: kutipan autentik PDF Cambridge IELTS 16–20 Academic yang telah diverifikasi.'
+      : 'Diselaraskan dengan Cambridge English Grammar, Oxford Learner’s Dictionaries, British Council, dan ringkasan Tata Bahasa Komparatif.';
 
     return `
       <div class="card">
@@ -502,12 +528,37 @@
 
       <div class="card">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-          <span class="tag amber">${esc(mod.id.toUpperCase())} · ${esc(phaseById[mod.phase].title)}</span>
-          <button class="btn primary" id="practicePhaseBtn" type="button">Latihan Quiz Fase Ini →</button>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+            <span class="tag amber">${esc(mod.id.toUpperCase())} · ${esc(phaseObj.title)}</span>
+            <span class="tag">${modQuestions.length} Soal Terkait</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            ${modQuestions.length ? `<button class="btn" id="practiceModBtn" type="button">Latihan Soal Modul Ini →</button>` : ''}
+            <button class="btn primary" id="practicePhaseBtn" type="button">Latihan Quiz Fase ${phaseObj.num} →</button>
+          </div>
         </div>
-        <h2 style="margin:10px 0 6px;font-size:26px;">${esc(mod.title)}</h2>
-        ${mod.summary ? `<p style="color:var(--muted);margin-top:0;">${esc(mod.summary)}</p>` : ''}
-        ${mod.formula ? `<div class="formula-box">${esc(mod.formula)}</div>` : ''}
+
+        <h2 style="margin:12px 0 8px;font-size:26px;">${esc(mod.title)}</h2>
+
+        ${conceptText ? `
+          <div class="lesson-block" style="margin-top:8px;">
+            <h3 style="margin:0 0 6px;font-size:15px;color:var(--primary);">Konsep Utama &amp; Definisi</h3>
+            <p style="margin:0;font-size:14.5px;line-height:1.55;">${esc(conceptText)}</p>
+          </div>
+        ` : ''}
+
+        ${mod.formula ? `
+          <h3 style="margin:14px 0 6px;font-size:15px;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;">Rumus / Struktur Sintaksis</h3>
+          <div class="formula-box">${esc(mod.formula)}</div>
+        ` : ''}
+
+        ${mod.explanation ? `
+          <div class="lesson-block" style="border-left-color:var(--accent);background:#fdfbf3;">
+            <h3 style="margin:0 0 6px;font-size:15px;color:#7a5c00;">Penjelasan Bahasa Indonesia &amp; Fungsi</h3>
+            <p style="margin:0;font-size:14px;line-height:1.6;">${esc(mod.explanation)}</p>
+          </div>
+        ` : ''}
+
         ${(mod.sections || []).map(sec => `
           <div class="lesson-block">
             <h3 style="margin:0 0 6px;font-size:16px;color:var(--primary);">${esc(sec.heading || sec.title || 'Poin Inti')}</h3>
@@ -515,25 +566,43 @@
             ${sec.points ? `<ul style="margin:6px 0 0;padding-left:18px;font-size:13.5px;">${sec.points.map(pt => `<li>${esc(pt)}</li>`).join('')}</ul>` : ''}
           </div>
         `).join('')}
+
         ${(mod.examples && mod.examples.length) ? `
-          <h3 style="margin:16px 0 8px;font-size:17px;">Contoh &amp; Analisis</h3>
+          <h3 style="margin:18px 0 8px;font-size:17px;">Contoh Kalimat &amp; Analisis</h3>
           <table>
-            <thead><tr><th>English Example</th><th>Analisis / Makna</th></tr></thead>
+            <thead><tr><th style="width:160px;">Label</th><th>Contoh Bahasa Inggris</th></tr></thead>
             <tbody>
-              ${mod.examples.map(ex => typeof ex === 'string'
-                ? `<tr><td>${esc(ex)}</td><td>Contoh struktur inti</td></tr>`
-                : `<tr><td><strong>${esc(ex.en || ex.example || '')}</strong></td><td>${esc(ex.id || ex.note || ex.analysis || '')}</td></tr>`).join('')}
+              ${mod.examples.map(ex => {
+                if (typeof ex === 'string') {
+                  return `<tr><td><span class="tag">Contoh</span></td><td>${esc(ex)}</td></tr>`;
+                }
+                const label = ex.label || ex.type || 'Contoh';
+                const text = ex.text || ex.en || ex.example || '';
+                const note = ex.id || ex.note || ex.analysis || '';
+                const cls = badgeClassForLabel(label);
+                return `<tr><td><span class="tag ${cls}">${esc(label)}</span></td><td><strong>${esc(text)}</strong>${note ? `<div style="font-size:12.5px;color:var(--muted);margin-top:3px;">${esc(note)}</div>` : ''}</td></tr>`;
+              }).join('')}
             </tbody>
           </table>
         ` : ''}
-        ${(mod.table && mod.table.rows && mod.table.rows.length) ? `
-          <h3 style="margin:16px 0 8px;font-size:17px;">Tabel Referensi Sintaksis</h3>
+
+        ${tableRows.length ? `
+          <h3 style="margin:18px 0 8px;font-size:17px;">Tabel Referensi Sintaksis</h3>
           <table>
-            <thead><tr>${(mod.table.headers || []).map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>
-            <tbody>${mod.table.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+            <thead><tr>${tableHeaders.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+            <tbody>${tableRows.map(r => `<tr>${r.map((c, idx) => `<td>${idx === 0 ? `<strong>${esc(c)}</strong>` : esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>
           </table>
         ` : ''}
+
         ${mod.trap ? `<div class="exp-box" style="margin-top:12px;border-color:#e4bcc2;background:var(--err-soft);"><strong>Jebakan Umum</strong>${esc(mod.trap)}</div>` : ''}
+
+        <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);">
+          <span>${esc(refNote)}</span>
+          <div style="display:flex;gap:8px;">
+            ${DATA.modules.indexOf(mod) > 0 ? `<button class="btn" id="prevModBtn" type="button">← Modul Sebelumnya</button>` : ''}
+            ${DATA.modules.indexOf(mod) < DATA.modules.length - 1 ? `<button class="btn" id="nextModBtn" type="button">Modul Berikutnya →</button>` : ''}
+          </div>
+        </div>
       </div>
     `;
   }
@@ -1002,10 +1071,38 @@
         state.readModules[state.activeModule] = !state.readModules[state.activeModule];
         saveState(); render();
       });
+      const practiceModBtn = document.getElementById('practiceModBtn');
+      if (practiceModBtn) {
+        practiceModBtn.addEventListener('click', () => {
+          const mod = modById[state.activeModule];
+          state.view = 'quiz';
+          state.activePhase = mod.phase;
+          state.filterType = 'all';
+          state.filterStage = 'all';
+          const phaseQs = DATA.questions.filter(q => q.phase === mod.phase);
+          const idx = phaseQs.findIndex(q => q.module === mod.id);
+          state.qIndex = idx >= 0 ? idx : 0;
+          saveState(); render();
+        });
+      }
       document.getElementById('practicePhaseBtn').addEventListener('click', () => {
         const mod = modById[state.activeModule];
         state.view = 'quiz'; state.activePhase = mod.phase; state.qIndex = 0; saveState(); render();
       });
+      const prevModBtn = document.getElementById('prevModBtn');
+      if (prevModBtn) {
+        prevModBtn.addEventListener('click', () => {
+          const idx = DATA.modules.findIndex(m => m.id === state.activeModule);
+          if (idx > 0) { state.activeModule = DATA.modules[idx - 1].id; saveState(); render(); }
+        });
+      }
+      const nextModBtn = document.getElementById('nextModBtn');
+      if (nextModBtn) {
+        nextModBtn.addEventListener('click', () => {
+          const idx = DATA.modules.findIndex(m => m.id === state.activeModule);
+          if (idx >= 0 && idx < DATA.modules.length - 1) { state.activeModule = DATA.modules[idx + 1].id; saveState(); render(); }
+        });
+      }
     } else if (state.view === 'quiz') {
       main.innerHTML = renderQuiz();
       document.getElementById('filterTypeSel').addEventListener('change', e => { state.filterType=e.target.value; state.qIndex=0; saveState(); render(); });
@@ -1165,7 +1262,5 @@
   render();
 })();
 </script>
-<script src="quizzes.js"></script>
-<script src="tracker.js"></script>
 </body>
 </html>
