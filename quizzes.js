@@ -78,7 +78,7 @@ window.QUIZZES = [
   },
   {
     id: "productive",
-    skill: "Grammar",
+    skill: "Writing 2",
     type: "Kuis",
     title: "Complex Sentences for Productive Skills",
     desc: "Diagnostik akurasi kalimat kompleks untuk Writing dan Speaking.",
@@ -87,7 +87,7 @@ window.QUIZZES = [
   },
   {
     id: "participle",
-    skill: "Grammar",
+    skill: "Writing 2",
     type: "Kuis",
     title: "Gerund & Participle",
     desc: "Gerund phrase, participle phrase, dan participle adjective.",
@@ -159,7 +159,7 @@ window.QUIZZES = [
   },
   {
     id: "integrated",
-    skill: "Grammar",
+    skill: "Writing 2",
     type: "Kuis",
     title: "Grammar Integrated: Advanced Frequent Errors",
     desc: "Kesalahan grammar yang paling sering muncul, diuji lintas Listening, Reading, Writing, dan Speaking.",
