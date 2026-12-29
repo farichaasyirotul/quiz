@@ -17,8 +17,27 @@ const KEYS = [
 
 /* ---------- tampilan status di dashboard ---------- */
 let box;
+let pillBox;
+function pill(text, label, action) {
+  if (!pillBox) {
+    pillBox = document.createElement("div");
+    pillBox.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:99999;max-width:260px;padding:8px 12px;border-radius:12px;background:#FAF8F3;border:1px solid #E3DCCD;box-shadow:0 2px 10px rgba(0,0,0,.12);font:13px system-ui,sans-serif;color:#6E685E";
+    document.body.appendChild(pillBox);
+  }
+  const warn = !!label && /^Masuk/.test(label);
+  pillBox.style.borderColor = warn ? "#C2603F" : "#E3DCCD";
+  pillBox.textContent = (warn ? "⚠ " : text.indexOf("Tersinkron") === 0 ? "✓ " : "") + (text.indexOf("Tersinkron") === 0 ? "Tersimpan ke akunmu" : text);
+  if (warn) {
+    const b = document.createElement("button");
+    b.textContent = label;
+    b.style.cssText = "display:block;margin-top:6px;width:100%;padding:6px;border:1px solid #C2603F;border-radius:8px;background:#fff;color:#9A452B;font-weight:600;cursor:pointer";
+    b.onclick = action;
+    pillBox.appendChild(b);
+  }
+}
+
 function status(text, label, action) {
-  if (!isDashboard) return;
+  if (!isDashboard) return pill(text, label, action);
   if (!box) {
     box = document.createElement("div");
     box.style.cssText = "margin-top:18px;padding:12px;border-top:1px solid #E3DCCD;font-size:13px;color:#6E685E;overflow-wrap:anywhere";
@@ -89,11 +108,12 @@ async function start() {
   const app = initializeApp(config), auth = A.getAuth(app), db = F.getFirestore(app);
   const login = () => A.signInWithPopup(auth, new A.GoogleAuthProvider())
     .catch(e => status("Gagal masuk: " + e.code, "Coba lagi", login));
-  let user = null, busy = false;
+  let user = null, busy = false, again = false;
 
   /* onlyChanged = true: hanya kirim yang berubah di perangkat ini */
   async function run(onlyChanged) {
-    if (!user || busy) return;
+    if (!user) return;
+    if (busy) { again = true; return; }
     busy = true;
     try {
       const updates = [];
@@ -140,7 +160,7 @@ async function start() {
       const denied = e.code === "permission-denied";
       status(denied ? "Akun " + user.email + " tidak punya akses." : "Sinkron gagal, akan dicoba lagi.",
              "Keluar", () => A.signOut(auth));
-    } finally { busy = false; }
+    } finally { busy = false; if (again) { again = false; setTimeout(() => run(true), 300); } }
   }
 
   A.onAuthStateChanged(auth, u => {
@@ -149,6 +169,10 @@ async function start() {
     else status("Masuk supaya progres sama di HP dan laptop.", "Masuk dengan Google", login);
   });
   setInterval(() => run(true), 4000);
+  /* simpan ke akun segera setelah jawaban dicatat, tanpa menunggu */
+  let saveTimer;
+  window.addEventListener("ielts-save", () => { clearTimeout(saveTimer); saveTimer = setTimeout(() => run(true), 500); });
+  window.addEventListener("pagehide", () => run(true));
   document.addEventListener("visibilitychange", () => run(document.visibilityState !== "visible"));
   window.addEventListener("online", () => run(false));
 }
