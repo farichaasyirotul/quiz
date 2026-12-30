@@ -438,4 +438,21 @@ window.QUIZZES = [
     desc: "Konstruksi kata kerja dan kolokasi (get, have, take) agar Speaking terdengar alami.",
     file: "get-have-take-speaking-natural.html"
   },
+  {
+    id: "modals120",
+    skill: "Grammar",
+    type: "Kuis",
+    title: "Modals, Hedging & Reporting Verbs Mastery — IELTS & Academic English Platform",
+    desc: "Latihan 120 soal modals, hedging, dan reporting verbs untuk bahasa akademik dan IELTS.",
+    file: "modals_hedging_reporting_verbs_mastery_ielts_academic_english_platform.html",
+    total: 120
+  },
+  {
+    id: "modals-panduan",
+    skill: "Materi",
+    type: "Materi",
+    title: "Modals, Hedging, dan Reporting Verbs — Panduan Akademik & IELTS",
+    desc: "Panduan akademik modals, hedging, dan reporting verbs untuk dibaca sebelum atau sesudah latihan.",
+    file: "Modals,_Hedging,_dan_Reporting_Verbs_—_Panduan_Akademik___.html"
+  },
 ];
