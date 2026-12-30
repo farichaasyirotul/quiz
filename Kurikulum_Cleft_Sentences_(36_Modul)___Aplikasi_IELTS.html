@@ -1,0 +1,3016 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>Kurikulum Cleft Sentences (36 Modul) & Aplikasi IELTS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared semantic tokens */
+      --positive: #2b6e52;
+      --positive-bg: #ebf5f0;
+      --warning: #785008;
+      --warning-bg: #fbf2db;
+      --error-bg: #fdf1f0;
+      --info-bg: #ebf2f5;
+      --tag-chip-bg: #f5e6c4;
+      --focus: #1f4e5f;
+
+      /* Type scale: Dashboard / Explorer */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.375rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Header & Section Bars */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0 0;
+      max-width: 72ch;
+      line-height: 1.45;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-sub {
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 68ch;
+    }
+
+    /* Quick Jump & Utility Controls */
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .utility-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--on-surface-variant);
+    }
+    .btn-secondary.active-chip {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-warning {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid var(--warning);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.8125rem;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.05em;
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .kpi-foot {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Section 1: 36-Module Curriculum Workspace */
+    .filter-toolbar {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.9fr);
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-lg);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .text-input, .select-input {
+      min-height: 44px;
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+    .select-input {
+      padding-right: 2rem;
+    }
+    .text-input:focus, .select-input:focus {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 2px var(--info-bg);
+      outline: none;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .curriculum-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .module-list-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .module-list-header {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-bottom: var(--card-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .module-scroll {
+      max-height: 720px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .module-row-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 0;
+      border-bottom: var(--card-border);
+      padding: 0.75rem var(--space-md);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: center;
+      min-height: 52px;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .module-row-btn:last-child { border-bottom: 0; }
+    .module-row-btn:hover {
+      background: var(--surface-container);
+    }
+    .module-row-btn.is-active {
+      background: var(--info-bg);
+      box-shadow: inset 4px 0 0 var(--secondary);
+    }
+    .mod-num-badge {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.2rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+    .module-row-btn.is-active .mod-num-badge {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .mod-row-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.35;
+    }
+    .mod-row-meta {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+    .status-dot-tag {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+    .status-done {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .status-todo {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    /* Module Detail Inspector */
+    .inspector-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .inspector-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    .level-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--badge-radius);
+      background: var(--tag-chip-bg);
+      color: var(--tertiary);
+    }
+    .inspector-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.6rem);
+      line-height: 1.2;
+      margin: var(--space-xs) 0 0 0;
+    }
+    .formula-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+    .formula-label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--secondary);
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+    }
+
+    .compare-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .example-card {
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background: var(--background);
+    }
+    .example-card-label {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .example-sentence {
+      font-size: 0.96875rem;
+      font-weight: 500;
+      line-height: 1.5;
+      margin: 0;
+    }
+    .focus-hl {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0.05rem 0.3rem;
+      border-radius: var(--badge-radius);
+      font-weight: 700;
+    }
+    .presup-hl {
+      background: var(--info-bg);
+      color: var(--secondary);
+      padding: 0.05rem 0.3rem;
+      border-radius: var(--badge-radius);
+      font-weight: 600;
+    }
+    .legend-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+    .aside-box-warn {
+      background: var(--warning-bg);
+      border-left: 4px solid var(--warning);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .aside-title {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    /* Interactive Mini Quiz inside Inspector & Diagnostics */
+    .quiz-box {
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      background: var(--background);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: 0.6rem 0.85rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover {
+      background: var(--surface-container);
+    }
+    .quiz-opt-btn.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .feedback-banner {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+    .feedback-ok {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-left: 3px solid var(--positive);
+    }
+    .feedback-err {
+      background: var(--error-bg);
+      color: var(--error);
+      border-left: 3px solid var(--error);
+    }
+    .inspector-nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+    }
+
+    /* Section 2: Lookalike Comparator & Diagnostic Lab */
+    .table-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      padding: 0.75rem var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    td {
+      padding: 0.75rem var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: 0; }
+    .badge-cleft {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .badge-noncleft {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    .two-col-lab {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .test-step-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-left: 3px solid var(--secondary);
+      margin-top: var(--space-sm);
+    }
+
+    /* Section 3: Interactive Cleft Transformer */
+    .transformer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .transformer-output-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .transformed-big {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.5rem);
+      line-height: 1.4;
+      color: var(--on-surface);
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+
+    /* Section 4: IELTS Application (7 Skills + Chart) */
+    .ielts-top-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+      margin-bottom: var(--space-lg);
+    }
+    .chart-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .chart-wrap {
+      width: 100%;
+      min-height: 220px;
+    }
+    .ielts-skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .skill-select-card {
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 96px;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .skill-select-card:hover {
+      background: var(--surface-container);
+    }
+    .skill-select-card.is-active {
+      background: var(--info-bg);
+      box-shadow: inset 0 -3px 0 var(--secondary);
+      border-color: var(--secondary);
+    }
+    .ielts-detail-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-xl);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Container Queries & Media Breakpoints */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 480px) {
+      .compare-pair { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .curriculum-workspace,
+      .two-col-lab,
+      .transformer-grid,
+      .ielts-top-grid,
+      .ielts-detail-panel,
+      .filter-toolbar {
+        grid-template-columns: 1fr;
+      }
+      .module-scroll { max-height: 360px; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .compare-pair { grid-template-columns: 1fr; }
+      .header-actions { flex-direction: column; align-items: stretch; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HEADER / DOSSIER MASTHEAD -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Kurikulum Tata Bahasa</span>
+          <span class="dossier-meta">36 Modul Cleft Sentences · Cambridge IELTS 16–20 &amp; Simon Writing</span>
+        </div>
+        <span class="dossier-meta" id="sync-status-label">Status Progres: Siap</span>
+      </div>
+      <h1 class="title">Kurikulum Lengkap Cleft Sentences &amp; Aplikasi IELTS</h1>
+      <p class="standfirst">
+        Peta penguasaan 36 modul dari tingkat dasar hingga wacana akademik super-mahir, dilengkapi uji sintaksis pembeda struktur pengecoh (extraposition, fronting, inversion, relative clause) serta penerapan terukur di 7 keterampilan IELTS.
+      </p>
+
+      <div class="header-actions">
+        <nav class="jump-nav" aria-label="Navigasi bagian utama">
+          <a class="btn btn-secondary btn-sm" href="#kurikulum">01 · 36 Modul Kurikulum</a>
+          <a class="btn btn-secondary btn-sm" href="#pembeda">02 · Pembeda Struktur</a>
+          <a class="btn btn-secondary btn-sm" href="#bengkel">03 · Bengkel Transformasi</a>
+          <a class="btn btn-secondary btn-sm" href="#ielts">04 · Aplikasi IELTS (7 Skill)</a>
+        </nav>
+        <div class="utility-actions">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="exportStudySummary()">Ekspor Catatan (.txt)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="reset-progress-btn" onclick="handleResetProgress(this)">Reset Progres</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- TOP-LINE KPI SUMMARY -->
+    <section aria-label="Ringkasan progres penguasaan">
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Modul Selesai</span>
+            <span class="index-num">01</span>
+          </div>
+          <div class="value" id="kpi-modules-done">0 / 36</div>
+          <div class="kpi-foot" id="kpi-modules-pct">0% kurikulum dikuasai</div>
+          <div class="progress-track"><div class="progress-fill" id="bar-modules"></div></div>
+        </div>
+
+        <div class="figure-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Kuis Modul Tepat</span>
+            <span class="index-num">02</span>
+          </div>
+          <div class="value" id="kpi-quiz-score">0 / 36</div>
+          <div class="kpi-foot" id="kpi-quiz-acc">Belum ada latihan modul dijawab</div>
+          <div class="progress-track"><div class="progress-fill" id="bar-quiz"></div></div>
+        </div>
+
+        <div class="figure-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Diagnostik Pengecoh</span>
+            <span class="index-num">03</span>
+          </div>
+          <div class="value" id="kpi-diag-score">0 / 8</div>
+          <div class="kpi-foot">Akurasi pembeda cleft vs non-cleft</div>
+          <div class="progress-track"><div class="progress-fill" id="bar-diag"></div></div>
+        </div>
+
+        <div class="figure-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Latihan 7 Skill IELTS</span>
+            <span class="index-num">04</span>
+          </div>
+          <div class="value" id="kpi-ielts-done">0 / 7</div>
+          <div class="kpi-foot">Reading, Listening, Writing, Speaking</div>
+          <div class="progress-track"><div class="progress-fill" id="bar-ielts"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: 36-MODULE CURRICULUM EXPLORER -->
+    <section id="kurikulum" aria-labelledby="sec1-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Bagian 01</span>
+          <span class="dossier-meta">Level 1 Basic · Level 2 Intermediate · Level 3 Advanced · Level 4 Super Advanced</span>
+        </div>
+        <span class="index-num" id="visible-count-label">Menampilkan 36 modul</span>
+      </div>
+      <h2 class="section-heading" id="sec1-heading">Eksplorasi Kurikulum 36 Modul Cleft Sentences</h2>
+      <p class="section-sub">Pilih level atau cari konsep spesifik di sebelah kiri, lalu pelajari rumus, pasangan transformasi <em>Given vs New Information</em>, peringatan akurasi, dan uji pemahaman di panel inspektor.</p>
+
+      <div class="filter-toolbar" style="margin-top: var(--space-md);">
+        <div class="field-group">
+          <label class="field-label" for="module-search">Cari Modul, Rumus, atau Istilah</label>
+          <input type="search" id="module-search" class="text-input" placeholder="Ketik: extraposition, wh-cleft, passive..." oninput="applyModuleFilters()">
+        </div>
+        <div class="field-group">
+          <span class="field-label">Saring Berdasarkan Level</span>
+          <div class="filter-pills" role="group" aria-label="Filter level kurikulum">
+            <button type="button" class="btn btn-secondary btn-sm active-chip" data-level="all" onclick="setLevelFilter('all', this)">Semua (36)</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-level="1" onclick="setLevelFilter('1', this)">L1 Basic (1–8)</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-level="2" onclick="setLevelFilter('2', this)">L2 Interm. (9–18)</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-level="3" onclick="setLevelFilter('3', this)">L3 Adv. (19–27)</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-level="4" onclick="setLevelFilter('4', this)">L4 Super (28–36)</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-level="todo" onclick="setLevelFilter('todo', this)">Belum Selesai</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="curriculum-workspace">
+        <div class="module-list-panel">
+          <div class="module-list-header">
+            <span>Daftar Modul Kurikulum</span>
+            <span id="list-filter-badge">Semua Level</span>
+          </div>
+          <div class="module-scroll" id="module-list-container" role="listbox" aria-label="Daftar 36 modul"></div>
+        </div>
+
+        <article class="inspector-panel card-wrapper" id="module-inspector" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CLEFT VS LOOKALIKE DIAGNOSTIC LAB -->
+    <section id="pembeda" aria-labelledby="sec2-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Bagian 02</span>
+          <span class="dossier-meta">Catatan Akurasi Kritis · Uji Sintaksis Cleft Sejati vs Pengecoh</span>
+        </div>
+        <span class="index-num">6 STRUKTUR</span>
+      </div>
+      <h2 class="section-heading" id="sec2-heading">Laboratorium Pembeda: Bukan Semua “It is” atau “What” adalah Cleft</h2>
+      <p class="section-sub">Kesalahan terbesar pembelajar adalah menyamakan <em>extraposition</em> (misalnya <em>“It is important that...”</em>), <em>relative clause</em> biasa, <em>fronting</em>, dan <em>inversion</em> sebagai kalimat cleft. Gunakan matriks uji berikut untuk membedakannya secara presisi.</p>
+
+      <div class="table-wrap" style="margin-top: var(--space-md);">
+        <table>
+          <thead>
+            <tr>
+              <th>Konstruksi</th>
+              <th>Status Cleft</th>
+              <th>Contoh Kalimat</th>
+              <th>Uji Penghapusan (Reduction Test)</th>
+              <th>Fungsi Sintaksis Inti</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>It-Cleft</strong></td>
+              <td><span class="badge-cleft">Cleft Sejati</span></td>
+              <td><em>It was <strong>the new tax</strong> that sparked protests.</em></td>
+              <td>Hapus <em>It was...that</em> → <em>The new tax sparked protests.</em> (Gramatikal utuh)</td>
+              <td>Memecah satu klausa menjadi konstituen fokus + klausa presuposisi.</td>
+            </tr>
+            <tr>
+              <td><strong>Wh-Cleft (Pseudo-Cleft)</strong></td>
+              <td><span class="badge-cleft">Cleft Sejati</span></td>
+              <td><em>What sparked protests was <strong>the new tax</strong>.</em></td>
+              <td>Ganti <em>What...was</em> → <em>The new tax sparked protests.</em> (Gramatikal utuh)</td>
+              <td>Menempatkan informasi lama di klausa-Wh lalu menyorot fokus setelah kopula <em>be</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>Extraposition</strong></td>
+              <td><span class="badge-noncleft">Bukan Cleft</span></td>
+              <td><em>It is <strong>important</strong> that students read widely.</em></td>
+              <td>Hapus <em>It is...that</em> → <em>✗ Important students read widely.</em> (Tidak gramatikal!)</td>
+              <td><em>That-clause</em> adalah subjek sejati yang digeser ke belakang; <em>important</em> adalah adjektiva predikatif.</td>
+            </tr>
+            <tr>
+              <td><strong>Relative Clause Biasa</strong></td>
+              <td><span class="badge-noncleft">Bukan Cleft</span></td>
+              <td><em>Look at that report. It is the study <strong>that I cited</strong>.</em></td>
+              <td><em>It</em> bersifat anaforik (merujuk <em>that report</em>), bukan pronomina <em>dummy</em> kosong.</td>
+              <td>Mendefinisikan atau memberi keterangan nomina (<em>the study</em>), bukan membelah fokus proposisi.</td>
+            </tr>
+            <tr>
+              <td><strong>Fronting (Topicalisation)</strong></td>
+              <td><span class="badge-noncleft">Bukan Cleft</span></td>
+              <td><em><strong>That specific policy</strong>, few economists supported.</em></td>
+              <td>Tidak ada penambahan <em>It + be</em> atau <em>What + be</em>; tetap satu klausa tunggal.</td>
+              <td>Menggeser konstituen ke awal kalimat demi kohesi topik tanpa struktur kopula pembelah.</td>
+            </tr>
+            <tr>
+              <td><strong>Negative Inversion</strong></td>
+              <td><span class="badge-noncleft">Bukan Cleft</span></td>
+              <td><em><strong>Rarely</strong> do governments admit policy errors.</em></td>
+              <td>Adverbia negatif di depan membalik urutan <em>Auxiliary + Subject</em>, bukan pembelahan klausa.</td>
+              <td>Memberi penekanan retoris formal melalui inversi subjek-auksiliari setelah adverbia negatif/pembatas.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="two-col-lab">
+        <!-- Interactive 3-Step Syntactic Tester -->
+        <div class="figure-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Simulasi Uji Sintaksis 3-Langkah</span>
+            <span class="index-num">UJI LAB</span>
+          </div>
+          <p style="margin: var(--space-xs) 0;">Pilih salah satu kalimat di bawah ini untuk melihat hasil uji penghapusan <em>It...that</em>, uji referensi pronomina, dan vonis klasifikasi gramatikalnya.</p>
+          <div class="field-group">
+            <label class="field-label" for="lab-sentence-select">Pilih Kalimat Uji</label>
+            <select id="lab-sentence-select" class="select-input" onchange="renderLabDiagnostic(this.value)"></select>
+          </div>
+          <div id="lab-diagnostic-output"></div>
+        </div>
+
+        <!-- 8-Item Classifier Challenge -->
+        <div class="figure-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Tantangan Diagnostik 8 Soal</span>
+            <span class="index-num" id="diag-progress-tag">SOAL 1 / 8</span>
+          </div>
+          <div id="diag-quiz-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE CLEFT TRANSFORMER -->
+    <section id="bengkel" aria-labelledby="sec3-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Bagian 03</span>
+          <span class="dossier-meta">Focus vs Presupposition Engine · Konstruksi Bertingkat</span>
+        </div>
+        <span class="index-num">TRANSFORMER</span>
+      </div>
+      <h2 class="section-heading" id="sec3-heading">Bengkel Transformasi Cleft &amp; Fokus Informasi</h2>
+      <p class="section-sub">Pilih proposisi dasar bergaya IELTS, tentukan elemen yang ingin ditonjolkan, lalu amati bagaimana pembagian <strong>Fokus (Informasi Baru)</strong> dan <strong>Presuposisi (Informasi Lama)</strong> berubah sesuai tipe cleft.</p>
+
+      <div class="transformer-grid" style="margin-top: var(--space-md);">
+        <div class="figure-card" style="gap: var(--space-md);">
+          <div class="field-group">
+            <label class="field-label" for="tf-base-select">1. Pilih Kalimat Dasar (Non-Cleft)</label>
+            <select id="tf-base-select" class="select-input" onchange="populateFocusOptions()"></select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="tf-focus-select">2. Pilih Konstituen Fokus (Yang Ditekankan)</label>
+            <select id="tf-focus-select" class="select-input" onchange="updateTransformer()"></select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="tf-type-select">3. Pilih Tipe Konstruksi</label>
+            <select id="tf-type-select" class="select-input" onchange="updateTransformer()">
+              <option value="it">It-Cleft (It is/was ... that/who ...)</option>
+              <option value="wh">Wh-Cleft / Pseudo-Cleft (What ... is/was ...)</option>
+              <option value="rev">Reversed Wh-Cleft / Noun Cleft</option>
+              <option value="all">All-Cleft (Penekanan Eksklusif: All ... is ...)</option>
+              <option value="inv">Pembanding: Negative Inversion / Fronting</option>
+            </select>
+          </div>
+
+          <div class="aside-box">
+            <div class="aside-title">Prinsip Emas Penekanan</div>
+            <p style="margin: 0; font-size: 0.875rem;">Gunakan <strong>It-Cleft</strong> ketika Anda ingin mengoreksi atau mengontraskan satu elemen spesifik (<em>X, bukan Y</em>). Gunakan <strong>Wh-Cleft</strong> ketika ingin membangun antisipasi sebelum menyampaikan poin utama di akhir kalimat.</p>
+          </div>
+        </div>
+
+        <div class="transformer-output-box">
+          <div class="kpi-top">
+            <span class="kpi-label">Hasil Transformasi Sintaksis</span>
+            <div class="legend-inline">
+              <span><span class="focus-hl">Fokus</span> = Informasi Baru</span>
+              <span><span class="presup-hl">Presuposisi</span> = Informasi Lama</span>
+            </div>
+          </div>
+
+          <div class="transformed-big" id="tf-result-sentence"></div>
+
+          <div class="compare-pair">
+            <div class="example-card">
+              <div class="example-card-label">Klasifikasi &amp; Rumus Aktif</div>
+              <p class="example-sentence" id="tf-structure-note"></p>
+            </div>
+            <div class="example-card">
+              <div class="example-card-label">Kelayakan Register IELTS</div>
+              <p class="example-sentence" id="tf-ielts-fit"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: IELTS APPLICATION (7 SKILLS + CAMBRIDGE 16-20 + SIMON WRITING) -->
+    <section id="ielts" aria-labelledby="sec4-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Bagian 04</span>
+          <span class="dossier-meta">Integrasi Cambridge IELTS 16–20 &amp; Simon Writing</span>
+        </div>
+        <span class="index-num">7 KETERAMPILAN</span>
+      </div>
+      <h2 class="section-heading" id="sec4-heading">Aplikasi Cleft Sentences pada 7 Keterampilan IELTS</h2>
+      <p class="section-sub">Dalam asesmen IELTS, struktur penekanan harus dipakai secara selektif. Eksplorasi strategi spesifik untuk Reading, Listening, Writing Task 1–2, dan Speaking Part 1–3 di bawah ini.</p>
+
+      <!-- Top Strategic Context + SVG Density Visualization -->
+      <div class="ielts-top-grid" style="margin-top: var(--space-md);">
+        <div class="figure-card" style="justify-content: space-between;">
+          <div>
+            <div class="kpi-top">
+              <span class="kpi-label">Prinsip Simon Writing &amp; Band 8+ GRA</span>
+              <span class="index-num">STRATEGI</span>
+            </div>
+            <h3 style="font-family: var(--font-headline); font-size: 1.25rem; margin: var(--space-xs) 0;">Formula 3-Langkah Introduksi Simon &amp; Penempatan Cleft</h3>
+            <p style="margin: 0; font-size: 0.9375rem;">Dalam metode IELTS Simon Writing, paragraf pembuka Task 2 dibangun ringkas (33–47 kata) dengan pola <strong>Background → Specific → Answer</strong>. Penambahan satu <em>wh-cleft</em> atau <em>it-cleft</em> di Body Paragraph atau Conclusion mengangkat skor <em>Grammatical Range and Accuracy (GRA)</em> tanpa mengorbankan kejelasan.</p>
+          </div>
+          <div class="aside-box" style="margin-top: var(--space-md);">
+            <div class="aside-title">Contoh Nyata Pola Simon + Cleft (Topik Homework)</div>
+            <p style="margin: 0; font-size: 0.875rem;"><em>“While there are some strong arguments against the setting of homework, <strong>what remains undeniable is that</strong> regular independent practice consolidates classroom learning.”</em></p>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Kepadatan Struktur Emphatic per Esai (250–280 Kata)</span>
+            <span class="index-num">GRA OPTIMAL</span>
+          </div>
+          <div class="chart-wrap">
+            <svg viewBox="0 0 460 220" width="100%" height="220" role="img" aria-label="Grafik perbandingan frekuensi struktur cleft dalam esai IELTS: Band 5-6 (0 struktur), Band 8+ Optimal (1-2 struktur), dan Overuse Artifisial (5+ struktur)">
+              <!-- Gridlines -->
+              <line x1="48" y1="30" x2="440" y2="30" stroke="var(--outline-variant)" stroke-width="1"/>
+              <line x1="48" y1="75" x2="440" y2="75" stroke="var(--outline-variant)" stroke-width="1"/>
+              <line x1="48" y1="120" x2="440" y2="120" stroke="var(--outline-variant)" stroke-width="1"/>
+              <line x1="48" y1="165" x2="440" y2="165" stroke="var(--on-surface)" stroke-width="1.5"/>
+
+              <!-- Y-axis labels -->
+              <text x="40" y="34" text-anchor="end" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">9.0</text>
+              <text x="40" y="79" text-anchor="end" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">7.5</text>
+              <text x="40" y="124" text-anchor="end" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">6.0</text>
+              <text x="40" y="169" text-anchor="end" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">4.5</text>
+
+              <!-- Optimal Zone Shading -->
+              <rect x="155" y="25" width="130" height="140" fill="var(--positive-bg)" opacity="0.85"/>
+              <text x="220" y="20" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--positive)">ZONA OPTIMAL (1–2 / ESAI)</text>
+
+              <!-- Bars: Naturalness & Band Impact -->
+              <!-- 0 Clefts -->
+              <rect x="75" y="112" width="44" height="53" fill="var(--data-context)" rx="2"/>
+              <text x="97" y="105" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface-variant)">6.0–6.5</text>
+              <text x="97" y="185" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">0 Cleft</text>
+              <text x="97" y="199" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--on-surface-variant)">Datar / Monoton</text>
+
+              <!-- 1-2 Clefts -->
+              <rect x="198" y="42" width="44" height="123" fill="var(--data-1)" rx="2"/>
+              <text x="220" y="36" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="var(--data-1)">8.0–8.5</text>
+              <text x="220" y="185" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">1–2 Cleft</text>
+              <text x="220" y="199" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--positive)">Alami &amp; Tepat Sasaran</text>
+
+              <!-- 5+ Clefts -->
+              <rect x="335" y="96" width="44" height="69" fill="var(--data-4)" rx="2"/>
+              <text x="357" y="89" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--data-4)">6.5 (Penalti)</text>
+              <text x="357" y="185" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">5+ Cleft</text>
+              <text x="357" y="199" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--data-4)">Artifisial / Dipaksakan</text>
+            </svg>
+          </div>
+          <p style="margin: 0; font-size: 0.8125rem; color: var(--on-surface-variant);">Aturan praktis dari materi Band 7–8+: gunakan <strong>1–2 struktur penekanan</strong> per esai penuh agar tetap menonjol tanpa terkesan hafalan.</p>
+        </div>
+      </div>
+
+      <!-- 7 IELTS Skill Selectors -->
+      <div class="ielts-skills-grid" id="ielts-skills-grid" role="tablist" aria-label="Pilih keterampilan IELTS"></div>
+
+      <!-- Active IELTS Skill Detail + Drill -->
+      <div class="ielts-detail-panel" id="ielts-skill-detail" aria-live="polite"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="source-footer">
+      <strong>Sumber &amp; Rujukan Materi:</strong>
+      <span>Integrasi sintaksis dan latihan IELTS disusun dari materi rujukan <em>Cambridge IELTS 16–20</em>, <em>IELTS Simon Writing (Model Discussion &amp; Opinion Essays)</em>, <em>From Grammar to Band 7+</em>, <em>IELTS Academic: From Accurate to Natural</em>, <em>Understanding and Using English Grammar (Betty Azar)</em>, <em>Improve Your Grammar</em>, <em>Grammar Monster</em>, <em>Test-English</em>, dan <em>Makkar IELTS Speaking</em>.</span>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA: 36-MODULE CLEFT SENTENCES CURRICULUM (LEVEL 1 TO LEVEL 4)
+    // =========================================================================
+    const CURRICULUM_MODULES = [
+      // LEVEL 1 — BASIC (1–8)
+      {
+        id: 1, level: 1, levelName: `Level 1 — Basic`,
+        title: `Introduction to Cleft Sentences: definition, purpose, emphasis`,
+        formula: `[Kalimat Tunggal] → [Klausa Pembelah 1 (Fokus)] + [Klausa Pembelah 2 (Presuposisi)]`,
+        explanation: `Cleft sentence (kalimat belah) adalah teknik sintaksis untuk membelah satu klausa sederhana menjadi dua bagian guna menyorot elemen tertentu. Meskipun informasi dasarnya sama, kalimat cleft mengarahkan perhatian pembaca atau pendengar secara tajam pada bagian yang paling krusial.`,
+        nonCleft: `She bought the reference book yesterday.`,
+        cleftFocus: `yesterday`,
+        cleftBefore: `It was `,
+        cleftAfter: ` that she bought the reference book.`,
+        cleftNote: `Penekanan bergeser tepat ke keterangan waktu (yesterday), menjawab pertanyaan implisit “Kapan ia membelinya?”.`,
+        accuracyNote: `Cleft tidak menambah fakta baru, melainkan mengatur ulang hierarki fokus. Jangan gunakan cleft jika seluruh kalimat sudah netral tanpa perlu kontras.`,
+        quiz: {
+          prompt: `Apa tujuan utama mengubah kalimat netral menjadi cleft sentence dalam bahasa Inggris?`,
+          options: [
+            `Mengubah makna faktual kalimat menjadi kalimat pasif`,
+            `Membelah klausa untuk menyorot satu konstituen tertentu sebagai fokus informasi`,
+            `Menghilangkan subjek agar kalimat terdengar lebih singkat`
+          ],
+          correct: 1,
+          rationale: `Tepat! Cleft berasal dari kata “cleave” (membelah): satu klausa dipecah menjadi dua klausa untuk menonjolkan konstituen tertentu.`
+        }
+      },
+      {
+        id: 2, level: 1, levelName: `Level 1 — Basic`,
+        title: `Information Structure: given information vs new information`,
+        formula: `Given Information (Presuposisi / Latar Belakang) ↔ New Information (Fokus Utama)`,
+        explanation: `Dalam wacana bahasa Inggris, informasi lama (given) umumnya mendahului informasi baru (new). It-cleft membalik ekspektasi ini dengan meletakkan New Information di posisi awal setelah “It is/was”, sementara Wh-cleft menjaga alur klasik dengan menempatkan Given Information di klausa-Wh dan New Information di akhir.`,
+        nonCleft: `A lack of funding delayed the research project.`,
+        cleftFocus: `a lack of funding`,
+        cleftBefore: `What delayed the research project was `,
+        cleftAfter: `.`,
+        cleftNote: `“What delayed the research project” adalah informasi lama yang sudah diketahui lawan bicara; “a lack of funding” adalah informasi baru.`,
+        accuracyNote: `Pastikan bagian presuposisi benar-benar dipahami sebagai latar belakang bersama; jika semuanya informasi baru, kalimat netral lebih alami.`,
+        quiz: {
+          prompt: `Dalam kalimat “What worries educators most is screen addiction”, manakah bagian yang berfungsi sebagai New Information (Fokus)?`,
+          options: [
+            `What worries educators most`,
+            `is`,
+            `screen addiction`
+          ],
+          correct: 2,
+          rationale: `Pada Wh-cleft standar, klausa “What...” memuat informasi lama (presuposisi), sedangkan elemen setelah kopula “is” (“screen addiction”) adalah fokus barunya.`
+        }
+      },
+      {
+        id: 3, level: 1, levelName: `Level 1 — Basic`,
+        title: `Basic It-Cleft: It is/was ... that/who ...`,
+        formula: `It + is/was + [Focused Element] + that/who/which + [Rest of Clause]`,
+        explanation: `It-cleft adalah bentuk cleft paling umum. Kalimat diawali pronomina dummy “It” diikuti kopula “be” (is/was), elemen yang ditekan, lalu penghubung “that” (atau “who” untuk manusia, “which” untuk benda).`,
+        nonCleft: `My brother called you last night.`,
+        cleftFocus: `my brother`,
+        cleftBefore: `It was `,
+        cleftAfter: ` who called you last night.`,
+        cleftNote: `Karena fokusnya adalah orang (my brother), penghubung “who” atau “that” dapat digunakan.`,
+        accuracyNote: `Waspada! Tidak semua kalimat yang diawali “It is... that...” adalah it-cleft. “It is clear that prices rose” adalah extraposition, bukan it-cleft, karena “clear” bukan bagian yang bisa masuk kembali ke klausa “prices rose”.`,
+        quiz: {
+          prompt: `Manakah yang merupakan Basic It-Cleft yang benar untuk menekankan “this book”?`,
+          options: [
+            `It is this book that I recommend for IELTS preparation.`,
+            `It is clear that I recommend this book.`,
+            `This book is what it recommends.`
+          ],
+          correct: 0,
+          rationale: `“It is this book that I recommend...” lolos uji penghapusan menjadi “I recommend this book”. Opsi kedua adalah extraposition.`
+        }
+      },
+      {
+        id: 4, level: 1, levelName: `Level 1 — Basic`,
+        title: `Subject Focus: It is the researcher who...`,
+        formula: `It + be + [Subject NP] + who / that + [Finite Verb Agreement with Subject]`,
+        explanation: `Ketika subjek kalimat menjadi fokus it-cleft, kata kerja di dalam klausa relatif wajib mengikuti kesesuaian jumlah (Subject-Verb Agreement) dari subjek yang disorot tersebut, bukan mengikuti “It”.`,
+        nonCleft: `The researchers discovered the anomaly in 2021.`,
+        cleftFocus: `the researchers`,
+        cleftBefore: `It was `,
+        cleftAfter: ` who discovered the anomaly in 2021.`,
+        cleftNote: `Perhatikan bahwa meskipun subjeknya jamak (the researchers), kopula setelah “It” tetap tunggal (“It was”, bukan “It were”).`,
+        accuracyNote: `Jangan menulis ✗ <em>“It were the researchers who...”</em> dan jaga kesesuaian verba klausa belakang: “It is the students who <strong>need</strong> (bukan <em>needs</em>) support.”`,
+        quiz: {
+          prompt: `Pilih kalimat Subject-Focus It-Cleft dengan Subject-Verb Agreement yang tepat:`,
+          options: [
+            `It are the parents who decides the school.`,
+            `It is the parents who decide the school.`,
+            `It is the parents which decides the school.`
+          ],
+          correct: 1,
+          rationale: `Kopula setelah “It” selalu tunggal (“It is”), sedangkan kata kerja setelah “who” mengikuti subjek jamak “the parents” (“decide”).`
+        }
+      },
+      {
+        id: 5, level: 1, levelName: `Level 1 — Basic`,
+        title: `Object Focus: It was the policy that...`,
+        formula: `It + be + [Object NP] + (that/which/whom) + [Subject + Transitive Verb]`,
+        explanation: `Jika objek langsung atau objek preposisi yang ditekankan, objek tersebut dipindahkan ke depan setelah “It is/was”. Dalam bahasa Inggris sehari-hari, penghubung “that” sering boleh dihilangkan saat fokusnya objek, namun dalam IELTS Writing sebaiknya tetap ditulis.`,
+        nonCleft: `The committee rejected the proposed policy.`,
+        cleftFocus: `the proposed policy`,
+        cleftBefore: `It was `,
+        cleftAfter: ` that the committee rejected.`,
+        cleftNote: `Jangan mengulang pronomina objek di belakang (✗ <em>“...that the committee rejected it”</em> adalah kesalahan fatal!).`,
+        accuracyNote: `Kesalahan paling sering: menambahkan pronomina ganda di belakang klausa (✗ <em>“It was the policy that they rejected it”</em>). Karena “that” sudah mewakili objek, posisi setelah “rejected” harus kosong.`,
+        quiz: {
+          prompt: `Identifikasi kesalahan pada kalimat: “It was the new policy that the minister criticised it.”`,
+          options: [
+            `Kata “was” harus diganti “were”`,
+            `Pronomina “it” di akhir kalimat berlebihan dan harus dihapus`,
+            `Kata “that” tidak boleh dipakai untuk benda`
+          ],
+          correct: 1,
+          rationale: `Pronomina resumptif “it” di akhir salah karena “the new policy” sudah mengisi fungsi objek melalui relative connector “that”.`
+        }
+      },
+      {
+        id: 6, level: 1, levelName: `Level 1 — Basic`,
+        title: `Adverbial Focus: It was in 2020 that...`,
+        formula: `It + is/was + [Prepositional Phrase / Adverbial] + that + [Clause]`,
+        explanation: `It-cleft sangat sering menyorot keterangan waktu, tempat, atau cara. Kaidah krusial dari Test-English: gunakan “that” setelah frasa preposisional (mis. <em>in the park</em>, <em>on Monday</em>, <em>in 2020</em>), bukan “when” atau “where”.`,
+        nonCleft: `I met her in the park.`,
+        cleftFocus: `in the park`,
+        cleftBefore: `It was `,
+        cleftAfter: ` that I met her.`,
+        cleftNote: `Bandingkan: “It is <strong>Monday</strong> when I have to call” (noun phrase) vs “It is <strong>on Monday</strong> that I have to call” (adverbial phrase).`,
+        accuracyNote: `Hindari ✗ <em>“It was in 2020 when...”</em> atau ✗ <em>“It was in the park where...”</em> dalam tulisan akademik formal; gunakan <strong>that</strong> setelah frasa preposisi.`,
+        quiz: {
+          prompt: `Manakah bentuk paling akurat untuk menekankan frasa preposisi “in Jakarta”?`,
+          options: [
+            `It was in Jakarta where the summit took place.`,
+            `It was in Jakarta that the summit took place.`,
+            `It was in Jakarta which the summit took place.`
+          ],
+          correct: 1,
+          rationale: `Setelah adverbial phrase berupa frasa preposisi (“in Jakarta”), konektor standar dalam it-cleft adalah “that”.`
+        }
+      },
+      {
+        id: 7, level: 1, levelName: `Level 1 — Basic`,
+        title: `Tense Variations in It-Clefts`,
+        formula: `It + [is / was / has been / will be / had been] + [Focus] + that + [Matching Tense]`,
+        explanation: `Kopula “be” pada it-cleft menyesuaikan kala (tense) dari peristiwa, meskipun Present Simple (“It is...”) juga bisa dipakai untuk fakta umum atau narasi masa lalu jika ingin memberi efek kekinian (e.g. <em>“It is Shakespeare who wrote Hamlet”</em>).`,
+        nonCleft: `Urban migration has accelerated since 2015.`,
+        cleftFocus: `since 2015`,
+        cleftBefore: `It has been `,
+        cleftAfter: ` that urban migration has accelerated.`,
+        cleftNote: `Untuk peristiwa lampau yang selesai, gunakan “It was...”; untuk tren hingga kini, “It has been...” atau “It is...”.`,
+        accuracyNote: `Jangan mencampur kala secara tidak logis, misalnya ✗ <em>“It is yesterday that she arrived”</em> (seharusnya “It was yesterday that she arrived”).`,
+        quiz: {
+          prompt: `Lengkapi it-cleft untuk fakta masa depan: “It ____ next month that the new regulation will take effect.”`,
+          options: [`was`, `will be`, `has been`],
+          correct: 1,
+          rationale: `Keterangan waktu “next month” dan klausa “will take effect” menuntut kopula masa depan “will be” (atau “is” untuk jadwal tetap).`
+        }
+      },
+      {
+        id: 8, level: 1, levelName: `Level 1 — Basic`,
+        title: `Cleft vs Non-Cleft Sentences`,
+        formula: `Tes Rekombinasi: Hapus pembingkai cleft → harus menghasilkan 1 klausa tunggal gramatikal`,
+        explanation: `Membedakan kalimat cleft dan non-cleft tidak bisa hanya melihat kata “It is”. Kalimat non-cleft bisa berupa pernyataan deskriptif biasa, kalimat pasif, atau kalimat dengan klausa nomina. Kalimat cleft wajib membelah satu proposisi tunggal menjadi [Fokus] + [Presuposisi terbuka].`,
+        nonCleft: `Education drives social mobility. (Non-Cleft)`,
+        cleftFocus: `education, not wealth,`,
+        cleftBefore: `It is `,
+        cleftAfter: ` that drives social mobility.`,
+        cleftNote: `Pada contoh IELTS Academic di sumber, penambahan kontras “not wealth” memperjelas alasan digunakannya it-cleft.`,
+        accuracyNote: `Jika pembaca tidak merasakan unsur penekanan atau kontras apa pun, kalimat non-cleft biasa hampir selalu lebih hemat dan natural.`,
+        quiz: {
+          prompt: `Manakah dari kalimat berikut yang BUKAN merupakan cleft sentence?`,
+          options: [
+            `It was the heavy rain that flooded the street.`,
+            `It is obvious that the street was flooded.`,
+            `What flooded the street was the heavy rain.`
+          ],
+          correct: 1,
+          rationale: `“It is obvious that...” adalah extraposition (menggeser subjek klausa “That the street was flooded”), bukan kalimat cleft.`
+        }
+      },
+
+      // LEVEL 2 — INTERMEDIATE (9–18)
+      {
+        id: 9, level: 2, levelName: `Level 2 — Intermediate`,
+        title: `Wh-Cleft / Pseudo-Cleft: What ... is/was ...`,
+        formula: `What + [Subject + Verb (Presupposition)] + is/was + [Focused Element]`,
+        explanation: `Wh-cleft (disebut juga pseudo-cleft) memulai kalimat dengan klausa nominal berawalan “What”, diikuti kata kerja “be”, lalu menempatkan elemen fokus di akhir kalimat. Posisi akhir ini menciptakan ketegangan informasi yang ideal untuk menyimpulkan kebutuhan atau solusi.`,
+        nonCleft: `I need a short break.`,
+        cleftFocus: `a short break`,
+        cleftBefore: `What I need is `,
+        cleftAfter: `.`,
+        cleftNote: `Klausa “What I need” bertindak sebagai subjek tunggal kalimat sehingga diikuti “is” atau “was”.`,
+        accuracyNote: `Jangan lupa menempatkan kata kerja “be” sebelum fokus! Kesalahan klasik: ✗ <em>“What I need a short break.”</em> (hilang “is”).`,
+        quiz: {
+          prompt: `Ubah menjadi Wh-cleft yang benar: “Many employees want flexibility.”`,
+          options: [
+            `What many employees want is flexibility.`,
+            `What many employees want, flexibility.`,
+            `What is flexibility many employees want.`
+          ],
+          correct: 0,
+          rationale: `Pola Wh-cleft yang tepat adalah [What + S + V] + [be] + [Focus]: “What many employees want is flexibility.”`
+        }
+      },
+      {
+        id: 10, level: 2, levelName: `Level 2 — Intermediate`,
+        title: `Subject-Focused Wh-Cleft`,
+        formula: `What + [Transitive/Intransitive Verb + Object] + is/was + [Subject NP]`,
+        explanation: `Dalam Subject-Focused Wh-Cleft, “What” menggantikan subjek yang bukan manusia/benda abstrak. Fokus subjek diletakkan di akhir kalimat setelah “is/was”.`,
+        nonCleft: `The speed of climate change worries experts most.`,
+        cleftFocus: `the speed of climate change`,
+        cleftBefore: `What worries experts most is `,
+        cleftAfter: `.`,
+        cleftNote: `Contoh otentik dari buku “From Grammar to Band 7+”: menyorot isu utama dalam esai IELTS Task 2.`,
+        accuracyNote: `Perhatian! “What” tidak lazim dipakai sebagai fokus subjek manusia (✗ <em>“What called me was John”</em> terdengar janggal). Untuk manusia, gunakan “The person who called me was John” atau It-cleft.`,
+        quiz: {
+          prompt: `Manakah kalimat Subject-Focused Wh-Cleft yang paling natural untuk topik lingkungan?`,
+          options: [
+            `What threatens marine ecosystems is plastic waste.`,
+            `What built the bridge was the chief engineer.`,
+            `What was plastic waste threatens marine ecosystems.`
+          ],
+          correct: 0,
+          rationale: `“Plastic waste” adalah benda/konsep non-manusia sehingga sangat alami difokuskan menggunakan “What threatens... is...”.`
+        }
+      },
+      {
+        id: 11, level: 2, levelName: `Level 2 — Intermediate`,
+        title: `Object-Focused Wh-Cleft`,
+        formula: `What + [Subject + Transitive Verb] + is/was + [Focused Object NP / That-Clause]`,
+        explanation: `Di sini “What” mewakili objek langsung dari kata kerja di dalam klausa awal. Fokusnya bisa berupa frasa nomina maupun klausa-that utuh yang menjelaskan isi gagasan.`,
+        nonCleft: `Policymakers often overlook long-term social costs.`,
+        cleftFocus: `long-term social costs`,
+        cleftBefore: `What policymakers often overlook is `,
+        cleftAfter: `.`,
+        cleftNote: `Jika fokusnya berupa daftar jamak, kopula boleh “are” (<em>“What they overlook are the hidden costs”</em>), meski “is” tetap diterima secara luas.`,
+        accuracyNote: `Jangan mengulang objek di dalam klausa What (✗ <em>“What policymakers overlook it is...”</em> adalah salah).`,
+        quiz: {
+          prompt: `Lengkapi Object-Focused Wh-Cleft: “What the new curriculum emphasises ____ critical thinking.”`,
+          options: [`are`, `is`, `were`],
+          correct: 1,
+          rationale: `Klausa subjek “What the new curriculum emphasises” diikuti fokus tunggal “critical thinking”, sehingga memakai kopula tunggal “is”.`
+        }
+      },
+      {
+        id: 12, level: 2, levelName: `Level 2 — Intermediate`,
+        title: `Adverbial-Focused Wh-Cleft`,
+        formula: `Where / When / Why / How + [Clause] + is/was + [Focused Adverbial] | atau The place where / The day when...`,
+        explanation: `Bahasa Inggris tidak memakai <em>“Where I met her was in Paris”</em> sesering bentuk dengan nomina penjelas (<em>“The place where I met her was Paris”</em>), tetapi <em>How-cleft</em> dan klausa adverbial sangat produktif untuk menekankan cara atau mekanisme proses.`,
+        nonCleft: `Technology transforms education by personalising feedback.`,
+        cleftFocus: `by personalising feedback`,
+        cleftBefore: `How technology transforms education is `,
+        cleftAfter: `.`,
+        cleftNote: `Untuk tempat dan waktu dalam gaya formal, gunakan “The place where...” atau “The time when...” agar jauh lebih alami daripada “Where/When... is...”.`,
+        accuracyNote: `Bedakan fokus objek tempat (<em>“The beach”</em>) dan adverbial tempat (<em>“at the beach”</em>): “The place <strong>that</strong> I love is the beach” vs “The place <strong>where</strong> I met her was the beach”.`,
+        quiz: {
+          prompt: `Pilih pasangan konektor yang tepat untuk kalimat: “I love the cinema.”`,
+          options: [
+            `The place where I love is the cinema.`,
+            `The place that I love is the cinema.`,
+            `Where I love is at the cinema.`
+          ],
+          correct: 1,
+          rationale: `Dalam “I love the cinema”, “the cinema” adalah objek langsung (bukan keterangan tempat), sehingga membutuhkan “that/which”, bukan “where”.`
+        }
+      },
+      {
+        id: 13, level: 2, levelName: `Level 2 — Intermediate`,
+        title: `Reversed Wh-Cleft: What matters is... vs The thing that matters is...`,
+        formula: `Reversed: [Focus] + is/was + what [Subject + Verb] | Standar: The thing that [V] + is + [Focus]`,
+        explanation: `Reversed Wh-cleft membalik posisi: elemen fokus (sering berupa pronomina demonstratif <em>This/That</em> atau frasa nomina) diletakkan di awal, diikuti “is/was”, lalu klausa “what...”. Ini berbeda dengan cleft “The thing that matters is...” yang menjaga fokus di akhir.`,
+        nonCleft: `Consistent daily practice matters most.`,
+        cleftFocus: `Consistent daily practice`,
+        cleftBefore: ``,
+        cleftAfter: ` is what matters most.`,
+        cleftNote: `Bentuk “That is what I meant” atau “Cost efficiency is what companies prioritise” sangat sering dipakai dalam Speaking Part 3 dan transisi paragraf Writing.`,
+        accuracyNote: `Pada Reversed Wh-cleft, fokus berada di AWAL kalimat (“That is what...”), sedangkan pada “What matters is...” dan “The thing that matters is...”, fokus berada di AKHIR kalimat.`,
+        quiz: {
+          prompt: `Manakah yang merupakan Reversed Wh-Cleft?`,
+          options: [
+            `What matters most is affordable healthcare.`,
+            `Affordable healthcare is what matters most.`,
+            `The thing that matters most is affordable healthcare.`
+          ],
+          correct: 1,
+          rationale: `Pada “Affordable healthcare is what matters most”, konstituen fokus berada di posisi depan sebelum kopula “is” dan klausa-what di belakang.`
+        }
+      },
+      {
+        id: 14, level: 2, levelName: `Level 2 — Intermediate`,
+        title: `All-Cleft: All I need is...`,
+        formula: `All + (that) + [Subject + Verb] + is/was + [Focused Element]`,
+        explanation: `All-cleft mengganti “What” dengan “All” untuk memberi penekanan eksklusif dan minimalistik: memberi makna “hanya itu saja dan tidak lebih”. Sering digunakan untuk menyederhanakan inti argumen atau kebutuhan.`,
+        nonCleft: `I only want your support.`,
+        cleftFocus: `your support`,
+        cleftBefore: `All I want is `,
+        cleftAfter: `.`,
+        cleftNote: `Dapat juga diikuti bare infinitive atau to-infinitive jika menekankan tindakan: “All governments need to do is enforce existing laws.”`,
+        accuracyNote: `All-cleft tidak boleh memakai ✗ <em>“All what I want”</em>. Kata “All” sudah mengandung arti “everything that”, sehingga cukup “All I want” atau “All that I want”.`,
+        quiz: {
+          prompt: `Perbaiki kalimat yang salah ini: “All what students need is clear feedback.”`,
+          options: [
+            `All that students need is clear feedback.`,
+            `What all students need are clear feedback.`,
+            `All which students need is clear feedback.`
+          ],
+          correct: 0,
+          rationale: `“All” tidak boleh diikuti “what” atau “which”. Gunakan “All students need...” atau “All that students need...”.`
+        }
+      },
+      {
+        id: 15, level: 2, levelName: `Level 2 — Intermediate`,
+        title: `The Thing / The Person / The Place Cleft`,
+        formula: `The [thing/person/people/place/day/way] + (that/who/where/when) + [Clause] + be + [Focus]`,
+        explanation: `Karena “What-cleft” terbatas pada benda/hal abstrak, bahasa Inggris menyediakan head-noun generik (<em>the person who</em>, <em>the place where</em>, <em>the day when</em>, <em>the thing that</em>) untuk memfokuskan orang, tempat, dan waktu dengan struktur pseudo-cleft.`,
+        nonCleft: `My supervisor inspired me to pursue research.`,
+        cleftFocus: `my supervisor`,
+        cleftBefore: `The person who inspired me to pursue research was `,
+        cleftAfter: `.`,
+        cleftNote: `Struktur ini sangat fleksibel untuk Speaking Part 2 (menceritakan orang, tempat, atau hari bersejarah).`,
+        accuracyNote: `Jangan lupa melengkapi kata kerja utama “be” setelah klausa relatif! “The person who helped me [was] my mentor.”`,
+        quiz: {
+          prompt: `Pilih konstruksi yang tepat untuk menekankan “Bali” sebagai tempat kejadian:`,
+          options: [
+            `The place that we met was Bali.`,
+            `The place where we met was Bali.`,
+            `What we met was in Bali.`
+          ],
+          correct: 1,
+          rationale: `Karena “Bali” berperan sebagai adverbial tempat dalam “we met in Bali”, gunakan “The place where we met was Bali.”`
+        }
+      },
+      {
+        id: 16, level: 2, levelName: `Level 2 — Intermediate`,
+        title: `Reason Cleft: The reason why...`,
+        formula: `The (main) reason + (why / that) + [Clause] + is/was + [that-clause / Noun Phrase]`,
+        explanation: `Reason cleft menyorot penyebab suatu fenomena secara eksplisit. Pola ini menjadi tulang punggung esai sebab-akibat (Cause-Effect) di IELTS Writing Task 2 karena langsung mengaitkan fenomena dengan akar masalahnya.`,
+        nonCleft: `The plan failed because of a lack of funding.`,
+        cleftFocus: `a lack of funding`,
+        cleftBefore: `The main reason why the plan failed was `,
+        cleftAfter: `.`,
+        cleftNote: `Jika alasannya berbentuk klausa lengkap, gunakan “that” setelah “is/was”: “The reason why many people move to cities is <strong>that</strong> jobs are available there.”`,
+        accuracyNote: `Kesalahan fatal di IELTS: menulis ✗ <em>“The reason why ... is because ...”</em>. Dalam bahasa Inggris akademik standar, hindari “is because”; gunakan <strong>is that</strong> atau frasa nomina!`,
+        quiz: {
+          prompt: `Pilih kalimat Reason Cleft yang sesuai standar IELTS Academic Writing:`,
+          options: [
+            `The reason why congestion worsened is because car ownership rose.`,
+            `The reason why congestion worsened is that car ownership rose.`,
+            `The reason that congestion worsened because car ownership rose.`
+          ],
+          correct: 1,
+          rationale: `Gunakan “The reason why ... is that ...” dan hindari pengulangan kausal “because” setelah “the reason”.`
+        }
+      },
+      {
+        id: 17, level: 2, levelName: `Level 2 — Intermediate`,
+        title: `Clefts with Infinitives and Gerunds`,
+        formula: `What [Subject + do/need/want] + be + [(to) V1 / V-ing] | It + be + [V-ing / to V1] + that...`,
+        explanation: `Ketika elemen yang difokuskan adalah sebuah tindakan atau proses (bukan sekadar kata benda), cleft memakai gerund (V-ing) atau infinitif (to-infinitive / bare infinitive). Pada Wh-cleft dengan kata kerja “do”, fokus boleh memakai bare infinitive atau to-infinitive.`,
+        nonCleft: `We should invest in renewable energy.`,
+        cleftFocus: `(to) invest in renewable energy`,
+        cleftBefore: `What governments must do is `,
+        cleftAfter: `.`,
+        cleftNote: `Dengan it-cleft, gerund sangat kuat sebagai fokus subjek: “It is <strong>reducing single-use plastics</strong> that makes the biggest difference.”`,
+        accuracyNote: `Jangan memakai V-ing setelah “What X must do is...” (✗ <em>“What they must do is investing...”</em> kurang tepat kecuali fokusnya memang berupa aktivitas yang sedang berlangsung dalam progresif).`,
+        quiz: {
+          prompt: `Manakah pelengkap yang paling tepat untuk kalimat: “What the company did to cut costs was ____”?`,
+          options: [
+            `automate routine tasks`,
+            `automated routine tasks`,
+            `automating was routine tasks`
+          ],
+          correct: 0,
+          rationale: `Setelah pola “What [S] did was...”, fokus tindakan mengambil bentuk bare infinitive (“automate”) atau to-infinitive (“to automate”).`
+        }
+      },
+      {
+        id: 18, level: 2, levelName: `Level 2 — Intermediate`,
+        title: `Identifying Focus and Presupposition`,
+        formula: `Tes Negasi: Negasikan kalimat cleft → Presuposisi tetap bernilai benar!`,
+        explanation: `Setiap kalimat cleft mengandung dua lapisan makna: <strong>Focus</strong> (informasi yang ditegaskan) dan <strong>Presupposition</strong> (asumsi dasar yang dianggap sudah benar). Menguji presuposisi sangat penting dalam IELTS Reading agar tidak tertipu asumsi tersembunyi.`,
+        nonCleft: `Dr. Lin published the climate report.`,
+        cleftFocus: `Dr. Lin`,
+        cleftBefore: `It was `,
+        cleftAfter: ` who published the climate report.`,
+        cleftNote: `Jika kalimat dinegasikan menjadi “It was NOT Dr. Lin who published the climate report”, presuposisi bahwa “someone published the climate report” tetap berlaku!`,
+        accuracyNote: `Dalam membaca teks (Reading), jika penulis menulis “It wasn’t price that deterred buyers”, maka Anda tahu pasti bahwa <em>sesuatu memang menghalangi pembeli</em> (presuposisi), hanya saja bukan harga.`,
+        quiz: {
+          prompt: `Dari kalimat “It wasn’t the software update that caused the crash”, apa presuposisi yang tetap benar?`,
+          options: [
+            `Tidak ada gangguan sistem yang terjadi`,
+            `Sesuatu memang menyebabkan crash tersebut`,
+            `Software update memperbaiki crash`
+          ],
+          correct: 1,
+          rationale: `Menegasikan it-cleft hanya menyangkal fokusnya (“the software update”), sedangkan presuposisinya (“something caused the crash”) tetap benar.`
+        }
+      },
+
+      // LEVEL 3 — ADVANCED (19–27)
+      {
+        id: 19, level: 3, levelName: `Level 3 — Advanced`,
+        title: `Embedded Cleft Clauses`,
+        formula: `[Main Clause: Experts argue / I realise / Research shows] + that + [It is X that... / What Y is...]`,
+        explanation: `Kalimat cleft dapat disematkan (embedded) sebagai klausa bawahan di dalam kalimat kompleks, misalnya setelah verba pelaporan (<em>argue that</em>, <em>demonstrate that</em>) atau dalam klausa tanya tidak langsung (<em>I wonder what it was that...</em>).`,
+        nonCleft: `Many studies show that early literacy determines academic success.`,
+        cleftFocus: `early literacy`,
+        cleftBefore: `Many studies demonstrate that it is `,
+        cleftAfter: ` that shapes long-term academic success.`,
+        cleftNote: `Dalam klausa tanya tersisip, ingat urutan pernyataan (bukan inversi tanya): “I asked <strong>what it was that</strong> motivated him” (bukan ✗ <em>what was it</em>).`,
+        accuracyNote: `Hindari menumpuk dua cleft sekaligus dalam satu kalimat (✗ <em>“What studies show is that it is literacy that...”</em>) karena terasa berbelit.`,
+        quiz: {
+          prompt: `Pilih kalimat Embedded Cleft yang urutan katanya benar:`,
+          options: [
+            `The report explains why was it the subsidy that failed.`,
+            `The report explains why it was the subsidy that failed.`,
+            `The report explains why that the subsidy failed.`
+          ],
+          correct: 1,
+          rationale: `Di dalam embedded interrogative clause (“why it was...”), urutan subjek-verba kembali normal (“it was”), bukan urutan tanya (“was it”).`
+        }
+      },
+      {
+        id: 20, level: 3, levelName: `Level 3 — Advanced`,
+        title: `Clefts with Modal Verbs`,
+        formula: `It + [must / might / could / cannot] + be + [Focus] + that... | It + be + [Focus] + that + [Modal + V]`,
+        explanation: `Modal verbs (seperti <em>must</em>, <em>might</em>, <em>could</em>, <em>should</em>) dapat ditempatkan di kopula it-cleft untuk menyatakan derajat kepastian (epistemic modality / deduction) mengenai siapa atau apa fokusnya, atau diletakkan di dalam klausa presuposisi.`,
+        nonCleft: `Perhaps lack of sleep caused his error.`,
+        cleftFocus: `lack of sleep`,
+        cleftBefore: `It might have been `,
+        cleftAfter: ` that caused his error.`,
+        cleftNote: `Lihat hubungan dengan Passive/Modal Deduction (sumber Grammar Tenses): “It couldn’t have been Sarah who sent the email.”`,
+        accuracyNote: `Perhatikan penempatan modal mengubah arti: “It <strong>must be</strong> cost that limits adoption” (deduksi kuat tentang penyebab) vs “It is cost that <strong>must be</strong> addressed” (keharusan pada solusi).`,
+        quiz: {
+          prompt: `Kalimat mana yang menyatakan deduksi masa lalu (“pasti kelelahan yang memicu kesalahan itu”)?`,
+          options: [
+            `It must have been fatigue that triggered the error.`,
+            `It must be fatigue that triggers the error yesterday.`,
+            `It can’t be fatigue that triggered the error.`
+          ],
+          correct: 0,
+          rationale: `Untuk deduksi yakin tentang peristiwa lampau, gunakan modal perfect “must have been” di posisi kopula it-cleft.`
+        }
+      },
+      {
+        id: 21, level: 3, levelName: `Level 3 — Advanced`,
+        title: `Clefts with Passive Constructions`,
+        formula: `It + be + [Focus] + that + [be + V3] | What + [be + V3] + be + [Focus]`,
+        explanation: `Menggabungkan cleft dengan kalimat pasif memungkinkan penulis mempertahankan fokus pada subjek penerima tindakan atau agen tindakan (agent) secara akademik, terutama untuk deskripsi proses dan kebijakan publik.`,
+        nonCleft: `Strict emissions standards were introduced in 2018.`,
+        cleftFocus: `in 2018`,
+        cleftBefore: `It was `,
+        cleftAfter: ` that strict emissions standards were first introduced.`,
+        cleftNote: `Dalam Wh-cleft pasif: “What is often underestimated is the cost of maintenance.”`,
+        accuracyNote: `Pastikan bentuk pasif di klausa belakang tetap lengkap (<em>be + V3</em>), menghindari kesalahan umum seperti ✗ <em>“has meet”</em> atau ✗ <em>“was introduce”</em>.`,
+        quiz: {
+          prompt: `Lengkapi cleft pasif berikut: “What needs ____ immediately is rural internet infrastructure.”`,
+          options: [`to upgrade`, `to be upgraded`, `upgraded to be`],
+          correct: 1,
+          rationale: `Subjek fokusnya adalah benda mati (“rural internet infrastructure”) yang menerima tindakan, sehingga memerlukan infinitif pasif “to be upgraded” (atau “upgrading”).`
+        }
+      },
+      {
+        id: 22, level: 3, levelName: `Level 3 — Advanced`,
+        title: `Clefts with Negation`,
+        formula: `It + is/was + not + [Focus] + that... | What + [S + don't/didn't + V] + is...`,
+        explanation: `Negasi pada cleft bisa diletakkan pada kopula utama (<em>It is not X that...</em>) untuk menolak kandidat fokus yang salah, atau di dalam klausa presuposisi (<em>What people don't realise is...</em>) untuk menyorot ketidaktahuan umum.`,
+        nonCleft: `Many consumers do not realise the environmental cost of fast fashion.`,
+        cleftFocus: `the environmental cost of fast fashion`,
+        cleftBefore: `What many consumers fail to realise is `,
+        cleftAfter: `.`,
+        cleftNote: `“What X don't/fail to realise is...” adalah pembuka argumen tandingan (counter-argument) yang sangat efektif di IELTS Writing Task 2.`,
+        accuracyNote: `Bedakan cakupan negasi: “It is not wealth that brings happiness” (bukan kekayaan, melainkan hal lain) vs “It is wealth that does not bring happiness” (kekayaanlah yang gagal membawa kebahagiaan).`,
+        quiz: {
+          prompt: `Apa perbedaan makna utama jika negasi dipindah ke “It is not money that motivates researchers”?`,
+          options: [
+            `Peneliti sama sekali tidak termotivasi oleh apa pun`,
+            `Ada hal lain selain uang yang memotivasi peneliti`,
+            `Uang memotivasi peneliti secara negatif`
+          ],
+          correct: 1,
+          rationale: `Negasi pada kopula (“It is not money...”) menolak “money” sebagai fokus, sambil mempertahankan presuposisi bahwa ada sesuatu yang memotivasi peneliti.`
+        }
+      },
+      {
+        id: 23, level: 3, levelName: `Level 3 — Advanced`,
+        title: `Negative Focus and Contrastive Emphasis`,
+        formula: `It is not [X], but (rather) [Y], that... | It is [Y], rather than [X], that...`,
+        explanation: `Penekanan kontras eksplisit memasangkan elemen yang ditolak (X) dan elemen yang dibenarkan (Y) secara bersebelahan. Pola “not X, but Y” atau “Y, rather than X” memberi ketajaman retoris tingkat C1–C2.`,
+        nonCleft: `Public trust, rather than strict penalties, ensures compliance.`,
+        cleftFocus: `public trust, rather than strict penalties,`,
+        cleftBefore: `It is `,
+        cleftAfter: ` that ensures long-term compliance.`,
+        cleftNote: `Perhatikan kesesuaian verba: jika fokusnya “It is A, rather than B, that...”, verba mengikuti A (“public trust” → “ensures”).`,
+        accuracyNote: `Jaga paralelisme gramatikal antara X dan Y! Jika X adalah frasa nomina, Y juga harus frasa nomina; jika X adalah frasa preposisi (<em>not through fines</em>), Y harus sejajar (<em>but through education</em>).`,
+        quiz: {
+          prompt: `Pilih kalimat dengan paralelisme dan agreement kontras yang sempurna:`,
+          options: [
+            `It is through education, rather than imposing fines, that attitudes change.`,
+            `It is education, rather than strict fines, that changes public attitudes.`,
+            `It is not only fines, but education that change attitudes.`
+          ],
+          correct: 1,
+          rationale: `“education” (NP) sejajar dengan “strict fines” (NP), dan verba tunggal “changes” mengikuti subjek utama “education”.`
+        }
+      },
+      {
+        id: 24, level: 3, levelName: `Level 3 — Advanced`,
+        title: `Clefts vs Relative Clauses`,
+        formula: `It-Cleft: It(dummy) + be + Focus + Rel.Clause | Ordinary Rel.Clause: It(anaphoric) + be + NP + Rel.Clause`,
+        explanation: `Secara permukaan, “It is the book that I recommended” bisa ambigu antara It-cleft dan kalimat kopula + relative clause biasa. Perbedaannya terletak pada status “It” dan pelafalan/konteksnya: pada it-cleft, “It” tidak merujuk ke benda sebelumnya dan fokusnya ditekankan; pada relative clause biasa, “It” merujuk ke anteseden yang sudah disebut dan relative clause hanya memodifikasi kata benda.`,
+        nonCleft: `(Konteks: “Look at this book.”) It is the book that won the prize. [Relative Clause]`,
+        cleftFocus: `the book`,
+        cleftBefore: `(Konteks: “Did the film win?”) No, it was `,
+        cleftAfter: ` that won the prize. [It-Cleft]`,
+        cleftNote: `Dalam non-defining relative clause (<em>between commas</em>), pronomina “that” dilarang, tetapi pada it-cleft “that” justru paling dominan.`,
+        accuracyNote: `Jangan menganggap semua kalimat berpola [NP + who/which/that + V] adalah cleft. Jika kalimat diawali subjek penuh seperti “The engineer who designed this bridge retired”, itu murni defining relative clause.`,
+        quiz: {
+          prompt: `Pada dialog: A: “What’s that building?” B: “It is the museum that opened last year.” Struktur B adalah...`,
+          options: [
+            `It-Cleft karena memakai pola It is ... that`,
+            `Kalimat kopula dengan Defining Relative Clause karena “It” merujuk ke “that building”`,
+            `Extraposition`
+          ],
+          correct: 1,
+          rationale: `“It” di jawaban B bersifat anaforik (merujuk pada “that building”), sedangkan “that opened last year” hanya memodifikasi nomina “the museum”.`
+        }
+      },
+      {
+        id: 25, level: 3, levelName: `Level 3 — Advanced`,
+        title: `Clefts vs Fronting and Inversion`,
+        formula: `Fronting: [Obj/Adv] + [S + V] | Inversion: [Neg Adv] + [Aux + S + V] | Cleft: [It be Focus that...]`,
+        explanation: `Ketiganya sama-sama memberi penekanan (emphasis), tetapi mekanisme sintaksisnya berbeda total. Fronting memindahkan elemen ke depan tanpa kopula pembelah; Negative Inversion membalik Auxiliary di depan Subjek; Cleft menciptakan dua klausa.`,
+        nonCleft: `Governments rarely admit policy mistakes.`,
+        cleftFocus: `rarely`,
+        cleftBefore: `It is `,
+        cleftAfter: ` that governments admit policy mistakes. (vs Inversion: Rarely do governments admit...)`,
+        cleftNote: `Dari sumber Grammar-Guide C1: “Never have I seen such a crowded train” adalah Inversion, bukan cleft.`,
+        accuracyNote: `Jangan mencampur keduanya! Kesalahan fatal: ✗ <em>“It is rarely do governments admit...”</em> (mencampur pembingkai it-cleft dengan inversi auxiliary).`,
+        quiz: {
+          prompt: `Klasifikasikan kalimat dari buku IELTS Band 7+: “Not only did the policy fail, but it also cost money.”`,
+          options: [
+            `It-Cleft`,
+            `Negative Inversion`,
+            `Wh-Cleft`
+          ],
+          correct: 1,
+          rationale: `Adverbia pembatas “Not only” di awal klausa memicu inversi auksiliari-subjek (“did the policy fail”), sehingga ini adalah Negative Inversion.`
+        }
+      },
+      {
+        id: 26, level: 3, levelName: `Level 3 — Advanced`,
+        title: `Clefts vs Extraposition`,
+        formula: `Extraposition: It + be + Adj/N + that-clause/to-V (That-clause = Subjek Asli) | Cleft: It + be + Focus + Rel.Clause`,
+        explanation: `Ini adalah jebakan akurasi terpenting. Kalimat seperti “It is important that governments invest in rail” atau “It is widely believed that technology helps” adalah <strong>Extraposition</strong>, BUKAN it-cleft. Subjek sebenarnya adalah klausa <em>that...</em> yang dipindahkan ke belakang agar kalimat tidak berat di awal.`,
+        nonCleft: `That governments invest in rail is important. → It is important that governments invest in rail. [Extraposition]`,
+        cleftFocus: `investment in rail`,
+        cleftBefore: `It is `,
+        cleftAfter: ` that reduces urban congestion. [It-Cleft Sejati]`,
+        cleftNote: `Gunakan uji penghapusan: ✗ “Important governments invest in rail” tidak gramatikal (Extraposition), sedangkan “Investment in rail reduces urban congestion” gramatikal utuh (It-Cleft).`,
+        accuracyNote: `Catat baik-baik: <em>“It is true that...”</em>, <em>“It is clear that...”</em>, <em>“It is essential to...”</em> semuanya adalah Extraposition (atau Anticipatory It), bukan cleft!`,
+        quiz: {
+          prompt: `Mengapa “It is vital that schools teach digital literacy” BUKAN termasuk It-Cleft?`,
+          options: [
+            `Karena menggunakan kata “that”`,
+            `Karena “vital” adalah adjektiva predikatif dan “that schools teach...” adalah subjek ekstraposisi, bukan klausa relatif`,
+            `Karena kata kerjanya berbentuk Present Simple`
+          ],
+          correct: 1,
+          rationale: `Jika “It is ... that” dihapus, “✗ Vital schools teach digital literacy” tidak membentuk klausa tunggal yang gramatikal. Itu membuktikan struktur ini Extraposition.`
+        }
+      },
+      {
+        id: 27, level: 3, levelName: `Level 3 — Advanced`,
+        title: `Clefts, Ellipsis, and Substitution`,
+        formula: `It + be + [Focus] + (that-clause dihilangkan karena konteks) | That’s what + [S + V] / One that...`,
+        explanation: `Dalam percakapan alami dan Speaking IELTS, bagian presuposisi pada it-cleft sering mengalami elipsis (dihapus) ketika sudah jelas dari pertanyaan sebelumnya. Di sinilah lahir respons ringkas namun bernuansa cleft.`,
+        nonCleft: `A: “Did you say Tuesday?” B: “No, it was Wednesday (that I said).”`,
+        cleftFocus: `Wednesday`,
+        cleftBefore: `No, it was `,
+        cleftAfter: ` (that I meant). [Truncated It-Cleft]`,
+        cleftNote: `Truncated cleft (“It wasn’t me!”, “That’s why!”, “It’s the cost, actually.”) membuat respons Speaking Part 1 & 3 terdengar sangat idiomatik.`,
+        accuracyNote: `Dalam Academic Writing Task 2, hindari pemotongan klausa presuposisi secara tiba-tiba jika konteksnya belum tepat berada di kalimat sebelumnya.`,
+        quiz: {
+          prompt: `A: “So funding caused the delay?” B: “Actually, no — it was poor coordination.” Bentuk jawaban B disebut...`,
+          options: [
+            `Truncated (elliptical) it-cleft`,
+            `Extraposition`,
+            `Negative inversion`
+          ],
+          correct: 0,
+          rationale: `Klausa presuposisi “that caused the delay” mengalami elipsis karena sudah disebut di pertanyaan A, meninggalkan bentuk truncated it-cleft.`
+        }
+      },
+
+      // LEVEL 4 — SUPER ADVANCED (28–36)
+      {
+        id: 28, level: 4, levelName: `Level 4 — Super Advanced`,
+        title: `Information Structure and Focus Projection`,
+        formula: `Broad Focus (All-new sentence) vs Narrow Focus (Constituent) vs Contrastive Focus`,
+        explanation: `Dalam linguistik wacana, <em>Focus Projection</em> menjelaskan bagaimana penekanan pada satu kata bisa meluas ke seluruh frasa atau tetap sempit pada satu konstituen. It-cleft memaksa <em>Narrow Focus</em> (atau kontras), sedangkan Wh-cleft dapat memproyeksikan fokus ke seluruh proposisi predikat (mis. <em>“What happened was that the system crashed”</em>).`,
+        nonCleft: `The entire transport network collapsed during the storm.`,
+        cleftFocus: `the entire transport network collapsed during the storm`,
+        cleftBefore: `What happened was that `,
+        cleftAfter: `.`,
+        cleftNote: `“What happened was that...” memproyeksikan fokus ke seluruh kejadian (all-new event), suatu hal yang tidak bisa dilakukan it-cleft biasa.`,
+        accuracyNote: `Jangan memakai it-cleft untuk memperkenalkan peristiwa yang sama sekali baru dari nol kecuali dengan pola naratif sastra; gunakan Wh-cleft peristiwa (“What happened was...”).`,
+        quiz: {
+          prompt: `Struktur mana yang mampu memproyeksikan fokus ke keseluruhan peristiwa baru sekaligus (broad event focus)?`,
+          options: [
+            `What happened was that negotiations broke down.`,
+            `It was negotiations that broke down.`,
+            `Negotiations, they broke down.`
+          ],
+          correct: 0,
+          rationale: `Konstruksi “What happened was that + [Clause]” memfokuskan seluruh proposisi kejadian baru secara utuh.`
+        }
+      },
+      {
+        id: 29, level: 4, levelName: `Level 4 — Super Advanced`,
+        title: `Focus, Contrast, and Exhaustiveness`,
+        formula: `It is [X] (and ONLY X) that [P] — Exhaustivity Implicature`,
+        explanation: `Secara semantik, it-cleft membawa sifat <em>exhaustiveness</em> (ketuntasan eksklusif): menyatakan bahwa HANYA elemen fokus tersebut (dan bukan elemen lain dalam himpunan relevan) yang memenuhi predikat. Wh-cleft juga cenderung membawa implikasi ketuntasan ini, meski sedikit lebih lunak dalam wacana.`,
+        nonCleft: `Solar and wind power can replace coal. (Tidak menutup sumber lain)`,
+        cleftFocus: `only renewable energy`,
+        cleftBefore: `It is `,
+        cleftAfter: ` that can sustainably replace fossil fuels.`,
+        cleftNote: `Karena sifat exhaustiveness ini, kalimat seperti ✗ <em>“It was John, among others, who helped”</em> terasa ganjil secara semantik karena “among others” bertentangan dengan eksklusivitas it-cleft!`,
+        accuracyNote: `Hati-hati menggunakan it-cleft di IELTS Task 2 jika Anda hanya menyebut SATU dari BANYAK penyebab, kecuali Anda melunakkannya atau menyebutnya sebagai faktor utama.`,
+        quiz: {
+          prompt: `Mengapa kalimat “It was Tom, for example, who fixed the bug” terdengar janggal secara semantik?`,
+          options: [
+            `Karena “who” tidak boleh dipakai setelah koma`,
+            `Karena it-cleft menyiratkan eksklusivitas (hanya Tom), yang bertentangan dengan “for example”`,
+            `Karena “fixed” seharusnya berbentuk pasif`
+          ],
+          correct: 1,
+          rationale: `Sifat <em>exhaustiveness</em> pada it-cleft mengimplikasikan daftar lengkap/eksklusif, sehingga bertabrakan dengan penanda parsial seperti “for example” atau “among others”.`
+        }
+      },
+      {
+        id: 30, level: 4, levelName: `Level 4 — Super Advanced`,
+        title: `Presupposition and Pragmatic Implication`,
+        formula: `Presuposisi Eksistensial + Implikatur Pragmatis (Correction / Concession / Reframing)`,
+        explanation: `Secara pragmatis, pembicara menggunakan cleft untuk mengasumsikan kebenaran suatu keadaan tanpa perlu membuktikannya lagi (presuposisi), lalu mengarahkan pembaca pada interpretasi yang diinginkan. Teknik ini sangat kuat dalam retorika akademik dan perdebatan.`,
+        nonCleft: `Productivity depends on focus rather than hours at a desk.`,
+        cleftFocus: `focus rather than sheer hours`,
+        cleftBefore: `What sustained output truly depends on is `,
+        cleftAfter: `.`,
+        cleftNote: `Bandingkan kalimat di sumber “From Accurate to Natural” (contoh Darwin): penulis mengasumsikan bahwa sustained output bergantung pada sesuatu, lalu mendefinisikan faktor penentunya.`,
+        accuracyNote: `Dalam analisis IELTS Reading, waspadai presuposisi tersembunyi dalam cleft ketika mengevaluasi klaim penulis (apakah penulis menganggap suatu masalah sudah pasti ada?).`,
+        quiz: {
+          prompt: `Dalam esai argumentatif: “What critics overlook is that automation creates new roles.” Apa fungsi pragmatis klausa “What critics overlook”?`,
+          options: [
+            `Menyetujui seluruh argumen kritikus`,
+            `Mempresuposisikan adanya titik buta pada pihak kritikus sebelum menjatuhkan sanggahan`,
+            `Menghindari penyebutan subjek sama sekali`
+          ],
+          correct: 1,
+          rationale: `“What critics overlook is...” mengasumsikan (presuposisi) bahwa kritikus memang melewatkan sesuatu, sehingga memperkuat posisi argumen balasan penulis.`
+        }
+      },
+      {
+        id: 31, level: 4, levelName: `Level 4 — Super Advanced`,
+        title: `Restrictive vs Non-Restrictive Focus`,
+        formula: `It-Cleft Fokus Tunggal (Restriktif) vs Non-Defining Relative Continuation (, which...)`,
+        explanation: `Klausa presuposisi dalam it-cleft tidak bertindak sebagai non-defining relative clause; tidak ada jeda koma antara fokus dan klausa “that/who”, kecuali bila terdapat apositif atau sisipan kontras (<em>It is education, not wealth, that...</em>). Sementara itu, klausa “, which...” di akhir kalimat memodifikasi seluruh gagasan sebelumnya, bukan cleft.`,
+        nonCleft: `Many people work from home, which reduces traffic. (Sentential Relative)`,
+        cleftFocus: `remote work`,
+        cleftBefore: `It is `,
+        cleftAfter: ` that significantly reduces peak-hour traffic.`,
+        cleftNote: `Lihat perbedaan keduanya pada Appendix B “From Grammar to Band 7+”: “Many people work from home, which reduces traffic” adalah <em>which referring to a whole idea</em>, bukan cleft.`,
+        accuracyNote: `Jangan meletakkan koma di antara elemen fokus dan “that/who” dalam it-cleft standar (✗ <em>“It was the policy, that failed”</em> adalah salah!). Koma hanya dipakai mengapit frasa kontras sisipan.`,
+        quiz: {
+          prompt: `Manakah penggunaan tanda baca koma yang BENAR pada kalimat berikut?`,
+          options: [
+            `It was the rapid inflation, that forced the central bank to act.`,
+            `It was rapid inflation, rather than wage growth, that forced the bank to act.`,
+            `What forced the bank to act, was rapid inflation.`
+          ],
+          correct: 1,
+          rationale: `Koma mengapit sisipan kontras “rather than wage growth” diperbolehkan; memisahkan fokus langsung dari “that” atau memisahkan subjek Wh-cleft dari “was” dengan koma adalah salah.`
+        }
+      },
+      {
+        id: 32, level: 4, levelName: `Level 4 — Super Advanced`,
+        title: `It-Cleft vs Wh-Cleft: Semantic Differences`,
+        formula: `It-Cleft (Kontras Eksklusif / Korektif) vs Wh-Cleft (Identifikasi Definisional / Orientasi Topik)`,
+        explanation: `Meskipun sering dianggap bertukar pakai, It-cleft dan Wh-cleft memiliki perbedaan semantik dan wacana yang jelas: It-cleft lebih kuat untuk <strong>kontras dan koreksi</strong> (fokus di awal), sedangkan Wh-cleft lebih kuat untuk <strong>mengikat topik sebelumnya dan memperkenalkan klausa/proposisi panjang</strong> (fokus di akhir, <em>End-Weight Principle</em>).`,
+        nonCleft: `Governments should subsidise public transit to reduce emissions.`,
+        cleftFocus: `subsidising public transit, rather than building wider highways,`,
+        cleftBefore: `What governments should prioritise is `,
+        cleftAfter: `.`,
+        cleftNote: `Jika fokus Anda berupa klausa yang panjang (10–15 kata), Wh-cleft jauh lebih mudah dibaca daripada meletakkan klausa panjang di tengah “It is [klausa panjang] that...”.`,
+        accuracyNote: `Gunakan It-cleft untuk fokus NP pendek atau adverbial kontras; gunakan Wh-cleft ketika elemen fokusnya panjang atau berbentuk that-clause.`,
+        quiz: {
+          prompt: `Kapan Wh-cleft (“What ... is that ...”) lebih unggul daripada It-cleft?`,
+          options: [
+            `Saat elemen fokusnya berupa klausa lengkap atau gagasan yang panjang`,
+            `Saat ingin menekankan satu kata keterangan waktu seperti “yesterday”`,
+            `Saat ingin membentuk pertanyaan langsung`
+          ],
+          correct: 0,
+          rationale: `Prinsip <em>End-Weight</em> membuat Wh-cleft sangat efektif menempatkan klausa atau gagasan panjang di akhir kalimat setelah kopula “is/was”.`
+        }
+      },
+      {
+        id: 33, level: 4, levelName: `Level 4 — Super Advanced`,
+        title: `Cleft Transformation and Structural Reconstruction`,
+        formula: `Proposisi Dasar ↔ It-Cleft ↔ Wh-Cleft ↔ Nominalised Cleft (Academic Upgrading)`,
+        explanation: `Dalam penyuntingan akademik tingkat tinggi (Band 8–8.5), menguasai rekonstruksi struktural berarti mampu mengubah klausa mentah menjadi nominalisasi yang dibungkus cleft untuk menghemat kata sekaligus menajamkan fokus argumen.`,
+        nonCleft: `Because factories automated, many workers lost routine jobs.`,
+        cleftFocus: `rapid factory automation`,
+        cleftBefore: `It was `,
+        cleftAfter: ` that displaced thousands of routine manufacturing jobs.`,
+        cleftNote: `Perhatikan perpaduan <em>Nominalisation</em> (“factories automated” → “rapid factory automation”) dan <em>It-Cleft</em> untuk menghasilkan kalimat berwibawa.`,
+        accuracyNote: `Pastikan rekonstruksi tidak menghilangkan agen logis atau merusak hubungan sebab-akibat aslinya.`,
+        quiz: {
+          prompt: `Rekonstruksi paling akademik untuk “Prices rose sharply, so families struggled”:`,
+          options: [
+            `It was prices rose sharply that made families struggled.`,
+            `It was the sharp rise in prices that placed financial strain on families.`,
+            `What struggled families was prices rose.`
+          ],
+          correct: 1,
+          rationale: `Menggabungkan nominalisasi (“the sharp rise in prices”) + kolokasi alami (“placed financial strain on”) + it-cleft yang akurat.`
+        }
+      },
+      {
+        id: 34, level: 4, levelName: `Level 4 — Super Advanced`,
+        title: `Clefts in Complex and Compound Sentences`,
+        formula: `[Concession Clause (Although/While...)] + , + [Cleft Main Clause] | [Cleft] + , + [Result/Relative]`,
+        explanation: `Pada tingkat mahir, cleft sentence digabungkan dengan klausa konsesif (<em>Although</em>, <em>While</em>), klausa kondisional (<em>If</em>), atau struktur paralel (<em>Not only...</em>) dalam satu kalimat majemuk bertingkat yang tetap jernih dibaca.`,
+        nonCleft: `Short-term subsidies help, but structural reform creates lasting growth.`,
+        cleftFocus: `structural reform`,
+        cleftBefore: `While short-term subsidies may offer temporary relief, it is `,
+        cleftAfter: ` that generates lasting economic resilience.`,
+        cleftNote: `Kombinasi <em>While [Konsesi] + It is [Fokus] that [Hasil]</em> adalah pola kalimat emas untuk kalimat topik (Topic Sentence) paragraf isi IELTS Task 2.`,
+        accuracyNote: `Uji dengan membacanya keras-keras (Aturan “From Accurate to Natural”): jika Anda kehabisan napas sebelum titik, pecah kalimatnya!`,
+        quiz: {
+          prompt: `Manakah gabungan Concession + Cleft yang paling efektif dan akurat?`,
+          options: [
+            `Although technology brings convenience, but it is human judgement that remains irreplaceable.`,
+            `Although technology brings convenience, it is human judgement that remains irreplaceable.`,
+            `Although bringing convenience, it is human judgement which it remains irreplaceable.`
+          ],
+          correct: 1,
+          rationale: `“Although” tidak boleh dipasangkan dengan “but”, dan klausa utama it-cleft “it is human judgement that remains irreplaceable” tersusun bersih tanpa pronomina ganda.`
+        }
+      },
+      {
+        id: 35, level: 4, levelName: `Level 4 — Super Advanced`,
+        title: `Clefts in Academic Discourse and Argumentation`,
+        formula: `Strategic Placement: Thesis Clarification · Counter-Argument Pivot · Policy Implication`,
+        explanation: `Dalam wacana akademik dan esai IELTS Band 8+, cleft tidak dipakai secara acak melainkan pada titik balik argumen: memperjelas tesis, mematahkan miskonsepsi umum (<em>What proponents often overlook is...</em>), atau menekankan implikasi kebijakan (<em>It is precisely this gap that demands intervention</em>).`,
+        nonCleft: `Preventive healthcare reduces national spending in the long run.`,
+        cleftFocus: `preventive healthcare, rather than emergency treatment,`,
+        cleftBefore: `Ultimately, it is `,
+        cleftAfter: ` that alleviates long-term pressure on public hospitals.`,
+        cleftNote: `Ingat peringatan buku sumber: gunakan maksimal 1–2 struktur penekanan (cleft atau inversi) dalam satu esai penuh.`,
+        accuracyNote: `Menulis 4–5 kalimat cleft dalam satu esai 250 kata membuat tulisan terasa artifisial dan menurunkan kohesi alami.`,
+        quiz: {
+          prompt: `Di bagian mana dari esai IELTS Task 2 penempatan cleft paling berdampak bagi skor GRA dan Coherence?`,
+          options: [
+            `Di setiap kalimat pembuka dan penjelas dari awal sampai akhir esai`,
+            `Secara selektif (1–2 kali), misalnya pada titik balik argumen atau penegasan kesimpulan`,
+            `Hanya di kalimat pertama Background Statement`
+          ],
+          correct: 1,
+          rationale: `Penekanan hanya efektif bila jarang dan strategis. 1–2 cleft yang akurat pada klaim kunci atau sanggahan jauh lebih bernilai daripada penggunaan berlebihan.`
+        }
+      },
+      {
+        id: 36, level: 4, levelName: `Level 4 — Super Advanced`,
+        title: `Advanced Error Diagnosis and Ambiguity`,
+        formula: `Audit 5 Kesalahan: Resumptive Pronoun · Extraposition Confusion · S-V Mismatch · Comma Split · Preposition Misplacement`,
+        explanation: `Modul puncak ini melatih kepekaan mendiagnosis kesalahan halus dan ambiguitas pada konstruksi cleft tingkat C1–C2: kesalahan kesesuaian verba pada fokus majemuk, salah pakai <em>is because</em>, pemisahan koma, peletakan preposisi (<em>It was to the director that I spoke</em> vs <em>It was the director whom I spoke to</em>), serta ambiguitas cleft vs relative clause.`,
+        nonCleft: `I spoke to the director about the grant. (Bandingkan letak preposisi)`,
+        cleftFocus: `to the director`,
+        cleftBefore: `It was `,
+        cleftAfter: ` that I spoke about the grant. (Bukan ✗ <em>It was to the director whom...</em>)`,
+        cleftNote: `Catatan penting: jika preposisi ikut dipindah ke posisi fokus (<em>to the director</em>), penghubung setelahnya HARUS “that”, bukan “who/whom”! Sebaliknya, jika preposisi tetap di belakang (<em>It was the director... to</em>), gunakan “whom/who/that”.`,
+        accuracyNote: `Audit terakhir untuk esai Anda: cek setiap “It is ... that” — apakah bisa digabung ulang menjadi satu klausa? Jika tidak, itu Extraposition; cek apakah “who/which” punya verba yang sesuai jumlah subjek fokusnya.`,
+        quiz: {
+          prompt: `Manakah kalimat yang BEBAS dari kesalahan gramatikal tingkat lanjut?`,
+          options: [
+            `It was to the coordinator whom I submitted the report.`,
+            `It was the coordinator to whom I submitted the report.`,
+            `The reason why it failed was because we lacked data.`
+          ],
+          correct: 1,
+          rationale: `Jika preposisi berada di posisi fokus depan (<em>to the coordinator</em>), penghubungnya wajib “that” (bukan <em>whom</em>). “The coordinator to whom I submitted...” atau “to the coordinator that I submitted...” baru tepat.`
+        }
+      }
+    ];
+
+    // =========================================================================
+    // DATA: SYNTACTIC LAB TEST CASES & 8 DIAGNOSTIC CHALLENGES
+    // =========================================================================
+    const LAB_TEST_SENTENCES = [
+      {
+        id: `lab1`,
+        sentence: `It is important that governments regulate artificial intelligence.`,
+        verdict: `Extraposition (Bukan Cleft)`,
+        isCleft: false,
+        test1: `Hapus “It is... that” → “*Important governments regulate artificial intelligence.” Tidak gramatikal!`,
+        test2: `“It” berfungsi sebagai subjek sementara (anticipatory it) bagi subjek klausa asli “that governments regulate artificial intelligence”.`,
+        test3: `Tidak ada pembelahan fokus vs presuposisi; kata “important” adalah adjektiva predikatif, bukan elemen fokus yang diekstrak dari klausa belakang.`
+      },
+      {
+        id: `lab2`,
+        sentence: `It is strict regulation that tech companies fear most.`,
+        verdict: `It-Cleft Sejati (Object Focus)`,
+        isCleft: true,
+        test1: `Hapus “It is... that” → “Tech companies fear strict regulation most.” Kalimat tunggal gramatikal utuh!`,
+        test2: `“It” adalah pronomina dummy kosong tanpa rujukan benda di luar kalimat.`,
+        test3: `Fokus = “strict regulation” (informasi baru/kontras); Presuposisi = “tech companies fear X most”.`
+      },
+      {
+        id: `lab3`,
+        sentence: `Look at that article. It is the study that changed my mind.`,
+        verdict: `Ordinary Relative Clause (Bukan Cleft)`,
+        isCleft: false,
+        test1: `Walaupun sekilas mirip pola “It is NP that...”, konteks sebelumnya (“that article”) mengikat “It” sebagai kata ganti benda tersebut.`,
+        test2: `“It” bersifat anaforik (= that article), bukan pronomina dummy cleft.`,
+        test3: `“that changed my mind” adalah defining relative clause yang menjelaskan nomina “the study”, bukan presuposisi terbuka.`
+      },
+      {
+        id: `lab4`,
+        sentence: `What worries urban planners is the rapid rise in private cars.`,
+        verdict: `Wh-Cleft / Pseudo-Cleft Sejati`,
+        isCleft: true,
+        test1: `Rekombinasi → “The rapid rise in private cars worries urban planners.” Gramatikal utuh!`,
+        test2: `“What...” mempaketkan presuposisi (informasi lama bahwa ada hal yang mencemaskan perencana kota).`,
+        test3: `Kopula “is” memisahkan klausa presuposisi dari konstituen fokus di akhir kalimat.`
+      },
+      {
+        id: `lab5`,
+        sentence: `What she proposed during the meeting surprised everyone.`,
+        verdict: `Nominal Wh-Clause Biasa (Bukan Wh-Cleft)`,
+        isCleft: false,
+        test1: `Tidak ada kopula pembelah “be” yang memisahkan klausa-What dengan konstituen fokus.`,
+        test2: `“What she proposed during the meeting” berfungsi langsung sebagai subjek bagi kata kerja leksikal “surprised”.`,
+        test3: `Bandingkan dengan Wh-cleft sejati: “What surprised everyone was what she proposed.”`
+      },
+      {
+        id: `lab6`,
+        sentence: `Rarely have central banks faced such persistent inflation.`,
+        verdict: `Negative Inversion (Bukan Cleft)`,
+        isCleft: false,
+        test1: `Tidak ada pembelahan menjadi dua klausa dengan “It...that” atau “What...be”.`,
+        test2: `Adverbia negatif/pembatas “Rarely” ditaruh di posisi awal untuk penekanan formal.`,
+        test3: `Memicu pembalikan auksiliari-subjek (“have central banks faced”) seperti kalimat tanya.`
+      }
+    ];
+
+    const DIAGNOSTIC_QUIZ = [
+      {
+        sentence: `It is essential that candidates manage their time in Reading.`,
+        options: [`It-Cleft`, `Extraposition`, `Relative Clause`, `Negative Inversion`],
+        correct: 1,
+        explanation: `“It is essential that...” adalah Extraposition: “essential” adalah adjektiva predikatif dan klausa-that adalah subjek yang digeser ke belakang.`
+      },
+      {
+        sentence: `It was in the 1990s that digital communication began to expand.`,
+        options: [`It-Cleft`, `Extraposition`, `Fronting`, `Wh-Cleft`],
+        correct: 0,
+        explanation: `It-Cleft dengan fokus keterangan waktu (“in the 1990s”). Jika “It was...that” dihapus, tersisa “Digital communication began to expand in the 1990s.”`
+      },
+      {
+        sentence: `What governments need to prioritise is preventive healthcare.`,
+        options: [`Ordinary Nominal Clause`, `Wh-Cleft (Pseudo-Cleft)`, `Extraposition`, `Fronting`],
+        correct: 1,
+        explanation: `Klausa-What berisi presuposisi diikuti kopula “is” dan konstituen fokus “preventive healthcare” di akhir.`
+      },
+      {
+        sentence: `Never before have so many people lived in megacities.`,
+        options: [`It-Cleft`, `Fronting tanpa inversi`, `Negative Inversion`, `Relative Clause`],
+        correct: 2,
+        explanation: `Adverbia negatif “Never before” di awal kalimat memicu pembalikan “have” sebelum subjek “so many people”.`
+      },
+      {
+        sentence: `What he discovered in the archive transformed modern linguistics.`,
+        options: [`Wh-Cleft Sejati`, `Nominal Wh-Clause (Non-Cleft)`, `It-Cleft`, `Extraposition`],
+        correct: 1,
+        explanation: `Hati-hati! Tidak ada kopula “be” yang membelah fokus. “What he discovered...” langsung menjadi subjek bagi verba “transformed”.`
+      },
+      {
+        sentence: `That particular proposal, the board rejected without debate.`,
+        options: [`Fronting (Topicalisation)`, `It-Cleft`, `Negative Inversion`, `Extraposition`],
+        correct: 0,
+        explanation: `Objek “That particular proposal” dipindahkan ke awal kalimat tanpa pembelahan “It...that” dan tanpa inversi subjek-auksiliari.`
+      },
+      {
+        sentence: `Here is the research paper. It is the study that shaped my thesis.`,
+        options: [`It-Cleft`, `Defining Relative Clause`, `Wh-Cleft`, `Negative Inversion`],
+        correct: 1,
+        explanation: `“It” merujuk langsung ke “the research paper” di kalimat sebelumnya (anaforik), diikuti nomina “the study” + defining relative clause.`
+      },
+      {
+        sentence: `It is widely believed that remote work boosts autonomy.`,
+        options: [`It-Cleft`, `Passive Extraposition`, `All-Cleft`, `Fronting`],
+        correct: 1,
+        explanation: `Pola pelaporan pasif “It is widely believed that...” adalah bentuk Extraposition (subjek “That remote work boosts autonomy” dipindahkan ke belakang).`
+      }
+    ];
+
+    // =========================================================================
+    // DATA: INTERACTIVE CLEFT TRANSFORMER
+    // =========================================================================
+    const TRANSFORMER_CASES = [
+      {
+        id: `tf1`,
+        label: `Transportasi: The city council introduced congestion pricing in 2022 to curb emissions.`,
+        focusOptions: [
+          {
+            id: `subj`, label: `Subjek (the city council)`,
+            outputs: {
+              it: { before: `It was `, focus: `the city council`, after: ` that introduced congestion pricing in 2022 to curb emissions.`, note: `It-Cleft (Subject Focus) — menyorot aktor pengambil kebijakan.`, fit: `Cocok untuk IELTS Writing Task 2 saat mengklarifikasi pihak yang bertanggung jawab.` },
+              wh: { before: `The authority that introduced congestion pricing in 2022 was `, focus: `the city council`, after: `.`, note: `Person/Authority Cleft (pengganti What-cleft karena subjek berupa lembaga/agen).`, fit: `Sangat baik untuk Writing Task 2 atau Speaking Part 3 saat membedakan peran pemerintah pusat vs dewan kota.` },
+              rev: { before: ``, focus: `The city council`, after: ` was the body that introduced congestion pricing in 2022.`, note: `Reversed Noun Cleft — menempatkan fokus di posisi subjek awal.`, fit: `Alami dan ringkas untuk kalimat penjelas di paragraf isi.` },
+              all: { before: `All that the city council introduced in 2022 was `, focus: `congestion pricing`, after: ` (catatan: All-cleft lebih lazim memfokuskan objek/tindakan daripada agen subjek).`, note: `Penyesuaian Fokus Objek pada All-Cleft.`, fit: `Gunakan All-Cleft hanya bila ingin menekankan sifat minimalis (“hanya itu saja”).` },
+              inv: { before: `Not only `, focus: `did the city council introduce congestion pricing`, after: ` in 2022, but it also cut emissions.`, note: `Negative Inversion (“Not only + Aux + S + V”) — bukan cleft, melainkan penekanan aditif.`, fit: `Sangat bernilai di IELTS Task 2 (maksimal 1 kali per esai) untuk menyorot dua dampak sekaligus.` }
+            }
+          },
+          {
+            id: `obj`, label: `Objek (congestion pricing)`,
+            outputs: {
+              it: { before: `It was `, focus: `congestion pricing`, after: ` that the city council introduced in 2022 to curb emissions.`, note: `It-Cleft (Object Focus) — memisahkan objek kebijakan dari latar belakangnya.`, fit: `Tepat digunakan saat membandingkan kebijakan ini dengan kebijakan lain (mis. subsidi bus).` },
+              wh: { before: `What the city council introduced in 2022 to curb emissions was `, focus: `congestion pricing`, after: `.`, note: `Object-Focused Wh-Cleft — membangun antisipasi menuju solusi spesifik.`, fit: `Sangat alami di Writing Task 2 (Problem-Solution essay) dan Speaking Part 3.` },
+              rev: { before: ``, focus: `Congestion pricing`, after: ` was what the city council introduced in 2022.`, note: `Reversed Wh-Cleft — menyorot istilah kebijakan di awal lalu menautkannya ke konteks.`, fit: `Efektif sebagai kalimat penghubung antar-kalimat (cohesion).` },
+              all: { before: `All the city council introduced in 2022 was `, focus: `congestion pricing`, after: `.`, note: `All-Cleft — memberi implikasi kritis bahwa tidak ada langkah tambahan lain yang diambil.`, fit: `Berguna saat mengkritik kebijakan yang dianggap belum cukup di Task 2.` },
+              inv: { before: ``, focus: `Congestion pricing`, after: `, the city council introduced in 2022 to curb emissions.`, note: `Fronting (Topicalisation) — tanpa “It is” atau “What”, objek hanya digeser ke depan.`, fit: `Jarang dipakai di IELTS Writing formal kecuali untuk kontras ketat; lebih baik gunakan It-Cleft atau Passive.` }
+            }
+          },
+          {
+            id: `adv`, label: `Keterangan Waktu (in 2022)`,
+            outputs: {
+              it: { before: `It was `, focus: `in 2022`, after: ` that the city council introduced congestion pricing.`, note: `It-Cleft (Adverbial Focus) — memakai “that” setelah frasa preposisi “in 2022”.`, fit: `Bisa dipakai di Writing Task 1 (jika ada perubahan titik balik tahun penting) atau Speaking Part 2.` },
+              wh: { before: `The year when the city council introduced congestion pricing was `, focus: `2022`, after: `.`, note: `Time Noun Cleft (“The year when...”).`, fit: `Lebih cocok untuk konteks lisan atau cerita naratif daripada laporan data Task 1 yang padat.` },
+              rev: { before: ``, focus: `2022`, after: ` was the year when the city council introduced congestion pricing.`, note: `Reversed Time Cleft.`, fit: `Baik untuk merangkum titik balik historis.` },
+              all: { before: `It was only `, focus: `in 2022`, after: ` that the council finally acted.`, note: `It-Cleft dengan pembatas “only” (bukan All-cleft karena waktu tidak cocok dengan “All”).`, fit: `Menonjolkan keterlambatan kebijakan dengan sangat natural.` },
+              inv: { before: `Only `, focus: `in 2022 did the city council introduce`, after: ` congestion pricing.`, note: `Negative/Limiting Inversion (“Only + Adv + Aux + S + V”).`, fit: `Pilihan C1–C2 yang sangat impresif jika digunakan sekali dalam esai.` }
+            }
+          },
+          {
+            id: `purpose`, label: `Tujuan / Alasan (to curb emissions)`,
+            outputs: {
+              it: { before: `It was `, focus: `in order to curb emissions`, after: ` that the city council introduced congestion pricing.`, note: `It-Cleft dengan fokus tujuan infinitif.`, fit: `Tepat untuk mengklarifikasi motif kebijakan dari tuduhan motif lain (mis. sekadar mencari pajak).` },
+              wh: { before: `The main reason why the council introduced congestion pricing was `, focus: `to curb emissions`, after: `.`, note: `Reason Cleft (“The reason why... was to + V”).`, fit: `Sangat direkomendasikan untuk IELTS Writing Task 2 dan Speaking Part 3.` },
+              rev: { before: ``, focus: `Curbing emissions`, after: ` was why the city council introduced congestion pricing.`, note: `Reversed Reason Cleft dengan subjek gerund.`, fit: `Ringkas dan akademis.` },
+              all: { before: `All the council wanted to do was `, focus: `curb emissions`, after: `.`, note: `All-Cleft dengan fokus bare infinitive.`, fit: `Lebih cocok untuk Speaking Part 1–3 karena bernuansa percakapan.` },
+              inv: { before: `Under no circumstances `, focus: `should the council abandon`, after: ` efforts to curb emissions.`, note: `Negative Inversion untuk penekanan keharusan normatif.`, fit: `Kuat untuk penutup (Conclusion) esai opini.` }
+            }
+          }
+        ]
+      },
+      {
+        id: `tf2`,
+        label: `Pendidikan (Simon Writing): Excessive homework increases student stress rather than achievement.`,
+        focusOptions: [
+          {
+            id: `subj`, label: `Penyebab (excessive homework)`,
+            outputs: {
+              it: { before: `It is `, focus: `excessive homework, rather than classroom study,`, after: ` that increases student stress.`, note: `It-Cleft dengan Contrastive Focus (“rather than...”).`, fit: `Sempurna untuk kalimat tesis atau kalimat topik Body Paragraph IELTS Task 2.` },
+              wh: { before: `What increases student stress most is `, focus: `excessive homework`, after: `.`, note: `Subject-Focused Wh-Cleft.`, fit: `Jelas, lugas, dan sangat disukai penguji IELTS karena memadukan akurasi dan variasi.` },
+              rev: { before: ``, focus: `Excessive homework`, after: ` is what drives rising student stress.`, note: `Reversed Wh-Cleft.`, fit: `Ideal untuk menutup argumen di Body Paragraph.` },
+              all: { before: `All that excessive homework achieves is `, focus: `higher student stress`, after: `.`, note: `All-Cleft dengan nuansa evaluatif kritis.`, fit: `Gunakan di Writing Task 2 bila mengambil posisi menolak penuh PR berlebihan.` },
+              inv: { before: `Seldom `, focus: `does excessive homework lead`, after: ` to better academic outcomes.`, note: `Negative Inversion dengan “Seldom”.`, fit: `Efektif sebagai sanggahan tajam di awal paragraf isi.` }
+            }
+          },
+          {
+            id: `obj`, label: `Dampak (student stress)`,
+            outputs: {
+              it: { before: `It is `, focus: `heightened anxiety, not deeper understanding,`, after: ` that heavy homework often produces.`, note: `It-Cleft (Object Focus + Negative Contrast).`, fit: `Menciptakan kontras persuasif berstandar Band 8+.` },
+              wh: { before: `What heavy homework often produces is `, focus: `chronic stress rather than genuine mastery`, after: `.`, note: `Object-Focused Wh-Cleft.`, fit: `Menempatkan poin kontras yang panjang di posisi akhir yang mudah dibaca.` },
+              rev: { before: ``, focus: `Chronic stress`, after: ` is what heavy homework often produces.`, note: `Reversed Wh-Cleft.`, fit: `Tegas untuk transisi sebab-akibat.` },
+              all: { before: `All that endless worksheets bring is `, focus: `exhaustion`, after: `.`, note: `All-Cleft ringkas.`, fit: `Lebih natural untuk Speaking Part 3.` },
+              inv: { before: `Little `, focus: `do overloaded schedules do`, after: ` to foster genuine curiosity.`, note: `Negative Inversion dengan “Little”.`, fit: `Bernilai C1–C2 untuk variasi retoris.` }
+            }
+          }
+        ]
+      },
+      {
+        id: `tf3`,
+        label: `Ketenagakerjaan (From Accurate to Natural): Focus determines productivity more than long hours.`,
+        focusOptions: [
+          {
+            id: `subj`, label: `Penentu (sustained focus)`,
+            outputs: {
+              it: { before: `It is `, focus: `deep focus, not hours spent at a desk,`, after: ` that determines sustained output.`, note: `It-Cleft dengan kontras paralel.`, fit: `Langsung meniru kualitas tulisan Band 8.5 di buku sumber.` },
+              wh: { before: `What determines sustained output is `, focus: `deep focus rather than long working hours`, after: `.`, note: `Wh-Cleft standar.`, fit: `Sangat kokoh untuk kesimpulan paragraf esai.` },
+              rev: { before: ``, focus: `Sustained concentration`, after: ` is what truly drives workplace productivity.`, note: `Reversed Wh-Cleft.`, fit: `Efektif sebagai Topic Sentence.` },
+              all: { before: `All workers truly need to boost output is `, focus: `uninterrupted focus`, after: `.`, note: `All-Cleft.`, fit: `Natural untuk diskusi Speaking Part 3 tentang manajemen waktu.` },
+              inv: { before: `Rarely `, focus: `do eight-hour shifts guarantee`, after: ` proportionally higher productivity.`, note: `Negative Inversion dengan “Rarely”.`, fit: `Memperkuat argumen anti-jam-kerja-panjang.` }
+            }
+          }
+        ]
+      },
+      {
+        id: `tf4`,
+        label: `IELTS Writing Task 1: Online retail sales surged dramatically between 2018 and 2022.`,
+        focusOptions: [
+          {
+            id: `subj`, label: `Tren Utama (the surge in online retail)`,
+            outputs: {
+              it: { before: `It was `, focus: `the 2018–2022 period`, after: ` that witnessed the steepest surge in online retail.`, note: `It-Cleft (Time/Subject Focus) untuk data historis.`, fit: `Boleh dipakai 1 kali di Task 1 Overview/Body, namun jangan diulang di setiap kategori.` },
+              wh: { before: `What stood out most in the chart was `, focus: `the sharp rise in online retail between 2018 and 2022`, after: `.`, note: `Wh-Cleft Deskriptif — menyorot fitur kunci (key feature) grafik.`, fit: `Pilihan terbaik untuk Task 1! Menggabungkan penekanan fitur utama dan nominalisasi (“the sharp rise in”).` },
+              rev: { before: ``, focus: `Online retail`, after: ` was the only sector that expanded continuously after 2018.`, note: `Reversed Noun Cleft untuk perbandingan eksklusif.`, fit: `Sangat presisi untuk membedakan satu kategori pemenang di tabel/grafik.` },
+              all: { before: `All that grew steadily after 2018 was `, focus: `online retail`, after: `.`, note: `All-Cleft (kurang formal untuk Task 1 Akademik).`, fit: `Kurang disarankan di Task 1; ganti dengan “The only category that grew...”.` },
+              inv: { before: `Not until `, focus: `2018 did online retail overtake`, after: ` traditional store sales.`, note: `Negative Inversion (“Not until... did...”).`, fit: `Sangat tajam jika ada titik persilangan (intersection) pada grafik garis.` }
+            }
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // DATA: 7 IELTS SKILLS APPLICATION (CAMBRIDGE 16-20 & SIMON WRITING)
+    // =========================================================================
+    const IELTS_SKILLS = [
+      {
+        id: `reading`,
+        badge: `Skill 01 · Reading`,
+        title: `IELTS Reading (Cambridge 16–20)`,
+        focusArea: `Identifying Focus, Paraphrase, Presupposition & Sentence Completion`,
+        strategy: `Dalam bacaan Cambridge IELTS 16–20, penulis sering menyembunyikan jawaban pertanyaan True/False/Not Given atau Sentence Completion di dalam kalimat cleft. Saat teks menulis “It was not lack of capital, but regulatory inertia, that stalled the project”, penguji sedang menguji apakah Anda mengenali FOKUS yang benar (regulatory inertia) dan tidak terjebak kata kunci pengecoh (capital).`,
+        band6: `Membaca sekilas kata kunci “capital” dan langsung menjawab True pada pernyataan “Lack of capital stalled the project.”`,
+        band8: `Mengenali struktur kontras cleft (“It was not X, but Y, that...”) serta presuposisi tersembunyi sehingga yakin memilih FALSE untuk capital dan tepat mengisi “regulatory inertia” pada gap-fill.`,
+        drillPrompt: `Teks Cambridge-style: “While early historians assumed climate shifts wiped out the settlement, recent excavations suggest it was prolonged trade disruption, rather than drought, that triggered its abandonment.” — Soal T/F/NG: “Archaeologists now agree that drought was the primary cause of the settlement’s abandonment.”`,
+        options: [`TRUE`, `FALSE`, `NOT GIVEN`],
+        correct: 1,
+        rationale: `FALSE! It-cleft kontras (“it was prolonged trade disruption, rather than drought, that...”) secara eksplisit menolak “drought” sebagai pemicu utama.`
+      },
+      {
+        id: `listening`,
+        badge: `Skill 02 · Listening`,
+        title: `IELTS Listening (Cambridge 16–20)`,
+        focusArea: `Recognising Emphasis, Contrast, Correction & Information Focus`,
+        strategy: `Pada Listening Section 1–4, pembicara sering melakukan koreksi diri (self-correction) menggunakan truncated it-cleft atau penekanan intonasi pada cleft (“Actually, it’s on Thursday that the workshop runs, not Tuesday” atau “What really matters for your assignment is the methodology section”). Mengenali pembingkai cleft membantu Anda mengabaikan pengecoh awal.`,
+        band6: `Menulis jawaban pertama yang terdengar (“Tuesday”) tanpa menunggu struktur koreksi penekanan pembicara.`,
+        band8: `Menangkap sinyal korektif cleft (“What we’ve decided instead is...”, “It wasn’t X that..., it was Y”) sebagai penanda finalisasi jawaban.`,
+        drillPrompt: `Transkrip Listening Part 3: “Tutor: Most students focus on the historical background first, which takes too long. What I’d like you to prioritise in tomorrow’s presentation is the cost-benefit comparison.” — Pertanyaan: Bagian apa yang harus diprioritaskan mahasiswa?`,
+        options: [
+          `The historical background`,
+          `The cost-benefit comparison`,
+          `Both sections equally`
+        ],
+        correct: 1,
+        rationale: `Tutor menggunakan Wh-cleft (“What I’d like you to prioritise... is the cost-benefit comparison”) untuk menggeser fokus dari pengecoh awal (“historical background”).`
+      },
+      {
+        id: `wt1`,
+        badge: `Skill 03 · Writing Task 1`,
+        title: `IELTS Writing Task 1 (Academic)`,
+        focusArea: `Emphasising Key Features & Comparisons Without Overusing Clefts`,
+        strategy: `Dalam Writing Task 1, tugas utama Anda adalah mendeskripsikan tren, bukan beropini. Cleft tidak boleh digunakan di setiap paragraf karena akan terdengar dramatis dan tidak objektif. Gunakan cukup SATU struktur Wh-cleft atau Reversed Noun Cleft pada Overview atau untuk menyorot anomali paling mencolok, dipadukan dengan nominalisasi (“a sharp rise in”).`,
+        band6: `“It was in 2015 that car sales rose. And it was in 2018 that bus use fell. What happened in 2020 was a drop.” (Overuse & bertele-tele)`,
+        band8: `“Overall, car ownership climbed steadily over the decade. What stood out most, however, was the sharp rise in electric vehicle adoption after 2018.” (1 cleft + nominalisasi presisi)`,
+        drillPrompt: `Pilih kalimat Writing Task 1 yang menekankan fitur perbandingan utama secara akurat dan proporsional:`,
+        options: [
+          `It is important that electricity production rose from 2010 to 2020.`,
+          `What distinguishes Country A from the other nations is its rapid shift toward solar energy.`,
+          `It was Country A that it produced more solar energy in 2020.`
+        ],
+        correct: 1,
+        rationale: `Opsi B memakai Wh-cleft (“What distinguishes... is...”) secara objektif dan akurat; Opsi A adalah extraposition bernada opini; Opsi C mengandung kesalahan pronomina ganda “that it”.`
+      },
+      {
+        id: `wt2`,
+        badge: `Skill 04 · Writing Task 2`,
+        title: `IELTS Writing Task 2 (Simon Writing Integration)`,
+        focusArea: `Contrastive Emphasis, Argument Development & Highlighting Key Propositions`,
+        strategy: `Mengacu pada model esai IELTS Simon (topik Homework, Animal Testing, University Subjects, Longer Working Hours): pertahankan introduksi ringkas 2–3 kalimat (Background → Specific → Answer). Lalu di Body Paragraph atau Conclusion, sisipkan 1–2 cleft kontras atau Wh-cleft untuk menyorot tesis utama, sanggahan terhadap lawan argumen, atau implikasi kebijakan.`,
+        band6: `“Some people think homework is bad because children are tired. So schools should not give many homework. Technology is also important for learning.”`,
+        band8: `“While excessive workloads can cause fatigue, it is structured independent practice, rather than passive screen time, that consolidates children’s long-term understanding.” (Simon Concession + Contrastive It-Cleft)`,
+        drillPrompt: `Integrasi topik Simon Writing (“Animal Testing”): Ubah ide mentah “Medicines need testing, not cosmetics; public safety matters most” menjadi kalimat Band 8+ yang akurat:`,
+        options: [
+          `What justifies limited animal experimentation is the development of life-saving medicines, rather than cosmetic products.`,
+          `It is important that medicines are tested on animals because public safety.`,
+          `The reason why animal testing is needed is because medicines save lives.`
+        ],
+        correct: 0,
+        rationale: `Opsi A menggabungkan Wh-cleft + kontras paralel secara tepat; Opsi B adalah extraposition dengan fragmen “because + NP”; Opsi C melanggar aturan “reason why... is because”.`
+      },
+      {
+        id: `sp1`,
+        badge: `Skill 05 · Speaking Part 1`,
+        title: `IELTS Speaking Part 1`,
+        focusArea: `Natural Emphasis in Personal Responses`,
+        strategy: `Di Speaking Part 1 (topik keseharian dari Makkar Speaking: Music, Tidiness, Walking, Gifts, Clothes), kalimat It-cleft panjang (<em>“It is happy upbeat music that I prefer”</em>) sering terdengar kaku dan seperti pidato hafalan. Sebaliknya, <strong>Wh-cleft</strong>, <strong>All-cleft</strong>, dan <strong>Truncated Cleft</strong> (<em>“What I really enjoy is...”, “Actually, it’s the comfort that matters to me”</em>) terdengar sangat alami.`,
+        band6: `“Yes, I like walking. I walk every day. It makes me feel good and fresh.” (Kalimat pendek tanpa variasi fokus)`,
+        band8: `“Yes, I try to walk daily. What I really enjoy about an evening walk is that it clears my head after hours of studying.” (Respons 3–4 kalimat dengan Wh-cleft alami)`,
+        drillPrompt: `Pertanyaan Part 1 (Makkar — Gifts): “Do you prefer expensive gifts or thoughtful ones?” Manakah respons yang paling natural dan menunjukkan variasi Band 8?`,
+        options: [
+          `It is a thoughtful gift that is preferred by me rather than an expensive one.`,
+          `Definitely thoughtful ones. For me, what makes a gift truly special is the effort the person put into choosing it.`,
+          `What makes a gift special it is the thought behind it.`
+        ],
+        correct: 1,
+        rationale: `Opsi B dimulai dengan respons langsung + Wh-cleft natural; Opsi A terlalu kaku/pasif untuk Part 1; Opsi C salah karena mengulang subjek “it”.`
+      },
+      {
+        id: `sp2`,
+        badge: `Skill 06 · Speaking Part 2`,
+        title: `IELTS Speaking Part 2 (Long Turn)`,
+        focusArea: `Highlighting Important Events, Places, People & Experiences`,
+        strategy: `Pada Cue Card berdurasi 2 menit (mis. *Describe a city you visited*, *Describe someone’s room you enjoy spending time in*, *Describe a time you missed an appointment*), cleft membantu Anda mencapai klimaks cerita dengan “The thing that stood out was...”, “What made that room feel like a second home was...”, atau “It was right after that incident that I realised...”.`,
+        band6: `“Tarun’s room has a big TV and a PlayStation. His mother cooks well. So I like going there.”`,
+        band8: `“Beyond the home theatre and gaming setup, what made Tarun’s place feel like a second home was how warmly his parents welcomed me whenever I visited.”`,
+        drillPrompt: `Cue Card Part 2: “Describe a city you have been to and would like to visit again.” Kalimat mana yang paling efektif dipakai di bagian akhir (explaining why)?`,
+        options: [
+          `It was the city where I visited in 2023.`,
+          `What really drew me back to Kyoto wasn’t just its architecture, but the calm rhythm of daily life there.`,
+          `Rarely have I never seen such a clean city.`
+        ],
+        correct: 1,
+        rationale: `Opsi B memakai Wh-cleft negatif-kontras yang sangat ekspresif dan alami untuk penutup Part 2; Opsi C mengandung double negative (“Rarely... never”).`
+      },
+      {
+        id: `sp3`,
+        badge: `Skill 07 · Speaking Part 3`,
+        title: `IELTS Speaking Part 3 (Abstract Discussion)`,
+        focusArea: `Emphasising Arguments, Causes, and Policy Implications`,
+        strategy: `Speaking Part 3 menguji kemampuan membahas isu abstrak (mis. <em>City vs Countryside</em>, <em>Adult vs Child Learning</em>, <em>Ageing Society</em>). Di sinilah <strong>Contrastive It-Cleft</strong>, <strong>Reason Cleft</strong>, dan <strong>Wh-Cleft</strong> bersinar karena membantu pembicara menjaga kendali struktur saat berargumentasi secara spontan.`,
+        band6: `“Cities have good transport and hospitals, so old people like cities. But cities are also expensive.”`,
+        band8: `“While big cities offer accessible healthcare, what often makes them unsuitable for elderly residents is the combination of high living costs and social isolation.”`,
+        drillPrompt: `Pertanyaan Part 3: “Why do adults learn differently from children?” Pilih jawaban dengan penekanan argumen kausal yang paling akurat:`,
+        options: [
+          `The main difference is that adults want logic. What motivates an adult learner is understanding why something works before trying it.`,
+          `It is important that adults understand why something works before they try it.`,
+          `What adult learners want understanding why it works.`
+        ],
+        correct: 0,
+        rationale: `Opsi A memadukan jawaban langsung + Wh-cleft untuk menyorot pemicu motivasi pembelajar dewasa secara tepat dan fasih.`
+      }
+    ];
+
+    // =========================================================================
+    // PERSISTENT APP STATE
+    // =========================================================================
+    let appState = {
+      activeModuleId: 1,
+      levelFilter: `all`,
+      searchQuery: ``,
+      completedModules: [],
+      moduleQuizAnswers: {},
+      diagAnswers: {},
+      currentDiagIdx: 0,
+      activeIeltsSkillId: `reading`,
+      ieltsDrillAnswers: {}
+    };
+
+    // =========================================================================
+    // STATE PERSISTENCE HELPERS (notebookAppApi)
+    // =========================================================================
+    async function saveAppState() {
+      const statusEl = document.getElementById(`sync-status-label`);
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+          if (statusEl) statusEl.textContent = `Progres Tersimpan`;
+        }
+      } catch (e) {
+        if (statusEl) statusEl.textContent = `Mode Sesi Aktif`;
+      }
+    }
+
+    function updateKPIs() {
+      const doneCount = appState.completedModules.length;
+      const donePct = Math.round((doneCount / 36) * 100);
+      const elDone = document.getElementById(`kpi-modules-done`);
+      const elPct = document.getElementById(`kpi-modules-pct`);
+      const elBarMod = document.getElementById(`bar-modules`);
+      if (elDone) elDone.textContent = `${doneCount} / 36`;
+      if (elPct) elPct.textContent = `${donePct}% kurikulum dikuasai`;
+      if (elBarMod) elBarMod.style.width = `${donePct}%`;
+
+      const answeredIds = Object.keys(appState.moduleQuizAnswers);
+      let modCorrect = 0;
+      answeredIds.forEach(function (idStr) {
+        const mod = CURRICULUM_MODULES.find(function (m) { return String(m.id) === String(idStr); });
+        if (mod && appState.moduleQuizAnswers[idStr] === mod.quiz.correct) {
+          modCorrect += 1;
+        }
+      });
+      const elQScore = document.getElementById(`kpi-quiz-score`);
+      const elQAcc = document.getElementById(`kpi-quiz-acc`);
+      const elBarQ = document.getElementById(`bar-quiz`);
+      if (elQScore) elQScore.textContent = `${modCorrect} / 36`;
+      if (elQAcc) {
+        if (answeredIds.length === 0) {
+          elQAcc.textContent = `Belum ada latihan modul dijawab`;
+        } else {
+          const acc = Math.round((modCorrect / answeredIds.length) * 100);
+          elQAcc.textContent = `${answeredIds.length} dijawab · Akurasi ${acc}%`;
+        }
+      }
+      if (elBarQ) elBarQ.style.width = `${Math.round((modCorrect / 36) * 100)}%`;
+
+      const diagKeys = Object.keys(appState.diagAnswers);
+      let diagCorrect = 0;
+      diagKeys.forEach(function (idxStr) {
+        const q = DIAGNOSTIC_QUIZ[Number(idxStr)];
+        if (q && appState.diagAnswers[idxStr] === q.correct) {
+          diagCorrect += 1;
+        }
+      });
+      const elDiag = document.getElementById(`kpi-diag-score`);
+      const elBarDiag = document.getElementById(`bar-diag`);
+      if (elDiag) elDiag.textContent = `${diagCorrect} / 8`;
+      if (elBarDiag) elBarDiag.style.width = `${Math.round((diagCorrect / 8) * 100)}%`;
+
+      const ieltsDone = Object.keys(appState.ieltsDrillAnswers).length;
+      const elIelts = document.getElementById(`kpi-ielts-done`);
+      const elBarIelts = document.getElementById(`bar-ielts`);
+      if (elIelts) elIelts.textContent = `${ieltsDone} / 7`;
+      if (elBarIelts) elBarIelts.style.width = `${Math.round((ieltsDone / 7) * 100)}%`;
+    }
+
+    // =========================================================================
+    // SECTION 1: 36-MODULE CURRICULUM RENDERING & INTERACTIONS
+    // =========================================================================
+    function getFilteredModules() {
+      const q = appState.searchQuery.trim().toLowerCase();
+      return CURRICULUM_MODULES.filter(function (m) {
+        let levelMatch = true;
+        if (appState.levelFilter === `todo`) {
+          levelMatch = appState.completedModules.indexOf(m.id) === -1;
+        } else if (appState.levelFilter !== `all`) {
+          levelMatch = String(m.level) === String(appState.levelFilter);
+        }
+        if (!levelMatch) return false;
+        if (!q) return true;
+        const hay = `${m.id} ${m.title} ${m.formula} ${m.explanation} ${m.accuracyNote}`.toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+    }
+
+    function setLevelFilter(levelVal, btnEl) {
+      appState.levelFilter = levelVal;
+      const buttons = document.querySelectorAll(`.filter-pills button`);
+      buttons.forEach(function (b) { b.classList.remove(`active-chip`); });
+      if (btnEl) btnEl.classList.add(`active-chip`);
+
+      const badge = document.getElementById(`list-filter-badge`);
+      if (badge) {
+        const labels = {
+          all: `Semua Level`,
+          '1': `Level 1 Basic`,
+          '2': `Level 2 Intermediate`,
+          '3': `Level 3 Advanced`,
+          '4': `Level 4 Super Advanced`,
+          todo: `Belum Selesai`
+        };
+        badge.textContent = labels[levelVal] || `Filter Aktif`;
+      }
+      renderModuleList();
+      saveAppState();
+    }
+
+    function applyModuleFilters() {
+      const input = document.getElementById(`module-search`);
+      appState.searchQuery = input ? input.value : ``;
+      renderModuleList();
+    }
+
+    function selectModule(modId) {
+      appState.activeModuleId = modId;
+      renderModuleList();
+      renderModuleInspector();
+      saveAppState();
+    }
+
+    function toggleModuleComplete(modId) {
+      const idx = appState.completedModules.indexOf(modId);
+      if (idx === -1) {
+        appState.completedModules.push(modId);
+      } else {
+        appState.completedModules.splice(idx, 1);
+      }
+      updateKPIs();
+      renderModuleList();
+      renderModuleInspector();
+      saveAppState();
+    }
+
+    function answerModuleQuiz(modId, optIdx) {
+      appState.moduleQuizAnswers[String(modId)] = optIdx;
+      const mod = CURRICULUM_MODULES.find(function (m) { return m.id === modId; });
+      if (mod && optIdx === mod.quiz.correct && appState.completedModules.indexOf(modId) === -1) {
+        appState.completedModules.push(modId);
+      }
+      updateKPIs();
+      renderModuleList();
+      renderModuleInspector();
+      saveAppState();
+    }
+
+    function renderModuleList() {
+      const container = document.getElementById(`module-list-container`);
+      const countLabel = document.getElementById(`visible-count-label`);
+      if (!container) return;
+
+      const filtered = getFilteredModules();
+      if (countLabel) countLabel.textContent = `Menampilkan ${filtered.length} dari 36 modul`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div style="padding: var(--space-lg); text-align: center; color: var(--on-surface-variant);">
+          <p style="margin: 0 0 var(--space-sm) 0;">Tidak ada modul yang cocok dengan pencarian Anda.</p>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="clearSearchFilter()">Tampilkan Semua Modul</button>
+        </div>`;
+        return;
+      }
+
+      let html = ``;
+      filtered.forEach(function (m) {
+        const isActive = m.id === appState.activeModuleId;
+        const isDone = appState.completedModules.indexOf(m.id) !== -1;
+        const numStr = m.id < 10 ? `0${m.id}` : `${m.id}`;
+        html += `<button type="button" class="module-row-btn ${isActive ? `is-active` : ``}" onclick="selectModule(${m.id})" role="option" aria-selected="${isActive ? `true` : `false`}">
+          <span class="mod-num-badge">${numStr}</span>
+          <div>
+            <div class="mod-row-title">${m.title}</div>
+            <div class="mod-row-meta">${m.levelName}</div>
+          </div>
+          <span class="status-dot-tag ${isDone ? `status-done` : `status-todo`}">${isDone ? `Selesai` : `Belum`}</span>
+        </button>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function clearSearchFilter() {
+      const input = document.getElementById(`module-search`);
+      if (input) input.value = ``;
+      appState.searchQuery = ``;
+      const allBtn = document.querySelector(`.filter-pills button[data-level="all"]`);
+      setLevelFilter(`all`, allBtn);
+    }
+
+    function renderModuleInspector() {
+      const panel = document.getElementById(`module-inspector`);
+      if (!panel) return;
+      const mod = CURRICULUM_MODULES.find(function (m) { return m.id === appState.activeModuleId; }) || CURRICULUM_MODULES[0];
+      const numStr = mod.id < 10 ? `0${mod.id}` : `${mod.id}`;
+      const isDone = appState.completedModules.indexOf(mod.id) !== -1;
+      const userAns = appState.moduleQuizAnswers[String(mod.id)];
+      const hasAnswered = typeof userAns === `number`;
+
+      let quizOptionsHtml = ``;
+      mod.quiz.options.forEach(function (opt, idx) {
+        let cls = `quiz-opt-btn`;
+        if (hasAnswered) {
+          if (idx === mod.quiz.correct) cls += ` is-correct`;
+          else if (idx === userAns) cls += ` is-wrong`;
+        }
+        quizOptionsHtml += `<button type="button" class="${cls}" onclick="answerModuleQuiz(${mod.id}, ${idx})">${String.fromCharCode(65 + idx)}. ${opt}</button>`;
+      });
+
+      let feedbackHtml = ``;
+      if (hasAnswered) {
+        const isCorrect = userAns === mod.quiz.correct;
+        feedbackHtml = `<div class="feedback-banner ${isCorrect ? `feedback-ok` : `feedback-err`}">
+          <strong>${isCorrect ? `Benar!` : `Kurang tepat.`}</strong> ${mod.quiz.rationale}
+        </div>`;
+      }
+
+      const prevDisabled = mod.id <= 1 ? `disabled style="opacity:0.45; cursor:not-allowed;"` : ``;
+      const nextDisabled = mod.id >= 36 ? `disabled style="opacity:0.45; cursor:not-allowed;"` : ``;
+
+      panel.innerHTML = `
+        <div class="inspector-top">
+          <div>
+            <span class="level-tag">MODUL ${numStr} · ${mod.levelName}</span>
+            <h3 class="inspector-title">${mod.title}</h3>
+          </div>
+          <button type="button" class="btn ${isDone ? `btn-secondary` : `btn-primary`} btn-sm" onclick="toggleModuleComplete(${mod.id})">
+            ${isDone ? `✓ Sudah Dikuasai` : `Tandai Selesai`}
+          </button>
+        </div>
+
+        <div class="formula-box">
+          <span class="formula-label">Pola &amp; Rumus Sintaksis</span>
+          ${mod.formula}
+        </div>
+
+        <p style="margin: 0;">${mod.explanation}</p>
+
+        <div class="legend-inline">
+          <span><span class="focus-hl">Fokus</span> = Elemen yang Disorot</span>
+          <span><span class="presup-hl">Konteks</span> = Non-Cleft / Presuposisi</span>
+        </div>
+
+        <div class="compare-pair">
+          <div class="example-card">
+            <div class="example-card-label">Kalimat Dasar / Pembanding</div>
+            <p class="example-sentence">${mod.nonCleft}</p>
+          </div>
+          <div class="example-card">
+            <div class="example-card-label">Hasil Transformasi Cleft</div>
+            <p class="example-sentence">${mod.cleftBefore}<span class="focus-hl">${mod.cleftFocus}</span>${mod.cleftAfter}</p>
+            <p style="margin: var(--space-xs) 0 0 0; font-size: 0.8125rem; color: var(--on-surface-variant);">${mod.cleftNote}</p>
+          </div>
+        </div>
+
+        <div class="aside-box-warn">
+          <div class="aside-title">Catatan Akurasi &amp; Jebakan Umum</div>
+          <p style="margin: 0; font-size: 0.9rem;">${mod.accuracyNote}</p>
+        </div>
+
+        <div class="quiz-box">
+          <div class="field-label" style="color: var(--secondary);">Uji Pemahaman Modul ${numStr}</div>
+          <p style="margin: var(--space-xs) 0 0 0; font-weight: 600;">${mod.quiz.prompt}</p>
+          <div class="quiz-options">${quizOptionsHtml}</div>
+          ${feedbackHtml}
+        </div>
+
+        <div class="inspector-nav-row">
+          <button type="button" class="btn btn-secondary btn-sm" ${prevDisabled} onclick="selectModule(${Math.max(1, mod.id - 1)})">← Modul Sebelumnya</button>
+          <span class="index-num">${numStr} / 36</span>
+          <button type="button" class="btn btn-secondary btn-sm" ${nextDisabled} onclick="selectModule(${Math.min(36, mod.id + 1)})">Modul Berikutnya →</button>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SECTION 2: SYNTACTIC DIAGNOSTIC LAB & 8-ITEM CLASSIFIER
+    // =========================================================================
+    function initLabSelect() {
+      const sel = document.getElementById(`lab-sentence-select`);
+      if (!sel) return;
+      let html = ``;
+      LAB_TEST_SENTENCES.forEach(function (item) {
+        html += `<option value="${item.id}">${item.sentence}</option>`;
+      });
+      sel.innerHTML = html;
+      renderLabDiagnostic(LAB_TEST_SENTENCES[0].id);
+    }
+
+    function renderLabDiagnostic(id) {
+      const out = document.getElementById(`lab-diagnostic-output`);
+      if (!out) return;
+      const item = LAB_TEST_SENTENCES.find(function (x) { return x.id === id; }) || LAB_TEST_SENTENCES[0];
+
+      out.innerHTML = `
+        <div style="margin-top: var(--space-md); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-xs);">
+          <strong style="font-size: 0.9375rem;">Vonis Klasifikasi:</strong>
+          <span class="${item.isCleft ? `badge-cleft` : `badge-noncleft`}">${item.verdict}</span>
+        </div>
+        <div class="test-step-card">
+          <div class="field-label" style="color: var(--secondary);">Langkah 1 · Uji Penghapusan / Rekombinasi</div>
+          <p style="margin: var(--space-xs) 0 0 0; font-size: 0.875rem;">${item.test1}</p>
+        </div>
+        <div class="test-step-card">
+          <div class="field-label" style="color: var(--secondary);">Langkah 2 · Uji Status Pronomina &amp; Konektor</div>
+          <p style="margin: var(--space-xs) 0 0 0; font-size: 0.875rem;">${item.test2}</p>
+        </div>
+        <div class="test-step-card">
+          <div class="field-label" style="color: var(--secondary);">Langkah 3 · Analisis Fokus &amp; Fungsi</div>
+          <p style="margin: var(--space-xs) 0 0 0; font-size: 0.875rem;">${item.test3}</p>
+        </div>
+      `;
+    }
+
+    function answerDiagnosticQuiz(qIdx, optIdx) {
+      appState.diagAnswers[String(qIdx)] = optIdx;
+      updateKPIs();
+      renderDiagnosticQuiz();
+      saveAppState();
+    }
+
+    function setDiagnosticIndex(nextIdx) {
+      appState.currentDiagIdx = Math.max(0, Math.min(DIAGNOSTIC_QUIZ.length - 1, nextIdx));
+      renderDiagnosticQuiz();
+      saveAppState();
+    }
+
+    function renderDiagnosticQuiz() {
+      const box = document.getElementById(`diag-quiz-container`);
+      const tag = document.getElementById(`diag-progress-tag`);
+      if (!box) return;
+
+      const idx = appState.currentDiagIdx || 0;
+      const q = DIAGNOSTIC_QUIZ[idx];
+      if (tag) tag.textContent = `SOAL ${idx + 1} / ${DIAGNOSTIC_QUIZ.length}`;
+
+      const userAns = appState.diagAnswers[String(idx)];
+      const hasAnswered = typeof userAns === `number`;
+
+      let optsHtml = ``;
+      q.options.forEach(function (opt, oIdx) {
+        let cls = `quiz-opt-btn`;
+        if (hasAnswered) {
+          if (oIdx === q.correct) cls += ` is-correct`;
+          else if (oIdx === userAns) cls += ` is-wrong`;
+        }
+        optsHtml += `<button type="button" class="${cls}" onclick="answerDiagnosticQuiz(${idx}, ${oIdx})">${opt}</button>`;
+      });
+
+      let fbHtml = ``;
+      if (hasAnswered) {
+        const ok = userAns === q.correct;
+        fbHtml = `<div class="feedback-banner ${ok ? `feedback-ok` : `feedback-err`}">
+          <strong>${ok ? `Tepat!` : `Tebakan keliru.`}</strong> ${q.explanation}
+        </div>`;
+      }
+
+      const prevDis = idx === 0 ? `disabled style="opacity:0.45; cursor:not-allowed;"` : ``;
+      const nextDis = idx === DIAGNOSTIC_QUIZ.length - 1 ? `disabled style="opacity:0.45; cursor:not-allowed;"` : ``;
+
+      box.innerHTML = `
+        <p style="margin: var(--space-xs) 0 0 0; font-size: 0.875rem; color: var(--on-surface-variant);">Tentukan klasifikasi sintaksis yang paling akurat untuk kalimat berikut:</p>
+        <div class="formula-box" style="margin-top: var(--space-sm); font-family: var(--font-headline); font-size: 1.05rem;">
+          “${q.sentence}”
+        </div>
+        <div class="quiz-options">${optsHtml}</div>
+        ${fbHtml}
+        <div class="inspector-nav-row" style="margin-top: var(--space-md);">
+          <button type="button" class="btn btn-secondary btn-sm" ${prevDis} onclick="setDiagnosticIndex(${idx - 1})">← Sebelumnya</button>
+          <button type="button" class="btn btn-secondary btn-sm" ${nextDis} onclick="setDiagnosticIndex(${idx + 1})">Soal Berikutnya →</button>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SECTION 3: INTERACTIVE CLEFT TRANSFORMER
+    // =========================================================================
+    function initTransformer() {
+      const baseSel = document.getElementById(`tf-base-select`);
+      if (!baseSel) return;
+      let html = ``;
+      TRANSFORMER_CASES.forEach(function (c) {
+        html += `<option value="${c.id}">${c.label}</option>`;
+      });
+      baseSel.innerHTML = html;
+      populateFocusOptions();
+    }
+
+    function populateFocusOptions() {
+      const baseSel = document.getElementById(`tf-base-select`);
+      const focusSel = document.getElementById(`tf-focus-select`);
+      if (!baseSel || !focusSel) return;
+
+      const selectedCase = TRANSFORMER_CASES.find(function (c) { return c.id === baseSel.value; }) || TRANSFORMER_CASES[0];
+      let html = ``;
+      selectedCase.focusOptions.forEach(function (f) {
+        html += `<option value="${f.id}">${f.label}</option>`;
+      });
+      focusSel.innerHTML = html;
+      updateTransformer();
+    }
+
+    function updateTransformer() {
+      const baseSel = document.getElementById(`tf-base-select`);
+      const focusSel = document.getElementById(`tf-focus-select`);
+      const typeSel = document.getElementById(`tf-type-select`);
+      const resEl = document.getElementById(`tf-result-sentence`);
+      const noteEl = document.getElementById(`tf-structure-note`);
+      const fitEl = document.getElementById(`tf-ielts-fit`);
+      if (!baseSel || !focusSel || !typeSel || !resEl || !noteEl || !fitEl) return;
+
+      const selectedCase = TRANSFORMER_CASES.find(function (c) { return c.id === baseSel.value; }) || TRANSFORMER_CASES[0];
+      let focusObj = selectedCase.focusOptions.find(function (f) { return f.id === focusSel.value; });
+      if (!focusObj) {
+        populateFocusOptions();
+        return;
+      }
+
+      const out = focusObj.outputs[typeSel.value] || focusObj.outputs.it;
+      resEl.innerHTML = `<span class="presup-hl">${out.before}</span><span class="focus-hl">${out.focus}</span><span class="presup-hl">${out.after}</span>`;
+      noteEl.textContent = out.note;
+      fitEl.textContent = out.fit;
+    }
+
+    // =========================================================================
+    // SECTION 4: IELTS 7-SKILL STUDIO
+    // =========================================================================
+    function selectIeltsSkill(skillId) {
+      appState.activeIeltsSkillId = skillId;
+      renderIeltsSkillCards();
+      renderIeltsSkillDetail();
+      saveAppState();
+    }
+
+    function answerIeltsDrill(skillId, optIdx) {
+      appState.ieltsDrillAnswers[skillId] = optIdx;
+      updateKPIs();
+      renderIeltsSkillCards();
+      renderIeltsSkillDetail();
+      saveAppState();
+    }
+
+    function renderIeltsSkillCards() {
+      const grid = document.getElementById(`ielts-skills-grid`);
+      if (!grid) return;
+      let html = ``;
+      IELTS_SKILLS.forEach(function (s) {
+        const active = s.id === appState.activeIeltsSkillId;
+        const done = typeof appState.ieltsDrillAnswers[s.id] === `number`;
+        html += `<button type="button" class="skill-select-card ${active ? `is-active` : ``}" role="tab" aria-selected="${active ? `true` : `false`}" onclick="selectIeltsSkill('${s.id}')">
+          <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
+            <span class="index-num">${s.badge}</span>
+            <span class="status-dot-tag ${done ? `status-done` : `status-todo`}">${done ? `Selesai` : `Latihan`}</span>
+          </div>
+          <strong style="font-size: 0.9375rem;">${s.title}</strong>
+          <span style="font-size: 0.8rem; color: var(--on-surface-variant);">${s.focusArea}</span>
+        </button>`;
+      });
+      grid.innerHTML = html;
+    }
+
+    function renderIeltsSkillDetail() {
+      const panel = document.getElementById(`ielts-skill-detail`);
+      if (!panel) return;
+      const skill = IELTS_SKILLS.find(function (s) { return s.id === appState.activeIeltsSkillId; }) || IELTS_SKILLS[0];
+      const userAns = appState.ieltsDrillAnswers[skill.id];
+      const hasAnswered = typeof userAns === `number`;
+
+      let optsHtml = ``;
+      skill.options.forEach(function (opt, idx) {
+        let cls = `quiz-opt-btn`;
+        if (hasAnswered) {
+          if (idx === skill.correct) cls += ` is-correct`;
+          else if (idx === userAns) cls += ` is-wrong`;
+        }
+        optsHtml += `<button type="button" class="${cls}" onclick="answerIeltsDrill('${skill.id}', ${idx})">${String.fromCharCode(65 + idx)}. ${opt}</button>`;
+      });
+
+      let fbHtml = ``;
+      if (hasAnswered) {
+        const ok = userAns === skill.correct;
+        fbHtml = `<div class="feedback-banner ${ok ? `feedback-ok` : `feedback-err`}">
+          <strong>${ok ? `Tepat!` : `Perlu penyesuaian.`}</strong> ${skill.rationale}
+        </div>`;
+      }
+
+      panel.innerHTML = `
+        <div style="display:flex; flex-direction:column; gap: var(--space-md);">
+          <div>
+            <span class="level-tag">${skill.badge}</span>
+            <h3 class="inspector-title" style="margin-top: var(--space-xs);">${skill.title}</h3>
+            <p style="margin: var(--space-xs) 0 0 0; color: var(--secondary); font-weight: 600;">Fokus: ${skill.focusArea}</p>
+          </div>
+          <p style="margin: 0;">${skill.strategy}</p>
+          <div class="compare-pair">
+            <div class="example-card">
+              <div class="example-card-label">Pola Band 6 (Perlu Perbaikan)</div>
+              <p class="example-sentence" style="color: var(--on-surface-variant);">${skill.band6}</p>
+            </div>
+            <div class="example-card" style="border-color: var(--secondary);">
+              <div class="example-card-label" style="color: var(--secondary);">Target Band 8+ (Natural &amp; Presisi)</div>
+              <p class="example-sentence">${skill.band8}</p>
+            </div>
+          </div>
+        </div>
+        <div class="quiz-box">
+          <div class="field-label" style="color: var(--secondary);">Latihan Terapan: ${skill.badge}</div>
+          <p style="margin: var(--space-xs) 0 0 0; font-weight: 600; font-size: 0.9375rem;">${skill.drillPrompt}</p>
+          <div class="quiz-options">${optsHtml}</div>
+          ${fbHtml}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // EXPORT & RESET ACTIONS (NO confirm() / alert())
+    // =========================================================================
+    function exportStudySummary() {
+      const lines = [
+        `RINGKASAN BELAJAR KURIKULUM CLEFT SENTENCES & IELTS`,
+        `===================================================`,
+        `Modul Dikuasai: ${appState.completedModules.length} / 36`,
+        `Daftar ID Modul Selesai: ${appState.completedModules.join(`, `) || `Belum ada`}`,
+        ``,
+        `CATATAN AKURASI UTAMA:`,
+        `- It-Cleft: It + be + Focus + that/who... (Lolos uji hapus It...that)`,
+        `- Wh-Cleft: What + presupposition + be + Focus`,
+        `- Extraposition (BUKAN Cleft): It is important that... (Subjek klausa di belakang)`,
+        `- Negative Inversion (BUKAN Cleft): Rarely do governments...`,
+        `- IELTS Writing Rule: Maksimal 1-2 cleft per esai agar tetap natural.`
+      ];
+      const text = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: text,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `ringkasan-cleft-ielts.txt`
+        });
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.remove(`btn-secondary`);
+        btn.classList.add(`btn-warning`);
+        btn.textContent = `Klik lagi untuk konfirmasi reset`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-warning`);
+            btn.classList.add(`btn-secondary`);
+            btn.textContent = `Reset Progres`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-warning`);
+      btn.classList.add(`btn-secondary`);
+      btn.textContent = `Reset Progres`;
+
+      appState = {
+        activeModuleId: 1,
+        levelFilter: `all`,
+        searchQuery: ``,
+        completedModules: [],
+        moduleQuizAnswers: {},
+        diagAnswers: {},
+        currentDiagIdx: 0,
+        activeIeltsSkillId: `reading`,
+        ieltsDrillAnswers: {}
+      };
+      const searchEl = document.getElementById(`module-search`);
+      if (searchEl) searchEl.value = ``;
+      const allBtn = document.querySelector(`.filter-pills button[data-level="all"]`);
+      setLevelFilter(`all`, allBtn);
+      updateKPIs();
+      renderModuleInspector();
+      renderDiagnosticQuiz();
+      renderIeltsSkillCards();
+      renderIeltsSkillDetail();
+      saveAppState();
+    }
+
+    // =========================================================================
+    // APP INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (e) {
+        // Fallback safely to default initial state
+      }
+
+      initLabSelect();
+      initTransformer();
+      updateKPIs();
+      renderModuleList();
+      renderModuleInspector();
+      renderDiagnosticQuiz();
+      renderIeltsSkillCards();
+      renderIeltsSkillDetail();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
