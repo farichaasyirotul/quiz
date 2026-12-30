@@ -179,7 +179,7 @@ window.QUIZZES = [
     id: "cleft",
     skill: "Grammar",
     type: "Kuis",
-    title: "Advanced Cleft Sentences",
+    title: "Cleft Sentences Mastery — Academic & IELTS 16–20",
     desc: "Cleft sentence dari dasar sampai penerapan IELTS, dengan 150 soal inti, remedial, dan ujian akhir.",
     file: "cleft-sentences.html",
     total: 150
