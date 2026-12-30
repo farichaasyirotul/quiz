@@ -1,0 +1,2275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Modals, Hedging, dan Reporting Verbs — Panduan Akademik &amp; IELTS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-btn-secondary: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e6eff2;
+      --tertiary: #785008;
+      --tag-amber-bg: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-bg: #fdeceb;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-bg: #e7f3ed;
+      --warning: #8c5300;
+      --warning-bg: #fbf2db;
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.35rem + 3.4vw, 3.85rem);
+      --headline-size: clamp(1.65rem, 1.15rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1.025rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    a {
+      color: var(--secondary);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Defining Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      line-height: 1.3;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0;
+      max-width: 68ch;
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    h3.sub-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: var(--space-xl) 0 var(--space-sm);
+    }
+    p.prose {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+    p.prose-muted {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+      color: var(--on-surface-variant);
+    }
+
+    /* Jump navigation strip */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Cards & Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card-compact {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .card-wrapper {
+      container-type: inline-size;
+    }
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @container (max-width: 720px) {
+      .split-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Tags & Chips */
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+      background: var(--tag-amber-bg);
+      color: var(--tertiary);
+    }
+    .tag-slate {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag-positive {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .tag-error {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Interactive Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-btn-secondary);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn.is-active, .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary-accent.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Inputs & Labels */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .select-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--border-btn-secondary);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .select-input:hover {
+      border-color: var(--outline);
+    }
+
+    /* Tables */
+    .table-scroll {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.briefing-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      white-space: nowrap;
+    }
+    table.briefing-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    table.briefing-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .mono-formula {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.4rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    /* Interactive Policy Card & Certainty Meter */
+    .policy-item {
+      width: 100%;
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .policy-item:hover {
+      background: var(--surface-container);
+    }
+    .policy-item.is-selected {
+      background: var(--surface-container);
+      box-shadow: inset 4px 0 0 var(--primary-container);
+      border-color: var(--outline);
+    }
+    .policy-en {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+    }
+    .policy-en em {
+      font-style: normal;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 0.25rem;
+      border-radius: var(--badge-radius);
+    }
+
+    .meter-track {
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin: var(--space-sm) 0;
+    }
+    .meter-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    /* Interactive Hedging Workbench */
+    .claim-output-box {
+      background: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+      padding: var(--space-lg);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+      margin: var(--space-md) 0;
+    }
+    .claim-sentence {
+      font-family: var(--font-headline);
+      font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      font-weight: 600;
+      line-height: 1.38;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .hl-modal {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0.08rem 0.3rem;
+      border-radius: var(--badge-radius);
+    }
+    .hl-hedge {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      padding: 0.08rem 0.3rem;
+      border-radius: var(--badge-radius);
+      border-bottom: 2px solid var(--secondary);
+    }
+    .hl-report {
+      background: var(--positive-bg);
+      color: var(--positive);
+      padding: 0.08rem 0.3rem;
+      border-radius: var(--badge-radius);
+      border-bottom: 2px solid var(--positive);
+    }
+    .hl-off {
+      background: transparent !important;
+      color: inherit !important;
+      padding: 0 !important;
+      border-bottom: none !important;
+    }
+
+    /* Certainty Scale Visual Strip */
+    .scale-row {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-sm) 0;
+      border-bottom: var(--card-border);
+    }
+    .scale-row:last-child {
+      border-bottom: none;
+    }
+    .scale-pct {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Error / Correct Comparison */
+    .compare-pair {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .box-wrong {
+      background: var(--error-bg);
+      border-left: 3px solid var(--error);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.92rem;
+    }
+    .box-right {
+      background: var(--positive-bg);
+      border-left: 3px solid var(--positive);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.92rem;
+    }
+
+    /* Quiz Styling */
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      padding: var(--space-md);
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-btn-secondary);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .quiz-option.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      box-shadow: inset 3px 0 0 var(--positive);
+    }
+    .quiz-option.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      box-shadow: inset 3px 0 0 var(--error);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+      font-size: 0.9375rem;
+    }
+
+    /* Collapsible details */
+    details.briefing-details {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.briefing-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--secondary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+    details.briefing-details summary::-webkit-details-marker {
+      display: none;
+    }
+    details.briefing-details[open] summary {
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.will-animate {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    footer.briefing-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .figure-card, .aside-box {
+        padding: var(--space-md);
+      }
+      .scale-row {
+        grid-template-columns: 60px minmax(0, 1fr);
+        gap: var(--space-sm);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">BRIEFING AKADEMIK</span>
+          <span class="dossier-meta">MODALITY &bull; STANCE &bull; ACADEMIC CLAIMS</span>
+        </div>
+        <span class="dossier-meta">IELTS WRITING &amp; PENULISAN ILMIAH</span>
+      </div>
+      <h1 class="title">Modals, Hedging, dan Reporting Verbs</h1>
+      <p class="standfirst">Tiga perangkat tata bahasa yang sebaiknya dipelajari sebagai satu rumpun besar: mengatur tingkat kepastian klaim, membatasi pernyataan agar proporsional dengan bukti, dan melaporkan argumen sumber secara objektif.</p>
+
+      <nav class="toc-strip" aria-label="Navigasi bagian materi">
+        <a class="toc-link" href="#bagian-1"><span class="index-num">01</span> Modals &amp; Modalitas</a>
+        <a class="toc-link" href="#bagian-2"><span class="index-num">02</span> Hedging Akademik</a>
+        <a class="toc-link" href="#bagian-3"><span class="index-num">03</span> Reporting Verbs</a>
+        <a class="toc-link" href="#bagian-4"><span class="index-num">04</span> Lab Integrasi &amp; Uji Kalibrasi</a>
+      </nav>
+    </header>
+
+    <!-- EXECUTIVE TRIAD & ARCHITECTURE SCHEMATIC -->
+    <section aria-labelledby="triad-heading">
+      <div class="card-grid" style="margin-bottom: var(--space-lg);">
+        <article class="figure-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: var(--space-sm);">
+            <span class="index-num">PILAR 01</span>
+            <span class="tag">Core Grammar</span>
+          </div>
+          <h2 id="triad-heading" style="font-family:var(--font-headline); font-size:1.35rem; margin:0 0 var(--space-xs);">Modals</h2>
+          <p style="margin:0; font-size:0.95rem; color:var(--on-surface-variant);">Menyatakan kemampuan, izin, kewajiban, larangan, saran, prediksi, hingga tingkat kepastian logis berdasarkan bukti.</p>
+        </article>
+
+        <article class="figure-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: var(--space-sm);">
+            <span class="index-num">PILAR 02</span>
+            <span class="tag tag-slate">Academic Stance</span>
+          </div>
+          <h2 style="font-family:var(--font-headline); font-size:1.35rem; margin:0 0 var(--space-xs);">Hedging</h2>
+          <p style="margin:0; font-size:0.95rem; color:var(--on-surface-variant);">Membatasi kekuatan pernyataan agar tidak terlalu mutlak ketika bukti masih bersifat indikatif atau kontekstual.</p>
+        </article>
+
+        <article class="figure-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: var(--space-sm);">
+            <span class="index-num">PILAR 03</span>
+            <span class="tag tag-positive">Attribution</span>
+          </div>
+          <h2 style="font-family:var(--font-headline); font-size:1.35rem; margin:0 0 var(--space-xs);">Reporting Verbs</h2>
+          <p style="margin:0; font-size:0.95rem; color:var(--on-surface-variant);">Melaporkan temuan, argumen, atau klaim dari studi dan pakar lain sekaligus menandai posisi sikap penulis.</p>
+        </article>
+      </div>
+
+      <!-- Editorial SVG Schematic -->
+      <figure class="figure-card" style="margin:0;">
+        <figcaption class="dossier-meta" style="margin-bottom: var(--space-sm);">ARSITEKTUR KALIMAT AKADEMIK: CARA KETIGA PILAR BEKERJA BERSAMA</figcaption>
+        <svg viewBox="0 0 860 150" width="100%" role="img" aria-label="Skema alur kalimat akademik dari sumber ke reporting verb, hedging dan modals, hingga klaim terukur" style="display:block; height:auto;">
+          <rect x="8" y="24" width="185" height="96" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"/>
+          <text x="22" y="50" font-family="var(--font-label)" font-size="11" fill="var(--secondary)" font-weight="600">01 &bull; SUMBER / BUKTI</text>
+          <text x="22" y="74" font-family="var(--font-headline)" font-size="16" fill="var(--on-surface)" font-weight="600">Studi &amp; Data</text>
+          <text x="22" y="96" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">Recent surveys /</text>
+          <text x="22" y="111" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">Economists</text>
+
+          <line x1="195" y1="72" x2="225" y2="72" stroke="var(--outline)" stroke-width="1.5"/>
+          <polygon points="225,67 235,72 225,77" fill="var(--outline)"/>
+
+          <rect x="238" y="24" width="185" height="96" rx="4" fill="var(--positive-bg)" stroke="var(--positive)" stroke-width="1.5"/>
+          <text x="252" y="50" font-family="var(--font-label)" font-size="11" fill="var(--positive)" font-weight="600">02 &bull; REPORTING VERB</text>
+          <text x="252" y="74" font-family="var(--font-headline)" font-size="16" fill="var(--on-surface)" font-weight="600">Atribusi &amp; Sikap</text>
+          <text x="252" y="96" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">suggest that /</text>
+          <text x="252" y="111" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">are widely reported to</text>
+
+          <line x1="425" y1="72" x2="455" y2="72" stroke="var(--outline)" stroke-width="1.5"/>
+          <polygon points="455,67 465,72 455,77" fill="var(--outline)"/>
+
+          <rect x="468" y="24" width="185" height="96" rx="4" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="1.5"/>
+          <text x="482" y="50" font-family="var(--font-label)" font-size="11" fill="var(--secondary)" font-weight="600">03 &bull; MODALS &amp; HEDGING</text>
+          <text x="482" y="74" font-family="var(--font-headline)" font-size="16" fill="var(--on-surface)" font-weight="600">Kalibrasi Klaim</text>
+          <text x="482" y="96" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">may / tend to /</text>
+          <text x="482" y="111" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">in certain contexts</text>
+
+          <line x1="655" y1="72" x2="685" y2="72" stroke="var(--outline)" stroke-width="1.5"/>
+          <polygon points="685,67 695,72 685,77" fill="var(--outline)"/>
+
+          <rect x="698" y="24" width="154" height="96" rx="4" fill="var(--primary)" stroke="var(--primary)" stroke-width="1"/>
+          <text x="712" y="50" font-family="var(--font-label)" font-size="11" fill="var(--primary-container)" font-weight="600">HASIL AKADEMIS</text>
+          <text x="712" y="74" font-family="var(--font-headline)" font-size="16" fill="var(--on-primary)" font-weight="600">Klaim Band 8+</text>
+          <text x="712" y="96" font-family="var(--font-body)" font-size="12" fill="var(--on-primary)">Akurat, objektif,</text>
+          <text x="712" y="111" font-family="var(--font-body)" font-size="12" fill="var(--on-primary)">sulit dibantah</text>
+        </svg>
+      </figure>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BAGIAN 1: MODALS                                          -->
+    <!-- ========================================================= -->
+    <section id="bagian-1" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">BAGIAN 01</span>
+          <span class="dossier-meta">MODALS &bull; CORE GRAMMAR &amp; ADVANCED MODALITY</span>
+        </div>
+        <span class="dossier-meta">35 POIN KONSEP</span>
+      </div>
+
+      <h2 class="section-title">Satu modal yang sama dapat berarti kewajiban atau kesimpulan logis—konteks menentukan pembacaannya.</h2>
+      <p class="prose">Dalam tata bahasa Inggris, <em>modal auxiliaries</em> (<strong>can, could, may, might, must, shall, should, will, would, ought to, had better</strong>) tidak sekadar memberi warna waktu, melainkan mengekspresikan sikap penutur terhadap kenyataan atau aturan. Dalam analisis linguistik dan penulisan IELTS, makna modal terbagi ke dalam tiga poros utama: <strong>Epistemic</strong>, <strong>Deontic</strong>, dan <strong>Dynamic</strong>.</p>
+
+      <!-- 3 Modal Dimensions -->
+      <div class="card-grid" style="margin-bottom: var(--space-lg);">
+        <div class="figure-card-compact">
+          <span class="tag">EPISTEMIC MODALITY</span>
+          <h3 style="font-family:var(--font-headline); font-size:1.15rem; margin: var(--space-sm) 0 var(--space-xs);">Tingkat Kepastian &amp; Deduksi</h3>
+          <p style="margin:0; font-size:0.93rem; color:var(--on-surface-variant);">Menilai seberapa besar kemungkinan sesuatu benar atau terjadi berdasarkan bukti atau pengetahuan saat ini (<em>must be, should, may, might, could, can't</em>).</p>
+        </div>
+        <div class="figure-card-compact">
+          <span class="tag tag-slate">DEONTIC MODALITY</span>
+          <h3 style="font-family:var(--font-headline); font-size:1.15rem; margin: var(--space-sm) 0 var(--space-xs);">Kewajiban, Izin, &amp; Aturan</h3>
+          <p style="margin:0; font-size:0.93rem; color:var(--on-surface-variant);">Menyatakan apa yang harus, boleh, dilarang, atau sebaiknya dilakukan oleh agen (<em>must, have to, mustn't, may, should, ought to, had better</em>).</p>
+        </div>
+        <div class="figure-card-compact">
+          <span class="tag tag-positive">DYNAMIC MODALITY</span>
+          <h3 style="font-family:var(--font-headline); font-size:1.15rem; margin: var(--space-sm) 0 var(--space-xs);">Kemampuan &amp; Kemauan Subjek</h3>
+          <p style="margin:0; font-size:0.93rem; color:var(--on-surface-variant);">Merujuk pada kapasitas internal atau kesediaan subjek kalimat (<em>can, could, be able to</em> untuk kemampuan; <em>will, would</em> untuk kemauan).</p>
+        </div>
+      </div>
+
+      <!-- Interactive Policy Sentence Meaning Switcher (Root vs Epistemic + Modal Ambiguity) -->
+      <div class="figure-card card-wrapper" style="margin-bottom: var(--space-xl);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <span class="dossier-meta">SIMULATOR INTERAKTIF &bull; ROOT (DEONTIC) VS. EPISTEMIC INTERPRETATION</span>
+            <h3 style="font-family:var(--font-headline); font-size:1.25rem; margin: var(--space-xs) 0 0;">Uji Perubahan Makna pada Kalimat Kebijakan</h3>
+          </div>
+          <span class="tag">KLIK SALAH SATU KALIMAT</span>
+        </div>
+
+        <div class="split-layout">
+          <div style="display:flex; flex-direction:column; gap: var(--space-sm);" id="policy-list">
+            <button type="button" class="policy-item is-selected" onclick="selectPolicy(0)" id="policy-btn-0">
+              <span class="policy-en">The policy <em>must</em> be implemented.</span>
+              <span class="dossier-meta">Kewajiban / Keharusan (Deontic)</span>
+            </button>
+            <button type="button" class="policy-item" onclick="selectPolicy(1)" id="policy-btn-1">
+              <span class="policy-en">The policy <em>must be</em> effective.</span>
+              <span class="dossier-meta">Kesimpulan Logis 95% (Epistemic)</span>
+            </button>
+            <button type="button" class="policy-item" onclick="selectPolicy(2)" id="policy-btn-2">
+              <span class="policy-en">The policy <em>should</em> be effective.</span>
+              <span class="dossier-meta">Ekspektasi / Prediksi 90% (Epistemic)</span>
+            </button>
+            <button type="button" class="policy-item" onclick="selectPolicy(3)" id="policy-btn-3">
+              <span class="policy-en">The policy <em>may</em> be effective.</span>
+              <span class="dossier-meta">Kemungkinan &lt;50% (Epistemic Hedge)</span>
+            </button>
+            <button type="button" class="policy-item" onclick="selectPolicy(4)" id="policy-btn-4">
+              <span class="policy-en">The policy <em>can't</em> be effective.</span>
+              <span class="dossier-meta">Deduksi Negatif Kuat (Epistemic)</span>
+            </button>
+          </div>
+
+          <div class="aside-box" id="policy-detail" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.2 Certainty Scale & 12 Core Functions -->
+      <h3 class="sub-title">A. Skala Kepastian &amp; 12 Fungsi Dasar Modal</h3>
+      <p class="prose">Menurut skala derajat kepastian (<em>degrees of certainty</em>), pernyataan tanpa modal menyatakan fakta 100%, sementara modal memetakan tingkat keyakinan penutur dari 95% hingga kemustahilan logis. Untuk deduksi negatif (&ldquo;pasti tidak&rdquo;), bahasa Inggris memakai <strong>can't / couldn't</strong>&mdash;bukan <em>mustn't</em>.</p>
+
+      <!-- Certainty Spectrum Card -->
+      <div class="figure-card" style="margin-bottom: var(--space-lg);">
+        <div class="dossier-meta" style="margin-bottom: var(--space-sm);">SPEKTRUM KEPASTIAN EPISTEMIK (MASA KINI &amp; MASA LAMPAU)</div>
+        <div class="scale-row">
+          <div class="scale-pct">100%</div>
+          <div><strong>Fakta tanpa modal:</strong> <span class="mono-formula">He is sick.</span> &bull; Lampau: <span class="mono-formula">He was sick.</span> (Kepastian penuh tanpa spekulasi)</div>
+        </div>
+        <div class="scale-row">
+          <div class="scale-pct">~95%</div>
+          <div><strong>Deduksi kuat (Must):</strong> <span class="mono-formula">He must be sick.</span> &bull; Lampau: <span class="mono-formula">He must have been sick.</span> (Kesimpulan logis berbasis bukti)</div>
+        </div>
+        <div class="scale-row">
+          <div class="scale-pct">~90%</div>
+          <div><strong>Ekspektasi (Should / Ought to):</strong> <span class="mono-formula">It should work.</span> &bull; Masa depan: <span class="mono-formula">She ought to do well.</span> (Harapan wajar; tidak dipakai untuk masa kini yang sedang berlangsung kecuali ekspektasi)</div>
+        </div>
+        <div class="scale-row">
+          <div class="scale-pct">&lt;50%</div>
+          <div><strong>Kemungkinan lemah (May / Might / Could):</strong> <span class="mono-formula">He may/might/could be away.</span> &bull; Lampau: <span class="mono-formula">He might have forgotten.</span> (Hanya satu dari banyak kemungkinan)</div>
+        </div>
+        <div class="scale-row">
+          <div class="scale-pct">~99% Neg.</div>
+          <div><strong>Ketidakmungkinan logis (Can't / Couldn't):</strong> <span class="mono-formula">It can't be far.</span> &bull; Lampau: <span class="mono-formula">You can't have seen John.</span> <span class="tag tag-error" style="margin-left:var(--space-xs);">Jangan pakai mustn't</span></div>
+        </div>
+      </div>
+
+      <!-- 12 Core Functions Filterable Grid -->
+      <div style="margin-bottom: var(--space-md);">
+        <div class="dossier-meta" style="margin-bottom: var(--space-sm);">FILTER 12 FUNGSI DASAR MODAL BERDASARKAN POROS MAKNA</div>
+        <div class="btn-row" role="group" aria-label="Filter fungsi modal">
+          <button type="button" class="btn is-active" onclick="filterModalFunctions('all', this)">Semua (12)</button>
+          <button type="button" class="btn" onclick="filterModalFunctions('epistemic', this)">Epistemic (Kepastian &amp; Prediksi)</button>
+          <button type="button" class="btn" onclick="filterModalFunctions('deontic', this)">Deontic (Aturan, Izin &amp; Saran)</button>
+          <button type="button" class="btn" onclick="filterModalFunctions('dynamic', this)">Dynamic (Kemampuan &amp; Kemauan)</button>
+        </div>
+      </div>
+
+      <div class="card-grid" id="modal-functions-grid" style="margin-bottom: var(--space-xl);">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- 1.3 Modal Grammar & 12 Structures + Interactive Formula Builder -->
+      <h3 class="sub-title">B. Tata Bahasa &amp; 12 Struktur Modal (Serta Semimodal)</h3>
+      <p class="prose">Secara sintaksis, modal murni bersifat invarian: tidak menerima akhiran <em>-s</em> pada orang ketiga tunggal (<em>She can</em>, bukan <em>She cans</em>), tidak memakai <em>do/does/did</em> dalam kalimat tanya atau negatif, dan langsung diikuti <em>bare infinitive</em> (V1 tanpa <em>to</em>&mdash;satu-satunya pengecualian adalah <strong>ought to</strong> dan phrasal/semi-modals).</p>
+
+      <!-- Interactive Modal Structure Builder -->
+      <div class="figure-card" style="margin-bottom: var(--space-lg);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <span class="dossier-meta">LABORATORIUM STRUKTUR MODAL</span>
+            <h4 style="font-family:var(--font-headline); font-size:1.2rem; margin: var(--space-xs) 0 0;">Bandingkan Rumus Aktif, Pasif, Progresif, dan Lampau</h4>
+          </div>
+        </div>
+
+        <div class="card-grid" style="margin-bottom: var(--space-md);">
+          <div class="field-group">
+            <label class="field-label" for="sel-modal-time">Dimensi Waktu / Aspek</label>
+            <select id="sel-modal-time" class="select-input" onchange="updateModalBuilder()">
+              <option value="simple">Simple (Kini / Umum / Masa Depan)</option>
+              <option value="continuous">Continuous (Sedang Berlangsung)</option>
+              <option value="perfect">Perfect (Masa Lampau / Penyesalan)</option>
+              <option value="perfect-cont">Perfect Continuous (Berlangsung di Lampau)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sel-modal-voice">Diatesis (Voice)</label>
+            <select id="sel-modal-voice" class="select-input" onchange="updateModalBuilder()">
+              <option value="active">Active (Subjek Pelaku)</option>
+              <option value="passive">Passive (Subjek Penerima Tindakan)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sel-modal-intent">Fungsi Makna</label>
+            <select id="sel-modal-intent" class="select-input" onchange="updateModalBuilder()">
+              <option value="deduction">Deduksi / Kepastian (Must / Can't)</option>
+              <option value="possibility">Kemungkinan (May / Might / Could)</option>
+              <option value="advisability">Saran / Kewajiban (Should / Must / Ought to)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="aside-box" id="modal-builder-output" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Full 12 Structures Reference Table -->
+      <div class="table-scroll" style="margin-bottom: var(--space-lg);">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>Pola Struktur</th>
+              <th>Contoh Kalimat Akademik &amp; Standar</th>
+              <th>Catatan Penting &amp; Lingkup Makna</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="index-num">13</td>
+              <td><span class="mono-formula">Modal + V1 (bare inf.)</span></td>
+              <td><em>Governments <strong>should invest</strong> in public transit.</em></td>
+              <td>Jangan sisipkan <em>to</em> atau <em>-s</em> (kecuali <em>ought to</em>).</td>
+            </tr>
+            <tr>
+              <td class="index-num">14</td>
+              <td><span class="mono-formula">Modal + be + Adj / Noun</span></td>
+              <td><em>There <strong>must be</strong> a mistake in the calculation.</em></td>
+              <td><em>Be</em> berfungsi sebagai kata kerja utama (linking/existential).</td>
+            </tr>
+            <tr>
+              <td class="index-num">15</td>
+              <td><span class="mono-formula">Modal + be + V-ing</span></td>
+              <td><em>She <strong>might be working</strong> from home today.</em></td>
+              <td>Menyatakan aksi yang sedang berlangsung saat ini atau deduksi progresif.</td>
+            </tr>
+            <tr>
+              <td class="index-num">16</td>
+              <td><span class="mono-formula">Modal + have + V3</span></td>
+              <td><em>I <strong>ought to have studied</strong> last night, but I didn't.</em></td>
+              <td>Deduksi masa lalu (<em>must have</em>) atau ekspektasi/penyesalan tak terpenuhi (<em>should/could have</em>).</td>
+            </tr>
+            <tr>
+              <td class="index-num">17</td>
+              <td><span class="mono-formula">Modal + be + V3</span></td>
+              <td><em>Children <strong>should be taught</strong> critical thinking.</em></td>
+              <td>Pasif modal untuk kini/masa depan; sering dipakai dalam rekomendasi kebijakan Task 2.</td>
+            </tr>
+            <tr>
+              <td class="index-num">18</td>
+              <td><span class="mono-formula">Modal + have been + V-ing</span></td>
+              <td><em>She <strong>must have been working</strong> in her garden.</em></td>
+              <td>Deduksi atas aktivitas yang sedang berlangsung di suatu titik masa lalu.</td>
+            </tr>
+            <tr>
+              <td class="index-num">19</td>
+              <td><span class="mono-formula">Modal + have been + V3</span></td>
+              <td><em>The data <strong>may have been distorted</strong> by sampling bias.</em></td>
+              <td>Pasif lampau; sangat berguna untuk membahas keterbatasan riset.</td>
+            </tr>
+            <tr>
+              <td class="index-num">20</td>
+              <td><span class="mono-formula">Negation &amp; Scope</span></td>
+              <td><em>You <strong>mustn't</strong> smoke here</em> vs <em>You <strong>don't have to</strong> pay.</em></td>
+              <td><em>Mustn't</em> = larangan keras; <em>don't have to / needn't</em> = tidak wajib.</td>
+            </tr>
+            <tr>
+              <td class="index-num">21</td>
+              <td><span class="mono-formula">Questions &amp; Inversion</span></td>
+              <td><em><strong>Should we</strong> implement this reform?</em> (bukan <em>Do we should</em>)</td>
+              <td>Modal langsung bertukar posisi dengan subjek; semi-modal memakai <em>do/does/did</em> (<em>Did you have to...?</em>).</td>
+            </tr>
+            <tr>
+              <td class="index-num">22</td>
+              <td><span class="mono-formula">Modal + Adverb</span></td>
+              <td><em>This policy <strong>will probably</strong> reduce emissions.</em></td>
+              <td><em>Probably, certainly, possibly, definitely</em> diletakkan setelah modal pertama (sebelum <em>not</em> pada negatif kuat: <em>probably won't</em>).</td>
+            </tr>
+            <tr>
+              <td class="index-num">23</td>
+              <td><span class="mono-formula">Semi-modals</span></td>
+              <td><em>have to, need to, ought to, be supposed to, be able to, be likely to</em></td>
+              <td>Fleksibel secara tense (bisa menjadi <em>will have to</em> atau <em>might have to</em>: modal + semi-modal).</td>
+            </tr>
+            <tr>
+              <td class="index-num">24</td>
+              <td><span class="mono-formula">Modal-like Expressions</span></td>
+              <td><em>be bound to, be certain to, be unlikely to, be willing to</em></td>
+              <td>Alternatif leksikal bernuansa akademis untuk menggantikan pengulangan <em>will</em> atau <em>may</em>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Collapsible Advanced Modality Notes (Conditionals, Policy, Ambiguity) -->
+      <details class="briefing-details">
+        <summary>
+          <span>Pendalaman Lanjutan: Modal dalam Kondisional, Kalimat Pasif, dan Rekomendasi Kebijakan (Poin 30&ndash;35)</span>
+          <span class="index-num">+ BUKA DETAIL</span>
+        </summary>
+        <div class="card-grid-2">
+          <div>
+            <h4 style="margin:0 0 var(--space-xs); font-family:var(--font-headline);">1. Modal dalam Kalimat Kondisional</h4>
+            <p style="margin:0 0 var(--space-sm); font-size:0.93rem;">Pada kondisional tipe 2 dan 3 serta <em>mixed conditionals</em>, jangan pernah menaruh <em>would</em> di dalam <em>if-clause</em>. Gunakan <em>would, could,</em> atau <em>might</em> di <em>main clause</em> untuk menandai perbedaan tingkat kepastian hasil:</p>
+            <ul style="margin:0; padding-left:1.2rem; font-size:0.92rem;">
+              <li><strong>Mixed 3/2:</strong> <em>If factories hadn't automated, workers <strong>would still have</strong> their jobs today.</em> (sebab lampau, akibat kini)</li>
+              <li><strong>Hypothetical hedging:</strong> <em>If schools had more funding, they <strong>could</strong> offer smaller classes.</em> (peluang, bukan kepastian mutlak)</li>
+            </ul>
+          </div>
+          <div>
+            <h4 style="margin:0 0 var(--space-xs); font-family:var(--font-headline);">2. Modal untuk Rekomendasi Kebijakan (IELTS Task 2)</h4>
+            <p style="margin:0 0 var(--space-sm); font-size:0.93rem;">Menumpuk kata <em>must</em> di paragraf kesimpulan membuat nada esai terkesan menggurui. Bedakan kekuatan rekomendasi dengan struktur pasif dan semi-modal:</p>
+            <ul style="margin:0; padding-left:1.2rem; font-size:0.92rem;">
+              <li><strong>Terlalu keras:</strong> <em>Governments must ban private cars immediately.</em></li>
+              <li><strong>Proporsional:</strong> <em>Policymakers <strong>ought to prioritise</strong> public transit, which <strong>could</strong> gradually reduce urban congestion.</em></li>
+              <li><strong>Kewajiban moral/sosial:</strong> <em>Access to affordable healthcare <strong>should be guaranteed</strong> for elderly citizens.</em></li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BAGIAN 2: HEDGING                                         -->
+    <!-- ========================================================= -->
+    <section id="bagian-2" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">BAGIAN 02</span>
+          <span class="dossier-meta">HEDGING &bull; ACADEMIC WRITING &amp; IELTS TASK 2</span>
+        </div>
+        <span class="dossier-meta">50 POIN CAKUPAN</span>
+      </div>
+
+      <h2 class="section-title">Klaim tanpa hedging terdengar rapuh; terlalu banyak hedging membuat argumen kabur.</h2>
+      <p class="prose">Dalam penulisan akademik dan esai IELTS Band 7+, penulis jarang membuat pernyataan mutlak seperti <em>always, never, everyone knows,</em> atau <em>proves</em> kecuali menyangkut fakta historis yang tak terbantahkan. <strong>Hedging</strong> bukanlah tanda keraguan atau kelemahan berpikir—sebaliknya, hedging adalah bentuk <em>presisi ilmiah</em> untuk menyelaraskan kekuatan klaim dengan batas bukti yang tersedia.</p>
+
+      <!-- Fact vs Claim & Correlation vs Causation -->
+      <div class="card-grid-2" style="margin-bottom: var(--space-lg);">
+        <div class="figure-card-compact">
+          <span class="tag tag-slate">FAKTA VS. KLAIM</span>
+          <p style="margin:var(--space-sm) 0 var(--space-xs); font-size:0.94rem;"><strong>Fakta</strong> dapat diverifikasi langsung sehingga tidak perlu dilunakkan: <em>&ldquo;Apple was founded on 1 April 1976.&rdquo;</em></p>
+          <p style="margin:0; font-size:0.94rem;"><strong>Klaim</strong> adalah interpretasi atau generalisasi sehingga memerlukan penahan: <em>&ldquo;It seems that the features of some products should be reviewed.&rdquo;</em></p>
+        </div>
+        <div class="figure-card-compact">
+          <span class="tag">KORELASI VS. KAUSALITAS</span>
+          <p style="margin:var(--space-sm) 0 var(--space-xs); font-size:0.94rem;">Hindari loncatan kausalitas absolut jika data hanya menunjukkan keterkaitan.</p>
+          <div class="compare-pair">
+            <div class="box-wrong"><strong>Mutlak:</strong> <em>Digital banking improves customer satisfaction.</em></div>
+            <div class="box-right"><strong>Terkalibrasi:</strong> <em>Digital banking <strong>may improve</strong> customer satisfaction.</em></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Claim Calibration Workbench -->
+      <div class="figure-card" style="margin-bottom: var(--space-xl);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <span class="dossier-meta">WORKBENCH INTERAKTIF &bull; KALIBRASI KLAIM AKADEMIK</span>
+            <h3 style="font-family:var(--font-headline); font-size:1.25rem; margin: var(--space-xs) 0 0;">Ubah Klaim Absolut Menjadi Pernyataan Band 8+</h3>
+          </div>
+          <span class="tag tag-slate">PILIH TOPIK &amp; STRATEGI</span>
+        </div>
+
+        <div class="field-group" style="margin-bottom: var(--space-md);">
+          <label class="field-label" for="sel-hedge-topic">Pilih Klaim Awal (Under-hedged / Terlalu Mutlak)</label>
+          <select id="sel-hedge-topic" class="select-input" onchange="updateHedgeWorkbench()">
+            <option value="0">Digital banking improves customer satisfaction.</option>
+            <option value="1">Technology makes people lazy and ruins social life.</option>
+            <option value="2">Long working hours destroy employees' health.</option>
+            <option value="3">Cross-border food distribution increases environmental damage.</option>
+          </select>
+        </div>
+
+        <div class="dossier-meta" style="margin-bottom: var(--space-xs);">PILIH TINGKAT KALIBRASI</div>
+        <div class="btn-row" role="group" aria-label="Tingkat kalibrasi hedging">
+          <button type="button" class="btn" id="hlevel-raw" onclick="setHedgeLevel('raw')">01 &bull; Under-hedged (Absolut)</button>
+          <button type="button" class="btn is-active" id="hlevel-modal" onclick="setHedgeLevel('modal')">02 &bull; Modal + Lexical Verb</button>
+          <button type="button" class="btn" id="hlevel-balanced" onclick="setHedgeLevel('balanced')">03 &bull; Full Academic Calibration (Band 8+)</button>
+          <button type="button" class="btn" id="hlevel-over" onclick="setHedgeLevel('over')">04 &bull; Over-hedged (Terlalu Lemah)</button>
+        </div>
+
+        <div class="claim-output-box" id="hedge-output" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- 6 Categories of Hedging (A-E) -->
+      <h3 class="sub-title">A&ndash;E. Lima Rumpun Perangkat Hedging</h3>
+      <p class="prose">Untuk menghindari pengulangan kata <em>may</em> secara monoton sepanjang esai, penulis akademik memadukan lima perangkat berikut—mulai dari pilihan kata tunggal hingga struktur gramatikal impersonalisasi.</p>
+
+      <div class="card-grid" style="margin-bottom: var(--space-xl);">
+        <article class="figure-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-xs);">
+            <span class="index-num">A &bull; MODAL VERBS</span>
+            <span class="tag">Poin 1&ndash;4</span>
+          </div>
+          <h4 style="font-family:var(--font-headline); margin:0 0 var(--space-sm); font-size:1.15rem;">Modals sebagai Penahan Klaim</h4>
+          <p style="font-size:0.92rem; margin:0 0 var(--space-sm);"><strong>Perangkat:</strong> <em>may, might, could, would, should, can</em>.</p>
+          <ul style="margin:0; padding-left:1.15rem; font-size:0.91rem; color:var(--on-surface-variant);">
+            <li><strong>Can vs Could:</strong> <em>Can</em> menyatakan kecenderungan umum (<em>Technology can reduce costs</em>), sedangkan <em>could</em> lebih tentatif/hipotetis.</li>
+            <li><strong>Must vs May:</strong> <em>Must</em> menuntut bukti kuat (~95%), sedangkan <em>may</em> membuka ruang kemungkinan (&lt;50%).</li>
+          </ul>
+        </article>
+
+        <article class="figure-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-xs);">
+            <span class="index-num">B &bull; LEXICAL VERBS</span>
+            <span class="tag">Poin 5&ndash;14</span>
+          </div>
+          <h4 style="font-family:var(--font-headline); margin:0 0 var(--space-sm); font-size:1.15rem;">Kata Kerja Leksikal &amp; Pasif</h4>
+          <p style="font-size:0.92rem; margin:0 0 var(--space-sm);"><strong>Aktif:</strong> <em>seem, appear, suggest, indicate, tend to</em>.</p>
+          <p style="font-size:0.92rem; margin:0 0 var(--space-sm);"><strong>Pola Be + Adj/V3:</strong> <em>be likely/unlikely to, be assumed to, be considered to, be estimated to, be expected to, be believed to</em>.</p>
+          <p style="font-size:0.9rem; margin:0; color:var(--on-surface-variant);"><em>Contoh:</em> &ldquo;Smaller firms <strong>tend to</strong> struggle with compliance costs.&rdquo;</p>
+        </article>
+
+        <article class="figure-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-xs);">
+            <span class="index-num">C &bull; ADVERBS</span>
+            <span class="tag">Poin 15&ndash;22</span>
+          </div>
+          <h4 style="font-family:var(--font-headline); margin:0 0 var(--space-sm); font-size:1.15rem;">Adverbia Kemungkinan &amp; Frekuensi</h4>
+          <ul style="margin:0; padding-left:1.15rem; font-size:0.9rem; color:var(--on-surface-variant);">
+            <li><strong>Probabilitas:</strong> <em>possibly, probably, presumably, apparently, arguably</em></li>
+            <li><strong>Generalisasi:</strong> <em>generally, typically, relatively, comparatively</em></li>
+            <li><strong>Parsial/Teoretis:</strong> <em>partly, partially, potentially, theoretically</em></li>
+            <li><strong>Kuantitas/Batas:</strong> <em>approximately, roughly, to some extent, in some cases</em></li>
+          </ul>
+        </article>
+
+        <article class="figure-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-xs);">
+            <span class="index-num">D &bull; ADJECTIVES &amp; NOUNS</span>
+            <span class="tag">Poin 23&ndash;30</span>
+          </div>
+          <h4 style="font-family:var(--font-headline); margin:0 0 var(--space-sm); font-size:1.15rem;">Frasa Nominalisasi Hati-hati</h4>
+          <p style="font-size:0.91rem; margin:0 0 var(--space-xs);"><strong>Adjektiva:</strong> <em>possible, probable, likely, potential, apparent, plausible, uncertain, tentative, preliminary</em>.</p>
+          <p style="font-size:0.91rem; margin:0 0 var(--space-sm);"><strong>Nomina:</strong> <em>evidence, indication, possibility, assumption, tendency, likelihood</em>.</p>
+          <p style="font-size:0.9rem; margin:0; color:var(--secondary); font-weight:600;">Kolokasi kunci: <em>a potential explanation &bull; a possible relationship &bull; preliminary evidence</em>.</p>
+        </article>
+      </div>
+
+      <!-- E. Grammatical Hedging Techniques Table -->
+      <div class="table-scroll" style="margin-bottom: var(--space-xl);">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th>Teknik Gramatikal (Poin 31&ndash;40)</th>
+              <th>Pola Struktur</th>
+              <th>Contoh Kalimat Akademik</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Impersonal &amp; Passive Constructions</strong></td>
+              <td><span class="mono-formula">It appears that... / It is generally believed that...</span></td>
+              <td><em><strong>It is widely believed that</strong> early education narrows inequality.</em></td>
+            </tr>
+            <tr>
+              <td><strong>Introductory Existential</strong></td>
+              <td><span class="mono-formula">There is evidence / a tendency that...</span></td>
+              <td><em><strong>There is preliminary evidence that</strong> sleep deprivation impairs judgement.</em></td>
+            </tr>
+            <tr>
+              <td><strong>Quantifier &amp; Scope Limitation</strong></td>
+              <td><span class="mono-formula">some, several, many, a proportion of / in certain contexts</span></td>
+              <td><em><strong>Among selected urban groups</strong>, remote work <strong>often</strong> boosts morale.</em></td>
+            </tr>
+            <tr>
+              <td><strong>Qualification &amp; Conditional</strong></td>
+              <td><span class="mono-formula">although, while, to some extent / may occur if...</span></td>
+              <td><em><strong>While</strong> prices fell, productivity gains <strong>may occur only if</strong> staff are trained.</em></td>
+            </tr>
+            <tr>
+              <td><strong>Comparative Qualification</strong></td>
+              <td><span class="mono-formula">relatively more likely / comparatively less</span></td>
+              <td><em>Rural clinics are <strong>relatively more likely to</strong> face staffing shortages.</em></td>
+            </tr>
+            <tr>
+              <td><strong>Restricting Generalisations</strong></td>
+              <td>Mengganti <em>all / nobody</em> dengan <em>many / relatively few</em></td>
+              <td><em><strong>Relatively few commuters</strong> choose cycling during heavy monsoon seasons.</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- F. Advanced Hedging Contrasts -->
+      <h3 class="sub-title">F. Hedging Lanjutan: Nuansa vs. Kesalahan Umum</h3>
+      <div class="card-grid" style="margin-bottom: var(--space-md);">
+        <div class="figure-card-compact">
+          <span class="tag tag-error">OVER-HEDGING &amp; VAGUENESS</span>
+          <p style="margin:var(--space-sm) 0 0; font-size:0.92rem;">Menumpuk tiga hedge sekaligus (<em>&ldquo;It might possibly seem that this could perhaps tend to help&rdquo;</em>) atau memakai kata kabur (<em>&ldquo;a lot of things&rdquo;</em>) merusak ketegasan ilmiah. Gunakan <strong>satu atau dua penahan yang presisi</strong>.</p>
+        </div>
+        <div class="figure-card-compact">
+          <span class="tag tag-positive">HEDGING VS. BOOSTING</span>
+          <p style="margin:var(--space-sm) 0 0; font-size:0.92rem;"><strong>Hedging</strong> membatasi klaim (<em>may, tend to</em>), sedangkan <strong>Boosting</strong> (<em>clearly, undeniably, demonstrate</em>) menegaskan klaim ketika bukti atau konsensus sudah kokoh. Keseimbangan keduanya menciptakan ritme esai yang meyakinkan.</p>
+        </div>
+        <div class="figure-card-compact">
+          <span class="tag tag-slate">KONTEKS PENULISAN</span>
+          <p style="margin:var(--space-sm) 0 0; font-size:0.92rem;"><strong>Literature Review:</strong> bandingkan klaim studi terdahulu. <strong>Findings:</strong> nyatakan hasil faktual tanpa berlebih-lebihan. <strong>Discussion &amp; Limitations:</strong> jelaskan mekanisme yang <em>mungkin</em> terjadi dan implikasi kebijakan.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BAGIAN 3: REPORTING VERBS                                 -->
+    <!-- ========================================================= -->
+    <section id="bagian-3" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">BAGIAN 03</span>
+          <span class="dossier-meta">REPORTING VERBS &bull; TENSE, STANCE &amp; SYNTACTIC PATTERNS</span>
+        </div>
+        <span class="dossier-meta">ATRIBUSI AKADEMIK</span>
+      </div>
+
+      <h2 class="section-title">Memilih reporting verb menandakan apakah Anda bersikap netral, mendukung, atau menjaga jarak kritis dari sumber.</h2>
+      <p class="prose"><em>Reporting verbs</em> digunakan untuk melaporkan apa yang dikatakan, ditemukan, diasumsikan, atau diperdebatkan oleh peneliti, lembaga, atau tokoh lain. Kesalahan umum peserta IELTS dan penulis pemula ada dua: mengulang kata <em>say/tell</em> terus-menerus, serta memasangkan kata kerja pelaporan dengan pola preposisi atau klausa yang keliru.</p>
+
+      <!-- 3.1 Tense Rules in Academic Reporting -->
+      <h3 class="sub-title">A. Pemilihan Tense &amp; Aturan Backshift dalam Pelaporan Riset</h3>
+      <p class="prose">Pilihan tense saat melaporkan penelitian membawa makna ilmiah tertentu. Bukan sekadar aturan mekanis <em>backshift</em>, tense menandai apakah temuan itu adalah peristiwa tunggal di masa lalu atau kebenaran konseptual yang masih berlaku hari ini.</p>
+
+      <div class="table-scroll" style="margin-bottom: var(--space-xl);">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th>Pola Tense</th>
+              <th>Kapan Digunakan</th>
+              <th>Contoh Kalimat Akademik</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="mono-formula">Past Simple</span></td>
+              <td>Melaporkan satu studi spesifik, prosedur eksperimen, atau peristiwa selesai di masa lalu.</td>
+              <td><em>A study of 2,000 workers <strong>found</strong> that productivity <strong>rose</strong> after hours were cut.</em></td>
+            </tr>
+            <tr>
+              <td><span class="mono-formula">Present Simple</span></td>
+              <td>Menyatakan argumen penulis saat ini, ringkasan isi bab/artikel, atau kebenaran umum.</td>
+              <td><em>Research <strong>suggests</strong> that short breaks <strong>improve</strong> concentration.</em></td>
+            </tr>
+            <tr>
+              <td><span class="mono-formula">Present Perfect</span></td>
+              <td>Menunjukkan akumulasi riset yang dimulai di masa lalu dan masih relevan hingga sekarang.</td>
+              <td><em>Several studies <strong>have shown</strong> a link between sleep quality and memory.</em></td>
+            </tr>
+            <tr>
+              <td><span class="mono-formula">According to + Present / Past</span></td>
+              <td>Mengatribusikan pernyataan kepada lembaga/sumber tanpa memakai kata kerja pelaporan.</td>
+              <td><em><strong>According to</strong> the WHO, physical inactivity <strong>is</strong> a major risk factor.</em></td>
+            </tr>
+            <tr>
+              <td><span class="mono-formula">Reported Backshift</span></td>
+              <td>Saat kata kerja pelaporan berbentuk lampau (<em>claimed, told</em>), klausa isi bergeser mundur—kecuali untuk kebenaran umum atau modal <em>should / ought to / might</em>.</td>
+              <td><em>Researchers <strong>told</strong> participants that they <strong>had done</strong> well.</em><br><span style="color:var(--on-surface-variant); font-size:0.86rem;">Catatan: <strong>tell</strong> wajib diikuti objek (<em>told me</em>), sedangkan <strong>say</strong> tidak (<em>said that...</em>).</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 3.2 Stance Filter & Passive Distancing -->
+      <h3 class="sub-title">B. Peta Sikap (Stance) &amp; Passive Distancing</h3>
+      <p class="prose">Saring daftar <em>reporting verbs</em> di bawah ini berdasarkan sikap epistemik yang ingin Anda tampilkan, lalu perhatikan bagaimana bentuk pasif dipakai untuk menjaga objektivitas berita dan jurnal.</p>
+
+      <div class="btn-row" role="group" aria-label="Filter sikap reporting verbs" style="margin-bottom: var(--space-md);">
+        <button type="button" class="btn is-active" onclick="filterReportingStance('all', this)">Semua Sikap</button>
+        <button type="button" class="btn" onclick="filterReportingStance('neutral', this)">Netral / Deskriptif</button>
+        <button type="button" class="btn" onclick="filterReportingStance('tentative', this)">Tentatif / Hati-hati</button>
+        <button type="button" class="btn" onclick="filterReportingStance('strong', this)">Kuat / Mendukung</button>
+        <button type="button" class="btn" onclick="filterReportingStance('distancing', this)">Kritis / Distancing</button>
+      </div>
+
+      <div class="card-grid" id="reporting-stance-grid" style="margin-bottom: var(--space-lg);">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Passive Reporting Box -->
+      <div class="aside-box" style="margin-bottom: var(--space-xl);">
+        <div class="dossier-meta" style="margin-bottom: var(--space-xs);">PASSIVE REPORTING (DISTANCING DALAM PENULISAN FORMAL)</div>
+        <h4 style="font-family:var(--font-headline); font-size:1.2rem; margin:0 0 var(--space-sm);">Dua Pola Utama untuk Menghindari Klaim Pribadi</h4>
+        <div class="card-grid-2">
+          <div class="figure-card-compact">
+            <span class="tag">POLA 1: IMPERSONAL &ldquo;IT&rdquo;</span>
+            <p style="margin:var(--space-xs) 0;"><span class="mono-formula">It + be + V3 (reporting) + (that) + clause</span></p>
+            <p style="margin:0; font-size:0.92rem;"><em>&ldquo;<strong>It is widely believed that</strong> the walls date from the third century BCE.&rdquo;</em><br><em>&ldquo;<strong>It has been suggested that</strong> the team cannot be trusted defensively.&rdquo;</em></p>
+          </div>
+          <div class="figure-card-compact">
+            <span class="tag tag-slate">POLA 2: SUBJECT + TO-INFINITIVE</span>
+            <p style="margin:var(--space-xs) 0;"><span class="mono-formula">Subject + be + V3 + to V1 / to have V3</span></p>
+            <ul style="margin:0; padding-left:1.1rem; font-size:0.9rem;">
+              <li><strong>Kini/Depan:</strong> <em>The actor <strong>is reported to have</strong> an eye condition.</em></li>
+              <li><strong>Sedang terjadi:</strong> <em>He <strong>is thought to be planning</strong> a reform.</em></li>
+              <li><strong>Lampau:</strong> <em>The portrait <strong>is thought to have been painted</strong> in 1595.</em></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.3 8 Syntactic Patterns Inspector -->
+      <h3 class="sub-title">C. Delapan Pola Tata Bahasa Reporting Verbs &amp; Perbaikan Kesalahan</h3>
+      <p class="prose">Setiap <em>reporting verb</em> terikat pada pola sintaksis tertentu. Pilih salah satu pola di bawah ini untuk melihat daftar kata kerja anggotanya beserta jebakan tata bahasa yang sering muncul dalam tes dan esai IELTS.</p>
+
+      <div class="figure-card card-wrapper">
+        <div class="btn-row" role="group" aria-label="Pilih pola tata bahasa reporting verbs" id="rv-pattern-tabs" style="margin-bottom: var(--space-md);">
+          <!-- Populated by JS -->
+        </div>
+        <div id="rv-pattern-detail" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BAGIAN 4: SINTESIS & UJI KALIBRASI                        -->
+    <!-- ========================================================= -->
+    <section id="bagian-4" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">BAGIAN 04</span>
+          <span class="dossier-meta">INTEGRASI BAND 8+ &bull; ANATOMI PARAGRAF &amp; DIAGNOSTIK</span>
+        </div>
+        <span class="dossier-meta">8 SOAL KALIBRASI</span>
+      </div>
+
+      <h2 class="section-title">Dalam esai Band 8+, modals, hedging, dan reporting verbs menyatu dalam satu paragraf tanpa terasa dipaksakan.</h2>
+      <p class="prose">Perhatikan bagaimana sebuah gagasan tentang jam kerja dan produktivitas berubah dari draf yang kaku dan penuh klaim absolut menjadi paragraf akademik yang alami, terkalibrasi, dan meyakinkan.</p>
+
+      <!-- 4.1 Interactive Paragraph Upgrade Inspector -->
+      <div class="figure-card" style="margin-bottom: var(--space-xl);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <span class="dossier-meta">ANATOMI PARAGRAF IELTS TASK 2</span>
+            <h3 style="font-family:var(--font-headline); font-size:1.25rem; margin: var(--space-xs) 0 0;">Bandingkan Draf Mentah vs. Revisi Akademik Terkalibrasi</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="Pilih versi paragraf">
+            <button type="button" class="btn" id="btn-draft-raw" onclick="setParagraphMode('raw')">Draf Mentah (Band 5.5&ndash;6.0)</button>
+            <button type="button" class="btn is-active" id="btn-draft-band8" onclick="setParagraphMode('band8')">Revisi Band 8.0+</button>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-bottom: var(--space-md);" id="layer-toggles">
+          <span class="dossier-meta">SOROT LAPISAN:</span>
+          <button type="button" class="btn is-active" id="tog-modal" onclick="toggleLayer('modal')">Modals</button>
+          <button type="button" class="btn is-active" id="tog-hedge" onclick="toggleLayer('hedge')">Hedging</button>
+          <button type="button" class="btn is-active" id="tog-report" onclick="toggleLayer('report')">Reporting Verbs</button>
+        </div>
+
+        <div class="claim-output-box" id="paragraph-stage" aria-live="polite" style="border-left-color: var(--primary);">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="paragraph-notes" style="font-size:0.93rem; color:var(--on-surface-variant);">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- 4.2 Diagnostic Quiz -->
+      <h3 class="sub-title">Uji Kalibrasi Akademik (8 Soal Terkurasi)</h3>
+      <p class="prose">Uji pemahaman Anda terhadap perbedaan makna <em>epistemic</em> vs <em>deontic</em>, ketepatan <em>hedging</em>, serta pola sintaksis <em>reporting verbs</em> yang sering menjebak dalam ujian IELTS dan penulisan akademik.</p>
+
+      <div class="figure-card" id="quiz-container">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom: var(--space-md); padding-bottom: var(--space-sm); border-bottom: var(--card-border);">
+          <div>
+            <span class="dossier-meta" id="quiz-progress-label">TERJAWAB 0 / 8 &bull; SKOR: 0</span>
+          </div>
+          <button type="button" class="btn" id="quiz-reset-btn" onclick="handleResetQuiz(this)">Ulangi Kuis</button>
+        </div>
+        <div id="quiz-list" style="display:flex; flex-direction:column; gap: var(--space-lg);">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="briefing-footer">
+      <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+        <span class="dossier-meta">CATATAN SUMBER &amp; REFERENSI MATERI</span>
+        <span class="dossier-meta">EXPRESSING MODALITY, STANCE &amp; ACADEMIC CLAIMS</span>
+      </div>
+      <p style="margin:0;">Disusun secara terintegrasi dari ringkasan tata bahasa IELTS &amp; catatan kuliah pengguna, <em>Understanding and Using English Grammar</em> (Betty Azar), <em>Improve Your Grammar: The Essentials</em>, <em>From Grammar to Band 7+</em>, <em>IELTS Academic: From Accurate to Natural</em>, dan lembar kerja kondisional serta modalitas akademik.</p>
+    </footer>
+
+  </div>
+
+  <script>
+    // =========================================================
+    // DATA DEFINITIONS (All strings in backtick template literals)
+    // =========================================================
+
+    const policyScenarios = [
+      {
+        sentence: `The policy <strong>must</strong> be implemented.`,
+        type: `Deontic Modality (Kewajiban / Aturan)`,
+        certainty: 95,
+        barColor: `var(--primary)`,
+        meaning: `Kebijakan tersebut <strong>wajib / harus dilaksanakan</strong>. Fokusnya berada pada otoritas, keharusan prosedural, atau tanggung jawab agen pelaksana.`,
+        structure: `Modal (must) + Passive (be + V3)`,
+        ieltsNote: `Cocok untuk rekomendasi kebijakan tegas di paragraf kesimpulan, tetapi gunakan secara selektif agar tidak terkesan memaksa.`
+      },
+      {
+        sentence: `The policy <strong>must be</strong> effective.`,
+        type: `Epistemic Modality (Deduksi Kuat ~95%)`,
+        certainty: 95,
+        barColor: `var(--secondary)`,
+        meaning: `Berdasarkan bukti yang ada, penutur berkesimpulan kuat bahwa kebijakan itu <strong>pasti efektif</strong> (misalnya karena angka pelanggaran turun drastis setelah kebijakan berlaku).`,
+        structure: `Modal (must) + Linking Verb (be) + Adjective`,
+        ieltsNote: `Perhatikan pergeseran makna: penambahan sifat statif "effective" mengubah "must" dari kewajiban menjadi kesimpulan logis berbasis bukti.`
+      },
+      {
+        sentence: `The policy <strong>should</strong> be effective.`,
+        type: `Epistemic / Ekspektasi (~90%)`,
+        certainty: 90,
+        barColor: `var(--data-3)`,
+        meaning: `Kebijakan tersebut <strong>seharusnya / diperkirakan akan efektif</strong> berdasarkan rancangan atau pengalaman sebelumnya, meskipun hasilnya belum dijamin 100%.`,
+        structure: `Modal (should) + be + Adjective`,
+        ieltsNote: `Pilihan alami dalam IELTS Task 2 untuk memprediksi dampak positif dari solusi yang Anda usulkan.`
+      },
+      {
+        sentence: `The policy <strong>may</strong> be effective.`,
+        type: `Epistemic Hedge (Kemungkinan <50%)`,
+        certainty: 45,
+        barColor: `var(--data-2)`,
+        meaning: `Kebijakan tersebut <strong>mungkin efektif</strong>, tetapi penutur sengaja menahan klaim karena bukti belum cukup atau hasilnya bergantung pada faktor lain.`,
+        structure: `Modal (may) + be + Adjective`,
+        ieltsNote: `Perangkat hedging utama untuk menghindari klaim absolut saat membahas dampak kebijakan yang kompleks.`
+      },
+      {
+        sentence: `The policy <strong>can't</strong> be effective.`,
+        type: `Epistemic Negative Deduction (~99% Yakin Tidak)`,
+        certainty: 10,
+        barColor: `var(--error)`,
+        meaning: `Menurut penalaran logis dan bukti saat ini, <strong>mustahil / tidak mungkin</strong> kebijakan tersebut efektif (misalnya karena tidak ada penegakan aturan).`,
+        structure: `Modal (can't) + be + Adjective`,
+        ieltsNote: `Jebakan umum: untuk deduksi negatif ("pasti tidak"), gunakan "can't" atau "couldn't"—JANGAN pernah memakai "mustn't".`
+      }
+    ];
+
+    const modalFunctionsData = [
+      { id: 1, axis: `dynamic`, axisLabel: `Dynamic`, title: `Ability`, modals: `can, could, be able to`, example: `Automated systems <strong>can process</strong> large datasets rapidly.`, note: `Gunakan <em>be able to</em> setelah modal lain atau pada perfect tense (<em>has been able to</em>).` },
+      { id: 2, axis: `deontic`, axisLabel: `Deontic`, title: `Permission`, modals: `can, could, may`, example: `Researchers <strong>may access</strong> the archive with prior approval.`, note: `<em>May</em> paling formal dalam dokumen akademik; <em>can</em> umum dalam konteks regulasi.` },
+      { id: 3, axis: `deontic`, axisLabel: `Deontic`, title: `Request`, modals: `can, could, would, will`, example: `<strong>Could</strong> you clarify the methodology used in Table 2?`, note: `<em>Could</em> dan <em>would</em> terdengar lebih sopan dan profesional daripada <em>can/will</em>.` },
+      { id: 4, axis: `epistemic`, axisLabel: `Epistemic`, title: `Possibility`, modals: `may, might, could`, example: `Higher fuel taxes <strong>might encourage</strong> commuters to use trains.`, note: `Ketiganya menyatakan peluang (&lt;50%) tanpa kepastian penuh; sangat vital untuk hedging.` },
+      { id: 5, axis: `epistemic`, axisLabel: `Epistemic`, title: `Probability`, modals: `should, ought to, must`, example: `The revised curriculum <strong>should improve</strong> literacy rates.`, note: `<em>Should / ought to</em> menyatakan ekspektasi logis di masa kini atau masa depan (~90%).` },
+      { id: 6, axis: `epistemic`, axisLabel: `Epistemic`, title: `Certainty &amp; Deduction`, modals: `must, can't, couldn't`, example: `He <strong>can't have finished</strong> the report; he only arrived five minutes ago.`, note: `Positif pakai <em>must</em>; negatif pakai <em>can't / couldn't</em> (bukan <em>mustn't</em>).` },
+      { id: 7, axis: `deontic`, axisLabel: `Deontic`, title: `Obligation`, modals: `must, have to, need to`, example: `Public institutions <strong>have to</strong> publish annual audit reports.`, note: `<em>Must</em> sering bernuansa keharusan internal/penulis; <em>have to</em> lebih merujuk pada aturan eksternal.` },
+      { id: 8, axis: `deontic`, axisLabel: `Deontic`, title: `Prohibition`, modals: `mustn't, can't, may not`, example: `Candidates <strong>must not</strong> bring electronic devices into the hall.`, note: `<em>Mustn't</em> berarti larangan mutlak—berbeda total dari <em>don't have to</em>.` },
+      { id: 9, axis: `deontic`, axisLabel: `Deontic`, title: `Lack of Obligation`, modals: `don't have to, needn't`, example: `You <strong>didn't have to</strong> pay a deposit; attendance was free.`, note: `Menyatakan tidak perlu/tidak wajib. Di masa lalu: <em>didn't have to</em> (tidak wajib dan tidak dilakukan).` },
+      { id: 10, axis: `deontic`, axisLabel: `Deontic`, title: `Advice &amp; Recommendation`, modals: `should, ought to, had better`, example: `Local authorities <strong>should invest</strong> in flood defences.`, note: `<em>Had better</em> menyiratkan peringatan konsekuensi buruk jika diabaikan (kurang cocok untuk esai formal, lebih pas untuk lisan/peringatan).` },
+      { id: 11, axis: `dynamic`, axisLabel: `Dynamic`, title: `Willingness`, modals: `will, would, shall`, example: `Many consumers <strong>would pay</strong> more for ethically sourced goods.`, note: `Dalam bentuk lampau/hipotetis, <em>would</em> menandai kesediaan bersyarat; <em>shall</em> untuk tawaran formal dengan <em>I/we</em>.` },
+      { id: 12, axis: `epistemic`, axisLabel: `Epistemic`, title: `Prediction &amp; Expectation`, modals: `will, would, should, may`, example: `Urban populations <strong>will likely</strong> exceed 70% by 2050.`, note: `<em>Will</em> menyatakan prediksi tanpa keraguan, sedangkan <em>would</em> dan <em>may</em> meredam kepastian prediksi tersebut.` }
+    ];
+
+    const modalBuilderData = {
+      'simple|active|deduction': {
+        formula: `Subject + must / can't + V1 (atau be + Adj/Noun)`,
+        example: `They are almost identical. They <strong>must be</strong> sisters. / He <strong>can't know</strong> many people yet.`,
+        note: `Menyatakan kesimpulan logis tentang keadaan sekarang berdasarkan bukti langsung.`
+      },
+      'simple|passive|deduction': {
+        formula: `Subject + must / can't + be + V3`,
+        example: `With such high error rates, the sensors <strong>must be calibrated</strong> incorrectly.`,
+        note: `Menggabungkan deduksi kuat dengan fokus pada objek yang menerima perlakuan.`
+      },
+      'simple|active|possibility': {
+        formula: `Subject + may / might / could + V1`,
+        example: `Remote work <strong>could reduce</strong> daily commuting stress for many employees.`,
+        note: `Struktur paling sering dipakai untuk klaim sebab-akibat yang di-hedge dalam IELTS Task 2.`
+      },
+      'simple|passive|possibility': {
+        formula: `Subject + may / might / could + be + V3`,
+        example: `Minor discrepancies <strong>may be explained</strong> by seasonal fluctuations.`,
+        note: `Sangat efektif di bagian Discussion riset untuk mengajukan penjelasan alternatif secara objektif.`
+      },
+      'simple|active|advisability': {
+        formula: `Subject + should / ought to / must + V1`,
+        example: `Schools <strong>ought to teach</strong> financial literacy alongside mathematics.`,
+        note: `<em>Should</em> dan <em>ought to</em> bersifat saran; <em>must</em> menyatakan keharusan mendesak.`
+      },
+      'simple|passive|advisability': {
+        formula: `Subject + should / must / ought to + be + V3`,
+        example: `This book <strong>had better be returned</strong> before Friday. / Children <strong>should be taught</strong> empathy.`,
+        note: `Pasif deontik sangat berguna ketika pelaku kebijakan bersifat umum atau tidak perlu disebutkan.`
+      },
+      'continuous|active|deduction': {
+        formula: `Subject + must / can't + be + V-ing`,
+        example: `Can you hear the shouting? Our neighbours <strong>must be arguing</strong> again.`,
+        note: `Digunakan untuk kata kerja dinamis yang diyakini sedang berlangsung tepat saat ini.`
+      },
+      'continuous|passive|deduction': {
+        formula: `Subject + must / can't + be + being + V3 (jarang; hindari jika ada bentuk lebih ringkas)`,
+        example: `Secara alami penulis lebih memilih bentuk aktif atau frasa: <em>The system <strong>must currently be undergoing</strong> maintenance.</em>`,
+        note: `Kombinasi <em>modal + be + being + V3</em> gramatikal tetapi terasa berat; dalam IELTS sebaiknya gunakan <em>must currently be + V-ing</em>.`
+      },
+      'continuous|active|possibility': {
+        formula: `Subject + may / might / could + be + V-ing`,
+        example: `Tom isn't at the office. He <strong>might be working</strong> from home today.`,
+        note: `Menyatakan kemungkinan aktivitas yang sedang berlangsung sekarang.`
+      },
+      'continuous|passive|possibility': {
+        formula: `Subject + may / might / could + be + being + V3 (jarang)`,
+        example: `<em>The proposal <strong>may still be under review</strong></em> (lebih idiomatis daripada <em>may be being reviewed</em>).`,
+        note: `Gunakan frasa preposisi atau klausa aktif agar kalimat tetap jernih.`
+      },
+      'continuous|active|advisability': {
+        formula: `Subject + should / ought to + be + V-ing`,
+        example: `Instead of delaying, policymakers <strong>should be investing</strong> in grid resilience now.`,
+        note: `Menekankan tindakan yang seharusnya sedang dilakukan pada saat ini, tetapi belum atau kurang dilakukan.`
+      },
+      'continuous|passive|advisability': {
+        formula: `Subject + should + be + being + V3 (jarang) -> ubah ke aktif atau simple passive`,
+        example: `Lebih alami: <em>More resources <strong>should currently be allocated</strong> to rural clinics.</em>`,
+        note: `Menjaga kalimat ringkas dengan simple passive + keterangan waktu <em>currently</em>.`
+      },
+      'perfect|active|deduction': {
+        formula: `Subject + must / can't / couldn't + have + V3`,
+        example: `She <strong>can't have passed</strong> the test; she didn't even open the books.`,
+        note: `Deduksi kuat tentang peristiwa yang sudah selesai di masa lampau.`
+      },
+      'perfect|passive|deduction': {
+        formula: `Subject + must / can't + have been + V3`,
+        example: `The sharp drop in errors <strong>must have been caused</strong> by the software patch.`,
+        note: `Menyimpulkan penyebab lampau secara objektif ketika fokusnya pada dampak.`
+      },
+      'perfect|active|possibility': {
+        formula: `Subject + may / might / could + have + V3`,
+        example: `Early migrants <strong>may have followed</strong> coastal routes rather than inland trails.`,
+        note: `Sangat umum dalam bacaan sejarah atau arkeologi (IELTS Reading) untuk hipotesis masa lalu.`
+      },
+      'perfect|passive|possibility': {
+        formula: `Subject + may / might / could + have been + V3`,
+        example: `Several respondents <strong>might have been influenced</strong> by interviewer bias.`,
+        note: `Standar emas untuk mengevaluasi kelemahan metodologi penelitian lampau.`
+      },
+      'perfect|active|advisability': {
+        formula: `Subject + should / ought to + have + V3`,
+        example: `Authorities <strong>ought to have anticipated</strong> the surge in housing demand.`,
+        note: `Menyatakan kritik atau penyesalan terhadap tindakan yang seharusnya dilakukan di masa lalu tetapi terlewat.`
+      },
+      'perfect|passive|advisability': {
+        formula: `Subject + should / ought to + have been + V3`,
+        example: `Sensitive personal records <strong>should have been encrypted</strong> before the transfer.`,
+        note: `Mengkritik kelalaian prosedur lampau secara impersonal.`
+      },
+      'perfect-cont|active|deduction': {
+        formula: `Subject + must / can't + have been + V-ing`,
+        example: `Her hands were covered in soil; she <strong>must have been working</strong> in the garden.`,
+        note: `Menyimpulkan aktivitas yang berlangsung terus-menerus sebelum suatu momen di masa lalu.`
+      },
+      'perfect-cont|passive|deduction': {
+        formula: `Gunakan bentuk aktif atau perfect passive sederhana`,
+        example: `<em>The building <strong>must have been undergoing</strong> renovation for months.</em>`,
+        note: `Bahasa Inggris akademis menghindari <em>have been being + V3</em>.`
+      },
+      'perfect-cont|active|possibility': {
+        formula: `Subject + may / might / could + have been + V-ing`,
+        example: `The two teams <strong>might have been testing</strong> incompatible protocols all along.`,
+        note: `Menunjukkan kemungkinan proses berkelanjutan di masa lampau.`
+      },
+      'perfect-cont|passive|possibility': {
+        formula: `Gunakan perfect passive atau aktif`,
+        example: `<em>The water supply <strong>could have been contaminated</strong> over several weeks.</em>`,
+        note: `Lebih ringkas dan terbaca alami dalam laporan ilmiah.`
+      },
+      'perfect-cont|active|advisability': {
+        formula: `Subject + should / ought to + have been + V-ing`,
+        example: `Companies <strong>should have been monitoring</strong> emissions long before the mandate took effect.`,
+        note: `Menyatakan proses berkelanjutan yang semestinya sudah berjalan sejak lama.`
+      },
+      'perfect-cont|passive|advisability': {
+        formula: `Gunakan perfect passive sederhana`,
+        example: `<em>Emissions <strong>should have been monitored</strong> continuously prior to the mandate.</em>`,
+        note: `Hindari penumpukan auxiliary pada bentuk pasif.`
+      }
+    };
+
+    const hedgeScenarios = [
+      {
+        raw: `Digital banking improves customer satisfaction.`,
+        rawNote: `Terlalu mutlak: menyiratkan digital banking selalu meningkatkan kepuasan untuk semua nasabah tanpa syarat.`,
+        modal: `Digital banking <span class="hl-modal">may</span> <span class="hl-hedge">help to improve</span> customer satisfaction.`,
+        modalNote: `Penambahan modal <em>may</em> dan kata kerja parsial <em>help to</em> langsung menahan klaim kausalitas absolut.`,
+        balanced: `Digital banking <span class="hl-hedge">appears to</span> improve customer satisfaction <span class="hl-hedge">for many users</span>, <span class="hl-hedge">although</span> its impact <span class="hl-modal">may</span> depend on digital literacy.`,
+        balancedNote: `Menggabungkan lexical verb (<em>appears to</em>), quantifier limitation (<em>for many users</em>), dan qualification clause (<em>although... may</em>). Akurat untuk IELTS Band 8+.`,
+        over: `<span class="hl-hedge">It could perhaps possibly seem that</span> digital banking <span class="hl-modal">might</span> <span class="hl-hedge">to some small extent arguably</span> improve satisfaction.`,
+        overNote: `Over-hedging: empat penahan ditumpuk sekaligus sehingga kalimat kehilangan kejelasan dan kredibilitas.`
+      },
+      {
+        raw: `Technology makes people lazy and ruins social life.`,
+        rawNote: `Generalisasi ekstrem dengan kata kerja kausal absolut (<em>makes</em>, <em>ruins</em>) tanpa batasan konteks.`,
+        modal: `Technology <span class="hl-modal">can</span> <span class="hl-hedge">tend to</span> make some people less physically active.`,
+        modalNote: `Mengganti kata emosional (<em>lazy</em>) dan menambahkan <em>can tend to</em> membuat pernyataan jauh lebih terukur.`,
+        balanced: `Excessive reliance on digital devices <span class="hl-hedge">tends to</span> reduce face-to-face interaction <span class="hl-hedge">in certain contexts</span>, <span class="hl-hedge">particularly</span> among younger users.`,
+        balancedNote: `Menggunakan lexical verb (<em>tends to</em>) dan scope limitation (<em>in certain contexts, particularly among...</em>) serta nominalisasi yang presisi.`,
+        over: `Technology <span class="hl-modal">might</span> <span class="hl-hedge">presumably possibly</span> appear to <span class="hl-hedge">partly</span> reduce social interaction <span class="hl-hedge">maybe</span>.`,
+        overNote: `Menumpuk <em>might + presumably + possibly + appear to + maybe</em> membuat argumen terdengar tidak yakin pada datanya sendiri.`
+      },
+      {
+        raw: `Everyone knows that long working hours destroy employees' health.`,
+        rawNote: `Mengandung eksagerasi (<em>Everyone knows</em>) dan kata kerja absolut (<em>destroy</em>)—pola khas Band 5.5–6.0.`,
+        modal: `Long working hours <span class="hl-modal">may</span> <span class="hl-hedge">contribute to</span> poorer health outcomes.`,
+        modalNote: `Menghapus <em>Everyone knows</em> dan mengganti <em>destroy</em> dengan kombinasi modal + <em>contribute to</em> (kausalitas parsial).`,
+        balanced: `<span class="hl-report">Research suggests that</span> sustained long working hours <span class="hl-modal">may</span> <span class="hl-hedge">adversely affect</span> employees' well-being <span class="hl-hedge">over time</span>.`,
+        balancedNote: `Menggabungkan atribut sumber (<em>Research suggests</em>), modal hedge (<em>may</em>), dan batasan temporal (<em>over time</em>).`,
+        over: `<span class="hl-hedge">It is tentatively assumed that</span> long hours <span class="hl-modal">could</span> <span class="hl-hedge">theoretically perhaps</span> affect health <span class="hl-hedge">in rare cases</span>.`,
+        overNote: `Melemahkan temuan kesehatan kerja yang sebenarnya sudah didukung bukti cukup kuat.`
+      },
+      {
+        raw: `Cross-border food distribution increases environmental damage.`,
+        rawNote: `Klaim valid secara tematik (dari catatan Task 2), tetapi masih menyatakan peningkatan kerusakan secara mutlak tanpa pembanding.`,
+        modal: `Cross-border food distribution <span class="hl-modal">can</span> <span class="hl-hedge">potentially</span> increase environmental impact.`,
+        modalNote: `Menggunakan modal generalisasi <em>can</em> dan adverbia <em>potentially</em>.`,
+        balanced: `<span class="hl-hedge">It is estimated that</span> long-distance food distribution <span class="hl-hedge">generally</span> generates <span class="hl-hedge">comparatively</span> higher carbon emissions, <span class="hl-hedge">depending on</span> transport modes.`,
+        balancedNote: `Memadukan passive hedge (<em>It is estimated that</em>), adverbia frekuensi &amp; komparatif (<em>generally, comparatively</em>), dan kualifikasi syarat.`,
+        over: `Cross-border food distribution <span class="hl-modal">might</span> <span class="hl-hedge">seemingly possibly</span> cause <span class="hl-hedge">roughly some</span> environmental issues.`,
+        overNote: `Terlalu banyak hedge dan kata benda kabur (<em>issues</em>) mengurangi ketajaman argumen.`
+      }
+    ];
+
+    const reportingStanceData = [
+      {
+        stance: `neutral`,
+        tag: `Netral / Deskriptif`,
+        tagClass: `tag-slate`,
+        verbs: `state, report, note, mention, explain, describe, observe, outline`,
+        example: `The Benson Report <strong>notes</strong> that urban rail ridership rose by 14% after fare integration.`,
+        usage: `Dipakai saat Anda menyajikan fakta, prosedur, atau ringkasan sumber tanpa menilai benar-salahnya klaim.`
+      },
+      {
+        stance: `tentative`,
+        tag: `Tentatif / Hati-hati`,
+        tagClass: `tag`,
+        verbs: `suggest, indicate, imply, propose, hypothesize, speculate`,
+        example: `Preliminary findings <strong>indicate</strong> that flexible schedules <strong>may</strong> lower staff turnover.`,
+        usage: `Memperkuat fungsi hedging: menandai bahwa data mengarah pada kesimpulan tertentu, tetapi belum konklusif.`
+      },
+      {
+        stance: `strong`,
+        tag: `Kuat / Mendukung`,
+        tagClass: `tag tag-positive`,
+        verbs: `demonstrate, prove, establish, confirm, show, reveal, highlight`,
+        example: `Longitudinal data <strong>demonstrate</strong> that early literacy interventions yield lasting gains.`,
+        usage: `Gunakan hanya ketika bukti empiris memang kokoh dan Anda mendukung validitas temuan tersebut.`
+      },
+      {
+        stance: `distancing`,
+        tag: `Kritis / Menjaga Jarak`,
+        tagClass: `tag tag-error`,
+        verbs: `claim, allege, contend, assert, assume`,
+        example: `Advocates of longer hours <strong>claim</strong> that extended desk time always raises output; however, this logic breaks down in cognitive work.`,
+        usage: `Menunjukkan bahwa klaim itu milik pihak lain dan Anda belum tentu menyetujuinya—ideal untuk memperkenalkan argumen lawan sebelum membantahnya.`
+      }
+    ];
+
+    const rvPatternsData = [
+      {
+        label: `1. Verb + that-clause (Indicative)`,
+        formula: `Reporting Verb + that + Subject + Verb (tense biasa)`,
+        members: `admit, agree, claim, complain, decide, deny, explain, insist, promise, recommend, say`,
+        good: `Experts <strong>admit that</strong> it will take a long time to develop a scalable solution.`,
+        wrong: `Experts admitted me that it takes time.`,
+        fix: `Gunakan <em>admit + that</em> (tanpa objek orang langsung) atau gunakan <em>tell/assure + object + that</em>.`
+      },
+      {
+        label: `2. Verb + that + Subjunctive`,
+        formula: `Reporting Verb + that + Subject + Base Verb (V1 tanpa -s / -ed)`,
+        members: `advise, ask, command, demand, insist, order, propose, recommend, request, suggest, urge`,
+        good: `Steiner <strong>demanded that</strong> the government <strong>investigate</strong> the issue immediately.`,
+        wrong: `We suggest that she reads the documents / We suggest her to read.`,
+        fix: `Setelah <em>suggest / demand / recommend + that</em>, gunakan kata kerja dasar (<em>read</em>, bukan <em>reads</em>) dan jangan pakai <em>suggest + someone + to V1</em>.`
+      },
+      {
+        label: `3. Verb + Object + that-clause`,
+        formula: `Reporting Verb + Object (orang) + that + Clause`,
+        members: `assure, persuade, remind, tell, warn`,
+        good: `Gairola <strong>warned ministers that</strong> the fiscal situation was critical.`,
+        wrong: `He said me that the report was ready.`,
+        fix: `<em>Tell, assure, remind, warn</em> WAJIB memiliki objek sebelum <em>that</em>; <em>say</em> tidak menerima objek langsung (<em>said to me</em> atau langsung <em>said that</em>).`
+      },
+      {
+        label: `4. Verb + (Object) + to-infinitive`,
+        formula: `Verb + to V1 (offer, promise, refuse) | Verb + Object + to V1 (advise, ask, persuade, remind, tell, warn)`,
+        members: `offer, promise, refuse, agree, threaten | advise, ask, encourage, order, persuade, remind, tell, warn`,
+        good: `She <strong>told me to watch</strong> the briefing. / The committee <strong>refused to delay</strong> the vote.`,
+        wrong: `They suggested me to find another source.`,
+        fix: `<em>Suggest</em> dan <em>explain</em> tidak masuk pola <em>object + to V1</em>; ganti menjadi <em>advised me to find</em> atau <em>suggested that I find</em>.`
+      },
+      {
+        label: `5. Verb + V-ing (Gerund)`,
+        formula: `Reporting Verb + (not) V-ing`,
+        members: `admit, deny, mention, recommend, suggest`,
+        good: `Computer scientists <strong>admit not knowing</strong> where the faulty data originated.`,
+        wrong: `She recommends to wait for the official refund.`,
+        fix: `Kelompok <em>admit, deny, recommend, suggest</em> diikuti gerund (-ing) jika langsung bertemu kata kerja kedua.`
+      },
+      {
+        label: `6. Verb + Preposition + V-ing`,
+        formula: `Reporting Verb + Preposition + (not) V-ing`,
+        members: `apologise for, complain about, confess to, insist on, object to, warn against, admit to`,
+        good: `Two organisations <strong>apologised for not being</strong> present at the hearing.`,
+        wrong: `They will never admit to not know the answer.`,
+        fix: `Setiap kata kerja setelah preposisi (termasuk <em>to</em> pada <em>admit to / object to / confess to</em>) wajib berbentuk <strong>-ing</strong>.`
+      },
+      {
+        label: `7. Verb + Object + Prep. + V-ing`,
+        formula: `Reporting Verb + Object + Preposition + V-ing`,
+        members: `accuse (of), blame (for), congratulate (on), thank (for)`,
+        good: `Parents <strong>blame schools for not doing</strong> enough to tackle bullying.`,
+        wrong: `He admitted of stealing the book.`,
+        fix: `<em>Accuse</em> berpasangan dengan <em>someone + of + V-ing</em>, bukan <em>admit of</em>.`
+      },
+      {
+        label: `8. Passive Reporting (Distancing)`,
+        formula: `It + be + V3 + that... | Subject + be + V3 + to V1 / to have V3`,
+        members: `believe, claim, consider, estimate, expect, know, report, say, think, understand`,
+        good: `Charles Darwin <strong>is widely reported to have worked</strong> only about four hours a day.`,
+        wrong: `Darwin is reported that he worked four hours.`,
+        fix: `Pilih antara <em>It is reported that Darwin worked...</em> ATAU <em>Darwin is reported to have worked...</em>—jangan campur keduanya.`
+      }
+    ];
+
+    const paragraphVersions = {
+      raw: {
+        html: `<p class="claim-sentence" style="font-size:1.1rem; font-weight:500;">Everyone knows that long working days are never productive. Nobody can concentrate for eight hours, and <span class="hl-report" data-layer="report">Darwin worked</span> only four hours a day. This <span class="hl-hedge" data-layer="hedge">proves</span> that companies <span class="hl-modal" data-layer="modal">must</span> cut working hours immediately so workers <span class="hl-modal" data-layer="modal">will</span> be happier.</p>`,
+        notes: `<strong>Kelemahan Draf (Band 5.5&ndash;6.0):</strong> Menggunakan klaim absolut (<em>Everyone knows, never, Nobody</em>), menyebutkan klaim historis Darwin seolah fakta pasti tanpa atribusi sumber (<em>Darwin worked</em>), meloncat ke kata <em>proves</em>, dan memaksakan solusi dengan <em>must ... immediately</em>.`
+      },
+      band8: {
+        html: `<p class="claim-sentence" style="font-size:1.1rem; font-weight:500;">Moreover, long working days <span class="hl-hedge" data-layer="hedge">are rarely</span> productive. <span class="hl-hedge" data-layer="hedge">Most people</span> <span class="hl-modal" data-layer="modal">cannot</span> sustain deep concentration for more than a few hours at a stretch, and in an age of increasing automation, <span class="hl-hedge" data-layer="hedge">many</span> routine tasks no longer require eight hours of human effort. Charles Darwin, for example, <span class="hl-report" data-layer="report">is widely reported to have worked</span> for only <span class="hl-hedge" data-layer="hedge">about</span> four hours a day, which <span class="hl-report" data-layer="report">suggests</span> that sustained output <span class="hl-hedge" data-layer="hedge">depends more on</span> focus than on the number of hours spent at a desk.</p>`,
+        notes: `<strong>Kekuatan Revisi (Band 8.0+):</strong> Menggunakan adverbia frekuensi (<em>rarely</em>), pembatas kuantitas (<em>Most people, many</em>), modal kemampuan realistis (<em>cannot</em>), passive reporting untuk menjaga akurasi klaim historis (<em>is widely reported to have worked</em>), hedging perkiraan (<em>about</em>), serta reporting verb tentatif (<em>suggests</em>) untuk menarik kesimpulan yang terkalibrasi.`
+      }
+    };
+
+    const quizQuestions = [
+      {
+        tag: `MODALS &bull; EPISTEMIC VS DEONTIC`,
+        q: `Manakah kalimat yang menyatakan <strong>deduksi negatif kuat (~99% yakin tidak benar)</strong> mengenai peristiwa masa lalu?`,
+        options: [
+          `She mustn't have passed the exam because she didn't study.`,
+          `She can't have passed the exam; she didn't even open the books.`,
+          `She doesn't have to have passed the exam yet.`,
+          `She shouldn't have passed the exam last week.`
+        ],
+        correct: 1,
+        explain: `Untuk deduksi negatif masa lalu ("mustahil dia lulus"), gunakan <strong>can't / couldn't + have + V3</strong>. <em>Mustn't</em> dipakai untuk larangan (deontic), bukan deduksi, sedangkan <em>shouldn't have V3</em> menyatakan penyesalan atau ketidakpantasan.`
+      },
+      {
+        tag: `MODALS &bull; TATA BAHASA &amp; SEMI-MODALS`,
+        q: `Pilih kalimat yang paling tepat secara tata bahasa untuk menyatakan kemungkinan keharusan di masa depan:`,
+        options: [
+          `We might have to cancel the conference if funding falls.`,
+          `We might must cancel the conference if funding falls.`,
+          `We might to have cancel the conference if funding falls.`,
+          `We are might able to cancel the conference if funding falls.`
+        ],
+        correct: 0,
+        explain: `Dua modal murni tidak boleh berdampingan (<em>might must</em> salah). Gunakan kombinasi <strong>modal + semi-modal</strong>: <em>might have to cancel</em> atau <em>might be able to cancel</em>.`
+      },
+      {
+        tag: `MODALS &bull; KONDISIONAL &amp; PASIF`,
+        q: `Perbaiki kalimat berikut untuk konteks esai Task 2 tentang otomatisasi: <em>&ldquo;If factories hadn't automated, thousands of workers still have their jobs today.&rdquo;</em>`,
+        options: [
+          `If factories didn't automate, workers will still have their jobs today.`,
+          `If factories wouldn't have automated, workers would still have their jobs today.`,
+          `If factories hadn't automated, thousands of workers would still have their jobs today.`,
+          `If factories hadn't automated, workers would have still had their jobs today.`
+        ],
+        correct: 2,
+        explain: `Ini adalah <strong>Mixed Conditional (3/2)</strong>: sebab imajiner di masa lalu (<em>hadn't automated</em>) dengan akibat yang masih terasa sekarang (<em>would still have ... today</em>).`
+      },
+      {
+        tag: `HEDGING &bull; BAND 8 CALIBRATION`,
+        q: `Manakah versi kalimat yang paling seimbang (tidak <em>under-hedged</em> dan tidak <em>over-hedged</em>) untuk esai akademik?`,
+        options: [
+          `Everyone knows that remote work always destroys company culture.`,
+          `It could possibly perhaps seem that remote work might theoretically affect culture.`,
+          `Remote work tends to weaken spontaneous collaboration in some teams, although productivity may rise.`,
+          `Remote work proves that offices are completely useless in modern economies.`
+        ],
+        correct: 2,
+        explain: `Opsi C memadukan <em>lexical verb</em> (<em>tends to</em>), pembatas lingkup (<em>in some teams</em>), dan kualifikasi modal (<em>although ... may rise</em>) secara alami tanpa menumpuk hedge berlebihan.`
+      },
+      {
+        tag: `HEDGING &bull; KORELASI VS KAUSALITAS`,
+        q: `Sebuah survei menunjukkan kota dengan lebih banyak jalur sepeda memiliki tingkat obesitas lebih rendah. Kalimat mana yang paling tepat menghindari jebakan kausalitas mutlak?`,
+        options: [
+          `Building cycle lanes immediately eliminates obesity in all cities.`,
+          `The presence of cycle lanes appears to be associated with lower obesity rates in the surveyed cities.`,
+          `Cycle lanes force residents to exercise every morning.`,
+          `Obesity can never occur in cities that have cycle lanes.`
+        ],
+        correct: 1,
+        explain: `Data survei observasional menunjukkan korelasi, bukan kausalitas mutlak. Frasa <em>appears to be associated with</em> + pembatas lingkup <em>in the surveyed cities</em> sangat presisi.`
+      },
+      {
+        tag: `REPORTING VERBS &bull; SUBJUNCTIVE`,
+        q: `Lengkapi kalimat laporan formal berikut: <em>&ldquo;The committee strongly recommended that the ministry ______ the regulation before June.&rdquo;</em>`,
+        options: [
+          `revise`,
+          `revises`,
+          `to revise`,
+          `revising`
+        ],
+        correct: 0,
+        explain: `Setelah kata kerja bermakna tuntutan atau saran (<em>recommend, suggest, demand, insist</em>) + <em>that</em>, penulisan akademik formal memakai <strong>subjunctive</strong> berupa kata kerja dasar tanpa <em>-s</em>: <em>that the ministry revise</em>.`
+      },
+      {
+        tag: `REPORTING VERBS &bull; POLA PREPOSISI`,
+        q: `Manakah struktur kalimat yang benar secara tata bahasa?`,
+        options: [
+          `The auditor admitted of falsifying the quarterly figures.`,
+          `The report accused the firm of concealing environmental data.`,
+          `The consultant suggested us to adopt a new pricing model.`,
+          `The spokesperson told that the merger would proceed.`
+        ],
+        correct: 1,
+        explain: `<em>Accuse + object + of + V-ing</em> benar. Kesalahan pada opsi lain: <em>admit</em> tidak memakai <em>of</em>; <em>suggest</em> tidak memakai <em>object + to V1</em>; <em>tell</em> wajib diikuti objek sebelum <em>that</em>.`
+      },
+      {
+        tag: `REPORTING VERBS &bull; PASSIVE DISTANCING`,
+        q: `Ubah kalimat aktif berikut menjadi <em>personal passive reporting</em> untuk peristiwa masa lalu: <em>&ldquo;Historians think the manuscript was written in 1595.&rdquo;</em>`,
+        options: [
+          `The manuscript is thought to be written in 1595.`,
+          `The manuscript is thought that it was written in 1595.`,
+          `The manuscript is thought to have been written in 1595.`,
+          `The manuscript was thought to write in 1595.`
+        ],
+        correct: 2,
+        explain: `Untuk melaporkan peristiwa lampau setelah <em>passive reporting verb</em> masa kini (<em>is thought</em>), gunakan <strong>perfect passive infinitive</strong>: <em>to have been written</em>.`
+      }
+    ];
+
+    // =========================================================
+    // STATE
+    // =========================================================
+    let currentHedgeLevel = `modal`;
+    let currentParagraphMode = `band8`;
+    const activeLayers = { modal: true, hedge: true, report: true };
+    const quizAnswers = {};
+
+    // =========================================================
+    // FUNCTIONS (Hoisted function declarations for all handlers)
+    // =========================================================
+
+    function selectPolicy(idx) {
+      const item = policyScenarios[idx];
+      if (!item) return;
+
+      for (let i = 0; i < policyScenarios.length; i++) {
+        const btn = document.getElementById(`policy-btn-${i}`);
+        if (btn) {
+          if (i === idx) btn.classList.add(`is-selected`);
+          else btn.classList.remove(`is-selected`);
+        }
+      }
+
+      const detail = document.getElementById(`policy-detail`);
+      if (!detail) return;
+      detail.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-xs);">
+          <span class="tag tag-slate">${item.type}</span>
+          <span class="index-num">KEKUATAN KLAIM: ${item.certainty}%</span>
+        </div>
+        <p style="font-family:var(--font-headline); font-size:1.25rem; margin:var(--space-sm) 0;">${item.sentence}</p>
+        <div class="meter-track" aria-hidden="true">
+          <div class="meter-fill" style="width:${item.certainty}%; background-color:${item.barColor};"></div>
+        </div>
+        <p style="margin:var(--space-sm) 0; font-size:0.95rem;">${item.meaning}</p>
+        <p style="margin:0 0 var(--space-sm);"><span class="mono-formula">${item.structure}</span></p>
+        <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);"><strong>Catatan IELTS:</strong> ${item.ieltsNote}</p>
+      `;
+    }
+
+    function filterModalFunctions(axis, btnEl) {
+      const container = document.getElementById(`modal-functions-grid`);
+      if (!container) return;
+
+      if (btnEl && btnEl.parentElement) {
+        const buttons = btnEl.parentElement.querySelectorAll(`button`);
+        buttons.forEach(function (b) { b.classList.remove(`is-active`); });
+        btnEl.classList.add(`is-active`);
+      }
+
+      const items = axis === `all`
+        ? modalFunctionsData
+        : modalFunctionsData.filter(function (d) { return d.axis === axis; });
+
+      container.innerHTML = items.map(function (d) {
+        const tagClass = d.axis === `epistemic` ? `tag` : (d.axis === `deontic` ? `tag tag-slate` : `tag tag-positive`);
+        return `
+          <article class="figure-card-compact">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs); margin-bottom:var(--space-xs);">
+              <span class="index-num">${d.id < 10 ? `0` + d.id : d.id} &bull; ${d.title.toUpperCase()}</span>
+              <span class="${tagClass}">${d.axisLabel}</span>
+            </div>
+            <p style="margin:0 0 var(--space-xs);"><span class="mono-formula">${d.modals}</span></p>
+            <p style="margin:0 0 var(--space-xs); font-size:0.95rem;">${d.example}</p>
+            <p style="margin:0; font-size:0.87rem; color:var(--on-surface-variant);">${d.note}</p>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function updateModalBuilder() {
+      const timeEl = document.getElementById(`sel-modal-time`);
+      const voiceEl = document.getElementById(`sel-modal-voice`);
+      const intentEl = document.getElementById(`sel-modal-intent`);
+      const outEl = document.getElementById(`modal-builder-output`);
+      if (!timeEl || !voiceEl || !intentEl || !outEl) return;
+
+      const key = `${timeEl.value}|${voiceEl.value}|${intentEl.value}`;
+      const data = modalBuilderData[key];
+      if (!data) return;
+
+      outEl.innerHTML = `
+        <div class="dossier-meta" style="margin-bottom:var(--space-xs);">RUMUS STRUKTUR TERPILIH</div>
+        <p style="margin:0 0 var(--space-sm);"><span class="mono-formula" style="font-size:0.95rem;">${data.formula}</span></p>
+        <p style="font-family:var(--font-headline); font-size:1.18rem; margin:0 0 var(--space-sm);">${data.example}</p>
+        <p style="margin:0; font-size:0.92rem; color:var(--on-surface-variant);"><strong>Penjelasan:</strong> ${data.note}</p>
+      `;
+    }
+
+    function setHedgeLevel(level) {
+      currentHedgeLevel = level;
+      const levels = [`raw`, `modal`, `balanced`, `over`];
+      levels.forEach(function (lv) {
+        const btn = document.getElementById(`hlevel-${lv}`);
+        if (btn) {
+          if (lv === level) btn.classList.add(`is-active`);
+          else btn.classList.remove(`is-active`);
+        }
+      });
+      updateHedgeWorkbench();
+    }
+
+    function updateHedgeWorkbench() {
+      const sel = document.getElementById(`sel-hedge-topic`);
+      const out = document.getElementById(`hedge-output`);
+      if (!sel || !out) return;
+
+      const idx = parseInt(sel.value, 10) || 0;
+      const item = hedgeScenarios[idx];
+      if (!item) return;
+
+      let sentence = item.balanced;
+      let note = item.balancedNote;
+      let badgeText = `TERKALIBRASI BAND 8+`;
+      let badgeClass = `tag tag-positive`;
+      let borderCol = `var(--positive)`;
+      let strengthPct = 68;
+
+      if (currentHedgeLevel === `raw`) {
+        sentence = item.raw;
+        note = item.rawNote;
+        badgeText = `UNDER-HEDGED (TERLALU ABSOLUT)`;
+        badgeClass = `tag tag-error`;
+        borderCol = `var(--error)`;
+        strengthPct = 100;
+      } else if (currentHedgeLevel === `modal`) {
+        sentence = item.modal;
+        note = item.modalNote;
+        badgeText = `HEDGING DASAR (MODAL + VERB)`;
+        badgeClass = `tag`;
+        borderCol = `var(--data-2)`;
+        strengthPct = 78;
+      } else if (currentHedgeLevel === `over`) {
+        sentence = item.over;
+        note = item.overNote;
+        badgeText = `OVER-HEDGED (TERLALU KABUR)`;
+        badgeClass = `tag tag-error`;
+        borderCol = `var(--error)`;
+        strengthPct = 18;
+      }
+
+      out.style.borderLeftColor = borderCol;
+      out.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+          <span class="${badgeClass}">${badgeText}</span>
+          <span class="index-num">KEKUATAN KLAIM: ${strengthPct}%</span>
+        </div>
+        <p class="claim-sentence">${sentence}</p>
+        <div class="meter-track" aria-hidden="true">
+          <div class="meter-fill" style="width:${strengthPct}%; background-color:${borderCol};"></div>
+        </div>
+        <p style="margin:var(--space-sm) 0 0; font-size:0.94rem; color:var(--on-surface-variant);">${note}</p>
+      `;
+    }
+
+    function filterReportingStance(stance, btnEl) {
+      const grid = document.getElementById(`reporting-stance-grid`);
+      if (!grid) return;
+
+      if (btnEl && btnEl.parentElement) {
+        const buttons = btnEl.parentElement.querySelectorAll(`button`);
+        buttons.forEach(function (b) { b.classList.remove(`is-active`); });
+        btnEl.classList.add(`is-active`);
+      }
+
+      const items = stance === `all`
+        ? reportingStanceData
+        : reportingStanceData.filter(function (d) { return d.stance === stance; });
+
+      grid.innerHTML = items.map(function (d) {
+        return `
+          <article class="figure-card-compact">
+            <div style="margin-bottom:var(--space-xs);"><span class="${d.tagClass}">${d.tag}</span></div>
+            <p style="margin:var(--space-xs) 0; font-family:var(--font-label); font-size:0.84rem; color:var(--secondary); font-weight:600;">${d.verbs}</p>
+            <p style="margin:0 0 var(--space-xs); font-size:0.95rem;">${d.example}</p>
+            <p style="margin:0; font-size:0.87rem; color:var(--on-surface-variant);">${d.usage}</p>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function renderPatternTabs() {
+      const tabsEl = document.getElementById(`rv-pattern-tabs`);
+      if (!tabsEl) return;
+
+      tabsEl.innerHTML = rvPatternsData.map(function (p, i) {
+        const activeClass = i === 0 ? `is-active` : ``;
+        return `<button type="button" class="btn ${activeClass}" id="rv-tab-${i}" onclick="selectRvPattern(${i})">${p.label}</button>`;
+      }).join(``);
+    }
+
+    function selectRvPattern(idx) {
+      const item = rvPatternsData[idx];
+      const detailEl = document.getElementById(`rv-pattern-detail`);
+      if (!item || !detailEl) return;
+
+      for (let i = 0; i < rvPatternsData.length; i++) {
+        const btn = document.getElementById(`rv-tab-${i}`);
+        if (btn) {
+          if (i === idx) btn.classList.add(`is-active`);
+          else btn.classList.remove(`is-active`);
+        }
+      }
+
+      detailEl.innerHTML = `
+        <div class="aside-box">
+          <div class="dossier-meta" style="margin-bottom:var(--space-xs);">POLA SINTAKSIS TERPILIH</div>
+          <p style="margin:0 0 var(--space-sm);"><span class="mono-formula" style="font-size:0.95rem;">${item.formula}</span></p>
+          <p style="margin:0 0 var(--space-md); font-size:0.92rem;"><strong>Kata kerja anggota:</strong> <span style="color:var(--secondary);">${item.members}</span></p>
+          <div class="compare-pair">
+            <div class="box-right"><strong>Benar:</strong> ${item.good}</div>
+            <div class="box-wrong"><strong>Hindari:</strong> <em>${item.wrong}</em></div>
+          </div>
+          <p style="margin:var(--space-sm) 0 0; font-size:0.9rem; color:var(--on-surface-variant);"><strong>Aturan kunci:</strong> ${item.fix}</p>
+        </div>
+      `;
+    }
+
+    function setParagraphMode(mode) {
+      currentParagraphMode = mode;
+      const btnRaw = document.getElementById(`btn-draft-raw`);
+      const btnBand8 = document.getElementById(`btn-draft-band8`);
+      if (btnRaw && btnBand8) {
+        if (mode === `raw`) {
+          btnRaw.classList.add(`is-active`);
+          btnBand8.classList.remove(`is-active`);
+        } else {
+          btnBand8.classList.add(`is-active`);
+          btnRaw.classList.remove(`is-active`);
+        }
+      }
+      renderParagraphStage();
+    }
+
+    function toggleLayer(layerKey) {
+      activeLayers[layerKey] = !activeLayers[layerKey];
+      const btn = document.getElementById(`tog-${layerKey}`);
+      if (btn) {
+        if (activeLayers[layerKey]) btn.classList.add(`is-active`);
+        else btn.classList.remove(`is-active`);
+      }
+      renderParagraphStage();
+    }
+
+    function renderParagraphStage() {
+      const stage = document.getElementById(`paragraph-stage`);
+      const notes = document.getElementById(`paragraph-notes`);
+      if (!stage || !notes) return;
+
+      const data = paragraphVersions[currentParagraphMode];
+      if (!data) return;
+
+      stage.innerHTML = data.html;
+      notes.innerHTML = data.notes;
+
+      const spans = stage.querySelectorAll(`[data-layer]`);
+      spans.forEach(function (sp) {
+        const key = sp.getAttribute(`data-layer`);
+        if (key && !activeLayers[key]) {
+          sp.classList.add(`hl-off`);
+        } else {
+          sp.classList.remove(`hl-off`);
+        }
+      });
+    }
+
+    function renderQuiz() {
+      const list = document.getElementById(`quiz-list`);
+      if (!list) return;
+
+      list.innerHTML = quizQuestions.map(function (q, qIdx) {
+        const answeredIdx = quizAnswers[qIdx];
+        const isAnswered = typeof answeredIdx === `number`;
+
+        const optionsHtml = q.options.map(function (opt, oIdx) {
+          let cls = `quiz-option`;
+          if (isAnswered) {
+            if (oIdx === q.correct) cls += ` is-correct`;
+            else if (oIdx === answeredIdx) cls += ` is-wrong`;
+          }
+          const letter = String.fromCharCode(65 + oIdx);
+          return `
+            <button type="button" class="${cls}" ${isAnswered ? `disabled` : ``} onclick="answerQuiz(${qIdx}, ${oIdx})">
+              <span class="index-num" style="min-width:22px;">${letter}.</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join(``);
+
+        const feedbackHtml = isAnswered
+          ? `<div class="quiz-feedback" style="border-left-color:${answeredIdx === q.correct ? `var(--positive)` : `var(--error)`};">
+              <strong>${answeredIdx === q.correct ? `Tepat.` : `Kurang tepat.`}</strong> ${q.explain}
+             </div>`
+          : ``;
+
+        return `
+          <article class="figure-card-compact" style="border-color:var(--outline-variant);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-xs);">
+              <span class="index-num">SOAL 0${qIdx + 1}</span>
+              <span class="tag tag-slate">${q.tag}</span>
+            </div>
+            <p style="margin:0 0 var(--space-md); font-weight:600;">${q.q}</p>
+            <div style="display:flex; flex-direction:column; gap:var(--space-sm);">
+              ${optionsHtml}
+            </div>
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join(``);
+
+      updateQuizScore();
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      if (typeof quizAnswers[qIdx] === `number`) return;
+      quizAnswers[qIdx] = oIdx;
+      renderQuiz();
+    }
+
+    function updateQuizScore() {
+      const label = document.getElementById(`quiz-progress-label`);
+      if (!label) return;
+      let answered = 0;
+      let score = 0;
+      for (let i = 0; i < quizQuestions.length; i++) {
+        if (typeof quizAnswers[i] === `number`) {
+          answered++;
+          if (quizAnswers[i] === quizQuestions[i].correct) score++;
+        }
+      }
+      label.textContent = `TERJAWAB ${answered} / ${quizQuestions.length} • SKOR: ${score}`;
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik lagi untuk konfirmasi reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Ulangi Kuis`;
+      Object.keys(quizAnswers).forEach(function (k) {
+        delete quizAnswers[k];
+      });
+      renderQuiz();
+    }
+
+    function initRevealObserver() {
+      const sections = document.querySelectorAll(`.reveal-section`);
+      if (!(`IntersectionObserver` in window)) return;
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove(`will-animate`);
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      sections.forEach(function (sec) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top > window.innerHeight * 0.9) {
+          sec.classList.add(`will-animate`);
+        }
+        observer.observe(sec);
+      });
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      selectPolicy(0);
+      filterModalFunctions(`all`, null);
+      updateModalBuilder();
+      updateHedgeWorkbench();
+      filterReportingStance(`all`, null);
+      renderPatternTabs();
+      selectRvPattern(0);
+      renderParagraphStage();
+      renderQuiz();
+      initRevealObserver();
+    });
+  </script>
+</body>
+</html>
