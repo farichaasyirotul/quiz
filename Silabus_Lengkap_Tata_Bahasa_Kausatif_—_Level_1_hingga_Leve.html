@@ -1,0 +1,2927 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Silabus Lengkap Tata Bahasa Kausatif — Level 1 hingga Level 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing :root tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 2. Extended semantic & tint tokens (derived from Briefing palette) */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+      --gold-tint: #f5e6c4;
+      --slate-tint: #e8eff2;
+      --positive-bg: #eaf3ee;
+      --error-bg: #fbeae9;
+      --border-button-sec: #c8c4b8;
+      --surface-hover: #f5f3ec;
+
+      /* 3. Narrative type scale */
+      --display-size: clamp(2.15rem, 1.4rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* 4. Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* 5. Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+    }
+
+    .page-shell * {
+      min-width: 0;
+    }
+
+    /* Briefing Dossier Bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Hero Masthead */
+    .masthead {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0;
+      max-width: 72ch;
+    }
+
+    /* Overview & Progress Dashboard Strip */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .figure-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .kpi-item {
+      border-left: 2px solid var(--outline-variant);
+      padding-left: var(--space-md);
+    }
+
+    .kpi-item.primary-kpi {
+      border-left-color: var(--secondary);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .kpi-caption {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-bottom: var(--space-sm);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .progress-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .progress-hint {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Quick Jump Index Card */
+    .jump-card {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .jump-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .jump-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-button-sec);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .jump-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--outline);
+    }
+
+    .jump-btn .index-num {
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--border-button-sec);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: var(--outline);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.85rem;
+    }
+
+    .btn-armed {
+      background: var(--error-bg);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    /* Section Headings */
+    .level-section {
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    .section-head {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-deck {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      max-width: 72ch;
+      margin: 0;
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.04em;
+    }
+
+    /* Interactive Lab Panels */
+    .lab-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
+    }
+
+    .lab-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .lab-subtitle {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .mode-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .mode-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .mode-pill:hover {
+      background: var(--surface-container-high);
+    }
+
+    .mode-pill.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Syntax Token Dissector */
+    .syntax-stage {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .token-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: stretch;
+    }
+
+    .syn-token {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .syn-token.role-causer { border-top-color: var(--data-1); }
+    .syn-token.role-verb { border-top-color: var(--data-2); background: var(--gold-tint); }
+    .syn-token.role-causee { border-top-color: var(--data-3); }
+    .syn-token.role-comp { border-top-color: var(--data-4); }
+    .syn-token.role-affected { border-top-color: var(--outline); }
+
+    .syn-word {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.1875rem;
+      color: var(--on-surface);
+    }
+
+    .syn-role {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    .dissector-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .meta-block-label {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .meta-block-text {
+      font-size: 0.9375rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .trap-inline {
+      background: var(--error-bg);
+      border-left: 3px solid var(--error);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+
+    .trap-inline strong {
+      color: var(--error);
+    }
+
+    /* Controls Grid (Level 2 Transformer) */
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+
+    .select-control {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--border-button-sec);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Syllabus Topic Cards */
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .topic-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      transition: border-color var(--dur-short) var(--ease-out);
+    }
+
+    .topic-card.is-mastered {
+      border-color: var(--positive);
+      background: var(--surface-container-low);
+    }
+
+    .topic-card.span-full {
+      grid-column: 1 / -1;
+    }
+
+    .topic-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .topic-id-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .topic-num-badge {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.75rem;
+      background: var(--surface-container);
+      color: var(--secondary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+
+    .topic-tag {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      background: var(--gold-tint);
+      color: var(--tertiary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      font-weight: 600;
+    }
+
+    .mastery-toggle {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: transparent;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-shrink: 0;
+    }
+
+    .mastery-toggle:hover {
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+
+    .mastery-toggle.checked {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    .topic-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .formula-box {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--secondary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      overflow-x: auto;
+    }
+
+    .topic-desc {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--on-surface);
+      line-height: 1.6;
+    }
+
+    .examples-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .example-item {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .example-en {
+      font-weight: 600;
+      color: var(--on-surface);
+      display: block;
+    }
+
+    .example-en mark {
+      background: var(--gold-tint);
+      color: var(--on-surface);
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    .example-id {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-top: var(--space-xs);
+    }
+
+    .note-callout {
+      background: var(--slate-tint);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    thead th {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-md);
+    }
+
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .mono-cell {
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .bad-example {
+      color: var(--error);
+      text-decoration: line-through;
+      display: block;
+      font-size: 0.85rem;
+    }
+
+    .good-example {
+      color: var(--positive);
+      font-weight: 600;
+      display: block;
+    }
+
+    /* SVG Diagram Container */
+    .svg-panel {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .svg-panel svg {
+      width: 100%;
+      height: auto;
+      max-width: 720px;
+      display: block;
+    }
+
+    /* Level 4 Bench Split */
+    .bench-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .bench-pane {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .transform-ladder {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .ladder-step {
+      display: grid;
+      grid-template-columns: 165px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: baseline;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+
+    .ladder-type {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Quiz Section */
+    .quiz-grid {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .quiz-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .quiz-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .quiz-question {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.15rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt:hover {
+      background: var(--surface-hover);
+      border-color: var(--outline);
+    }
+
+    .quiz-opt.selected-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    .quiz-opt.selected-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 600;
+    }
+
+    .quiz-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .quiz-feedback.visible {
+      display: block;
+    }
+
+    .quiz-feedback.ok {
+      background: var(--positive-bg);
+      border-left: 3px solid var(--positive);
+      color: var(--on-surface);
+    }
+
+    .quiz-feedback.err {
+      background: var(--error-bg);
+      border-left: 3px solid var(--error);
+      color: var(--on-surface);
+    }
+
+    /* Aside / Footer Sources */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    .aside-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .sources-text {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 80ch;
+    }
+
+    /* Search input for Level 3 Explorer */
+    .search-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .text-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-button-sec);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      width: 100%;
+    }
+
+    .status-banner {
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 860px) {
+      .overview-grid,
+      .topics-grid,
+      .controls-row,
+      .bench-split,
+      .quiz-options {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .ladder-step {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-xs);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+
+      .kpi-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .jump-list,
+      .search-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+
+    <!-- MASTHEAD & EXECUTIVE BRIEFING -->
+    <header class="masthead">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SILABUS TATA BAHASA</span>
+          <span class="dossier-meta">4 LEVEL · 40 TOPIK · SINTAKSIS &amp; SEMANTIK KAUSATIF</span>
+        </div>
+        <span class="dossier-meta">REFERENSI BILINGUAL (EN–ID)</span>
+      </div>
+
+      <div>
+        <h1 class="title">Silabus Lengkap Tata Bahasa Kausatif</h1>
+        <p class="standfirst">
+          Dari konstruksi dasar <em>have, get, make, let, help</em> hingga pasif kausatif, verba leksikal lanjut, alternasi inkohatif, konstruksi resultatif, inversi, kalimat belah (cleft), dan nominalisasi akademik IELTS Band 7+.
+        </p>
+      </div>
+
+      <div class="overview-grid">
+        <div class="figure-card">
+          <div class="figure-card-header">
+            <h2 class="figure-label">Pelacak Penguasaan Silabus</h2>
+            <span id="save-status" class="status-banner">Siap digunakan</span>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi-item primary-kpi">
+              <div class="kpi-value" id="kpi-topics">0 / 40</div>
+              <div class="kpi-caption">Topik dikuasai</div>
+            </div>
+            <div class="kpi-item">
+              <div class="kpi-value" id="kpi-quiz">0 / 12</div>
+              <div class="kpi-caption">Skor uji diagnostik</div>
+            </div>
+            <div class="kpi-item">
+              <div class="kpi-value" id="kpi-level">Level 1</div>
+              <div class="kpi-caption">Fokus pencapaian saat ini</div>
+            </div>
+          </div>
+          <div class="progress-track" aria-label="Kemajuan penguasaan silabus">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="progress-controls">
+            <p class="progress-hint" id="progress-hint">Tandai topik pada tiap kartu untuk menyimpan kemajuan belajar Anda secara otomatis.</p>
+            <button type="button" class="btn btn-secondary btn-sm" id="reset-progress-btn" onclick="handleResetProgress(this)">Reset Progres</button>
+          </div>
+        </div>
+
+        <nav class="jump-card" aria-label="Navigasi cepat antar level">
+          <div>
+            <div class="figure-label" style="margin-bottom: var(--space-sm);">Peta Navigasi Silabus</div>
+            <div class="jump-list">
+              <button type="button" class="jump-btn" onclick="jumpToSection('level-1')">
+                <span class="index-num">L1</span>
+                <span>Dasar (01–07)</span>
+              </button>
+              <button type="button" class="jump-btn" onclick="jumpToSection('level-2')">
+                <span class="index-num">L2</span>
+                <span>Pasif &amp; Pola (08–17)</span>
+              </button>
+              <button type="button" class="jump-btn" onclick="jumpToSection('level-3')">
+                <span class="index-num">L3</span>
+                <span>Verba Lanjut (18–26)</span>
+              </button>
+              <button type="button" class="jump-btn" onclick="jumpToSection('level-4')">
+                <span class="index-num">L4</span>
+                <span>Sintaksis Super (27–40)</span>
+              </button>
+              <button type="button" class="jump-btn" onclick="jumpToSection('core-distinctions')">
+                <span class="index-num">4×</span>
+                <span>4 Pembedaan Kritis</span>
+              </button>
+              <button type="button" class="jump-btn" onclick="jumpToSection('diagnostic-quiz')">
+                <span class="index-num">UJI</span>
+                <span>12 Soal Diagnostik</span>
+              </button>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- LEVEL 1 — FUNDAMENTAL CAUSATIVE STRUCTURES (01–07)                    -->
+    <!-- ===================================================================== -->
+    <section id="level-1" class="level-section" aria-labelledby="h-level-1">
+      <div class="section-head">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">LEVEL 01</span>
+            <span class="dossier-meta">FUNDAMENTAL CAUSATIVE STRUCTURES · TOPIK 01–07</span>
+          </div>
+          <span class="dossier-meta">PERAN SEMANTIK &amp; VERBA INTI</span>
+        </div>
+        <h2 class="section-title" id="h-level-1">Struktur Kausatif Dasar: Agen, Perantara, dan Derajat Kontrol</h2>
+        <p class="section-deck">
+          Dalam konstruksi kausatif, subjek gramatikal tidak selalu menjadi pelaku fisik tindakan. Ia bertindak sebagai <strong>Causer</strong> yang memicu, meminta, membujuk, memaksa, mengizinkan, atau membantu <strong>Causee</strong> untuk melakukan tindakan terhadap suatu <strong>Affected Participant</strong>.
+        </p>
+      </div>
+
+      <!-- Interactive Level 1 Dissector -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 class="lab-title">Anatomi Peran &amp; Nuansa Kausatif Dasar</h3>
+            <p class="lab-subtitle">Pilih salah satu konstruksi di bawah untuk membedah peran sintaksis, jenis infinitiva yang wajib digunakan, serta nuansa psikologis antara Causer dan Causee.</p>
+          </div>
+          <div class="mode-pills" role="group" aria-label="Pilih konstruksi kausatif Level 1">
+            <button type="button" class="mode-pill active" id="l1-btn-have" onclick="selectL1Mode('have')">have + O + V1</button>
+            <button type="button" class="mode-pill" id="l1-btn-get" onclick="selectL1Mode('get')">get + O + to-V1</button>
+            <button type="button" class="mode-pill" id="l1-btn-make" onclick="selectL1Mode('make')">make + O + V1</button>
+            <button type="button" class="mode-pill" id="l1-btn-let" onclick="selectL1Mode('let')">let + O + V1</button>
+            <button type="button" class="mode-pill" id="l1-btn-help" onclick="selectL1Mode('help')">help + O + (to-)V1</button>
+            <button type="button" class="mode-pill" id="l1-btn-non" onclick="selectL1Mode('non')">Non-Causative</button>
+          </div>
+        </div>
+
+        <div class="syntax-stage" id="l1-stage">
+          <div class="token-row" id="l1-tokens"></div>
+          <div class="dissector-meta">
+            <div>
+              <div class="meta-block-label">Derajat Kontrol &amp; Makna</div>
+              <p class="meta-block-text" id="l1-nuance"></p>
+            </div>
+            <div>
+              <div class="meta-block-label">Terjemahan &amp; Konteks</div>
+              <p class="meta-block-text" id="l1-translation"></p>
+            </div>
+            <div>
+              <div class="meta-block-label">Pola Komplemen Wajib</div>
+              <p class="meta-block-text mono-cell" id="l1-pattern"></p>
+            </div>
+          </div>
+          <div class="trap-inline" id="l1-trap"></div>
+        </div>
+      </div>
+
+      <!-- Topics 01–07 -->
+      <div class="topics-grid" id="grid-level-1"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- LEVEL 2 — CAUSATIVE PASSIVE & VERB PATTERNS (08–17)                   -->
+    <!-- ===================================================================== -->
+    <section id="level-2" class="level-section" aria-labelledby="h-level-2">
+      <div class="section-head">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">LEVEL 02</span>
+            <span class="dossier-meta">CAUSATIVE PASSIVE &amp; VERB PATTERNS · TOPIK 08–17</span>
+          </div>
+          <span class="dossier-meta">V3 PASIF, TENSE, MODAL &amp; KONVERSI</span>
+        </div>
+        <h2 class="section-title" id="h-level-2">Kausatif Pasif, Tense, Modal, dan Pembedaan Pasif Biasa</h2>
+        <p class="section-deck">
+          Ketika pelaku (<em>Causee</em>) tidak penting atau tidak disebut, objek yang dikenai tindakan ditempatkan tepat setelah <em>have/get/need/want</em> diikuti <strong>Past Participle (V3)</strong>. Bagian <code>[Object + V3]</code> bersifat beku, sementara kata kerja utama <em>have/get</em> berubah mengikuti tense dan modal.
+        </p>
+      </div>
+
+      <!-- Interactive Level 2 Passive & Tense Transformer -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 class="lab-title">Mesin Transformasi Pasif Kausatif, Tense &amp; Polaritas</h3>
+            <p class="lab-subtitle">Amati bagaimana kata kerja utama berubah mengikuti tense dan modal sementara komplemen pasif tetap konstan—serta kemunculan kembali <code>to</code> pada pasif <em>be made to</em>.</p>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <div class="field-group">
+            <label class="field-label" for="l2-pattern">Konstruksi Kausatif</label>
+            <select id="l2-pattern" class="select-control" onchange="updateL2Transformer()">
+              <option value="have_v3">Have + Object + V3 (Jasa / Formal)</option>
+              <option value="get_v3">Get + Object + V3 (Informal / Insidental)</option>
+              <option value="need_v3">Need / Want + Object + V3 (Kebutuhan)</option>
+              <option value="make_passive">Make (Aktif) → Be Made + to-V1 (Pasif)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="l2-tense">Tense / Modal</label>
+            <select id="l2-tense" class="select-control" onchange="updateL2Transformer()">
+              <option value="present">Present Simple</option>
+              <option value="past">Past Simple</option>
+              <option value="continuous">Present Continuous</option>
+              <option value="perfect">Present Perfect</option>
+              <option value="future">Future (will)</option>
+              <option value="modal">Modal (should / must)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="l2-polarity">Bentuk Kalimat</label>
+            <select id="l2-polarity" class="select-control" onchange="updateL2Transformer()">
+              <option value="positive">Positif (+)</option>
+              <option value="negative">Negatif (−)</option>
+              <option value="interrogative">Interogatif (?)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="syntax-stage">
+          <div class="meta-block-label">Hasil Transformasi Kalimat</div>
+          <div id="l2-output-en" style="font-family: var(--font-headline); font-size: 1.4rem; font-weight: 600; color: var(--on-surface);"></div>
+          <div id="l2-output-id" style="color: var(--on-surface-variant);"></div>
+          <div class="dissector-meta">
+            <div>
+              <div class="meta-block-label">Rumus Aktif / Terapkan</div>
+              <p class="meta-block-text mono-cell" id="l2-formula"></p>
+            </div>
+            <div>
+              <div class="meta-block-label">Kontras Pasif Biasa / Agen</div>
+              <p class="meta-block-text" id="l2-contrast"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Topics 08–17 -->
+      <div class="topics-grid" id="grid-level-2"></div>
+
+      <!-- Tense Reference Table for Causative -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tense / Modal</th>
+              <th>Rumus Passive Causative</th>
+              <th>Contoh Kalimat</th>
+              <th>Catatan Penting</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono-cell">Present Simple</td>
+              <td class="mono-cell">S + have/has + O + V3</td>
+              <td>We <strong>have our food delivered</strong> every week.</td>
+              <td>Menyatakan kebiasaan/rutinitas jasa.</td>
+            </tr>
+            <tr>
+              <td class="mono-cell">Past Simple</td>
+              <td class="mono-cell">S + had/got + O + V3</td>
+              <td>I <strong>had the documents checked</strong> yesterday.</td>
+              <td>Juga dipakai untuk musibah: <em>I got my jacket stolen</em>.</td>
+            </tr>
+            <tr>
+              <td class="mono-cell">Present Continuous</td>
+              <td class="mono-cell">S + am/is/are having + O + V3</td>
+              <td>She is <strong>having her house redecorated</strong>.</td>
+              <td><em>Have</em> di sini verba dinamis, boleh berbentuk <em>-ing</em>.</td>
+            </tr>
+            <tr>
+              <td class="mono-cell">Present Perfect</td>
+              <td class="mono-cell">S + have/has had + O + V3</td>
+              <td>She told me she <strong>had had her hip replaced</strong>.</td>
+              <td>Dua <em>had</em> berurutan: <em>had</em> (aux) + <em>had</em> (V3).</td>
+            </tr>
+            <tr>
+              <td class="mono-cell">Future (be going to)</td>
+              <td class="mono-cell">S + am/is/are going to + get/have + O + V3</td>
+              <td>We are going to <strong>get the oil changed</strong>.</td>
+              <td><em>Going to</em> bertemu <em>bare infinitive</em> (have/get).</td>
+            </tr>
+            <tr>
+              <td class="mono-cell">Past Modal</td>
+              <td class="mono-cell">S + should have had + O + V3</td>
+              <td>You <strong>should have had your car repaired</strong> earlier.</td>
+              <td>Menyatakan penyesalan/kewajiban yang terlewat di masa lalu.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- LEVEL 3 — ADVANCED CAUSATIVE VERBS & EXPRESSIONS (18–26)              -->
+    <!-- ===================================================================== -->
+    <section id="level-3" class="level-section" aria-labelledby="h-level-3">
+      <div class="section-head">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">LEVEL 03</span>
+            <span class="dossier-meta">ADVANCED CAUSATIVE VERBS &amp; EXPRESSIONS · TOPIK 18–26</span>
+          </div>
+          <span class="dossier-meta">PREPOSISI, PERSUASI, PENCEGAHAN &amp; PERSEPSI</span>
+        </div>
+        <h2 class="section-title" id="h-level-3">Verba Kausatif Lanjut, Ekspresi Nomina, dan Komplemen Preposisi</h2>
+        <p class="section-deck">
+          Di luar lima verba inti (<em>have, get, make, let, help</em>), bahasa Inggris akademik dan profesional mengandalkan puluhan verba kausatif khusus dengan aturan komplemen yang ketat: sebagian menuntut <code>to-infinitive</code>, sebagian mengunci <code>from + V-ing</code>, dan sebagian mengarahkan perubahan status via <code>into</code>.
+        </p>
+      </div>
+
+      <!-- Interactive Level 3 Verb Pattern Matrix Explorer -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 class="lab-title">Peta Pola Komplemen Verba Kausatif Lanjut (Topik 18–26)</h3>
+            <p class="lab-subtitle">Saring berdasarkan kategori semantik atau ketik kata kerja untuk memeriksa pola komplemen akurat dan jebakan kesalahan yang sering muncul pada IELTS/TOEFL.</p>
+          </div>
+        </div>
+
+        <div class="search-row">
+          <div class="field-group">
+            <label class="field-label" for="l3-search">Cari Verba atau Pola (mis. prevent, enable, into, allow)</label>
+            <input type="text" id="l3-search" class="text-input" placeholder="Ketik kata kerja atau preposisi..." oninput="filterL3Matrix()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="l3-category">Kategori Semantik</label>
+            <select id="l3-category" class="select-control" onchange="filterL3Matrix()">
+              <option value="all">Semua Kategori (18–26)</option>
+              <option value="lexical">18. Leksikal Paksaan (force, compel, induce)</option>
+              <option value="permission">19. Izin (allow, permit, let)</option>
+              <option value="persuasion">20. Persuasi (persuade, convince, encourage)</option>
+              <option value="enabling">21. Pemampuan (enable, empower, facilitate)</option>
+              <option value="arrangement">22. Pengaturan (arrange, schedule, have)</option>
+              <option value="prevention">23. Pencegahan (prevent, stop, deter, forbid)</option>
+              <option value="adj_noun">24. Adjektiva &amp; Nomina (make+Adj, give rise to)</option>
+              <option value="prepositional">25. Komplemen Preposisi (drive into, talk into)</option>
+              <option value="perception">26. Persepsi &amp; Pelaporan (see/hear, expect/order)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kategori &amp; Verba</th>
+                <th>Pola Sintaksis</th>
+                <th>Contoh Akurat vs Jebakan</th>
+              </tr>
+            </thead>
+            <tbody id="l3-matrix-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Topics 18–26 -->
+      <div class="topics-grid" id="grid-level-3"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- LEVEL 4 — SUPER ADVANCED SYNTAX & SEMANTICS (27–40)                   -->
+    <!-- ===================================================================== -->
+    <section id="level-4" class="level-section" aria-labelledby="h-level-4">
+      <div class="section-head">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">LEVEL 04</span>
+            <span class="dossier-meta">SUPER ADVANCED SYNTAX &amp; SEMANTICS · TOPIK 27–40</span>
+          </div>
+          <span class="dossier-meta">ALTERNASI, RESULTATIF, INVERSI &amp; NOMINALISASI</span>
+        </div>
+        <h2 class="section-title" id="h-level-4">Sintaksis &amp; Semantik Tingkat Lanjut: Valensi, Cakupan, dan Transformasi</h2>
+        <p class="section-deck">
+          Pada tingkat tertinggi, tata bahasa kausatif beririsan dengan teori semantik kognitif, alternasi valensi verba, predikasi sekunder (resultatif), perangkat kohesi dan gaya formal (inversi dan kalimat belah), nominalisasi IELTS Band 8+, serta ambiguitas cakupan makna.
+        </p>
+      </div>
+
+      <!-- Interactive Bench A: 4 Critical Distinctions + Event Schematic -->
+      <div class="lab-card" id="core-distinctions">
+        <div class="lab-header">
+          <div>
+            <h3 class="lab-title">Laboratorium 4 Pembedaan Kritis yang Sering Terlewat</h3>
+            <p class="lab-subtitle">Pilih salah satu dari empat dikotomi semantik-sintaksis di bawah untuk melihat perbedaan struktur kejadian (event chain) dan uji minimal pairs.</p>
+          </div>
+          <div class="mode-pills" role="group" aria-label="Pilih pembedaan kritis">
+            <button type="button" class="mode-pill active" id="d4-btn-lex" onclick="selectDistinction('lex')">1. Lexical vs Periphrastic</button>
+            <button type="button" class="mode-pill" id="d4-btn-dir" onclick="selectDistinction('dir')">2. Direct vs Indirect</button>
+            <button type="button" class="mode-pill" id="d4-btn-inc" onclick="selectDistinction('inc')">3. Causative vs Inchoative</button>
+            <button type="button" class="mode-pill" id="d4-btn-res" onclick="selectDistinction('res')">4. Causative vs Resultative</button>
+          </div>
+        </div>
+
+        <div class="svg-panel" id="d4-svg-container" aria-label="Diagram struktur kejadian kausatif"></div>
+
+        <div class="bench-split">
+          <div class="bench-pane">
+            <div class="meta-block-label" id="d4-left-title"></div>
+            <div id="d4-left-example" style="font-family: var(--font-headline); font-size: 1.2rem; font-weight: 600;"></div>
+            <p class="topic-desc" id="d4-left-desc"></p>
+          </div>
+          <div class="bench-pane">
+            <div class="meta-block-label" id="d4-right-title"></div>
+            <div id="d4-right-example" style="font-family: var(--font-headline); font-size: 1.2rem; font-weight: 600;"></div>
+            <p class="topic-desc" id="d4-right-desc"></p>
+          </div>
+        </div>
+        <div class="note-callout" id="d4-insight"></div>
+      </div>
+
+      <!-- Interactive Bench B: 5-Layer Academic Transformation Ladder -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 class="lab-title">Tangga Transformasi Sintaksis 5-Lapis (Topik 35–38)</h3>
+            <p class="lab-subtitle">Lihat bagaimana satu proposisi sebab-akibat yang sama dapat ditransformasikan dari Kausatif Aktif menjadi Pasif, Nominalisasi Akademik, Cleft, hingga Inversi Formal.</p>
+          </div>
+          <div class="mode-pills" role="group" aria-label="Pilih skenario transformasi">
+            <button type="button" class="mode-pill active" id="tr-btn-reg" onclick="selectTransformScenario('reg')">Regulasi &amp; Harga</button>
+            <button type="button" class="mode-pill" id="tr-btn-tech" onclick="selectTransformScenario('tech')">Teknologi &amp; Efisiensi</button>
+            <button type="button" class="mode-pill" id="tr-btn-crisis" onclick="selectTransformScenario('crisis')">Krisis &amp; Kebijakan</button>
+          </div>
+        </div>
+
+        <div class="transform-ladder" id="transform-ladder"></div>
+      </div>
+
+      <!-- Topics 27–40 -->
+      <div class="topics-grid" id="grid-level-4"></div>
+
+      <!-- Summary Table of the 4 Crucial Distinctions -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pembedaan Kritis</th>
+              <th>Bentuk A</th>
+              <th>Bentuk B</th>
+              <th>Uji Diagnostik &amp; Inti Perbedaan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono-cell">Lexical vs Periphrastic Causative</td>
+              <td><em>The government <strong>destroyed</strong> the old system.</em> / <em><strong>break</strong></em></td>
+              <td><em>The government <strong>caused</strong> the old system <strong>to collapse</strong>.</em> / <em><strong>cause to break</strong></em></td>
+              <td>Leksikal menyatukan sebab+akibat dalam 1 verba (mono-klausal, cenderung langsung). Perifrastik memisahkan verba kausatif dan hasil (bi-klausal, dapat tidak langsung).</td>
+            </tr>
+            <tr>
+              <td class="mono-cell">Direct vs Indirect Causation</td>
+              <td><em>She <strong>opened</strong> the door.</em> (kontak fisik langsung)</td>
+              <td><em>She <strong>had</strong> the guard <strong>open</strong> the door.</em> (melalui perantara)</td>
+              <td>Kausasi langsung menyiratkan kontak atau aksi serentak oleh <em>Causer</em>. Kausasi tidak langsung melibatkan <em>Causee</em> atau rantai perantara berjarak waktu.</td>
+            </tr>
+            <tr>
+              <td class="mono-cell">Causative vs Inchoative</td>
+              <td><em>The company <strong>increased</strong> its production.</em> (Transitif + Causer)</td>
+              <td><em>Production <strong>increased</strong>.</em> (Intransitif tanpa Causer)</td>
+              <td>Kausatif menghadirkan <em>external causer</em> sebagai subjek. Inkohatif memfokuskan perubahan keadaan spontan subjek tanpa menyebut penyebabnya.</td>
+            </tr>
+            <tr>
+              <td class="mono-cell">Causative vs Resultative</td>
+              <td><em>The joke <strong>made</strong> everyone <strong>laugh</strong>.</em> (Fokus penyebab tindakan)</td>
+              <td><em>The workers hammered the metal <strong>flat</strong>.</em> (Fokus keadaan hasil)</td>
+              <td>Kausatif murni memicu suatu proses/tindakan baru. Resultatif menambahkan predikat sekunder (adjektiva/PP) yang menyatakan keadaan akhir objek akibat tindakan verba utama.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAGNOSTIC QUIZ (12 SOAL LEVEL 1–4)                                   -->
+    <!-- ===================================================================== -->
+    <section id="diagnostic-quiz" class="level-section" aria-labelledby="h-quiz">
+      <div class="section-head">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">UJI PEMAHAMAN</span>
+            <span class="dossier-meta">12 SOAL DIAGNOSTIK BERJENJANG · LEVEL 1–4</span>
+          </div>
+          <span class="dossier-meta">UMPAN BALIK SEKETIKA</span>
+        </div>
+        <h2 class="section-title" id="h-quiz">Uji Diagnostik Kausatif: Validasi Pemahaman Lintas Level</h2>
+        <p class="section-deck">
+          Uji ketepatan sintaksis dan kepekaan semantik Anda pada seluruh 40 topik—mulai dari komplemen <em>bare infinitive</em> hingga <em>be made to</em>, <em>prevent from</em>, alternasi inkohatif, resultatif, inversi, dan cakupan negasi.
+        </p>
+      </div>
+
+      <div class="quiz-grid" id="quiz-container"></div>
+    </section>
+
+    <!-- SOURCES NOTE -->
+    <aside class="aside-box" aria-label="Catatan sumber referensi">
+      <h2 class="aside-title">Sumber &amp; Landasan Referensi</h2>
+      <p class="sources-text">
+        Materi silabus ini disusun dan diselaraskan dari referensi tata bahasa standar internasional serta catatan review materi: Betty Schrampfer Azar (<em>Understanding and Using English Grammar</em> — Bab Gerunds, Infinitives, &amp; Causatives), <em>IELTS Grammar Sheet 07 (Conditionals &amp; Inversion)</em>, <em>IELTS Grammar Sheet 08 (Prepositions)</em>, <em>IELTS Grammar Sheet 14 (Nominalisation)</em>, <em>IELTS Academic: From Accurate to Natural</em>, <em>Improve Your Grammar: The Essentials</em>, serta modul <em>Review Grammar Test-English &amp; Grammar Monster</em>.
+      </p>
+    </aside>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS (All strings in backticks for apostrophe safety)
+    // =========================================================================
+
+    const L1_MODES = {
+      have: {
+        tokens: [
+          { word: `Mrs. Crane`, role: `Causer (Pemilik Otoritas)`, cls: `role-causer` },
+          { word: `had`, role: `Causative Verb (Past)`, cls: `role-verb` },
+          { word: `the plumber`, role: `Causee (Pelaku Jasa)`, cls: `role-causee` },
+          { word: `repair`, role: `Bare Infinitive (V1)`, cls: `role-comp` },
+          { word: `the leak.`, role: `Affected Participant`, cls: `role-affected` }
+        ],
+        nuance: `Netral / Otoritatif / Jasa: Causer meminta, menugaskan, atau membayar seseorang untuk melakukan pekerjaan. Tidak menyiratkan paksaan emosional maupun bujukan berat.`,
+        translation: `Nyonya Crane meminta tukang ledeng memperbaiki kebocoran itu.`,
+        pattern: `S + have + Causee (Orang) + V1 (tanpa "to") + Objek`,
+        trap: `<strong>Jebakan Umum:</strong> Jangan sisipkan "to" setelah objek orang pada have aktif. Salah: <em>I had him to repair the leak</em>. Benar: <em>I had him repair the leak</em>.`
+      },
+      get: {
+        tokens: [
+          { word: `The students`, role: `Causer (Pembujuk)`, cls: `role-causer` },
+          { word: `got`, role: `Causative Verb (Past)`, cls: `role-verb` },
+          { word: `the teacher`, role: `Causee (Pihak Dibujuk)`, cls: `role-causee` },
+          { word: `to dismiss`, role: `To-Infinitive (to + V1)`, cls: `role-comp` },
+          { word: `class early.`, role: `Affected Event`, cls: `role-affected` }
+        ],
+        nuance: `Persuasi / Usaha Lebih: Causer berhasil meyakinkan, membujuk, atau mendesak Causee agar bersedia bertindak.`,
+        translation: `Para siswa berhasil membujuk guru mereka untuk membubarkan kelas lebih awal.`,
+        pattern: `S + get + Causee (Orang) + to + V1 + Objek`,
+        trap: `<strong>Jebakan Umum:</strong> Berbeda dengan have/make/let, <em>get</em> aktif WAJIB memakai <strong>to</strong> sebelum kata kerja dasar. Salah: <em>got him repair</em>. Benar: <em>got him to repair</em>.`
+      },
+      make: {
+        tokens: [
+          { word: `Mrs. Lee`, role: `Causer (Pemaksa)`, cls: `role-causer` },
+          { word: `made`, role: `Causative Verb (Past)`, cls: `role-verb` },
+          { word: `her son`, role: `Causee (Tanpa Pilihan)`, cls: `role-causee` },
+          { word: `clean`, role: `Bare Infinitive (V1)`, cls: `role-comp` },
+          { word: `his room.`, role: `Affected Participant`, cls: `role-affected` }
+        ],
+        nuance: `Paksaan / Tanpa Pilihan / Reaksi Tak Terkendali: Causee tidak memiliki opsi menolak (otoritas mutlak) atau bereaksi otomatis (mis. <em>Sad movies make me cry</em>).`,
+        translation: `Ibu Lee memaksa/mengharuskan putranya membersihkan kamarnya.`,
+        pattern: `S + make + Causee + V1 (tanpa "to")`,
+        trap: `<strong>Jebakan Umum:</strong> Dalam kalimat aktif, <em>make</em> memakai bare infinitive (tanpa <em>to</em>). Namun dalam kalimat pasif, <em>to</em> wajib muncul kembali: <em>Her son was made to clean his room</em>.`
+      },
+      let: {
+        tokens: [
+          { word: `My parents`, role: `Causer (Pemberi Izin)`, cls: `role-causer` },
+          { word: `let`, role: `Causative Verb`, cls: `role-verb` },
+          { word: `me`, role: `Causee (Penerima Izin)`, cls: `role-causee` },
+          { word: `stay out`, role: `Bare Infinitive (V1)`, cls: `role-comp` },
+          { word: `late.`, role: `Adverbial`, cls: `role-affected` }
+        ],
+        nuance: `Permisi / Izin: Causer tidak memaksa; Causer membiarkan atau memberi izin kepada Causee untuk melakukan keinginannya.`,
+        translation: `Orang tua saya mengizinkan saya pulang larut malam.`,
+        pattern: `S + let + Causee + V1 (tanpa "to")`,
+        trap: `<strong>Jebakan Umum:</strong> <em>Let</em> tidak pernah diikuti <em>to-infinitive</em>. Salah: <em>let me to stay</em>. Jika ingin memakai <em>to</em>, gunakan <em>allow/permit me to stay</em>.`
+      },
+      help: {
+        tokens: [
+          { word: `She`, role: `Causer / Helper`, cls: `role-causer` },
+          { word: `helped`, role: `Causative Verb`, cls: `role-verb` },
+          { word: `her brother`, role: `Causee`, cls: `role-causee` },
+          { word: `(to) fix`, role: `Bare / To-Infinitive`, cls: `role-comp` },
+          { word: `the fence.`, role: `Affected Participant`, cls: `role-affected` }
+        ],
+        nuance: `Bantuan / Kolaborasi: Causer meringankan atau turut membantu Causee menyelesaikan tindakan.`,
+        translation: `Dia membantu saudara laki-lakinya memperbaiki pagar.`,
+        pattern: `S + help + Causee + V1 ATAU to + V1`,
+        trap: `<strong>Catatan Akurasi:</strong> Keduanya gramatikal—<em>help someone do</em> (lebih umum dalam bahasa Inggris modern/Amerika) dan <em>help someone to do</em> (sedikit lebih formal).`
+      },
+      non: {
+        tokens: [
+          { word: `I`, role: `Subject / Experiencer`, cls: `role-causer` },
+          { word: `have got`, role: `Stative Verb (= have)`, cls: `role-verb` },
+          { word: `a serious problem`, role: `Direct Object`, cls: `role-affected` },
+          { word: `right now.`, role: `Time Adverbial`, cls: `role-comp` }
+        ],
+        nuance: `Bukan Kausatif: Di sini <em>have/have got</em> berarti kepemilikan atau kondisi statis, bukan menyuruh orang lain. Begitu pula <em>get hungry</em> berarti "menjadi lapar" (perubahan keadaan).`,
+        translation: `Saya sedang punya masalah serius saat ini (bukan menyuruh siapa pun).`,
+        pattern: `S + have/get/make + Noun / Adjective (tanpa aksi Causee)`,
+        trap: `<strong>Pembedaan Penting:</strong> <em>I had my car repaired</em> (kausatif: orang lain memperbaiki) berbeda total dengan <em>I have a repaired car</em> (kepemilikan mobil yang sudah diperbaiki) atau <em>I am getting tired</em> (become).`
+      }
+    };
+
+    const L2_SCENARIOS = {
+      have_v3: {
+        formula: `S [Causer] + have (sesuai tense) + Object + Past Participle (V3)`,
+        contrast: `Pasif Biasa: "The documents are/were checked." (Fokus pada dokumen) | Pasif Kausatif Beragen: "I had the documents checked by the auditor."`,
+        forms: {
+          present: {
+            positive: [`I have the documents checked every Friday.`, `Saya meminta dokumen-dokumen itu diperiksa setiap Jumat.`],
+            negative: [`I don't have the documents checked every Friday.`, `Saya tidak meminta dokumen-dokumen itu diperiksa setiap Jumat.`],
+            interrogative: [`Do you have the documents checked every Friday?`, `Apakah Anda meminta dokumen-dokumen itu diperiksa setiap Jumat?`]
+          },
+          past: {
+            positive: [`I had the documents checked yesterday.`, `Saya sudah meminta dokumen-dokumen itu diperiksa kemarin.`],
+            negative: [`I didn't have the documents checked yesterday.`, `Saya tidak meminta dokumen-dokumen itu diperiksa kemarin.`],
+            interrogative: [`Did you have the documents checked yesterday?`, `Apakah Anda meminta dokumen-dokumen itu diperiksa kemarin?`]
+          },
+          continuous: {
+            positive: [`I am having the documents checked right now.`, `Saya sedang meminta dokumen-dokumen itu diperiksa saat ini.`],
+            negative: [`I am not having the documents checked right now.`, `Saya tidak sedang meminta dokumen-dokumen itu diperiksa saat ini.`],
+            interrogative: [`Are you having the documents checked right now?`, `Apakah Anda sedang meminta dokumen-dokumen itu diperiksa saat ini?`]
+          },
+          perfect: {
+            positive: [`I have had the documents checked by a notary.`, `Saya telah meminta dokumen-dokumen itu diperiksa oleh notaris.`],
+            negative: [`I haven't had the documents checked yet.`, `Saya belum meminta dokumen-dokumen itu diperiksa.`],
+            interrogative: [`Have you had the documents checked yet?`, `Sudahkah Anda meminta dokumen-dokumen itu diperiksa?`]
+          },
+          future: {
+            positive: [`I will have the documents checked tomorrow.`, `Saya akan meminta dokumen-dokumen itu diperiksa besok.`],
+            negative: [`I won't have the documents checked tomorrow.`, `Saya tidak akan meminta dokumen-dokumen itu diperiksa besok.`],
+            interrogative: [`Will you have the documents checked tomorrow?`, `Akankah Anda meminta dokumen-dokumen itu diperiksa besok?`]
+          },
+          modal: {
+            positive: [`You should have the documents checked immediately.`, `Anda sebaiknya segera memeriksakan dokumen-dokumen itu.`],
+            negative: [`You shouldn't have the documents checked without consent.`, `Anda sebaiknya tidak memeriksakan dokumen-dokumen itu tanpa izin.`],
+            interrogative: [`Should we have the documents checked before signing?`, `Haruskah kita memeriksakan dokumen-dokumen itu sebelum menandatangani?`]
+          }
+        }
+      },
+      get_v3: {
+        formula: `S [Causer/Affected] + get (sesuai tense) + Object + V3 (Informal / Insidental)`,
+        contrast: `Get + O + V3 lebih santai daripada Have + O + V3, dan juga lazim dipakai untuk kejadian buruk: "We got our flat burgled."`,
+        forms: {
+          present: {
+            positive: [`We get our car serviced every six months.`, `Kami menyervis mobil kami setiap enam bulan.`],
+            negative: [`We don't get our car serviced at that garage.`, `Kami tidak menyervis mobil kami di bengkel itu.`],
+            interrogative: [`Where do you get your car serviced?`, `Di mana Anda biasa menyervis mobil Anda?`]
+          },
+          past: {
+            positive: [`We got our flat burgled while we were away.`, `Apartemen kami dibobol pencuri saat kami pergi.`],
+            negative: [`We didn't get the windows cleaned last week.`, `Kami tidak membersihkan/meminta jendela dibersihkan minggu lalu.`],
+            interrogative: [`Where did you get your car serviced?`, `Di mana Anda menyervis mobil Anda waktu itu?`]
+          },
+          continuous: {
+            positive: [`We are getting the house painted next week.`, `Kami akan mengecatkan rumah kami minggu depan.`],
+            negative: [`We aren't getting the house painted this month.`, `Kami tidak jadi mengecatkan rumah bulan ini.`],
+            interrogative: [`Are you getting the house painted soon?`, `Apakah Anda akan segera mengecatkan rumah?`]
+          },
+          perfect: {
+            positive: [`I have just got my eyes tested.`, `Saya baru saja memeriksakan mata saya.`],
+            negative: [`I haven't got my eyes tested yet.`, `Saya belum memeriksakan mata saya.`],
+            interrogative: [`Have you got your tyres changed yet?`, `Sudahkah Anda mengganti ban mobil Anda?`]
+          },
+          future: {
+            positive: [`You will get your old fridge collected for free.`, `Kulkas lama Anda akan dijemput secara gratis.`],
+            negative: [`You won't get your deposit refunded without a receipt.`, `Anda tidak akan mendapat pengembalian deposit tanpa kwitansi.`],
+            interrogative: [`Will we get the oil changed before the trip?`, `Akankah kita mengganti oli sebelum perjalanan?`]
+          },
+          modal: {
+            positive: [`We must get the windows cleaned before the guests arrive.`, `Kita harus meminta jendela dibersihkan sebelum tamu datang.`],
+            negative: [`You shouldn't get your hair dyed too often.`, `Anda sebaiknya tidak terlalu sering mewarnai rambut.`],
+            interrogative: [`Can I get this watch repaired today?`, `Bisakah saya memperbaiki jam tangan ini hari ini?`]
+          }
+        }
+      },
+      need_v3: {
+        formula: `S + need/want + Object + (to be) + V3  |  atau Object + need + V-ing`,
+        contrast: `Alternatif setara: "The documents need checking" = "The documents need to be checked" = "I need the documents (to be) checked."`,
+        forms: {
+          present: {
+            positive: [`I need the documents checked before noon.`, `Saya butuh dokumen-dokumen itu sudah diperiksa sebelum siang.`],
+            negative: [`I don't need the documents checked today.`, `Saya tidak butuh dokumen-dokumen itu diperiksa hari ini.`],
+            interrogative: [`Do you need the documents checked right now?`, `Apakah Anda butuh dokumen-dokumen itu diperiksa sekarang?`]
+          },
+          past: {
+            positive: [`She wanted the report revised immediately.`, `Dia ingin laporan itu segera direvisi.`],
+            negative: [`She didn't want the draft published unedited.`, `Dia tidak ingin draf itu diterbitkan tanpa disunting.`],
+            interrogative: [`Did they need the contract translated into Indonesian?`, `Apakah mereka butuh kontrak itu diterjemahkan ke bahasa Indonesia?`]
+          },
+          continuous: {
+            positive: [`Note: Need/Want bersifat statif, gunakan bentuk Present Simple: "I need the roof fixed now."`, `Catatan semantik: verba kebutuhan statif jarang memakai progresif (-ing).`] ,
+            negative: [`I don't need the equipment replaced at this moment.`, `Saya tidak butuh peralatan itu diganti saat ini.`],
+            interrogative: [`Do you want your coffee heated up?`, `Apakah Anda mau kopi Anda dipanaskan?`]
+          },
+          perfect: {
+            positive: [`They have always wanted the building preserved.`, `Mereka selalu menginginkan gedung itu dilestarikan.`],
+            negative: [`We haven't needed the system upgraded until now.`, `Kita belum perlu memperbarui sistem hingga saat ini.`],
+            interrogative: [`Have you needed any files restored from backup?`, `Pernahkah Anda perlu memulihkan berkas dari cadangan?`]
+          },
+          future: {
+            positive: [`You will need your passport renewed before applying.`, `Anda akan perlu memperpanjang paspor sebelum mendaftar.`],
+            negative: [`You won't need the forms notarized for this stage.`, `Anda tidak akan perlu melegalisasi formulir untuk tahap ini.`],
+            interrogative: [`Will you need the venue decorated by Friday?`, `Apakah Anda butuh tempat acara didekorasi sebelum Jumat?`]
+          },
+          modal: {
+            positive: [`We might need the engine inspected by a specialist.`, `Kita mungkin perlu meminta mesin diperiksa oleh spesialis.`],
+            negative: [`We shouldn't need the server restarted during peak hours.`, `Kita seharusnya tidak perlu merestart server saat jam sibuk.`],
+            interrogative: [`Would you want this clause removed from the agreement?`, `Apakah Anda ingin klausul ini dihapus dari perjanjian?`]
+          }
+        }
+      },
+      make_passive: {
+        formula: `Aktif: Causer + make + Causee + V1  →  Pasif: Causee + be made + TO + V1`,
+        contrast: `Dalam bentuk aktif: "She made him apologize" (tanpa "to"). Saat dipasifkan, "to" WAJIB hadir: "He was made to apologize."`,
+        forms: {
+          present: {
+            positive: [`Staff are made to wear uniforms every day.`, `Para staf diharuskan mengenakan seragam setiap hari.`],
+            negative: [`Staff are not made to work on national holidays.`, `Para staf tidak dipaksa bekerja pada hari libur nasional.`],
+            interrogative: [`Are employees made to sign a non-disclosure agreement?`, `Apakah karyawan diharuskan menandatangani perjanjian kerahasiaan?`]
+          },
+          past: {
+            positive: [`He was made to apologize for his mistake.`, `Dia dipaksa meminta maaf atas kesalahannya.`],
+            negative: [`He wasn't made to sign the document against his will.`, `Dia tidak dipaksa menandatangani dokumen itu.`],
+            interrogative: [`Was he made to pay a fine by the judge?`, `Apakah dia diharuskan membayar denda oleh hakim?`]
+          },
+          continuous: {
+            positive: [`The trainees are being made to rewrite the proposal.`, `Para peserta pelatihan sedang diharuskan menulis ulang proposal.`],
+            negative: [`They aren't being made to stay overtime tonight.`, `Mereka tidak sedang diharuskan lembur malam ini.`],
+            interrogative: [`Why are the interns being made to wait outside?`, `Mengapa para peserta magang disuruh menunggu di luar?`]
+          },
+          perfect: {
+            positive: [`The firm has been made to compensate affected customers.`, `Perusahaan itu telah dipaksa memberi ganti rugi kepada pelanggan terdampak.`],
+            negative: [`The vendor hasn't been made to recall the product yet.`, `Vendor belum diharuskan menarik produk tersebut.`],
+            interrogative: [`Have the contractors been made to fix the defect?`, `Apakah kontraktor sudah diharuskan memperbaiki cacat tersebut?`]
+          },
+          future: {
+            positive: [`Violators will be made to pay strict penalties.`, `Para pelanggar akan dipaksa membayar denda ketat.`],
+            negative: [`Small businesses won't be made to comply until next year.`, `Usaha kecil tidak akan diwajibkan patuh hingga tahun depan.`],
+            interrogative: [`Will taxpayers be made to submit digital receipts?`, `Akankah wajib pajak diharuskan menyerahkan kwitansi digital?`]
+          },
+          modal: {
+            positive: [`The company should be made to disclose its emissions.`, `Perusahaan itu seharusnya diwajibkan mengungkap emisinya.`],
+            negative: [`Students must not be made to memorize irrelevant dates.`, `Siswa tidak boleh dipaksa menghafal tanggal yang tidak relevan.`],
+            interrogative: [`Should the witnesses be made to testify publicly?`, `Haruskah para saksi diharuskan bersaksi secara terbuka?`]
+          }
+        }
+      }
+    };
+
+    const TOPICS_L1 = [
+      {
+        num: `01`, tag: `Fondasi`,
+        title: `Introduction to Causative: Causer, Causee, & Affected Participant`,
+        formula: `Causer (Subjek) + Causative Verb + Causee (Perantara) + Action + Affected Participant`,
+        desc: `Konstruksi kausatif menggambarkan situasi saat satu pihak menyebabkan pihak lain melakukan atau mengalami sesuatu. Ada tiga peran semantik utama: <strong>Causer</strong> (pemicu atau pemberi otoritas), <strong>Causee</strong> (pelaku antara yang menjalankan aksi), dan <strong>Affected Participant</strong> (entitas yang menerima hasil atau perubahan).`,
+        examples: [
+          { en: `<mark>The manager</mark> had <mark>the technician</mark> update <mark>the server</mark>.`, id: `Causer (The manager) menugaskan Causee (the technician) memperbarui Affected Participant (the server).` },
+          { en: `<mark>She</mark> got <mark>her friend</mark> to proofread <mark>her essay</mark>.`, id: `Causer membujuk Causee memeriksa esai (Affected Participant).` }
+        ],
+        note: `Pada tingkat lanjutan, Causer tidak selalu manusia yang berkehendak—bisa juga peristiwa atau benda mati seperti "The storm" atau "The new policy".`
+      },
+      {
+        num: `02`, tag: `Bare Infinitive`,
+        title: `Have + Object + Bare Infinitive`,
+        formula: `S + have/has/had + Causee (Orang) + V1 (tanpa "to") + Objek`,
+        desc: `Digunakan ketika Causer meminta, menugaskan, atau mempekerjakan seseorang secara netral atau profesional untuk mengerjakan sesuatu. Penekanannya ada pada hubungan tugas atau jasa yang wajar.`,
+        examples: [
+          { en: `I <mark>had the plumber repair</mark> the leak.`, id: `Saya meminta tukang ledeng memperbaiki kebocoran itu.` },
+          { en: `Susanne <mark>had her brother prune</mark> all the trees.`, id: `Susanne meminta adiknya memangkas semua pohon.` }
+        ],
+        note: `Ingat: hindari menambahkan "to" setelah objek orang. Pola "have someone to do" tidak gramatikal dalam bahasa Inggris standar.`
+      },
+      {
+        num: `03`, tag: `To-Infinitive`,
+        title: `Get + Object + To-infinitive`,
+        formula: `S + get/got + Causee (Orang/Benda) + to + V1 + Objek`,
+        desc: `Menyatakan bahwa Causer membujuk, meyakinkan, atau mengerahkan usaha lebih agar Causee mau melakukan sesuatu—atau berhasil membuat sebuah alat/benda berfungsi.`,
+        examples: [
+          { en: `The students <mark>got the teacher to dismiss</mark> class early.`, id: `Para siswa berhasil membujuk guru agar membubarkan kelas lebih awal.` },
+          { en: `I can't <mark>get this CD to play</mark> in my car stereo.`, id: `Saya tidak bisa membuat CD ini berputar di stereo mobil saya.` }
+        ],
+        note: `Get aktif selalu menuntut "to" sebelum kata kerja kedua (berlawanan dengan have/make/let).`
+      },
+      {
+        num: `04`, tag: `Coercion`,
+        title: `Make + Object + Bare Infinitive`,
+        formula: `S + make/made + Causee + V1 (tanpa "to")`,
+        desc: `Mengungkapkan paksaan atau keharusan di mana Causee tidak punya pilihan lain, atau menyatakan penyebab munculnya reaksi spontan/emosional.`,
+        examples: [
+          { en: `Mrs. Lee <mark>made her son clean</mark> his room.`, id: `Ibu Lee mengharuskan putranya membersihkan kamarnya.` },
+          { en: `Sad movies always <mark>make me cry</mark>.`, id: `Film sedih selalu membuat saya menangis.` }
+        ],
+        note: `Pada kalimat aktif, "make" melarang "to". Namun begitu dipasifkan (Topik 11), "to" wajib dikembalikan: "He was made to clean his room".`
+      },
+      {
+        num: `05`, tag: `Permission`,
+        title: `Let + Object + Bare Infinitive`,
+        formula: `S + let + Causee + V1 (tanpa "to")`,
+        desc: `Menyatakan pemberian izin atau tidak menghalangi Causee melakukan sesuatu. Berbeda dari "make" yang memaksa, "let" bersifat permisif.`,
+        examples: [
+          { en: `My parents <mark>let me stay out</mark> late on Saturday.`, id: `Orang tua saya mengizinkan saya pulang larut pada hari Sabtu.` },
+          { en: `She never <mark>lets me pay</mark> for the petrol.`, id: `Dia tidak pernah membiarkan saya membayar bensin.` }
+        ],
+        note: `Kesalahan umum pembelajar: menulis "let me to go". Yang benar adalah "let me go". Untuk bentuk pasif izin, gunakan "be allowed to".`
+      },
+      {
+        num: `06`, tag: `Assistance`,
+        title: `Help + Object + (To-)Infinitive`,
+        formula: `S + help + Causee + V1  ATAU  S + help + Causee + to + V1`,
+        desc: `Verba "help" unik karena menerima baik <em>bare infinitive</em> maupun <em>to-infinitive</em> dengan makna bantuan atau kolaborasi yang identik.`,
+        examples: [
+          { en: `Can I <mark>help you fix</mark> the fence?`, id: `Bolehkah saya membantu Anda memperbaiki pagar?` },
+          { en: `Can I <mark>help you to fix</mark> the fence?`, id: `Keduanya benar; versi tanpa "to" lebih ringkas dalam percakapan.` }
+        ],
+        note: `Catatan ragam: dalam IELTS Writing, penggunaan "help + O + V1" atau "help + O + to-V1" sama-sama berterima asalkan konsisten dalam paralelisme.`
+      },
+      {
+        num: `07`, tag: `Kontras Makna`,
+        title: `Causative vs Non-causative Meaning`,
+        formula: `Have/Get/Make Kausatif (Memicu Aksi Lain) ≠ Makna Leksikal Biasa (Memiliki / Menjadi / Membuat)`,
+        desc: `Kata kerja <em>have, get, make</em> sangat polisemis. Jangan mengira setiap kemunculan kata kerja tersebut bersifat kausatif. Perhatikan struktur setelah objeknya.`,
+        examples: [
+          { en: `Non-causative: I <mark>have got</mark> a problem (= memiliki). / It's <mark>getting dark</mark> (= menjadi).`, id: `Tidak ada Causee maupun tindakan pihak lain.` },
+          { en: `Non-causative: I <mark>got</mark> a pair of shoes (= membeli). / I <mark>got</mark> to the airport (= tiba).`, id: `Bandingkan dengan kausatif: I got my shoes repaired.` }
+        ],
+        note: `Uji cepat: jika setelah objek langsung diikuti kata kerja V1/to-V1 oleh pelaku lain atau V3 hasil jasa/insiden, barulah ia bermakna kausatif.`
+      }
+    ];
+
+    const TOPICS_L2 = [
+      {
+        num: `08`, tag: `Passive Causative`,
+        title: `Have + Object + Past Participle (V3)`,
+        formula: `S + have (tense) + Affected Object + V3 (+ by Agent)`,
+        desc: `Digunakan saat kita membayar/meminta jasa seseorang untuk mengerjakan sesuatu bagi kita tanpa menyebut pelakunya—atau saat kita menjadi korban kejadian buruk (<em>malefactive</em>).`,
+        examples: [
+          { en: `I <mark>had the documents checked</mark>.`, id: `Saya meminta dokumen-dokumen itu diperiksa (oleh pihak lain).` },
+          { en: `He <mark>had his wallet stolen</mark> in Piccadilly.`, id: `Dompetnya dicuri orang di Piccadilly (pengalaman buruk tak disengaja).` }
+        ],
+        note: `Secara sintaksis, V3 di belakang objek bertindak seperti klausa pasif yang diperkecil (reduced passive clause).`
+      },
+      {
+        num: `09`, tag: `Informal Passive`,
+        title: `Get + Object + Past Participle (V3)`,
+        formula: `S + get (tense) + Affected Object + V3`,
+        desc: `Memiliki fungsi pasif kausatif yang sama dengan "have something done", tetapi bernuansa lebih informal dalam percakapan dan sering menekankan penyelesaian usaha atau peristiwa insidental.`,
+        examples: [
+          { en: `I need to <mark>get my eyes tested</mark>.`, id: `Saya perlu memeriksakan mata saya.` },
+          { en: `She <mark>got her legs burned</mark> in the fire.`, id: `Kakinya terbakar dalam kebakaran itu (makna pasif-malefaktif).` }
+        ],
+        note: `Bedakan dengan "get + V3" tanpa objek: "My letter got lost" adalah pasif biasa dengan auxiliary "get", bukan passive causative.`
+      },
+      {
+        num: `10`, tag: `Need & Want`,
+        title: `Need / Want + Object + Past Participle`,
+        formula: `S + need/want + Object + (to be) + V3`,
+        desc: `Verba keinginan/kebutuhan dapat mengambil objek yang diikuti langsung oleh V3 (atau <em>to be + V3</em>) untuk menyatakan keadaan hasil yang diinginkan.`,
+        examples: [
+          { en: `I <mark>need the documents checked</mark> / <mark>to be checked</mark>.`, id: `Saya memerlukan dokumen-dokumen itu dalam keadaan sudah diperiksa.` },
+          { en: `Compare: The documents <mark>need checking</mark>.`, id: `Jika subjeknya benda mati, "need + V-ing" bermakna pasif tanpa menyebut siapa yang butuh.` }
+        ],
+        note: `Pada penulisan formal IELTS, "need the documents to be checked" lebih eksplisit daripada "need the documents checked".`
+      },
+      {
+        num: `11`, tag: `Transformasi Make`,
+        title: `Make + Object + V3 & Perubahan ke "be made to + infinitive"`,
+        formula: `Aktif: S + make + O + V1  →  Pasif: O + be made + to + V1  |  Refleksif: make oneself + V3`,
+        desc: `Ada dua hal krusial pada verba <em>make</em>: (1) Dalam pasif, <em>to</em> yang tersembunyi di kalimat aktif wajib muncul kembali (<em>be made to</em>); (2) Untuk objek refleksif/pasif khusus, <em>make</em> dapat diikuti V3 seperti <em>make oneself heard/understood</em>.`,
+        examples: [
+          { en: `Active: She <mark>made him apologize</mark>. → Passive: He <mark>was made to apologize</mark>.`, id: `Perubahan paling sering diujikan: "to" wajib muncul setelah "was made".` },
+          { en: `She spoke loudly to <mark>make herself heard</mark>.`, id: `Objek "herself" menerima V3 pasif (agar dirinya didengar).` }
+        ],
+        note: `Jangan pernah menulis "He was made apologize" atau "She made him to apologize".`
+      },
+      {
+        num: `12`, tag: `Fleksibilitas Tense`,
+        title: `Causative with Different Tenses`,
+        formula: `S + [Have/Get terkonjugasi sesuai Tense] + Object + V3 / V1 / to-V1`,
+        desc: `Bagian komplemen <code>[Object + V3]</code> tetap membeku pada semua kala. Hanya verba kausatif utama (<em>have</em> atau <em>get</em>) yang berubah mengikuti Present, Past, Continuous, Perfect, maupun Future.`,
+        examples: [
+          { en: `We <mark>are having</mark> the house <mark>redecorated</mark>. (Present Continuous)`, id: `Menunjukkan proses jasa yang sedang berlangsung saat ini.` },
+          { en: `She told me she<mark>'d had</mark> her hip <mark>replaced</mark>. (Past Perfect)`, id: `Menunjukkan aksi jasa yang sudah selesai sebelum waktu lampau lain.` }
+        ],
+        note: `Perhatikan bahwa "have" kausatif merupakan dynamic verb, sehingga sah digunakan dalam bentuk Continuous (-ing).`
+      },
+      {
+        num: `13`, tag: `Modal Verbs`,
+        title: `Causative with Modal Verbs`,
+        formula: `S + Modal (should/must/can/might) + (have) + have/get + Object + V3`,
+        desc: `Modal selalu diikuti kata kerja bentuk dasar (bare infinitive) <em>have</em> atau <em>get</em>. Untuk makna penyesalan lampau, gabungkan modal perfektif: <code>should have had + O + V3</code>.`,
+        examples: [
+          { en: `You <mark>should have had your car repaired</mark> a long time ago.`, id: `Seharusnya Anda sudah menyervis mobil Anda sejak lama.` },
+          { en: `We need to <mark>get the windows cleaned</mark>.`, id: `Semi-modal "need to" diikuti bentuk dasar "get".` }
+        ],
+        note: `Dalam "should have had", kata "have" pertama adalah penanda perfektif modal, sedangkan "had" kedua adalah verba kausatif V3.`
+      },
+      {
+        num: `14`, tag: `Negatif & Tanya`,
+        title: `Negative and Interrogative Causative`,
+        formula: `Do/Does/Did/Aux + S + have/get/make + O + V3/V1?`,
+        desc: `Karena <em>have</em> dan <em>get</em> dalam konstruksi kausatif berperan sebagai verba utama (lexical/main verb), bukan auxiliary perfektif, kalimat tanya dan negatif pada Present/Past Simple wajib memakai <strong>do / does / did</strong>.`,
+        examples: [
+          { en: `Where <mark>did you get</mark> your car serviced?`, id: `Bukan "Where got you..." — wajib gunakan auxiliary "did".` },
+          { en: `Why <mark>didn't they have</mark> the report reviewed earlier?`, id: `Mengapa mereka tidak meminta laporan itu ditinjau lebih awal?` }
+        ],
+        note: `Pengecualian: pada Present Perfect ("Have you had your hair cut?"), "have" pertama adalah auxiliary sehingga ia yang maju ke depan.`
+      },
+      {
+        num: `15`, tag: `3 Jenis Komplemen`,
+        title: `Causative Verb Complementation: Bare Inf, To-Inf, & Past Participle`,
+        formula: `Aktif Netral/Paksa/Izin → V1  |  Aktif Persuasi → to-V1  |  Pasif (Objek Dikenai) → V3`,
+        desc: `Kunci memilih komplemen yang tepat bergantung pada dua pertanyaan: (1) Apakah objek di belakang verba kausatif melakukan aksi (<strong>Aktif</strong>) atau menerima aksi (<strong>Pasif</strong>)? (2) Jika aktif, apakah verbanya masuk kelompok bare infinitive atau to-infinitive?`,
+        examples: [
+          { en: `Active bare: I had <mark>the mechanic check</mark> the brakes. (mekanik melakukan)`, id: `Mekanik sebagai pelaku aktif -> V1.` },
+          { en: `Passive V3: I had <mark>the brakes checked</mark>. (rem diperiksa)`, id: `Rem sebagai objek penerima aksi -> V3.` }
+        ],
+        note: `Kesalahan terbanyak terjadi saat objek benda mati diberi V1 ("I had my car repair") — seharusnya V3 ("repaired").`
+      },
+      {
+        num: `16`, tag: `Kontras Pasif`,
+        title: `Causative vs Ordinary Passive`,
+        formula: `Pasif Biasa: Patient + be + V3  vs  Kausatif Pasif: Causer + have/get + Patient + V3`,
+        desc: `Pada pasif biasa, subjek kalimat adalah objek yang dikenai tindakan. Pada kausatif pasif, subjek kalimat adalah pihak inisiator/penerima manfaat (<em>Causer</em>) yang mendelegasikan pekerjaan kepada orang lain.`,
+        examples: [
+          { en: `Ordinary Passive: <mark>The house is cleaned</mark> every Friday.`, id: `Fokus netral pada rumah sebagai subjek yang dibersihkan.` },
+          { en: `Causative Passive: <mark>We have the house cleaned</mark> every Friday.`, id: `Fokus pada kami (Causer) yang membayar/meminta orang membersihkan rumah.` }
+        ],
+        note: `Gunakan passive causative dalam esai maupun percakapan untuk menghindari kesan seolah-olah Anda melakukan semuanya sendiri.`
+      },
+      {
+        num: `17`, tag: `Agen Eksplisit`,
+        title: `Causative vs Passive with Agent`,
+        formula: `Patient + be + V3 + by Agent  vs  Causer + have + Patient + V3 + by Agent`,
+        desc: `Baik pasif biasa maupun pasif kausatif dapat menyertakan frasa <code>by + Agent</code> jika identitas pelaksana perlu ditegaskan. Perbedaannya terletak pada hadir atau tidaknya <em>Causer</em> di posisi subjek.`,
+        examples: [
+          { en: `Passive with Agent: The dress was made <mark>by a local dressmaker</mark>.`, id: `Hanya menyebut gaun dan penjahitnya, tanpa pemilik/pemesan.` },
+          { en: `Causative with Agent: I'm having my dress made <mark>by a local dressmaker</mark>.`, id: `Menyebut pemesan (I), objek (my dress), dan penjahit (by a local dressmaker).` }
+        ],
+        note: `Bandingkan ketiganya: "The auditor checked the documents" (Aktif) → "The documents were checked by the auditor" (Pasif) → "I had the documents checked by the auditor" (Kausatif Beragen).`
+      }
+    ];
+
+    const L3_MATRIX_DATA = [
+      { cat: `lexical`, label: `18. Leksikal Paksaan`, verbs: `cause, force, compel, drive, induce, oblige`, pattern: `V + O + to-V1  (Pasif: be forced/compelled/obliged + to-V1)`, good: `Employees were forced to work unsocial hours.`, bad: `✗ The pressure forced him resign.` },
+      { cat: `permission`, label: `19. Izin (Permission)`, verbs: `allow, permit vs let`, pattern: `allow/permit + O + to-V1  |  let + O + V1 (bare)`, good: `The law permits citizens to appeal. / Let them speak.`, bad: `✗ Parents allowed me stay out late.` },
+      { cat: `persuasion`, label: `20. Persuasi`, verbs: `persuade, convince, encourage, urge, advise, warn`, pattern: `V + O + (not) to-V1`, good: `The manager persuaded employees to adopt the system.`, bad: `✗ He advised me don't take the job.` },
+      { cat: `enabling`, label: `21. Pemampuan`, verbs: `enable, empower, facilitate`, pattern: `enable/empower + O + to-V1  |  facilitate + Noun Phrase`, good: `The new technology enabled banks to improve efficiency.`, bad: `✗ The policy facilitated banks to expand.` },
+      { cat: `arrangement`, label: `22. Pengaturan`, verbs: `arrange, schedule, have, get`, pattern: `arrange for + O + to-V1  |  have/get + O + V3`, good: `We arranged for a specialist to inspect the site.`, bad: `✗ We arranged a specialist to inspect.` },
+      { cat: `prevention`, label: `23. Pencegahan`, verbs: `prevent, stop, keep, deter, prohibit vs forbid`, pattern: `prevent/stop/keep/deter + O + from + V-ing  |  forbid + O + to-V1`, good: `The policy prevented companies from increasing prices.`, bad: `✗ The policy prevented companies to increase prices.` },
+      { cat: `adj_noun`, label: `24. Adj & Nomina`, verbs: `make + O + Adj, render + O + Adj, give rise to, pose a threat to`, pattern: `make/keep/render + O + Adj  |  give rise to / pose a threat to + NP`, good: `Automation made the process faster. / Pollution poses a threat to health.`, bad: `✗ Pollution poses a threaten to health.` },
+      { cat: `prepositional`, label: `25. Preposisional`, verbs: `drive into, force into, talk into/out of, lead to, result in`, pattern: `V + O + into/out of + Noun/V-ing  |  lead to / result in + NP`, good: `The crisis drove many firms into bankruptcy.`, bad: `✗ The ban resulted of a drop in pollution.` },
+      { cat: `perception`, label: `26. Persepsi & Lapor`, verbs: `see, hear, watch, notice + O + V1/V-ing  |  order, expect, tell + O + to-V1`, pattern: `see/hear + O + V1 (tuntas) / V-ing (proses)  |  expect + O + to-V1`, good: `I heard someone shout (singkat) / arguing (berlangsung). Changes are expected to be proposed.`, bad: `✗ Changes are expected to propose (jika pasif).` }
+    ];
+
+    const TOPICS_L3 = [
+      {
+        num: `18`, tag: `Force & Induce`,
+        title: `Lexical Causative Verbs: cause, force, compel, drive, induce`,
+        formula: `S + cause/force/compel/drive/induce/oblige + Object + to + V1`,
+        desc: `Verba kausatif leksikal tingkat lanjut membawa nuansa sebab-akibat yang lebih spesifik dan formal daripada <em>make</em>. Sebagian besar mewajibkan <code>to-infinitive</code>, dan verba seperti <em>force, compel, oblige</em> sangat sering muncul dalam bentuk pasif untuk menggambarkan tekanan eksternal.`,
+        examples: [
+          { en: `Rising inflation <mark>caused consumer spending to fall</mark>.`, id: `Kenaikan inflasi menyebabkan belanja konsumen turun.` },
+          { en: `Employees complained that they <mark>were compelled to work</mark> overtime.`, id: `Karyawan mengeluhkan bahwa mereka dipaksa bekerja lembur.` }
+        ],
+        note: `Gunakan "trigger + Noun Phrase" (memicu perubahan berantai) atau "induce + O + to-V1" (mendorong secara halus/klinis) dalam tulisan ilmiah.`
+      },
+      {
+        num: `19`, tag: `Permission`,
+        title: `Permission Causatives: allow, permit, let`,
+        formula: `allow/permit + O + to-V1  (Pasif: be allowed/permitted to)  |  let + O + V1`,
+        desc: `Ketiganya menyatakan izin, namun memiliki batas sintaksis dan ragam yang tegas. <em>Permit</em> paling formal (regulasi/hukum), <em>allow</em> netral-akademik, dan <em>let</em> informal. Hanya <em>allow</em> dan <em>permit</em> yang lazim dipasifkan.`,
+        examples: [
+          { en: `The university <mark>allows students to retake</mark> the module.`, id: `Universitas mengizinkan mahasiswa mengulang modul.` },
+          { en: `Smoking <mark>is not permitted</mark> inside the laboratory.`, id: `Bentuk pasif resmi menggunakan "be permitted" (bukan "be let").` }
+        ],
+        note: `Catatan penting: tanpa objek, gunakan V-ing setelah allow/permit ("They don't allow smoking here").`
+      },
+      {
+        num: `20`, tag: `Persuasion`,
+        title: `Persuasion Causatives: persuade, convince, encourage`,
+        formula: `S + persuade/convince/encourage/urge/advise/warn + O + (not) to + V1`,
+        desc: `Kelompok verba pengaruh psikologis: subjek memengaruhi keyakinan atau motivasi Causee agar mengambil (atau menghindari) suatu tindakan. Untuk larangan, tempatkan <code>not</code> tepat sebelum <code>to</code>.`,
+        examples: [
+          { en: `The manager <mark>persuaded employees to adopt</mark> the system.`, id: `Manajer berhasil meyakinkan karyawan untuk mengadopsi sistem tersebut.` },
+          { en: `He <mark>advised me not to take</mark> the job.`, id: `Dia menasihati saya agar tidak mengambil pekerjaan itu.` }
+        ],
+        note: `Perbedaan halus: "persuade" fokus pada memengaruhi tindakan (to-V1), sedangkan "convince" sering berpasangan dengan klausa keyakinan ("convince someone that...").`
+      },
+      {
+        num: `21`, tag: `Enabling`,
+        title: `Enabling Causatives: enable, empower, facilitate`,
+        formula: `enable/empower + O + to-V1  |  facilitate + Noun Phrase (tanpa O + to-V1)`,
+        desc: `Menyatakan bahwa suatu kondisi, kebijakan, atau teknologi memberi kapasitas atau kemudahan bagi pihak lain untuk mencapai hasil. Sangat bernilai tinggi dalam IELTS Writing Task 2.`,
+        examples: [
+          { en: `The new technology <mark>enabled banks to improve</mark> efficiency.`, id: `Teknologi baru itu memungkinkan perbankan meningkatkan efisiensi.` },
+          { en: `Digital infrastructure <mark>facilitates cross-border trade</mark>.`, id: `Perhatikan: "facilitate" diikuti frasa nomina langsung, bukan "facilitate banks to improve".` }
+        ],
+        note: `Jebakan klasik IELTS: "facilitate" bersifat transitif langsung ke objek proses/nomina, jangan diikuti "someone to do".`
+      },
+      {
+        num: `22`, tag: `Arrangement`,
+        title: `Arrangement Causatives: arrange, have, get`,
+        formula: `arrange for + O + to-V1  |  schedule + O + to-V1  |  have/get + O + V3`,
+        desc: `Menyatakan pengaturan logistik atau jadwal agar sebuah tindakan dilaksanakan oleh pihak ketiga. Berbeda dari <em>have/get</em>, verba <em>arrange</em> dan <em>wait/plan</em> mensyaratkan preposisi <code>for</code> sebelum agen manusia.`,
+        examples: [
+          { en: `The coordinator <mark>arranged for the delegation to visit</mark> the plant.`, id: `Koordinator mengatur agar delegasi mengunjungi pabrik tersebut.` },
+          { en: `We will <mark>have the venue prepared</mark> before noon.`, id: `Kami akan mengatur agar tempat acara sudah disiapkan sebelum siang.` }
+        ],
+        note: `Ingat: "arrange someone to do" salah secara gramatikal; wajib sisipkan "for" → "arrange for someone to do".`
+      },
+      {
+        num: `23`, tag: `Prevention`,
+        title: `Prevention Causatives: prevent, stop, keep, deter`,
+        formula: `prevent/stop/keep/deter/prohibit + Object + from + V-ing`,
+        desc: `Kausatif negatif yang menghalangi terjadinya suatu tindakan. Hampir seluruh verba pencegahan dalam bahasa Inggris mengikat preposisi <strong>from</strong> yang diikuti gerund (<code>V-ing</code>).`,
+        examples: [
+          { en: `The policy <mark>prevented companies from increasing</mark> prices.`, id: `Kebijakan tersebut mencegah perusahaan-perusahaan menaikkan harga.` },
+          { en: `Strict penalties <mark>deter drivers from speeding</mark>.`, id: `Sanksi tegas membuat pengendara jera mengebut.` }
+        ],
+        note: `Pengecualian penting: "forbid" memakai "forbid someone to do" (atau "from doing"), sedangkan "prevent/deter" TIDAK pernah memakai "to-infinitive".`
+      },
+      {
+        num: `24`, tag: `Adj & Noun`,
+        title: `Causative Expressions with Adjectives and Nouns`,
+        formula: `make/render/keep + O + Adjective  |  give rise to / pose a threat to / have an impact on + NP`,
+        desc: `Kausasi tidak selalu menghasilkan kata kerja aksi—sering kali ia menghasilkan perubahan sifat (adjektiva) atau dinyatakan lewat kolokasi verba + nomina akademik.`,
+        examples: [
+          { en: `Flexible schedules <mark>make it easier</mark> for parents to balance work.`, id: `Dummy "it" + Adjektiva komparatif + for-phrase.` },
+          { en: `The scheme <mark>gave rise to new problems</mark> and <mark>put pressure on</mark> housing.`, id: `Kolokasi nominal akademik dari IELTS Grammar Sheet 14.` }
+        ],
+        note: `Hindari kolokasi cacat seperti "make pressure on" atau "make an impact of". Gunakan "put pressure on" dan "have an impact on".`
+      },
+      {
+        num: `25`, tag: `Prepositional`,
+        title: `Causative with Prepositional Complements`,
+        formula: `V + Object + into/out of + Noun/V-ing  |  lead to / result in + Noun/V-ing`,
+        desc: `Menyatakan pergerakan metaforis atau perubahan status ekstrem yang dialami oleh objek atau Causee akibat tekanan kausatif.`,
+        examples: [
+          { en: `The crisis <mark>drove many firms into bankruptcy</mark>.`, id: `Krisis tersebut mendorong banyak perusahaan jatuh ke dalam kebangkrutan.` },
+          { en: `They <mark>talked him into investing</mark> / <mark>out of quitting</mark>.`, id: `Membujuk masuk ke suatu keputusan (into) atau membatalkan niat (out of).` }
+        ],
+        note: `Bedakan arah preposisi: "result in + Akibat" (The ban resulted in lower waste) vs "result from + Penyebab" (Stress results from heavy workloads).`
+      },
+      {
+        num: `26`, tag: `Persepsi & Lapor`,
+        title: `Causative with Reporting and Perception Verbs`,
+        formula: `see/hear/watch/notice + O + V1 (tuntas) / V-ing (berlangsung)  |  order/instruct/expect + O + to-V1`,
+        desc: `Verba persepsi mengubah interpretasi durasi berdasarkan komplemennya (V1 = dari awal hingga selesai; V-ing = sedang berlangsung). Sementara verba instruksi/pelaporan memakai <code>O + to-V1</code> dan dapat dipasifkan ganda.`,
+        examples: [
+          { en: `I <mark>saw them cross</mark> (tuntas) vs I <mark>saw them crossing</mark> the road (sedang berjalan).`, id: `Kontras aspek tuntas vs progresif pada verba persepsi.` },
+          { en: `Changes to taxation <mark>are expected to be proposed</mark>.`, id: `Pasif ganda dari aktif "We expect the government to propose changes".` }
+        ],
+        note: `Jika verba persepsi dipasifkan, V1 kembali menjadi to-V1: "He was seen to enter the building."`
+      }
+    ];
+
+    const DISTINCTIONS_DATA = {
+      lex: {
+        leftTitle: `Lexical Causative (Mono-klausal)`,
+        leftEx: `The government <strong>destroyed</strong> the old system.`,
+        leftDesc: `Makna penyebab dan akibat melebur dalam satu kata kerja transitif tunggal (<em>destroy, break, kill, open, melt</em>). Secara semantik cenderung menggambarkan kausasi langsung dan ringkas.`,
+        rightTitle: `Periphrastic Causative (Bi-klausal)`,
+        rightEx: `The government <strong>caused</strong> the old system <strong>to collapse</strong>.`,
+        rightDesc: `Makna penyebab (<em>cause</em>) dan kejadian akibat (<em>to collapse</em>) dipisahkan ke dalam dua predikat. Sangat fleksibel untuk menyatakan jarak waktu, agen perantara, atau ketidaksengajaan.`,
+        insight: `<strong>Mengapa pembedaan ini penting?</strong> Tidak semua kejadian dapat dileksikalkan dalam satu verba, dan memilih periphrastic ("cause X to collapse") memberi ruang untuk memisahkan tanggung jawab penyebab dari proses kejatuhannya.`,
+        svg: `<svg viewBox="0 0 720 145" aria-hidden="true">
+          <rect x="12" y="14" width="320" height="116" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+          <text x="28" y="38" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">LEXICAL (1 VERBA MENYATU)</text>
+          <rect x="28" y="54" width="84" height="34" rx="4" fill="var(--slate-tint)" stroke="var(--secondary)"/>
+          <text x="70" y="75" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">Causer</text>
+          <line x1="112" y1="71" x2="148" y2="71" stroke="var(--outline)" stroke-width="1.5"/>
+          <polygon points="148,66 158,71 148,76" fill="var(--outline)"/>
+          <rect x="160" y="50" width="154" height="42" rx="4" fill="var(--gold-tint)" stroke="var(--tertiary)"/>
+          <text x="237" y="69" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">destroy / break</text>
+          <text x="237" y="84" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--tertiary)">CAUSE + RESULT</text>
+          <text x="28" y="114" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">Satu peristiwa terintegrasi</text>
+
+          <rect x="360" y="14" width="348" height="116" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+          <text x="376" y="38" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">PERIPHRASTIC (2 PREDIKAT TERPISAH)</text>
+          <rect x="376" y="54" width="68" height="34" rx="4" fill="var(--slate-tint)" stroke="var(--secondary)"/>
+          <text x="410" y="75" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">Causer</text>
+          <line x1="444" y1="71" x2="466" y2="71" stroke="var(--outline)" stroke-width="1.5"/>
+          <polygon points="466,66 474,71 466,76" fill="var(--outline)"/>
+          <rect x="476" y="54" width="76" height="34" rx="4" fill="var(--gold-tint)" stroke="var(--tertiary)"/>
+          <text x="514" y="75" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">caused</text>
+          <line x1="552" y1="71" x2="574" y2="71" stroke="var(--outline)" stroke-width="1.5"/>
+          <polygon points="574,66 582,71 574,76" fill="var(--outline)"/>
+          <rect x="584" y="54" width="108" height="34" rx="4" fill="var(--positive-bg)" stroke="var(--positive)"/>
+          <text x="638" y="75" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">to collapse</text>
+          <text x="376" y="114" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">Sub-peristiwa sebab terpisah dari akibat</text>
+        </svg>`
+      },
+      dir: {
+        leftTitle: `Direct Causation (Kontak Langsung)`,
+        leftEx: `She <strong>opened</strong> the window.`,
+        leftDesc: `Causer bertindak langsung secara fisik atau tanpa perantara terhadap objek terdampak. Tidak ada pihak kedua yang membuat keputusan atau menengahi aksi.`,
+        rightTitle: `Indirect Causation (Melalui Perantara)`,
+        rightEx: `She <strong>had the assistant open</strong> the window.`,
+        rightDesc: `Causer memicu peristiwa melalui agen perantara (<em>Causee</em>) atau rantai sebab-akibat bertahap (mis. kebijakan yang memicu perusahaan menaikkan harga).`,
+        insight: `<strong>Uji semantik klasik:</strong> "John killed Bill" (langsung) bisa salah jika John hanya menaruh racun yang baru bekerja seminggu kemudian tanpa kontrol lebih lanjut—di situ lebih tepat "John caused Bill to die" (tidak langsung).`,
+        svg: `<svg viewBox="0 0 720 145" aria-hidden="true">
+          <rect x="12" y="14" width="320" height="116" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+          <text x="28" y="38" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">DIRECT CAUSATION</text>
+          <rect x="28" y="56" width="90" height="34" rx="4" fill="var(--slate-tint)" stroke="var(--secondary)"/>
+          <text x="73" y="77" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">Causer (She)</text>
+          <line x1="118" y1="73" x2="188" y2="73" stroke="var(--outline)" stroke-width="2"/>
+          <polygon points="188,68 198,73 188,78" fill="var(--outline)"/>
+          <text x="155" y="64" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--tertiary)">KONTAK</text>
+          <rect x="200" y="56" width="114" height="34" rx="4" fill="var(--positive-bg)" stroke="var(--positive)"/>
+          <text x="257" y="77" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">Window opens</text>
+
+          <rect x="360" y="14" width="348" height="116" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+          <text x="376" y="38" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">INDIRECT CAUSATION</text>
+          <rect x="376" y="56" width="76" height="34" rx="4" fill="var(--slate-tint)" stroke="var(--secondary)"/>
+          <text x="414" y="77" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">Causer</text>
+          <line x1="452" y1="73" x2="476" y2="73" stroke="var(--outline)" stroke-width="1.5"/>
+          <polygon points="476,68 484,73 476,78" fill="var(--outline)"/>
+          <rect x="486" y="56" width="88" height="34" rx="4" fill="var(--gold-tint)" stroke="var(--tertiary)"/>
+          <text x="530" y="77" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">Causee</text>
+          <line x1="574" y1="73" x2="598" y2="73" stroke="var(--outline)" stroke-width="1.5"/>
+          <polygon points="598,68 606,73 598,78" fill="var(--outline)"/>
+          <rect x="608" y="56" width="84" height="34" rx="4" fill="var(--positive-bg)" stroke="var(--positive)"/>
+          <text x="650" y="77" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">Affected</text>
+        </svg>`
+      },
+      inc: {
+        leftTitle: `Causative (Transitif — Ada External Causer)`,
+        leftEx: `The company <strong>increased</strong> its production.`,
+        leftDesc: `Memiliki <strong>external causer</strong> ("The company") sebagai subjek yang menyebabkan perubahan pada objek ("its production"). Struktur argumennya: <code>[S + V + O]</code>.`,
+        rightTitle: `Inchoative (Intransitif — Tanpa Causer)`,
+        rightEx: `Production <strong>increased</strong>.`,
+        rightDesc: `Menggambarkan perubahan keadaan (<em>change of state</em>) yang seolah terjadi secara spontan tanpa menyebut siapa atau apa penyebabnya. Struktur argumennya: <code>[S + V]</code>.`,
+        insight: `<strong>Perbedaan dengan Pasif:</strong> Pada kalimat pasif ("Production was increased"), kehadiran agen masih tersirat (dapat ditambah <em>by the company</em>). Pada inkohatif ("Production increased"), penambahan frasa <em>by the company</em> tidak gramatikal!`,
+        svg: `<svg viewBox="0 0 720 145" aria-hidden="true">
+          <rect x="12" y="14" width="320" height="116" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+          <text x="28" y="38" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">CAUSATIVE (TRANSITIF)</text>
+          <rect x="28" y="56" width="112" height="34" rx="4" fill="var(--gold-tint)" stroke="var(--tertiary)"/>
+          <text x="84" y="77" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">The company</text>
+          <line x1="140" y1="73" x2="176" y2="73" stroke="var(--outline)" stroke-width="1.5"/>
+          <polygon points="176,68 184,73 176,78" fill="var(--outline)"/>
+          <rect x="186" y="56" width="128" height="34" rx="4" fill="var(--slate-tint)" stroke="var(--secondary)"/>
+          <text x="250" y="77" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">increased prod.</text>
+          <text x="28" y="114" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">External Causer dinyatakan eksplisit</text>
+
+          <rect x="360" y="14" width="348" height="116" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+          <text x="376" y="38" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">INCHOATIVE (INTRANSITIF)</text>
+          <rect x="376" y="56" width="132" height="34" rx="4" fill="var(--positive-bg)" stroke="var(--positive)"/>
+          <text x="442" y="77" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">Production</text>
+          <line x1="508" y1="73" x2="544" y2="73" stroke="var(--outline)" stroke-width="1.5"/>
+          <polygon points="544,68 552,73 544,78" fill="var(--outline)"/>
+          <rect x="554" y="56" width="136" height="34" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+          <text x="622" y="77" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">increased (spontan)</text>
+          <text x="376" y="114" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">Tidak dapat ditambah "by the company"</text>
+        </svg>`
+      },
+      res: {
+        leftTitle: `Causative Murni (Fokus Penyebab Tindakan)`,
+        leftEx: `The joke <strong>made everyone laugh</strong>.`,
+        leftDesc: `Menekankan pemicu yang menyebabkan terjadinya sebuah proses atau aksi (<em>laugh</em>). Komplemennya adalah klausa/verba aksi atau keadaan umum.`,
+        rightTitle: `Causative Resultative (Fokus Keadaan Hasil)`,
+        rightEx: `The workers <strong>hammered the metal flat</strong>.`,
+        rightDesc: `Menggabungkan verba cara/tindakan (<em>hammered</em>) dengan predikat hasil (<em>flat</em>). Artinya: pekerja memukul logam, dan <strong>sebagai hasilnya</strong> logam itu menjadi pipih.`,
+        insight: `<strong>Ciri sintaksis Resultative:</strong> Adjektiva/PP hasil ("flat", "clean", "to pieces", "into bankruptcy") hanya berlaku sebagai keadaan akhir dari Direct Object setelah aksi verba utama selesai.`,
+        svg: `<svg viewBox="0 0 720 145" aria-hidden="true">
+          <rect x="12" y="14" width="320" height="116" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+          <text x="28" y="38" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">CAUSATIVE ACTION</text>
+          <rect x="28" y="56" width="76" height="34" rx="4" fill="var(--slate-tint)" stroke="var(--secondary)"/>
+          <text x="66" y="77" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">The joke</text>
+          <line x1="104" y1="73" x2="128" y2="73" stroke="var(--outline)" stroke-width="1.5"/>
+          <polygon points="128,68 136,73 128,78" fill="var(--outline)"/>
+          <rect x="138" y="56" width="176" height="34" rx="4" fill="var(--gold-tint)" stroke="var(--tertiary)"/>
+          <text x="226" y="77" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">made everyone laugh</text>
+
+          <rect x="360" y="14" width="348" height="116" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+          <text x="376" y="38" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">RESULTATIVE (ACTION + RESULT STATE)</text>
+          <rect x="376" y="56" width="102" height="34" rx="4" fill="var(--slate-tint)" stroke="var(--secondary)"/>
+          <text x="427" y="77" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">hammered</text>
+          <line x1="478" y1="73" x2="500" y2="73" stroke="var(--outline)" stroke-width="1.5"/>
+          <polygon points="500,68 508,73 500,78" fill="var(--outline)"/>
+          <rect x="510" y="56" width="84" height="34" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+          <text x="552" y="77" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">the metal</text>
+          <line x1="594" y1="73" x2="616" y2="73" stroke="var(--outline)" stroke-width="1.5"/>
+          <polygon points="616,68 624,73 616,78" fill="var(--outline)"/>
+          <rect x="626" y="56" width="66" height="34" rx="4" fill="var(--positive-bg)" stroke="var(--positive)"/>
+          <text x="659" y="77" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--positive)">FLAT</text>
+        </svg>`
+      }
+    };
+
+    const TRANSFORM_SCENARIOS = {
+      reg: [
+        { type: `1. Active Causative`, text: `The new regulation <strong>caused</strong> retail prices <strong>to increase</strong> sharply.` },
+        { type: `2. Passive Causative`, text: `Retail prices <strong>were caused to increase</strong> sharply by the new regulation. (Atau: Retailers <strong>were forced to raise</strong> prices.)` },
+        { type: `3. Nominalisation`, text: `<strong>The sharp increase in retail prices</strong> was caused by / <strong>resulted from</strong> the new regulation.` },
+        { type: `4. It-Cleft Focus`, text: `<strong>It was the new regulation that</strong> caused retail prices to increase sharply.` },
+        { type: `5. Negative Inversion`, text: `<strong>Not only did</strong> the new regulation <strong>cause prices to rise</strong>, <strong>but</strong> it also put pressure on low-income households.` }
+      ],
+      tech: [
+        { type: `1. Active Causative`, text: `Cloud automation <strong>enabled</strong> regional banks <strong>to improve</strong> operational efficiency.` },
+        { type: `2. Passive Causative`, text: `Regional banks <strong>were enabled to improve</strong> operational efficiency through cloud automation.` },
+        { type: `3. Nominalisation`, text: `Cloud automation <strong>led to a measurable improvement in</strong> operational efficiency across regional banks.` },
+        { type: `4. Pseudo-Cleft (Wh-)`, text: `<strong>What enabled regional banks to improve</strong> efficiency <strong>was</strong> the adoption of cloud automation.` },
+        { type: `5. Conditional Inversion`, text: `<strong>Had</strong> regional banks <strong>not adopted</strong> cloud automation, efficiency <strong>would not have improved</strong> so rapidly.` }
+      ],
+      crisis: [
+        { type: `1. Active Causative`, text: `The sudden credit crunch <strong>drove</strong> many small firms <strong>into bankruptcy</strong>.` },
+        { type: `2. Passive Causative`, text: `Many small firms <strong>were driven into bankruptcy</strong> by the sudden credit crunch.` },
+        { type: `3. Nominalisation`, text: `<strong>The wave of corporate bankruptcies</strong> stemmed from / <strong>was triggered by</strong> the sudden credit crunch.` },
+        { type: `4. It-Cleft Focus`, text: `<strong>It was only after the credit crunch hit that</strong> small firms were forced to close.` },
+        { type: `5. Negative Inversion`, text: `<strong>Seldom have</strong> credit crunches <strong>forced</strong> so many small firms to cease operations simultaneously.` }
+      ]
+    };
+
+    const TOPICS_L4 = [
+      {
+        num: `27`, tag: `Semantik Kausasi`,
+        title: `Direct vs Indirect Causation`,
+        formula: `Direct (Mono-event, kontak langsung)  vs  Indirect (Bi-event, perantara / rantai sebab)`,
+        desc: `Kausasi langsung terjadi ketika tindakan Causer langsung menghasilkan perubahan pada objek tanpa agen antara (mis. <em>She broke the plate</em>). Kausasi tidak langsung terjadi melalui perantara manusia atau proses antara (mis. <em>She had John break the plate</em> atau <em>She caused the plate to break</em>).`,
+        examples: [
+          { en: `Direct: The technician <mark>restarted</mark> the server.`, id: `Teknisi menekan tombolnya sendiri secara langsung.` },
+          { en: `Indirect: The director <mark>had the technician restart</mark> the server.`, id: `Direktur menyuruh teknisi; ada jarak tanggung jawab & perantara.` }
+        ],
+        note: `Semakin panjang jarak sintaksis antara Causer dan predikat hasil, semakin tidak langsung hubungan kausasinya.`
+      },
+      {
+        num: `28`, tag: `Peran Tematik`,
+        title: `Agent, Causer, Causee, and Affected Participant`,
+        formula: `Causer [±Volisional] → (Causee [+Animat/Agen Sekunder]) → Affected Participant [Patient]`,
+        desc: `Bedakan antara <strong>Agent</strong> (pelaku berkehendak yang bertindak sengaja) dan <strong>Causer</strong> yang bisa bersifat non-volisional seperti bencana alam, kebijakan, atau ketidaksengajaan. Sementara <strong>Causee</strong> adalah pelaksana antara, dan <strong>Affected Participant</strong> adalah sasaran akhir perubahan.`,
+        examples: [
+          { en: `<mark>The earthquake</mark> (Non-volitional Causer) caused <mark>the bridge</mark> (Affected) to collapse.`, id: `Gempa bukan Agent berkehendak, melainkan Causer alamiah.` },
+          { en: `<mark>The coach</mark> (Agent/Causer) made <mark>the players</mark> (Causee) run <mark>five laps</mark>.`, id: `Pelatih adalah Agent volisional yang menggerakkan Causee.` }
+        ],
+        note: `Konstruksi "have/get + O + V1/to-V1" umumnya menuntut Causee yang berkehendak, sedangkan "cause + O + to-V1" dapat menerima objek mati maupun hidup.`
+      },
+      {
+        num: `29`, tag: `Leksikal vs Perifrastik`,
+        title: `Lexical Causative vs Periphrastic Causative`,
+        formula: `Lexical (1 verba: destroy, melt, open)  vs  Periphrastic (cause/make + O + V)`,
+        desc: `Kausatif leksikal memadatkan makna "menyebabkan X terjadi" ke dalam satu kata kerja transitif. Kausatif perifrastik menguraikan penyebab dan akibat menggunakan kata kerja fungsional seperti <em>cause, make, have, get</em>.`,
+        examples: [
+          { en: `Lexical: The government <mark>destroyed</mark> the old system.`, id: `Tindakan penghancuran langsung dan tersirat selesai.` },
+          { en: `Periphrastic: The government <mark>caused the old system to collapse</mark>.`, id: `Kebijakan pemerintah memicu keruntuhan sistem (bisa bertahap/tidak langsung).` }
+        ],
+        note: `Kausatif perifrastik juga wajib dipakai ketika bahasa Inggris tidak memiliki bentuk leksikal transitifnya (mis. "laugh" → harus "make someone laugh", bukan *"laugh someone").`
+      },
+      {
+        num: `30`, tag: `Alternasi Valensi`,
+        title: `Causative–Inchoative Alternation`,
+        formula: `Causative: [Causer] + V + [Theme]  ↔  Inchoative: [Theme] + V (tanpa Causer)`,
+        desc: `Banyak kata kerja perubahan keadaan (<em>change-of-state verbs</em>) dapat hadir dalam dua wajah: versi <strong>kausatif transitif</strong> yang menghadirkan penyebab eksternal, dan versi <strong>inkohatif intransitif</strong> yang menyoroti perubahan spontan pada subjek.`,
+        examples: [
+          { en: `Causative: <mark>The company increased</mark> its production. / <mark>She opened</mark> the door.`, id: `Ada external causer yang memicu peningkatan/pembukaan.` },
+          { en: `Inchoative: <mark>Production increased</mark>. / <mark>The door opened</mark>.`, id: `Menggambarkan perubahan keadaan tanpa menyebut Causer.` }
+        ],
+        note: `Dalam IELTS Task 1 (grafik/tren), bentuk inkohatif ("Sales rose", "Emissions fell") sangat umum untuk mendeskripsikan data tanpa menyebut penyebab.`
+      },
+      {
+        num: `31`, tag: `Ergativitas`,
+        title: `Transitivity Alternation`,
+        formula: `Verba Ambitransitif/Ergatif (break, boil, improve, freeze, melt) vs Verba Non-alternatif`,
+        desc: `Alternasi transitivitas mengatur verba mana yang boleh berpindah antara struktur transitif (<code>S + V + O</code>) dan intransitif (<code>S + V</code>) dengan mempertahankan objek sebagai subjek intransitifnya. Verba seperti <em>arrive, disappear, fall</em> tidak mengizinkan alternasi kausatif langsung.`,
+        examples: [
+          { en: `Ergative pair: The chef <mark>boiled</mark> the water. ↔ The water <mark>boiled</mark>.`, id: `Objek "the water" naik menjadi subjek intransitif.` },
+          { en: `Non-alternating: The train <mark>arrived</mark>. (Salah: ✗ The driver arrived the train).`, id: `Harus memakai perifrastik atau verba lain: "brought the train".` }
+        ],
+        note: `Hati-hati: jangan perlakukan verba intransitif murni seperti "happen, occur, appear, disappear" sebagai verba kausatif transitif!`
+      },
+      {
+        num: `32`, tag: `Resultatif`,
+        title: `Causative Resultative Constructions`,
+        formula: `S + V (Cara/Aksi) + Direct Object + Result Phrase (Adjective / Prepositional Phrase)`,
+        desc: `Konstruksi resultatif menggabungkan penyebab tindakan dan <strong>keadaan akhir yang muncul</strong> pada objek sebagai satu kesatuan. Predikat kedua (<em>flat, clean, dry, open, to pieces</em>) menyatakan hasil dari tindakan verba utama.`,
+        examples: [
+          { en: `The workers <mark>hammered the metal flat</mark>.`, id: `Pekerja memukul logam sehingga logam menjadi pipih (keadaan hasil = flat).` },
+          { en: `The joke <mark>made everyone laugh</mark>. / He wiped <mark>the table clean</mark>.`, id: `Bandingkan kausatif aksi (made laugh) dengan resultatif keadaan (wiped clean).` }
+        ],
+        note: `Uji resultatif: adjektiva hasil selalu menggambarkan kondisi objek SETELAH tindakan verba utama selesai, bukan sebelum.`
+      },
+      {
+        num: `33`, tag: `Komplemen Kompleks`,
+        title: `Causative with Complex Complement Structures`,
+        formula: `have + O + V-ing  |  with + O + V3/Adj  |  Participle Clause (Having + V3 / Faced with...)`,
+        desc: `Pada tingkat lanjutan, komplemen kausatif tidak terbatas pada V1/to-V1/V3. Struktur <code>have + O + V-ing</code> menyatakan Causer membuat objek melakukan aksi berulang/berkelanjutan, sementara klausa partisipial memadatkan sebab-akibat di awal kalimat.`,
+        examples: [
+          { en: `The comedian <mark>had us laughing</mark> all night.`, id: `Komedian itu membuat kami terus tertawa sepanjang malam.` },
+          { en: `<mark>Faced with rising costs</mark>, many firms reduced staff.`, id: `Klausa partisipial pasif berfungsi sebagai penyebab logis bagi klausa utama.` }
+        ],
+        note: `Gunakan pula "for + NP + to-infinitive" untuk kausatif tujuan: "The goal is for the team to finalize the audit."`
+      },
+      {
+        num: `34`, tag: `Aspek Lanjut`,
+        title: `Causative in Perfect and Progressive Aspect`,
+        formula: `S + have/has been having + O + V3  |  S + had been getting + O + to-V1`,
+        desc: `Aspek perfektif menyoroti hasil yang sudah tuntas atau berakibat ke titik waktu acuan, sedangkan aspek progresif menekankan proses pengaturan atau layanan yang masih berlangsung. Verba statis (<em>need, want</em>) menolak bentuk progresif.`,
+        examples: [
+          { en: `We <mark>have been having</mark> the roof <mark>repaired</mark> since Monday.`, id: `Proses perbaikan oleh tukang masih berlangsung sejak Senin hingga kini.` },
+          { en: `Before we moved, we <mark>had had</mark> the locks <mark>changed</mark>.`, id: `Kunci sudah digantikan orang lain sebelum kami pindah.` }
+        ],
+        note: `Pada progresif pasif informal, hindari "getting" dengan verba statis: "gets known" atau "is getting believed" tidak gramatikal.`
+      },
+      {
+        num: `35`, tag: `Inversi Formal`,
+        title: `Causative Inversion and Negative Adverbial Inversion`,
+        formula: `Were + S + to-V1...  |  Had + S + (not) + V3...  |  Not only / Seldom / Only by + Aux + S + V`,
+        desc: `Untuk retorika tingkat tinggi (IELTS Band 8–9), konstruksi kausatif dipadukan dengan inversi kondisional (menghilangkan <em>if</em>) atau inversi adverbia negatif di awal kalimat untuk menekankan penyebab krisis atau perubahan kebijakan.`,
+        examples: [
+          { en: `<mark>Were the government to reduce</mark> fees, enrolment would rise.`, id: `Inversi kondisional tipe 2 yang bersifat kausatif formal.` },
+          { en: `<mark>Not only did the crisis cause</mark> layoffs, but it also drove firms into debt.`, id: `Adverbia negatif "Not only" memicu inversi "did the crisis cause".` }
+        ],
+        note: `Jebakan inversi: pada "Had she not left", jangan menyingkat menjadi *"Hadn't she left"—kata "not" tetap berada setelah subjek.`
+      },
+      {
+        num: `36`, tag: `Cleft & Pseudo-Cleft`,
+        title: `Cleft and Pseudo-cleft Causative Constructions`,
+        formula: `It is/was [Causer] that + V  |  What + forced/caused + [Causee] + was...  |  The reason why... was to...`,
+        desc: `Kalimat belah (<em>cleft</em>) membagi satu klausa menjadi dua bagian untuk menyorot tepat siapa/apa <strong>Causer</strong>, alasan tujuan, atau tindakan kausatif utamanya.`,
+        examples: [
+          { en: `<mark>It was the new tax that</mark> caused retail prices to surge.`, id: `It-cleft memfokuskan "the new tax" sebagai Causer tunggal.` },
+          { en: `<mark>What we did was</mark> have the entire roof replaced.`, id: `Pseudo-cleft menyorot tindakan kausatif yang diambil.` }
+        ],
+        note: `Untuk menyorot alasan tujuan (purpose), gunakan pola: "The reason why he left was to avoid embarrassment" (wajib pakai "to").`
+      },
+      {
+        num: `37`, tag: `Nominalisasi`,
+        title: `Causative Nominalisation`,
+        formula: `[Klausa Verbal: X caused Y to increase]  →  [Nomina: The increase in Y was caused by X]`,
+        desc: `Nominalisasi mengubah kata kerja dan adjektiva menjadi frasa nomina agar gaya penulisan lebih padat, objektif, dan berotoritas (standar IELTS Band 7.5–9). Nomina hasil nominalisasi harus dipasangkan dengan preposisi tepat (<em>increase in, demand for, impact on, solution to</em>) serta verba penghubung nomina (<em>lead to, result in, give rise to, contribute to, account for</em>).`,
+        examples: [
+          { en: `Verbal: The regulation <mark>caused prices to increase</mark>.`, id: `Gaya verbal langsung (klausa aktif).` },
+          { en: `Nominal: <mark>The increase in prices</mark> was caused by the regulation.`, id: `Klausa menjadi subjek frasa nomina + preposisi "in".` }
+        ],
+        note: `Perhatikan jebakan preposisi: "lead to" dan "contribute to" butuh "to"; "result in" butuh "in"; sedangkan "cause" tidak memakai preposisi ("causes congestion", bukan *"causes to congestion").`
+      },
+      {
+        num: `38`, tag: `Transformasi Lintas Struktur`,
+        title: `Causative Transformation: Active, Passive, and Nominal Structures`,
+        formula: `Lapis 1 (Aktif Kausatif) ↔ Lapis 2 (Pasif / Pasif Kausatif) ↔ Lapis 3 (Nominalisasi Akademik)`,
+        desc: `Penulis mahir mampu memparafrasekan hubungan sebab-akibat melalui tiga lapis transformasi tanpa kehilangan akurasi logika, sehingga menghindari pengulangan struktur dalam esai panjang.`,
+        examples: [
+          { en: `L1: Automation <mark>enabled firms to cut</mark> costs. → L2: Firms <mark>were enabled to cut</mark> costs.`, id: `Peralihan dari Causer ke Causee sebagai topik kalimat.` },
+          { en: `L3: Automation <mark>resulted in substantial cost reductions</mark> across firms.`, id: `Transformasi penuh ke struktur nominal akademik.` }
+        ],
+        note: `Saat mengubah klausa menjadi nomina, pastikan posisi sebab dan akibat tidak terbalik antara "result in" (diikuti akibat) dan "result from" (diikuti sebab).`
+      },
+      {
+        num: `39`, tag: `Cakupan & Tanggung Jawab`,
+        title: `Semantic Scope, Agency, and Responsibility`,
+        formula: `[Negasi Luas: didn't make O V1]  ≠  [Negasi Sempit: made O not V1]`,
+        desc: `Posisi negasi dan adverbia pembatas mengubah cakupan makna (<em>semantic scope</em>) secara drastis. Selain itu, pilihan verba kausatif memetakan tingkat agensi dan tanggung jawab moral/hukum antara Causer dan Causee.`,
+        examples: [
+          { en: `Wide scope: He <mark>didn't make her sign</mark> the contract. (tidak ada paksaan)`, id: `Menyangkal tindakan memaksa; mungkin dia menandatangani atas kemauan sendiri.` },
+          { en: `Narrow scope: He <mark>made her not sign</mark> / prevented her from signing. (memaksa menolak)`, id: `Menyangkal aksi penandatanganan; dia dipaksa untuk TIDAK menandatangani.` }
+        ],
+        note: `Skala kendali Causer dari tertinggi ke terendah: force/make (tanpa pilihan) > have (otoritas tugas) > persuade (bujukan) > enable/allow (pembuka peluang/izin).`
+      },
+      {
+        num: `40`, tag: `Ambiguitas Struktural`,
+        title: `Ambiguity and Misinterpretation in Causative Structures`,
+        formula: `Have + O + V3: [1. Jasa/Benefaktif]  vs  [2. Musibah/Malefaktif]  vs  [3. Resultatif Kepemilikan]`,
+        desc: `Struktur permukaan yang identik pada <code>have + O + V3</code> dapat memiliki tiga bacaan berbeda tergantung konteks dan intonasi: (1) membayar orang lain untuk melakukannya, (2) mengalami kejadian buruk tanpa kehendak, atau (3) memiliki sesuatu yang sudah selesai dikerjakan sendiri (<em>possessive resultative</em>).`,
+        examples: [
+          { en: `Ambiguous: I <mark>had three books written</mark> before May.`, id: `Bacaan A (Kausatif): Saya menyuruh penulis bayangan menulis 3 buku. Bacaan B (Resultatif): Saya sendiri yang menulis hingga selesai 3 buku.` },
+          { en: `Context-bound: She <mark>had her car washed</mark> (jasa) vs She <mark>had her car keyed</mark> (korban).`, id: `Verba bermakna merusak (stolen, burgled, keyed) mengarahkan interpretasi ke malefaktif.` }
+        ],
+        note: `Waspadai pula ambiguitas cakupan adverbia seperti "almost": "He almost made me drop the glass" (hampir memicu, tak jadi) vs makna akibat yang hampir terjadi.`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`, level: `Level 1`, topicRef: `Topik 02 & 03`,
+        q: `Pilih kalimat yang paling gramatikal untuk menyatakan membujuk mekanik memeriksa rem:`,
+        opts: [
+          `I had the mechanic to check the brakes.`,
+          `I got the mechanic to check the brakes.`,
+          `I got the mechanic check the brakes.`,
+          `I made the mechanic to check the brakes.`
+        ],
+        ans: 1,
+        explain: `Kausatif aktif dengan <em>get</em> mewajibkan <strong>to-infinitive</strong> (<em>got the mechanic to check</em>), sedangkan <em>have</em> dan <em>make</em> aktif memakai <em>bare infinitive</em> tanpa <em>to</em>.`
+      },
+      {
+        id: `q2`, level: `Level 1`, topicRef: `Topik 05`,
+        q: `Manakah kalimat izin yang benar secara gramatikal?`,
+        opts: [
+          `My supervisor let me to leave early.`,
+          `My supervisor allowed me leave early.`,
+          `My supervisor let me leave early.`,
+          `My supervisor made me to leave early.`
+        ],
+        ans: 2,
+        explain: `<em>Let</em> diikuti objek dan <strong>bare infinitive</strong> (<em>let me leave</em>). Sebaliknya, <em>allow</em> wajib diikuti <em>to-infinitive</em> (<em>allowed me to leave</em>).`
+      },
+      {
+        id: `q3`, level: `Level 1`, topicRef: `Topik 07`,
+        q: `Pada kalimat "It is getting dark outside, so we should go home," fungsi kata "getting" adalah…`,
+        opts: [
+          `Passive causative karena ada perubahan keadaan`,
+          `Active causative dengan objek implisit`,
+          `Non-causative (linking verb bermakna "become")`,
+          `Causative resultative dengan Causer eksternal`
+        ],
+        ans: 2,
+        explain: `Pola <em>get + adjective</em> (<em>getting dark, getting hungry</em>) berarti "menjadi", bukan menyuruh pihak lain bertindak.`
+      },
+      {
+        id: `q4`, level: `Level 2`, topicRef: `Topik 11`,
+        q: `Ubah kalimat aktif "The committee made the candidate apologize" menjadi bentuk pasif yang tepat:`,
+        opts: [
+          `The candidate was made apologize.`,
+          `The candidate was made to apologize.`,
+          `The candidate was made apologizing.`,
+          `The candidate had been made apologize.`
+        ],
+        ans: 1,
+        explain: `Aturan emas Topik 11: <em>make</em> aktif memakai bare infinitive, tetapi dalam bentuk pasif <strong>to</strong> wajib muncul kembali: <em>be made to + infinitive</em>.`
+      },
+      {
+        id: `q5`, level: `Level 2`, topicRef: `Topik 08 & 13`,
+        q: `Lengkapi kalimat penyesalan lampau: "Your roof leaked yesterday. You ______ a long time ago."`,
+        opts: [
+          `should have had it repaired`,
+          `should had it repair`,
+          `should have got it repair`,
+          `should have it repaired`
+        ],
+        ans: 0,
+        explain: `Untuk makna lampau dengan modal, gunakan <em>should have + had (V3 kausatif) + Object + V3 (repaired)</em>.`
+      },
+      {
+        id: `q6`, level: `Level 2`, topicRef: `Topik 16 & 17`,
+        q: `Manakah kalimat yang paling tepat menunjukkan bahwa pemilik rumah membayar jasa tukang, sekaligus menyebut pelakunya?`,
+        opts: [
+          `The house is painted by a local decorator.`,
+          `We are having the house painted by a local decorator.`,
+          `We had a local decorator painted the house.`,
+          `A local decorator was had to paint the house.`
+        ],
+        ans: 1,
+        explain: `<em>We are having the house painted by a local decorator</em> menempatkan pemilik sebagai <em>Causer</em> sekaligus menyebut agen pelaksana dengan <em>by</em>.`
+      },
+      {
+        id: `q7`, level: `Level 3`, topicRef: `Topik 23`,
+        q: `Pilih komplemen yang tepat: "Strict zoning laws prevented developers ______ high-rise apartments in the historic district."`,
+        opts: [
+          `to build`,
+          `building`,
+          `from building`,
+          `for building`
+        ],
+        ans: 2,
+        explain: `Verba pencegahan (<em>prevent, stop, keep, deter</em>) mengikat preposisi <strong>from + V-ing</strong>.`
+      },
+      {
+        id: `q8`, level: `Level 3`, topicRef: `Topik 21 & 24`,
+        q: `Kalimat akademik manakah yang bebas dari kesalahan pola komplemen dan kolokasi?`,
+        opts: [
+          `Digital tools facilitated small businesses to reach global buyers.`,
+          `Poor urban planning poses a threaten to public transit.`,
+          `The new software enabled analysts to process data twice as fast.`,
+          `Lack of funding resulted of project delays.`
+        ],
+        ans: 2,
+        explain: `<em>Enable + O + to-V1</em> adalah pola tepat. Catatan kesalahan opsi lain: <em>facilitate + NP</em> (bukan to-V1), <em>pose a threat</em> (nomina, bukan <em>threaten</em>), dan <em>result in</em> (bukan <em>of</em>).`
+      },
+      {
+        id: `q9`, level: `Level 3`, topicRef: `Topik 26`,
+        q: `Bandingkan: "I heard the alarm ring" vs "I heard the alarm ringing." Makna "ring" (bare infinitive) menyiratkan…`,
+        opts: [
+          `Bunyi alarm sedang berlangsung dan belum selesai saat saya pergi`,
+          `Saya mendengar bunyi alarm tersebut secara tuntas dari awal hingga berhenti`,
+          `Saya menyuruh seseorang membunyikan alarm`,
+          `Alarm rusak dan tidak berbunyi`
+        ],
+        ans: 1,
+        explain: `Setelah verba persepsi (<em>see, hear, watch, notice</em>), <em>bare infinitive</em> menekankan tindakan tuntas/singkat, sedangkan <em>V-ing</em> menekankan aksi yang sedang berlangsung.`
+      },
+      {
+        id: `q10`, level: `Level 4`, topicRef: `Topik 30`,
+        q: `Manakah pasangan kalimat yang secara tepat menggambarkan "Causative–Inchoative Alternation"?`,
+        opts: [
+          `The company increased its production. ↔ Production increased.`,
+          `The company increased its production. ↔ Production was increased by the company.`,
+          `The manager made staff work late. ↔ Staff were made to work late.`,
+          `The regulation caused prices to rise. ↔ The rise in prices was caused by the regulation.`
+        ],
+        ans: 0,
+        explain: `Alternasi Kausatif–Inkohatif mempertentangkan struktur transitif ber-<em>external causer</em> dengan struktur intransitif spontan tanpa <em>causer</em> (bukan pasif maupun nominalisasi).`
+      },
+      {
+        id: `q11`, level: `Level 4`, topicRef: `Topik 32 & 35`,
+        q: `Identifikasi kalimat yang merupakan "Causative Resultative Construction":`,
+        opts: [
+          `Had the central bank acted sooner, inflation would have stabilized.`,
+          `The workers hammered the metal flat.`,
+          `It was the tariff that caused import costs to surge.`,
+          `The committee had the report translated.`
+        ],
+        ans: 1,
+        explain: `<em>Hammered the metal flat</em> menggabungkan verba cara (<em>hammered</em>) dengan predikat hasil (<em>flat</em>) yang mendeskripsikan kondisi akhir objek akibat tindakan tersebut.`
+      },
+      {
+        id: `q12`, level: `Level 4`, topicRef: `Topik 39 & 40`,
+        q: `Perhatikan kalimat: "I had three research papers written by Friday." Mengapa kalimat ini berpotensi ambigu?`,
+        opts: [
+          `Karena "written" tidak bisa mengikuti objek jamak`,
+          `Karena bisa berarti saya menyuruh orang lain menulisnya (kausatif), atau saya sendiri berhasil menyelesaikan penulisan tiga makalah tersebut sebelum Jumat (resultatif kepemilikan)`,
+          `Karena "had" selalu bermakna pencurian (malefaktif)`,
+          `Karena "by Friday" hanya boleh digunakan dengan "until"`
+        ],
+        ans: 1,
+        explain: `Topik 40: Struktur <em>have + O + V3</em> dengan tenggat waktu dapat dibaca sebagai kausatif (delegasi tugas) maupun resultatif pencapaian diri sendiri.`
+      }
+    ];
+
+    // =========================================================================
+    // PERSISTENT APP STATE
+    // =========================================================================
+    let appState = {
+      mastered: [],
+      quizAnswers: {},
+      l1Mode: `have`,
+      d4Mode: `lex`,
+      trMode: `reg`
+    };
+
+    async function persistState(statusMsg) {
+      const statusEl = document.getElementById(`save-status`);
+      if (statusEl && statusMsg) {
+        statusEl.textContent = statusMsg;
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+          if (statusEl) statusEl.textContent = `Progres tersimpan`;
+        } catch (err) {
+          if (statusEl) statusEl.textContent = `Mode lokal aktif`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // RENDERING HELPERS
+    // =========================================================================
+
+    function renderTopicCards(containerId, topicsList) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      container.innerHTML = topicsList.map(function (t) {
+        const isChecked = appState.mastered.indexOf(t.num) !== -1;
+        const examplesHtml = t.examples.map(function (ex) {
+          return `<li class="example-item">
+            <span class="example-en">${ex.en}</span>
+            <span class="example-id">${ex.id}</span>
+          </li>`;
+        }).join(``);
+
+        return `<article class="topic-card ${isChecked ? `is-mastered` : ``}" id="topic-card-${t.num}">
+          <div class="topic-top">
+            <div class="topic-id-row">
+              <span class="topic-num-badge">${t.num}</span>
+              <span class="topic-tag">${t.tag}</span>
+            </div>
+            <button type="button" class="mastery-toggle ${isChecked ? `checked` : ``}" id="toggle-${t.num}" onclick="toggleMastery('${t.num}')" aria-pressed="${isChecked ? `true` : `false`}">
+              ${isChecked ? `✓ Dikuasai` : `Tandai Dikuasai`}
+            </button>
+          </div>
+          <h3 class="topic-title">${t.title}</h3>
+          <div class="formula-box">${t.formula}</div>
+          <p class="topic-desc">${t.desc}</p>
+          <ul class="examples-list">${examplesHtml}</ul>
+          <div class="note-callout">${t.note}</div>
+        </article>`;
+      }).join(``);
+    }
+
+    function updateProgressUI() {
+      const totalMastered = appState.mastered.length;
+      const kpiTopics = document.getElementById(`kpi-topics`);
+      const progressFill = document.getElementById(`progress-fill`);
+      const kpiLevel = document.getElementById(`kpi-level`);
+      const kpiQuiz = document.getElementById(`kpi-quiz`);
+      const progressHint = document.getElementById(`progress-hint`);
+
+      if (kpiTopics) kpiTopics.textContent = `${totalMastered} / 40`;
+      if (progressFill) progressFill.style.width = `${Math.round((totalMastered / 40) * 100)}%`;
+
+      let correctCount = 0;
+      QUIZ_QUESTIONS.forEach(function (q) {
+        if (appState.quizAnswers[q.id] === q.ans) correctCount += 1;
+      });
+      if (kpiQuiz) kpiQuiz.textContent = `${correctCount} / 12`;
+
+      if (kpiLevel) {
+        if (totalMastered >= 27) kpiLevel.textContent = `Level 4`;
+        else if (totalMastered >= 18) kpiLevel.textContent = `Level 3`;
+        else if (totalMastered >= 8) kpiLevel.textContent = `Level 2`;
+        else kpiLevel.textContent = `Level 1`;
+      }
+
+      if (progressHint) {
+        if (totalMastered === 0) {
+          progressHint.textContent = `Tandai topik pada tiap kartu untuk menyimpan kemajuan belajar Anda secara otomatis.`;
+        } else if (totalMastered === 40) {
+          progressHint.textContent = `Seluruh 40 topik silabus kausatif telah ditandai dikuasai.`;
+        } else {
+          progressHint.textContent = `${totalMastered} dari 40 topik selesai (${Math.round((totalMastered / 40) * 100)}%). Lanjutkan penjelajahan level berikutnya.`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // INTERACTIVE HANDLERS (Hoisted function declarations)
+    // =========================================================================
+
+    function jumpToSection(sectionId) {
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function toggleMastery(topicNum) {
+      const idx = appState.mastered.indexOf(topicNum);
+      if (idx === -1) {
+        appState.mastered.push(topicNum);
+      } else {
+        appState.mastered.splice(idx, 1);
+      }
+
+      const isNow = appState.mastered.indexOf(topicNum) !== -1;
+      const card = document.getElementById(`topic-card-${topicNum}`);
+      const btn = document.getElementById(`toggle-${topicNum}`);
+
+      if (card) card.classList.toggle(`is-mastered`, isNow);
+      if (btn) {
+        btn.classList.toggle(`checked`, isNow);
+        btn.setAttribute(`aria-pressed`, isNow ? `true` : `false`);
+        btn.textContent = isNow ? `✓ Dikuasai` : `Tandai Dikuasai`;
+      }
+
+      updateProgressUI();
+      persistState(`Menyimpan...`);
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-armed`);
+        btn.textContent = `Klik lagi untuk konfirmasi reset`;
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-armed`);
+      btn.textContent = `Reset Progres`;
+
+      appState.mastered = [];
+      appState.quizAnswers = {};
+
+      renderTopicCards(`grid-level-1`, TOPICS_L1);
+      renderTopicCards(`grid-level-2`, TOPICS_L2);
+      renderTopicCards(`grid-level-3`, TOPICS_L3);
+      renderTopicCards(`grid-level-4`, TOPICS_L4);
+      renderQuiz();
+      updateProgressUI();
+      persistState(`Progres direset`);
+    }
+
+    function selectL1Mode(mode) {
+      const data = L1_MODES[mode];
+      if (!data) return;
+      appState.l1Mode = mode;
+
+      [`have`, `get`, `make`, `let`, `help`, `non`].forEach(function (k) {
+        const b = document.getElementById(`l1-btn-${k}`);
+        if (b) b.classList.toggle(`active`, k === mode);
+      });
+
+      const tokensEl = document.getElementById(`l1-tokens`);
+      const nuanceEl = document.getElementById(`l1-nuance`);
+      const transEl = document.getElementById(`l1-translation`);
+      const patEl = document.getElementById(`l1-pattern`);
+      const trapEl = document.getElementById(`l1-trap`);
+
+      if (tokensEl) {
+        tokensEl.innerHTML = data.tokens.map(function (tk) {
+          return `<div class="syn-token ${tk.cls}">
+            <span class="syn-word">${tk.word}</span>
+            <span class="syn-role">${tk.role}</span>
+          </div>`;
+        }).join(``);
+      }
+      if (nuanceEl) nuanceEl.textContent = data.nuance;
+      if (transEl) transEl.textContent = data.translation;
+      if (patEl) patEl.textContent = data.pattern;
+      if (trapEl) trapEl.innerHTML = data.trap;
+    }
+
+    function updateL2Transformer() {
+      const patSel = document.getElementById(`l2-pattern`);
+      const tenseSel = document.getElementById(`l2-tense`);
+      const polSel = document.getElementById(`l2-polarity`);
+      if (!patSel || !tenseSel || !polSel) return;
+
+      const pat = patSel.value;
+      const tense = tenseSel.value;
+      const pol = polSel.value;
+
+      const scenario = L2_SCENARIOS[pat];
+      if (!scenario || !scenario.forms[tense] || !scenario.forms[tense][pol]) return;
+
+      const pair = scenario.forms[tense][pol];
+      const outEn = document.getElementById(`l2-output-en`);
+      const outId = document.getElementById(`l2-output-id`);
+      const formEl = document.getElementById(`l2-formula`);
+      const conEl = document.getElementById(`l2-contrast`);
+
+      if (outEn) outEn.textContent = pair[0];
+      if (outId) outId.textContent = pair[1];
+      if (formEl) formEl.textContent = scenario.formula;
+      if (conEl) conEl.textContent = scenario.contrast;
+    }
+
+    function filterL3Matrix() {
+      const searchEl = document.getElementById(`l3-search`);
+      const catEl = document.getElementById(`l3-category`);
+      const tbody = document.getElementById(`l3-matrix-body`);
+      if (!tbody) return;
+
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const cat = catEl ? catEl.value : `all`;
+
+      const filtered = L3_MATRIX_DATA.filter(function (row) {
+        const matchCat = cat === `all` || row.cat === cat;
+        const hay = `${row.label} ${row.verbs} ${row.pattern} ${row.good}`.toLowerCase();
+        const matchSearch = !query || hay.indexOf(query) !== -1;
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="3" style="color: var(--on-surface-variant);">Tidak ada pola verba yang cocok dengan kata kunci tersebut. Coba ubah kategori atau hapus kata kunci pencarian.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(function (row) {
+        return `<tr>
+          <td><strong>${row.label}</strong><br><span style="color: var(--on-surface-variant); font-size: 0.85rem;">${row.verbs}</span></td>
+          <td class="mono-cell">${row.pattern}</td>
+          <td><span class="good-example">✓ ${row.good}</span><span class="bad-example">${row.bad}</span></td>
+        </tr>`;
+      }).join(``);
+    }
+
+    function selectDistinction(mode) {
+      const data = DISTINCTIONS_DATA[mode];
+      if (!data) return;
+      appState.d4Mode = mode;
+
+      [`lex`, `dir`, `inc`, `res`].forEach(function (k) {
+        const b = document.getElementById(`d4-btn-${k}`);
+        if (b) b.classList.toggle(`active`, k === mode);
+      });
+
+      const svgBox = document.getElementById(`d4-svg-container`);
+      const lTitle = document.getElementById(`d4-left-title`);
+      const lEx = document.getElementById(`d4-left-example`);
+      const lDesc = document.getElementById(`d4-left-desc`);
+      const rTitle = document.getElementById(`d4-right-title`);
+      const rEx = document.getElementById(`d4-right-example`);
+      const rDesc = document.getElementById(`d4-right-desc`);
+      const insight = document.getElementById(`d4-insight`);
+
+      if (svgBox) svgBox.innerHTML = data.svg;
+      if (lTitle) lTitle.textContent = data.leftTitle;
+      if (lEx) lEx.innerHTML = data.leftEx;
+      if (lDesc) lDesc.innerHTML = data.leftDesc;
+      if (rTitle) rTitle.textContent = data.rightTitle;
+      if (rEx) rEx.innerHTML = data.rightEx;
+      if (rDesc) rDesc.innerHTML = data.rightDesc;
+      if (insight) insight.innerHTML = data.insight;
+    }
+
+    function selectTransformScenario(key) {
+      const steps = TRANSFORM_SCENARIOS[key];
+      if (!steps) return;
+      appState.trMode = key;
+
+      [`reg`, `tech`, `crisis`].forEach(function (k) {
+        const b = document.getElementById(`tr-btn-${k}`);
+        if (b) b.classList.toggle(`active`, k === key);
+      });
+
+      const container = document.getElementById(`transform-ladder`);
+      if (!container) return;
+
+      container.innerHTML = steps.map(function (st) {
+        return `<div class="ladder-step">
+          <span class="ladder-type">${st.type}</span>
+          <span>${st.text}</span>
+        </div>`;
+      }).join(``);
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      container.innerHTML = QUIZ_QUESTIONS.map(function (q, qIdx) {
+        const savedChoice = appState.quizAnswers[q.id];
+        const hasAnswered = typeof savedChoice === `number`;
+        const isCorrect = savedChoice === q.ans;
+
+        const optsHtml = q.opts.map(function (optText, optIdx) {
+          let cls = ``;
+          if (hasAnswered) {
+            if (optIdx === q.ans) cls = `selected-correct`;
+            else if (optIdx === savedChoice) cls = `selected-wrong`;
+          }
+          const letter = [`A`, `B`, `C`, `D`][optIdx];
+          return `<button type="button" class="quiz-opt ${cls}" onclick="answerQuiz('${q.id}', ${optIdx})">
+            <span class="index-num">${letter}.</span>
+            <span>${optText}</span>
+          </button>`;
+        }).join(``);
+
+        return `<div class="quiz-item" id="quiz-box-${q.id}">
+          <div class="quiz-meta-row">
+            <div class="topic-id-row">
+              <span class="topic-num-badge">SOAL ${String(qIdx + 1).padStart(2, `0`)}</span>
+              <span class="topic-tag">${q.level} · ${q.topicRef}</span>
+            </div>
+          </div>
+          <p class="quiz-question">${q.q}</p>
+          <div class="quiz-options">${optsHtml}</div>
+          <div class="quiz-feedback ${hasAnswered ? `visible ${isCorrect ? `ok` : `err`}` : ``}">
+            <strong>${isCorrect ? `Tepat.` : `Perlu dicermati.`}</strong> ${q.explain}
+          </div>
+        </div>`;
+      }).join(``);
+    }
+
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      updateProgressUI();
+      persistState(`Menyimpan jawaban...`);
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.mastered)) appState.mastered = saved.mastered;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+            if (typeof saved.l1Mode === `string` && L1_MODES[saved.l1Mode]) appState.l1Mode = saved.l1Mode;
+            if (typeof saved.d4Mode === `string` && DISTINCTIONS_DATA[saved.d4Mode]) appState.d4Mode = saved.d4Mode;
+            if (typeof saved.trMode === `string` && TRANSFORM_SCENARIOS[saved.trMode]) appState.trMode = saved.trMode;
+          }
+        } catch (err) {
+          // Graceful fallback to default state
+        }
+      }
+
+      renderTopicCards(`grid-level-1`, TOPICS_L1);
+      renderTopicCards(`grid-level-2`, TOPICS_L2);
+      renderTopicCards(`grid-level-3`, TOPICS_L3);
+      renderTopicCards(`grid-level-4`, TOPICS_L4);
+
+      selectL1Mode(appState.l1Mode);
+      updateL2Transformer();
+      filterL3Matrix();
+      selectDistinction(appState.d4Mode);
+      selectTransformScenario(appState.trMode);
+      renderQuiz();
+      updateProgressUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

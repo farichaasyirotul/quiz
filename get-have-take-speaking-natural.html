@@ -1,0 +1,2071 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Konstruksi Kata Kerja &amp; Kolokasi untuk Speaking Alami</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-button-secondary: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --tertiary: #785008;
+      --chip-bg: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-bg: #fbeae8;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-bg: #e7f3ed;
+      --warning: #d99000;
+      --focus: #1f4e5f;
+      --focus-shadow: rgba(31, 78, 95, 0.25);
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.25rem, 1.35rem + 3.4vw, 3.85rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title {
+      font-size: var(--display-size);
+      line-height: 1.08;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.14;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      font-weight: 600;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+      line-height: 1.48;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+      max-width: 65ch;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.1875rem 0.5rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    .tag-chip {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      background: var(--chip-bg);
+      padding: 0.18rem 0.5rem;
+      border-radius: var(--rounded);
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .tag-chip--priority {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Editorial Layout Helpers */
+    .lead-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+    .asymmetric-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .asymmetric-split--wide {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .four-aspect-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Progress Masthead Strip */
+    .progress-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .progress-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .metric-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+    .progress-bar-wrap {
+      flex: 1 1 220px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .progress-track {
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Anchor Navigation Pills inside Reading Flow */
+    .toc-rail {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-button-secondary);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn--primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn--primary:hover:not(:disabled) {
+      background: var(--secondary);
+    }
+    .btn--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--border-button-secondary);
+    }
+    .btn--secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn--active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .btn--danger-ghost {
+      background: var(--surface-container-low);
+      color: var(--error);
+      border-color: var(--border-button-secondary);
+    }
+    .btn--danger-ghost:hover:not(:disabled) {
+      background: var(--error-bg);
+      border-color: var(--error);
+    }
+
+    /* Tables */
+    .data-table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    .briefing-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: 0.75rem 1rem;
+      border-bottom: var(--section-rule);
+    }
+    .briefing-table tbody td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .briefing-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Linguistic markers */
+    .phrase-en {
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .mistake-mark {
+      color: var(--error);
+      font-weight: 600;
+    }
+    .correct-mark {
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .mono-formula {
+      font-family: var(--font-label);
+      font-size: 0.84rem;
+      background: var(--surface-container);
+      padding: 0.15rem 0.4rem;
+      border-radius: var(--badge-radius);
+      color: var(--on-surface);
+      display: inline-block;
+    }
+
+    /* Interactive Upgrade Comparison Cards */
+    .upgrade-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .upgrade-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    .upgrade-basic {
+      color: var(--on-surface-variant);
+    }
+    .upgrade-arrow {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .upgrade-natural {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .upgrade-natural mark {
+      background: var(--chip-bg);
+      color: var(--on-surface);
+      padding: 0.08rem 0.35rem;
+      border-radius: var(--badge-radius);
+      font-weight: 700;
+    }
+
+    /* Drill Widget (Do vs Make) */
+    .drill-item {
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .drill-prompt {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .drill-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .drill-feedback {
+      font-size: 0.9rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 3px solid transparent;
+      display: none;
+    }
+    .drill-feedback.is-visible { display: block; }
+    .drill-feedback.is-correct {
+      background: var(--positive-bg);
+      border-left-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .drill-feedback.is-wrong {
+      background: var(--error-bg);
+      border-left-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    /* Selector Tabs inside Embedded Explorer (Module 2 GET & Module 3 GO) */
+    .selector-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .explorer-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .aspect-breakdown {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .aspect-cell {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .aspect-cell-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    /* Form Controls */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 220px;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .text-input, .select-input {
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-button-secondary);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+    }
+    .select-input {
+      padding-right: 2rem;
+    }
+    .text-input:focus, .select-input:focus {
+      border-color: var(--secondary);
+      outline: none;
+      box-shadow: 0 0 0 3px var(--focus-shadow);
+    }
+
+    /* Speaking Simulator */
+    .speaking-compare {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .speaking-box {
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+    }
+    .speaking-box--basic {
+      background: var(--surface-container);
+    }
+    .speaking-box--natural {
+      border-top: 3px solid var(--positive);
+    }
+    .speaking-quote {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0 var(--space-md);
+    }
+    .chunk-pill {
+      display: inline-block;
+      background: var(--chip-bg);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-weight: 700;
+      padding: 0 0.35rem;
+      border-radius: var(--badge-radius);
+    }
+
+    /* Roadmap Checklist */
+    .session-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .session-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .session-item.is-done {
+      background: var(--positive-bg);
+    }
+    .session-check {
+      width: 24px;
+      height: 24px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .session-check-label {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    /* Collapsible Detail */
+    details.inline-details {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      margin-top: var(--space-md);
+    }
+    details.inline-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--secondary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    details.inline-details[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    /* Reveal Animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.will-animate {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .lead-layout,
+      .asymmetric-split,
+      .asymmetric-split--wide,
+      .speaking-compare {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .four-aspect-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .upgrade-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-xs);
+      }
+      .upgrade-arrow { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .four-aspect-grid,
+      .aspect-breakdown {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+      .session-item {
+        grid-template-columns: auto minmax(0, 1fr);
+      }
+      .session-duration {
+        grid-column: 2;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- OPENING DOSSIER HEADER -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Panduan Speaking</span>
+          <span class="dossier-meta">IELTS Lexical Resource &amp; Grammar</span>
+        </div>
+        <span class="dossier-meta">5 Modul Inti · 8–9 Sesi Latihan</span>
+      </div>
+
+      <h1 class="title">Konstruksi Kata Kerja &amp; Kolokasi untuk Speaking Alami</h1>
+      <p class="standfirst">
+        Berhenti menerjemahkan kata per kata. Kuasai bagaimana penutur asli merangkai kata kerja berfrekuensi tinggi—<em>do, make, get, go, have, take, give, keep, put,</em> dan <em>set</em>—untuk berbicara lebih lancar dan alami di IELTS Speaking.
+      </p>
+
+      <div class="lead-layout">
+        <div>
+          <p>
+            Banyak pembelajar bahasa Inggris sudah hafal ribuan kosakata, tetapi tetap terdengar kaku karena memasangkan kata kerja yang tidak lazim. Dalam tes IELTS, kriteria <strong>Lexical Resource</strong> menyumbang 25% nilai Writing dan Speaking, dan penguji menilai langsung ketepatan <strong>kolokasi</strong> serta kealamian frasa yang Anda ucapkan.
+          </p>
+          <p>
+            Kesalahan seperti <em>“do a mistake”</em> atau <em>“become tired”</em> tetap bisa dipahami maknanya, tetapi langsung menahan skor di Band 6. Sebaliknya, penggunaan <em>make a mistake</em>, <em>get tired</em>, atau <em>go sightseeing</em> membuat kalimat terdengar otomatis seperti penutur asli—bukan hasil terjemahan kamus.
+          </p>
+          <nav class="toc-rail" aria-label="Navigasi modul">
+            <a class="toc-link" href="#sec-framework"><span class="index-num">00</span> Kerangka &amp; IELTS</a>
+            <a class="toc-link" href="#sec-mod1"><span class="index-num">01</span> Do &amp; Make</a>
+            <a class="toc-link" href="#sec-mod2"><span class="index-num">02</span> Get</a>
+            <a class="toc-link" href="#sec-mod3"><span class="index-num">03</span> Go</a>
+            <a class="toc-link" href="#sec-mod4"><span class="index-num">04</span> Have &amp; Take</a>
+            <a class="toc-link" href="#sec-mod5"><span class="index-num">05</span> Give, Keep, Put, Set</a>
+            <a class="toc-link" href="#sec-mod6"><span class="index-num">06</span> Simulasi &amp; Peta Belajar</a>
+          </nav>
+        </div>
+
+        <aside class="aside-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: var(--space-sm);">
+            <span class="dossier-meta">Prinsip Kunci IELTS</span>
+            <span class="tag-chip tag-chip--priority">Prioritas</span>
+          </div>
+          <h2 class="subhead" style="margin-bottom: var(--space-sm);">Bukan Soal Kata Kerja “Sulit”</h2>
+          <p style="font-size: 0.9375rem;">
+            Jangan menganggap memakai <em>get</em> atau <em>make</em> otomatis menaikkan skor band. Penguji mencari <strong>ketepatan</strong> (<em>accuracy</em>), <strong>fleksibilitas konstruksi</strong>, dan <strong>kealamian</strong> (<em>naturalness</em>) sesuai konteks percakapan lisan.
+          </p>
+        </aside>
+      </div>
+
+      <!-- Persistent Progress Summary Bar -->
+      <section class="progress-strip" aria-label="Ringkasan progres latihan">
+        <div class="progress-metrics">
+          <div class="metric-item">
+            <span class="metric-label">Latihan Do/Make</span>
+            <span class="metric-value" id="stat-drill">0 / 8</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Sesi Selesai</span>
+            <span class="metric-value" id="stat-sessions">0 / 6</span>
+          </div>
+        </div>
+        <div class="progress-bar-wrap">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="metric-label">Kemajuan Kurikulum</span>
+            <span class="metric-label" id="stat-pct">0%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-el">
+            <div class="progress-fill" id="progress-fill-el"></div>
+          </div>
+        </div>
+        <div style="display:flex; gap: var(--space-sm); flex-wrap:wrap;">
+          <button type="button" class="btn btn--secondary" onclick="exportStudyNotes()">Unduh Ringkasan (.txt)</button>
+          <button type="button" class="btn btn--danger-ghost" id="btn-reset-all" onclick="resetAllProgress(this)">Reset Progres</button>
+        </div>
+      </section>
+    </header>
+
+    <!-- SECTION 00: 4-ASPECT METHOD & IELTS UPGRADE COMPARISON -->
+    <section id="sec-framework" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">00</span>
+          <span class="dossier-meta">Metode Belajar &amp; Dampak IELTS Speaking</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Jangan Hafal Sebagai Daftar Kosakata: Pelajari Empat Aspeknya</h2>
+      <p style="margin-top: var(--space-sm);">
+        Menghafal daftar kata kerja tanpa mengetahui pola pengikutnya justru memicu kesalahan tata bahasa saat berbicara spontan. Setiap kata kerja berfrekuensi tinggi di halaman ini dibedah melalui empat lapisan yang saling terhubung:
+      </p>
+
+      <div class="four-aspect-grid" style="margin-top: var(--space-md);">
+        <article class="figure-card">
+          <span class="index-num">01</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Meaning</h3>
+          <p style="font-size:0.92rem; margin-top:var(--space-xs); color:var(--on-surface-variant);">
+            Pahami makna intinya dan pergeseran arti ketika bergabung dengan kata lain (misalnya <em>get</em> berarti menerima, memperoleh, tiba, atau berubah).
+          </p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">02</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Construction</h3>
+          <p style="font-size:0.92rem; margin-top:var(--space-xs); color:var(--on-surface-variant);">
+            Kenali struktur gramatikal yang wajib mengikutinya: apakah diikuti <em>noun</em>, <em>adjective</em>, <em>V-ing</em>, <em>to-infinitive</em>, atau <em>past participle (V3)</em>.
+          </p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">03</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Collocation</h3>
+          <p style="font-size:0.92rem; margin-top:var(--space-xs); color:var(--on-surface-variant);">
+            Pasangan kata yang lazim dipakai bersama—misalnya <em>do research</em> (bukan <em>make</em>) dan <em>make progress</em> (bukan <em>do</em>).
+          </p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">04</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Speaking Application</h3>
+          <p style="font-size:0.92rem; margin-top:var(--space-xs); color:var(--on-surface-variant);">
+            Latih penggunaannya dalam potongan frasa utuh (<em>chunks</em>) dengan tenses yang cocok agar keluar spontan saat menjawab penguji.
+          </p>
+        </article>
+      </div>
+
+      <div style="margin-top: var(--space-xl);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:end; gap:var(--space-md); margin-bottom:var(--space-md);">
+          <div>
+            <span class="dossier-meta">Perbandingan Langsung</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Dari Bahasa Inggris Dasar ke Ungkapan Alami (Band 7+)</h3>
+          </div>
+          <button type="button" class="btn btn--secondary" id="btn-toggle-upgrade-notes" onclick="toggleUpgradeReasons()">Tampilkan Penjelasan Pola</button>
+        </div>
+
+        <div class="upgrade-list" id="upgrade-list-container">
+          <div class="upgrade-row">
+            <div class="upgrade-basic"><em>“I improved my English.”</em></div>
+            <div class="upgrade-arrow" aria-hidden="true">-&gt;</div>
+            <div class="upgrade-natural"><em>“I <mark>made progress</mark> in my English.”</em></div>
+            <div class="upgrade-note" style="font-size:0.875rem; color:var(--on-surface-variant);">
+              <span class="tag-chip">Modul 01 · Make</span>
+              <div class="upgrade-detail" style="display:none; margin-top:var(--space-xs);"><em>Progress</em> bersifat <em>uncountable</em> dan berkolokasi dengan <em>make</em>, bukan <em>do</em> atau <em>make a progress</em>.</div>
+            </div>
+          </div>
+
+          <div class="upgrade-row">
+            <div class="upgrade-basic"><em>“I became tired.”</em></div>
+            <div class="upgrade-arrow" aria-hidden="true">-&gt;</div>
+            <div class="upgrade-natural"><em>“I <mark>got tired</mark>.”</em></div>
+            <div class="upgrade-note" style="font-size:0.875rem; color:var(--on-surface-variant);">
+              <span class="tag-chip">Modul 02 · Get</span>
+              <div class="upgrade-detail" style="display:none; margin-top:var(--space-xs);">Dalam percakapan lisan, <em>get + adjective/V3</em> menggantikan <em>become</em> untuk menyatakan perubahan kondisi.</div>
+            </div>
+          </div>
+
+          <div class="upgrade-row">
+            <div class="upgrade-basic"><em>“I visited some places.”</em></div>
+            <div class="upgrade-arrow" aria-hidden="true">-&gt;</div>
+            <div class="upgrade-natural"><em>“I <mark>went sightseeing</mark>.”</em></div>
+            <div class="upgrade-note" style="font-size:0.875rem; color:var(--on-surface-variant);">
+              <span class="tag-chip">Modul 03 · Go</span>
+              <div class="upgrade-detail" style="display:none; margin-top:var(--space-xs);">Pola idiomatis <em>go + V-ing</em> langsung merangkum aktivitas rekreasi/wisata dengan ringkas.</div>
+            </div>
+          </div>
+
+          <div class="upgrade-row">
+            <div class="upgrade-basic"><em>“I rested for a while.”</em></div>
+            <div class="upgrade-arrow" aria-hidden="true">-&gt;</div>
+            <div class="upgrade-natural"><em>“I <mark>took a break</mark>.”</em></div>
+            <div class="upgrade-note" style="font-size:0.875rem; color:var(--on-surface-variant);">
+              <span class="tag-chip">Modul 04 · Take</span>
+              <div class="upgrade-detail" style="display:none; margin-top:var(--space-xs);">Kolokasi <em>take a break</em> lebih alami daripada <em>make a break</em> atau sekadar kata kerja tunggal <em>rest</em>.</div>
+            </div>
+          </div>
+
+          <div class="upgrade-row">
+            <div class="upgrade-basic"><em>“I continued practising.”</em></div>
+            <div class="upgrade-arrow" aria-hidden="true">-&gt;</div>
+            <div class="upgrade-natural"><em>“I <mark>kept practising</mark>.”</em></div>
+            <div class="upgrade-note" style="font-size:0.875rem; color:var(--on-surface-variant);">
+              <span class="tag-chip">Modul 05 · Keep</span>
+              <div class="upgrade-detail" style="display:none; margin-top:var(--space-xs);">Konstruksi <em>keep + V-ing</em> mengekspresikan keberlanjutan tindakan dengan ritme bicara yang jauh lebih luwes.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 01: DO & MAKE -->
+    <section id="sec-mod1" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">01</span>
+          <span class="dossier-meta">Modul 1 · Prioritas Tinggi · Sesi 1</span>
+        </div>
+        <span class="tag-chip tag-chip--priority">Fokus: Collocations</span>
+      </div>
+
+      <h2 class="section-title">Do vs. Make: Membedakan Proses Tugas dan Hasil Nyata</h2>
+
+      <div class="asymmetric-split" style="margin-top: var(--space-md);">
+        <div>
+          <p>
+            Kesalahan paling sering pada kandidat Band 6 adalah menukar <strong>do</strong> dan <strong>make</strong> karena keduanya sering diterjemahkan sebagai “melakukan” atau “membuat”. Secara inti makna, <strong>do</strong> berfokus pada <em>proses, tugas, kewajiban, atau aktivitas rutin</em> yang tidak menciptakan wujud baru. Sebaliknya, <strong>make</strong> berfokus pada <em>penciptaan, produksi, atau hasil akhir</em> yang muncul dari tindakan tersebut.
+          </p>
+          <p>
+            Namun dalam praktiknya, banyak kolokasi bersifat tetap. Anda tidak membuat objek fisik saat mengatakan <em>make a mistake</em> atau <em>make an effort</em>, tetapi itulah pasangan kata yang dipakai penutur asli. Perhatikan pula bahwa kata benda seperti <em>research</em>, <em>homework</em>, <em>progress</em>, dan <em>damage</em> bersifat <strong>uncountable</strong>—jangan sisipkan artikel <em>“a”</em>.
+          </p>
+
+          <div class="data-table-wrap" style="margin-top: var(--space-md);">
+            <table class="briefing-table">
+              <thead>
+                <tr>
+                  <th>Kata Kerja</th>
+                  <th>Ranah Makna &amp; Pola</th>
+                  <th>Kolokasi Kunci &amp; Jebakan Umum</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>DO</strong><br><span style="font-size:0.85rem; color:var(--on-surface-variant);">Proses &amp; Tugas</span></td>
+                  <td>Studi, pekerjaan, tugas rumah, olahraga, tindakan umum. Juga bisa diikuti gerund: <span class="mono-formula">do the + V-ing</span>.</td>
+                  <td>
+                    <span class="correct-mark">do homework, do research, do business, do your best, do exercise, do a favour, do damage/harm, do the shopping</span><br>
+                    <span class="mistake-mark">Hindari:</span> <em>make homework, do a research, make damage, make exercise</em>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>MAKE</strong><br><span style="font-size:0.85rem; color:var(--on-surface-variant);">Hasil &amp; Keputusan</span></td>
+                  <td>Makanan/minuman, keputusan, rencana, kesalahan, kemajuan, uang, dampak.</td>
+                  <td>
+                    <span class="correct-mark">make progress, make a decision, make an effort, make a mistake, make a difference, make a living, make sense, make a suggestion</span><br>
+                    <span class="mistake-mark">Hindari:</span> <em>do a mistake, do a decision, made a progress, do an effort</em>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <details class="inline-details">
+            <summary>Catatan Konstruksi Tambahan: Phrasal Verb vs. Collocation pada “Make”</summary>
+            <p style="font-size:0.9375rem;">
+              Jangan tertukar antara <strong>collocation</strong> dan <strong>phrasal verb</strong>. Saat <em>make</em> bertemu kata benda (<span class="mono-formula">make + noun</span> seperti <em>make a decision</em>), ia membentuk kolokasi dengan makna dasar yang tetap. Saat <em>make</em> bertemu preposisi/partikel (<span class="mono-formula">make + up</span>), ia menjadi <em>phrasal verb</em> dengan makna baru seperti mengarang cerita atau berdamai. Selain itu, sebagai <em>causative verb</em>, pola <span class="mono-formula">make + object + base verb</span> berarti memaksa atau menyebabkan tanpa <em>to</em>: <em>“Long hours make employees feel tired.”</em>
+            </p>
+          </details>
+        </div>
+
+        <!-- Interactive Drill 1: Do vs Make -->
+        <div class="figure-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: var(--space-sm);">
+            <span class="dossier-meta">Latihan Diagnostik 01</span>
+            <span class="index-num" id="drill-score-badge">0 / 8 Tepat</span>
+          </div>
+          <h3 class="subhead" style="margin-bottom: var(--space-xs);">Uji Ketepatan Kolokasi Do vs. Make</h3>
+          <p style="font-size:0.9rem; color:var(--on-surface-variant); margin-bottom:var(--space-md);">
+            Pilih kata kerja yang tepat (sesuaikan bentuk tenses kalimatnya) untuk melihat apakah insting kolokasi Anda sudah natural.
+          </p>
+
+          <div id="do-make-drill-list" style="display:flex; flex-direction:column; gap:var(--space-sm);">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 02: DIFFERENT USES OF GET -->
+    <section id="sec-mod2" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">02</span>
+          <span class="dossier-meta">Modul 2 · Prioritas Tinggi · Sesi 2</span>
+        </div>
+        <span class="tag-chip tag-chip--priority">Fokus: Meanings &amp; Constructions</span>
+      </div>
+
+      <h2 class="section-title">Lima Konstruksi “Get”: Dari Perubahan Kondisi hingga Kalimat Kausatif</h2>
+      <p style="margin-top: var(--space-sm);">
+        Dalam percakapan sehari-hari dan IELTS Speaking, <strong>get</strong> adalah kata kerja paling serbaguna. Kuncinya bukan menghafal satu arti, melainkan mengenali <strong>kata apa yang mengikuti setelahnya</strong>. Konstruksi yang mengikutinya langsung menentukan apakah <em>get</em> berarti menerima, menjadi, tiba, atau meminta orang lain melakukan sesuatu.
+      </p>
+
+      <div class="explorer-panel" style="margin-top: var(--space-md);">
+        <span class="dossier-meta" style="display:block; margin-bottom:var(--space-sm);">Eksplorasi Konstruksi GET — Pilih Pola untuk Melihat Bedah 4 Aspek</span>
+        <div class="selector-group" role="group" aria-label="Pilih pola konstruksi get">
+          <button type="button" class="btn btn--secondary btn--active" data-get-idx="0" onclick="selectGetPattern(0)">1. get + noun</button>
+          <button type="button" class="btn btn--secondary" data-get-idx="1" onclick="selectGetPattern(1)">2. get + adj / V3</button>
+          <button type="button" class="btn btn--secondary" data-get-idx="2" onclick="selectGetPattern(2)">3. get (to) + place</button>
+          <button type="button" class="btn btn--secondary" data-get-idx="3" onclick="selectGetPattern(3)">4. get someone to do</button>
+          <button type="button" class="btn btn--secondary" data-get-idx="4" onclick="selectGetPattern(4)">5. get something done</button>
+        </div>
+
+        <div id="get-explorer-detail">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="aside-box" style="margin-top: var(--space-md);">
+        <span class="dossier-meta" style="display:block; margin-bottom:var(--space-xs);">Perbandingan Penting untuk Akurasi Grammar</span>
+        <p style="font-size:0.9375rem;">
+          Bedakan tiga kata kerja kausatif saat menceritakan pengalaman di IELTS Speaking: <strong>make + orang + V1</strong> berarti memaksa (<em>“The law makes people wear seat belts”</em>); <strong>have + orang + V1</strong> berarti meminta/menugaskan (<em>“I had the mechanic check the brakes”</em>); sedangkan <strong>get + orang + to + V1</strong> berarti membujuk atau meyakinkan (<em>“How can parents get their children to read more?”</em>). Jangan pernah menulis <em>get someone do</em> tanpa <em>to</em>.
+        </p>
+      </div>
+    </section>
+
+    <!-- MODULE 03: HOW TO USE GO -->
+    <section id="sec-mod3" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">03</span>
+          <span class="dossier-meta">Modul 3 · Prioritas Tinggi · Sesi 3</span>
+        </div>
+        <span class="tag-chip tag-chip--priority">Fokus: Verb Patterns &amp; Expressions</span>
+      </div>
+
+      <h2 class="section-title">Pola Kata Kerja “Go”: Memilih Preposisi dan Bentuk Aktivitas dengan Tepat</h2>
+      <p style="margin-top: var(--space-sm);">
+        Kesalahan kecil setelah <strong>go</strong>—seperti menambahkan <em>to</em> sebelum <em>home</em>, atau menukar <em>go for</em> dengan <em>go on</em>—sangat mudah terdeteksi penguji. Penutur asli membedakan apakah tujuan Anda adalah <em>aktivitas rekreasi</em>, <em>fungsi rutin tempat</em>, <em>gedung fisik</em>, <em>aktivitas singkat</em>, atau <em>perjalanan</em>.
+      </p>
+
+      <div class="asymmetric-split--wide" style="margin-top: var(--space-md);">
+        <div class="figure-card">
+          <span class="dossier-meta" style="display:block; margin-bottom:var(--space-sm);">Pemilih Pola GO Interaktif</span>
+          <h3 class="subhead" style="margin-bottom:var(--space-sm);">Uji Situasi Berbicara Anda</h3>
+          <div class="selector-group" role="group" aria-label="Pilih kategori pola go">
+            <button type="button" class="btn btn--secondary btn--active" data-go-idx="0" onclick="selectGoPattern(0)">go + V-ing</button>
+            <button type="button" class="btn btn--secondary" data-go-idx="1" onclick="selectGoPattern(1)">go to [noun]</button>
+            <button type="button" class="btn btn--secondary" data-go-idx="2" onclick="selectGoPattern(2)">go to a/the [noun]</button>
+            <button type="button" class="btn btn--secondary" data-go-idx="3" onclick="selectGoPattern(3)">go for a [noun]</button>
+            <button type="button" class="btn btn--secondary" data-go-idx="4" onclick="selectGoPattern(4)">go on a [noun]</button>
+            <button type="button" class="btn btn--secondary" data-go-idx="5" onclick="selectGoPattern(5)">go (tanpa to)</button>
+          </div>
+          <div id="go-pattern-detail">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="briefing-table">
+            <thead>
+              <tr>
+                <th>Struktur</th>
+                <th>Kapan Digunakan</th>
+                <th>Contoh &amp; Koreksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="mono-formula">go + V-ing</span></td>
+                <td>Rekreasi, hobi, olahraga</td>
+                <td><em>go shopping, go sightseeing, go hiking, go kayaking, go swimming</em></td>
+              </tr>
+              <tr>
+                <td><span class="mono-formula">go to [noun]</span></td>
+                <td>Fungsi utama tempat (tanpa <em>the</em>)</td>
+                <td><em>go to school, go to work, go to bed, go to university</em></td>
+              </tr>
+              <tr>
+                <td><span class="mono-formula">go to a/the [noun]</span></td>
+                <td>Menuju lokasi/gedung fisik spesifik</td>
+                <td><em>go to the bank, go to the dentist, go to a concert</em></td>
+              </tr>
+              <tr>
+                <td><span class="mono-formula">go for a [noun]</span></td>
+                <td>Aktivitas fisik singkat atau santai</td>
+                <td><em>go for a walk, go for a swim, go for a ride, go for a coffee</em></td>
+              </tr>
+              <tr>
+                <td><span class="mono-formula">go on a [noun]</span></td>
+                <td>Perjalanan, wisata, liburan</td>
+                <td>
+                  <em>go on a trip, go on a holiday, go on an excursion, go on a tour</em><br>
+                  <span class="mistake-mark">Hindari:</span> <em>go for excursion</em>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="mono-formula">go + adverb</span></td>
+                <td>Arah tetap tanpa preposisi <em>to</em></td>
+                <td>
+                  <em>go home, go downtown, go abroad</em><br>
+                  <span class="mistake-mark">Hindari:</span> <em>go to home</em>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="aside-box" style="margin-top: var(--space-md);">
+        <span class="dossier-meta" style="display:block; margin-bottom:var(--space-xs);">Arah Gerakan: Go vs. Come</span>
+        <p style="font-size:0.9375rem;">
+          Ingat perbedaan sudut pandang pembicara: <strong>go</strong> dan <strong>take</strong> menyatakan gerakan <em>menjauh</em> dari tempat pembicara/lawan bicara, sedangkan <strong>come</strong> dan <strong>bring</strong> menyatakan gerakan <em>mendekat</em> ke arah pembicara. Saat menjawab undangan teman, katakan <em>“I’ll come to your party on Saturday”</em> (bukan <em>“I’ll go to your party”</em>).
+        </p>
+      </div>
+    </section>
+
+    <!-- MODULE 04 & 05: HAVE, TAKE + GIVE, KEEP, PUT, SET -->
+    <section id="sec-mod4" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">04–05</span>
+          <span class="dossier-meta">Modul 4 &amp; 5 · Sesi 4–7</span>
+        </div>
+        <span class="tag-chip">Fokus: High-Frequency Combinations &amp; Phrasal Verbs</span>
+      </div>
+
+      <h2 class="section-title">Have, Take, Give, Keep, Put &amp; Set: Mengangkat Presisi Jawaban IELTS</h2>
+      <p style="margin-top: var(--space-sm);">
+        Setelah fondasi <em>do, make, get,</em> dan <em>go</em> mantap, enam kata kerja berikut menjembatani percakapan sehari-hari menuju diskusi abstrak di <strong>IELTS Speaking Part 2 dan Part 3</strong> (misalnya membahas dampak kebijakan, tanggung jawab, kebiasaan belajar, atau tekanan kerja).
+      </p>
+
+      <div class="card-grid" id="sec-mod5" style="margin-top: var(--space-md); margin-bottom: var(--space-lg);">
+        <article class="figure-card">
+          <span class="index-num">MODUL 04 · A</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Have</h3>
+          <p style="font-size:0.92rem; margin-top:var(--space-xs);">
+            Bukan hanya “memiliki”. Dipakai untuk pengalaman, dampak, kesulitan, dan layanan (<span class="mono-formula">have something done</span>).
+          </p>
+          <p style="font-size:0.9rem; color:var(--secondary); font-weight:600; margin-top:var(--space-sm);">
+            have a conversation · have difficulty (in) V-ing · have an impact on · have a say in
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <span class="index-num">MODUL 04 · B</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Take</h3>
+          <p style="font-size:0.92rem; margin-top:var(--space-xs);">
+            Kunci untuk menyatakan inisiatif, partisipasi, pertimbangan, dan jeda. Perhatikan preposisi yang mengikatnya.
+          </p>
+          <p style="font-size:0.9rem; color:var(--secondary); font-weight:600; margin-top:var(--space-sm);">
+            take responsibility · take a break · take into account · take part in · take advantage of
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <span class="index-num">MODUL 05 · A</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Give &amp; Keep</h3>
+          <p style="font-size:0.92rem; margin-top:var(--space-xs);">
+            <strong>Give</strong> memicu sebab atau bantuan; <strong>Keep</strong> menjaga kesinambungan aksi (<span class="mono-formula">keep + V-ing</span>) dan fokus.
+          </p>
+          <p style="font-size:0.9rem; color:var(--secondary); font-weight:600; margin-top:var(--space-sm);">
+            give advice · give someone a hand · give rise to · keep in touch · keep in mind · keep improving
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <span class="index-num">MODUL 05 · B</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Put &amp; Set</h3>
+          <p style="font-size:0.92rem; margin-top:var(--space-xs);">
+            <strong>Put</strong> kuat untuk usaha, tekanan, dan <em>phrasal verbs</em>; <strong>Set</strong> menandai tujuan, standar, dan awal usaha/perjalanan.
+          </p>
+          <p style="font-size:0.9rem; color:var(--secondary); font-weight:600; margin-top:var(--space-sm);">
+            put effort into · put pressure on · put off · set a goal · set up · set an example
+          </p>
+        </article>
+      </div>
+
+      <!-- Filterable Phrase Bank -->
+      <div class="figure-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <div>
+            <span class="dossier-meta">Bank Kolokasi &amp; Phrasal Verbs</span>
+            <h3 class="subhead" style="margin-top:2px;">Cari Konstruksi Berdasarkan Kata Kerja</h3>
+          </div>
+          <span class="index-num" id="phrase-count-badge">20 Frasa</span>
+        </div>
+
+        <div class="filter-bar">
+          <div class="field-group">
+            <label class="field-label" for="verb-filter-select">Filter Kata Kerja</label>
+            <select class="select-input" id="verb-filter-select" onchange="filterPhraseBank()">
+              <option value="all">Semua (Have, Take, Give, Keep, Put, Set)</option>
+              <option value="have">Have</option>
+              <option value="take">Take</option>
+              <option value="give">Give</option>
+              <option value="keep">Keep</option>
+              <option value="put">Put</option>
+              <option value="set">Set</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="phrase-search-input">Cari Kata / Makna</label>
+            <input type="text" class="text-input" id="phrase-search-input" placeholder="Misal: break, effort, goal, tunda…" oninput="filterPhraseBank()">
+          </div>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="briefing-table">
+            <thead>
+              <tr>
+                <th>Kata</th>
+                <th>Kolokasi / Phrasal Verb</th>
+                <th>Konstruksi &amp; Makna</th>
+                <th>Contoh Alami &amp; Kesalahan Umum</th>
+              </tr>
+            </thead>
+            <tbody id="phrase-bank-tbody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 06: SPEAKING APPLICATION & LEARNING ROADMAP -->
+    <section id="sec-mod6" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">06</span>
+          <span class="dossier-meta">Sesi 8–9 · Speaking Retrieval &amp; Application</span>
+        </div>
+        <span class="tag-chip tag-chip--priority">IELTS Speaking Lab</span>
+      </div>
+
+      <h2 class="section-title">Penerapan Spontan dalam IELTS Speaking (Part 1, 2 &amp; 3)</h2>
+      <p style="margin-top: var(--space-sm);">
+        Dalam Speaking, gaya akademik tulisan seperti <em>“It is imperative that individuals…”</em> justru terdengar seperti pidato hafalan. Penguji menilai tinggi respons yang <strong>ringkas, menggunakan kontraksi alami</strong> (<em>I’m, I’ve, I’d, don’t</em>), <strong>mencocokkan tenses dengan pertanyaan</strong>, dan mengalir dalam potongan frasa (<em>chunks</em>) yang akurat.
+      </p>
+
+      <!-- Interactive Speaking Simulator -->
+      <div class="figure-card" style="margin-top: var(--space-md);">
+        <span class="dossier-meta" style="display:block; margin-bottom:var(--space-sm);">Simulasi Transformasi Jawaban IELTS Speaking</span>
+        <div class="selector-group" role="group" aria-label="Pilih topik pertanyaan IELTS Speaking">
+          <button type="button" class="btn btn--secondary btn--active" data-spk-idx="0" onclick="selectSpeakingPrompt(0)">Part 1 · Hobi &amp; Relaksasi</button>
+          <button type="button" class="btn btn--secondary" data-spk-idx="1" onclick="selectSpeakingPrompt(1)">Part 1 · Pekerjaan &amp; Studi</button>
+          <button type="button" class="btn btn--secondary" data-spk-idx="2" onclick="selectSpeakingPrompt(2)">Part 2 · Pengalaman Belajar</button>
+          <button type="button" class="btn btn--secondary" data-spk-idx="3" onclick="selectSpeakingPrompt(3)">Part 3 · Kebijakan Publik</button>
+        </div>
+
+        <div id="speaking-sim-content">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- 8-9 Session Study Roadmap -->
+      <div style="margin-top: var(--space-2xl);">
+        <div class="dossier-bar">
+          <div class="dossier-left">
+            <span class="index-num">RENCANA</span>
+            <span class="dossier-meta">Urutan Belajar Rekomendasi · 8–9 Sesi</span>
+          </div>
+        </div>
+        <h3 class="section-title" style="font-size: var(--headline-size);">Peta Belajar Bertahap (Bukan Kejar Tayang 8 Hari)</h3>
+        <p style="margin-top: var(--space-sm);">
+          Estimasi <strong>8–9 sesi</strong> di bawah ini dirancang agar setiap pola benar-benar otomatis saat berbicara—bukan harus selesai dalam 8–9 hari berturut-turut. Centang sesi yang sudah Anda kuasai dengan keempat aspeknya (<em>Meaning, Construction, Collocation, Speaking Application</em>); progres Anda tersimpan otomatis.
+        </p>
+
+        <div class="session-list" id="roadmap-session-list" style="margin-top: var(--space-md);">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SOURCES FOOTER -->
+    <footer style="border-top: var(--section-rule); padding-top: var(--space-lg); margin-top: var(--space-lg);">
+      <span class="dossier-meta" style="display:block; margin-bottom:var(--space-xs);">Sumber Materi &amp; Referensi Kurikulum</span>
+      <p style="font-size:0.875rem; color:var(--on-surface-variant); max-width:75ch;">
+        Disusun dari materi pelatihan tata bahasa dan IELTS Speaking: catatan <em>Review Grammar Khusus Tenses</em> (do/make, get, go, have), <em>Understanding and Using English Grammar</em> (Betty Azar — causative, go + gerund, get + adj/V3), <em>From Grammar to Band 7+</em> (spoken register &amp; tense matching), <em>IELTS Academic: From Accurate to Natural</em> (verb collocations &amp; verb patterns), serta <em>IELTS Grammar Sheet 09: Collocations and Phrasal Verbs</em> dan <em>grammar-guide.pdf</em>.
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS (All strings in backtick template literals)
+    // =========================================================================
+
+    const DO_MAKE_DRILLS = [
+      {
+        id: `dm1`,
+        prompt: `1. Scientists are ___ research into renewable energy sources.`,
+        options: [`doing`, `making`],
+        answer: `doing`,
+        explain: `Gunakan <strong>do research</strong> (uncountable). Kesalahan umum: <em>make research</em> atau <em>do a research</em>.`
+      },
+      {
+        id: `dm2`,
+        prompt: `2. I feel I have ___ real progress in my speaking fluency this month.`,
+        options: [`done`, `made`],
+        answer: `made`,
+        explain: `Gunakan <strong>make progress</strong> (uncountable). Jangan tambahkan artikel “a” (<em>made a progress</em> keliru).`
+      },
+      {
+        id: `dm3`,
+        prompt: `3. Many candidates ___ small mistakes with prepositions when speaking fast.`,
+        options: [`do`, `make`],
+        answer: `make`,
+        explain: `<strong>Make a mistake</strong> adalah kolokasi tetap. Terjemahan harfiah <em>do a mistake</em> langsung menurunkan skor Lexical Resource.`
+      },
+      {
+        id: `dm4`,
+        prompt: `4. You should ___ an effort to vary your sentence structures.`,
+        options: [`do`, `make`],
+        answer: `make`,
+        explain: `Pasangan alaminya adalah <strong>make an effort</strong> (berusaha keras), bukan <em>do an effort</em>.`
+      },
+      {
+        id: `dm5`,
+        prompt: `5. Plastic waste ___ serious damage to marine ecosystems.`,
+        options: [`does`, `makes`],
+        answer: `does`,
+        explain: `Dampak merusak memakai <strong>do damage / do harm</strong> (<em>does damage to…</em>), bukan <em>makes damage</em>.`
+      },
+      {
+        id: `dm6`,
+        prompt: `6. After dinner, I usually ___ the shopping or finish my assignments.`,
+        options: [`do`, `make`],
+        answer: `do`,
+        explain: `Tugas rutin memakai <strong>do</strong>: <em>do the shopping</em> (do + gerund) dan <em>do homework/assignments</em>.`
+      },
+      {
+        id: `dm7`,
+        prompt: `7. Leaders sometimes have to ___ a difficult decision under pressure.`,
+        options: [`do`, `make`],
+        answer: `make`,
+        explain: `Gunakan <strong>make a decision</strong> (atau <em>take a decision</em> dalam British English), bukan <em>do a decision</em>.`
+      },
+      {
+        id: `dm8`,
+        prompt: `8. It is important to ___ regular exercise to manage daily stress.`,
+        options: [`do`, `make`],
+        answer: `do`,
+        explain: `Aktivitas fisik &amp; kebugaran memakai <strong>do exercise</strong>, <em>do yoga</em>, atau <em>do sports</em>—bukan <em>make exercise</em>.`
+      }
+    ];
+
+    const GET_PATTERNS = [
+      {
+        title: `1. get + noun`,
+        formula: `get + direct object (noun)`,
+        meaning: `Memiliki banyak arti tergantung konteks: menerima (<em>receive</em>), memperoleh dengan usaha (<em>obtain</em>), membeli (<em>buy</em>), membawa (<em>bring</em>), menangkap/mengejar transportasi (<em>catch</em>), atau memahami (<em>understand</em>).`,
+        construction: `Diikuti langsung oleh objek kata benda tanpa preposisi. Untuk memahami ide, sering memakai <em>get it</em> atau <em>get what someone said</em>.`,
+        collocation: `get a job · get a degree · get a driving license · get a letter · get the 7.40 train · get some milk`,
+        speaking: `<em>“I managed to <strong>get a good job</strong> right after I <strong>got my degree</strong>, though it took me a while to <strong>get</strong> how the company worked.”</em>`,
+        pitfall: `Hindari <em>get to + object</em> saat bermakna membeli atau menerima.`
+      },
+      {
+        title: `2. get + adjective / past participle`,
+        formula: `get + adjective  |  get + V3 (past participle)`,
+        meaning: `Menyatakan perubahan keadaan secara bertahap—bermakna <em>become</em> (mulai menjadi).`,
+        construction: `<em>Get</em> berfungsi sebagai <em>linking verb</em> (kata kerja penghubung) yang diikuti kata sifat atau V3 yang berfungsi sebagai kata sifat.`,
+        collocation: `get tired · get hungry · get angry · get dark · get worried · get married · get lost · get bored`,
+        speaking: `<em>“Whenever I study for too long without a break, I <strong>get tired</strong> quickly and <strong>get distracted</strong>.”</em>`,
+        pitfall: `Dalam konteks IELTS Speaking, ini jauh lebih alami daripada mengulang-ulang <em>I became tired / I became bored</em>.`
+      },
+      {
+        title: `3. get (to) + place`,
+        formula: `get to + [place]  |  get home / there / here`,
+        meaning: `Tiba di atau mencapai suatu tempat (<em>arrive / reach</em>).`,
+        construction: `Wajib memakai preposisi <strong>to</strong> sebelum nama tempat, KECUALI untuk kata keterangan tempat seperti <em>home, here, there</em>.`,
+        collocation: `get to work · get to the airport · get to school · get home late · get there on time`,
+        speaking: `<em>“Because of the morning traffic, it takes me nearly an hour to <strong>get to work</strong>, and I usually <strong>get home</strong> around seven.”</em>`,
+        pitfall: `Salah: <em>get to home</em> atau <em>get the airport</em> (lupa <em>to</em>). Juga bedakan dengan <em>get going</em> yang berarti berangkat.`
+      },
+      {
+        title: `4. get someone to do something`,
+        formula: `get + person + to + base verb (infinitive)`,
+        meaning: `Membujuk, meyakinkan, atau berhasil membuat seseorang melakukan sesuatu (kausatif aktif persuasif).`,
+        construction: `WAJIB memakai <strong>to + V1</strong>. Berbeda dengan <em>make/have + someone + V1</em> yang tanpa <em>to</em>.`,
+        collocation: `get children to read · get people to recycle · get my friend to help · get it to work`,
+        speaking: `<em>“Schools can <strong>get students to read</strong> more by letting them choose books they genuinely enjoy.”</em>`,
+        pitfall: `Salah: <em>get my partner do the dishes</em> (kurang <em>to</em>). Bandingkan: <em>made him do</em> (tanpa <em>to</em>) vs. <em>got him to do</em> (pakai <em>to</em>).`
+      },
+      {
+        title: `5. get something done`,
+        formula: `get + object + past participle (V3)`,
+        meaning: `Meminta atau membayar orang lain melakukan sesuatu untuk kita (padanan informal dari <em>have something done</em>), atau mengalami kejadian tak diinginkan.`,
+        construction: `Objek diletakkan di tengah sebelum <strong>V3</strong>, memberi makna pasif.`,
+        collocation: `get my car serviced · get the house painted · get my hair cut · get a new logo designed · get caught / get stolen`,
+        speaking: `<em>“I rarely cook on weekdays, and on weekends I usually <strong>get my bike serviced</strong> or <strong>get my hair cut</strong>.”</em>`,
+        pitfall: `Salah: <em>get repair my car</em> atau <em>get somebody to repair it</em> jika maksud Anda fokus pada layanan pasif yang ringkas.`
+      }
+    ];
+
+    const GO_PATTERNS = [
+      {
+        title: `go + V-ing`,
+        formula: `go + gerund (-ing)`,
+        meaning: `Melakukan aktivitas rekreasi, hobi, atau olahraga yang melibatkan pergerakan/kunjungan.`,
+        examples: `<em>go shopping, go sightseeing, go hiking, go camping, go swimming, go cycling, go bowling, go dancing</em>`,
+        speaking: `<em>“Last holiday, I <strong>went sightseeing</strong> around the old town and <strong>went hiking</strong> in the hills.”</em>`,
+        warning: `Jangan gunakan <em>go to shopping</em> atau <em>go for shopping</em>.`
+      },
+      {
+        title: `go to + [noun tanpa 'the']`,
+        formula: `go to + institution / routine place`,
+        meaning: `Pergi menuju tempat berdasarkan fungsi utamanya (belajar, bekerja, tidur, beribadah).`,
+        examples: `<em>go to school, go to work, go to bed, go to university, go to prison</em>`,
+        speaking: `<em>“I usually <strong>go to bed</strong> before eleven so I feel fresh when I <strong>go to work</strong>.”</em>`,
+        warning: `Jangan sisipkan <em>the</em> jika Anda berbicara tentang rutinitas umum (bukan mengunjungi bangunan fisik untuk urusan lain).`
+      },
+      {
+        title: `go to a/the + [noun]`,
+        formula: `go to + a/the + specific location`,
+        meaning: `Pergi ke lokasi fisik, gedung, atau acara tertentu.`,
+        examples: `<em>go to the bank, go to the dentist, go to the cinema, go to a concert, go to the supermarket</em>`,
+        speaking: `<em>“On Saturday evenings, I like to <strong>go to the cinema</strong> or <strong>go to a local café</strong> with friends.”</em>`,
+        warning: `Menghilangkan artikel (<em>go to bank</em>) membuat kalimat terasa tidak lengkap.`
+      },
+      {
+        title: `go for a + [noun]`,
+        formula: `go for a + short physical/leisure noun`,
+        meaning: `Keluar sejenak untuk aktivitas fisik singkat atau santai.`,
+        examples: `<em>go for a walk, go for a swim, go for a run, go for a ride, go for a coffee</em>`,
+        speaking: `<em>“Whenever I feel stressed, I <strong>go for a walk</strong> in the park to clear my head.”</em>`,
+        warning: `Bandingkan: <em>go swimming</em> (olahraga/rekreasi umum) vs. <em>go for a swim</em> (sekali berenang singkat).`
+      },
+      {
+        title: `go on a + [noun]`,
+        formula: `go on + a/an + journey noun`,
+        meaning: `Melakukan perjalanan, tur, atau liburan terencana.`,
+        examples: `<em>go on a trip, go on a holiday, go on an excursion, go on a tour, go on a cruise</em>`,
+        speaking: `<em>“Every summer, my family tries to <strong>go on a short trip</strong> outside the city.”</em>`,
+        warning: `Salah: <em>go for an excursion</em> atau <em>go to a trip</em>.`
+      },
+      {
+        title: `go tanpa 'to' (home / downtown)`,
+        formula: `go + home / downtown / abroad`,
+        meaning: `Kata keterangan tempat tertentu tidak boleh didahului preposisi <em>to</em> maupun artikel <em>the</em>.`,
+        examples: `<em>go home, go downtown, go abroad, go upstairs</em>`,
+        speaking: `<em>“After class, I normally <strong>go home</strong> straight away, though I’d love to <strong>go abroad</strong> next year.”</em>`,
+        warning: `Salah: <em>What time do you go to home?</em> Harus: <em>go home</em>.`
+      }
+    ];
+
+    const PHRASE_BANK = [
+      { verb: `have`, phrase: `have a conversation`, pattern: `have + a + noun (aktivitas/interaksi)`, meaning: `mengobrol / berdiskusi`, example: `<em>We <strong>had a long conversation</strong> about future plans.</em>`, mistake: `✗ make a conversation` },
+      { verb: `have`, phrase: `have difficulty (in) + V-ing`, pattern: `have difficulty (in) + gerund / with + noun`, meaning: `mengalami kesulitan melakukan sesuatu`, example: `<em>Many learners <strong>have difficulty</strong> pronouncing this sound.</em>`, mistake: `✗ have difficulty to pronounce` },
+      { verb: `have`, phrase: `have an impact / effect on`, pattern: `have + an impact/effect + on + noun`, meaning: `memberikan dampak terhadap`, example: `<em>Social media <strong>has a huge impact on</strong> young people.</em>`, mistake: `✗ make an effect on` },
+      { verb: `have`, phrase: `have a say in`, pattern: `have + a say + in + noun`, meaning: `memiliki suara / hak berpendapat dalam`, example: `<em>Residents should <strong>have a say in</strong> local policies.</em>`, mistake: `✗ have a speak in` },
+      { verb: `have`, phrase: `have something done`, pattern: `have + object + V3 (kausatif pasif)`, meaning: `meminta/membayar orang lain mengerjakan sesuatu`, example: `<em>I <strong>had my laptop repaired</strong> yesterday.</em>`, mistake: `✗ had repaired my laptop` },
+
+      { verb: `take`, phrase: `take responsibility (for)`, pattern: `take responsibility + for + noun/V-ing`, meaning: `mengambil tanggung jawab atas`, example: `<em>Companies must <strong>take responsibility for</strong> their waste.</em>`, mistake: `✗ get responsibility for` },
+      { verb: `take`, phrase: `take a break`, pattern: `take + a break (from + V-ing)`, meaning: `beristirahat sejenak`, example: `<em>Workers should <strong>take a break</strong> every couple of hours.</em>`, mistake: `✗ make a break` },
+      { verb: `take`, phrase: `take into account`, pattern: `take + [noun] + into account`, meaning: `mempertimbangkan faktor tertentu`, example: `<em>Planners must <strong>take</strong> the local climate <strong>into account</strong>.</em>`, mistake: `✗ take in account` },
+      { verb: `take`, phrase: `take part in`, pattern: `take part + in + noun`, meaning: `berpartisipasi dalam`, example: `<em>Students love to <strong>take part in</strong> class debates.</em>`, mistake: `✗ take part at` },
+      { verb: `take`, phrase: `take advantage of`, pattern: `take advantage + of + noun`, meaning: `memanfaatkan peluang dengan baik`, example: `<em>I tried to <strong>take advantage of</strong> free online courses.</em>`, mistake: `✗ take advantage from` },
+
+      { verb: `give`, phrase: `give advice`, pattern: `give + (someone) + advice (uncountable)`, meaning: `memberi nasihat`, example: `<em>My mentor always <strong>gives</strong> me practical <strong>advice</strong>.</em>`, mistake: `✗ give an advice` },
+      { verb: `give`, phrase: `give someone a hand`, pattern: `give + person + a hand (with + noun)`, meaning: `membantu seseorang (idiomatis natural)`, example: `<em>Could you <strong>give me a hand</strong> with these boxes?</em>`, mistake: `✗ give a help` },
+      { verb: `give`, phrase: `give rise to`, pattern: `give rise + to + noun`, meaning: `memicu / menimbulkan situasi baru`, example: `<em>Remote work has <strong>given rise to</strong> new lifestyle choices.</em>`, mistake: `✗ give rise for` },
+      { verb: `give`, phrase: `give up`, pattern: `give up + noun / V-ing (phrasal verb)`, meaning: `berhenti melakukan kebiasaan / menyerah`, example: `<em>He decided to <strong>give up smoking</strong> last year.</em>`, mistake: `✗ gave up to smoke` },
+
+      { verb: `keep`, phrase: `keep in touch (with)`, pattern: `keep in touch + with + person`, meaning: `tetap menjalin komunikasi`, example: `<em>Even after graduating, we still <strong>keep in touch</strong>.</em>`, mistake: `✗ keep contact to` },
+      { verb: `keep`, phrase: `keep in mind`, pattern: `keep + [noun/that-clause] + in mind`, meaning: `mengingat / mempertimbangkan`, example: `<em><strong>Keep in mind</strong> that fluency matters more than big words.</em>`, mistake: `✗ keep on mind` },
+      { verb: `keep`, phrase: `keep + V-ing`, pattern: `keep (on) + gerund`, meaning: `terus-menerus melakukan sesuatu`, example: `<em>If you <strong>keep practising</strong>, your confidence will grow.</em>`, mistake: `✗ keep to practise` },
+
+      { verb: `put`, phrase: `put effort into`, pattern: `put effort + into + noun/V-ing`, meaning: `mencurahkan usaha ke dalam`, example: `<em>She <strong>put a lot of effort into</strong> improving her pronunciation.</em>`, mistake: `✗ put effort on` },
+      { verb: `put`, phrase: `put pressure on`, pattern: `put pressure + on + person/group`, meaning: `memberi tekanan kepada`, example: `<em>Exams often <strong>put pressure on</strong> high school students.</em>`, mistake: `✗ give pressure to` },
+      { verb: `put`, phrase: `put off`, pattern: `put off + noun / V-ing (separable)`, meaning: `menunda sesuatu ke waktu nanti`, example: `<em>Don’t <strong>put off</strong> studying until the last week. (put it off)</em>`, mistake: `✗ put off it` },
+
+      { verb: `set`, phrase: `set a goal / target`, pattern: `set + a goal / target`, meaning: `menetapkan tujuan atau target`, example: `<em>It helps to <strong>set a realistic goal</strong> before each study session.</em>`, mistake: `✗ make a goal` },
+      { verb: `set`, phrase: `set up`, pattern: `set up + organization/business`, meaning: `mendirikan atau memulai sistem/usaha`, example: `<em>Two friends <strong>set up</strong> a small coffee shop near campus.</em>`, mistake: `✗ set on a business` },
+      { verb: `set`, phrase: `set an example`, pattern: `set + an example (for + person)`, meaning: `memberi teladan`, example: `<em>Parents <strong>set an example</strong> for their children every day.</em>`, mistake: `✗ make an example (jika artinya teladan)` }
+    ];
+
+    const SPEAKING_PROMPTS = [
+      {
+        part: `Part 1 · Hobi &amp; Relaksasi`,
+        question: `“What do you usually do to relax after a busy day?”`,
+        targetTense: `Present Simple (kebiasaan masa kini)`,
+        basic: `Usually I become very tired after work, so I just rest for a while at home. Sometimes I visit parks near my house or I do exercise if I am not lazy.`,
+        basicNotes: `Kaku karena memakai <em>become tired</em>, <em>rest for a while</em>, dan <em>visit parks</em>—semuanya benar secara gramatikal tetapi terasa datar dan kurang idiomatis.`,
+        natural: `Well, I usually <span class="chunk-pill">get pretty tired</span> after sitting at a desk all day, so I <span class="chunk-pill">take a short break</span> as soon as I <span class="chunk-pill">get home</span>. If the weather’s nice, I’ll <span class="chunk-pill">go for a walk</span> in the park, or sometimes I <span class="chunk-pill">do some light exercise</span> to clear my head.`,
+        annotations: [
+          `<strong>get pretty tired</strong>: <em>get + adjective</em> menggantikan <em>become</em> secara natural.`,
+          `<strong>take a short break</strong>: kolokasi <em>take</em> + objek untuk beristirahat.`,
+          `<strong>get home</strong>: <em>get + adverb</em> tanpa preposisi <em>to</em>.`,
+          `<strong>go for a walk</strong>: aktivitas fisik singkat, diikuti <strong>do exercise</strong> (aktivitas rutin).`
+        ]
+      },
+      {
+        part: `Part 1 · Pekerjaan &amp; Studi`,
+        question: `“Are you learning any new skills at the moment?”`,
+        targetTense: `Present Continuous + Present Perfect`,
+        basic: `Yes, I am studying English for my IELTS test. I improved my speaking a little, and I try hard to continue practising every day so I can reach my target.`,
+        basicNotes: `<em>Improved my speaking</em> dan <em>continue practising</em> tepat, namun <em>try hard</em> dan <em>reach my target</em> bisa diperkaya dengan kolokasi yang lebih hidup.`,
+        natural: `Yeah, I’m preparing for IELTS right now. I think I’ve <span class="chunk-pill">made real progress</span> with my speaking, mainly because I <span class="chunk-pill">set a clear goal</span> and <span class="chunk-pill">put more effort into</span> listening to podcasts. Even when I <span class="chunk-pill">make mistakes</span>, I just <span class="chunk-pill">keep practising</span>.`,
+        annotations: [
+          `<strong>made real progress</strong>: kolokasi <em>make</em> + uncountable noun (cocok dengan Present Perfect).`,
+          `<strong>set a clear goal</strong> &amp; <strong>put effort into + V-ing</strong>: kolokasi terencana untuk tujuan belajar.`,
+          `<strong>make mistakes</strong> &amp; <strong>keep practising</strong>: penggunaan <em>keep + gerund</em> yang mengalir lancar.`
+        ]
+      },
+      {
+        part: `Part 2 · Pengalaman Belajar / Perjalanan`,
+        question: `“Describe a trip or experience you had that was memorable.”`,
+        targetTense: `Past Simple + Past Continuous`,
+        basic: `Last year I went to a trip to Bandung with my friends. We visited many interesting places, and although we had difficulty to find our hotel at first, a local person helped us.`,
+        basicNotes: `Ada dua kesalahan grammar yang disorot penguji: <em>went to a trip</em> (seharusnya <em>went on a trip</em>) dan <em>difficulty to find</em> (seharusnya <em>difficulty finding</em>).`,
+        natural: `Last year, I <span class="chunk-pill">went on a trip</span> to Bandung with a few friends. We <span class="chunk-pill">went sightseeing</span> around the city centre, and even though we <span class="chunk-pill">had some difficulty finding</span> our guesthouse at first, a kind local <span class="chunk-pill">gave us a hand</span>. We <span class="chunk-pill">got to the hotel</span> just before dark.`,
+        annotations: [
+          `<strong>went on a trip</strong> &amp; <strong>went sightseeing</strong>: perbaikan pola <em>go</em> untuk perjalanan dan wisata.`,
+          `<strong>had difficulty finding</strong>: konstruksi wajib <em>have difficulty (in) + V-ing</em>.`,
+          `<strong>gave us a hand</strong> &amp; <strong>got to the hotel</strong>: ungkapan lisan alami untuk bantuan dan tiba di tempat.`
+        ]
+      },
+      {
+        part: `Part 3 · Kebijakan Publik &amp; Lingkungan`,
+        question: `“What can governments do to encourage people to reduce waste?”`,
+        targetTense: `Present Simple / Modal Verbs (should, can)`,
+        basic: `I think the government must do actions immediately because plastic makes damage to the ocean. They should also persuade citizens to recycle more and consider the cost.`,
+        basicNotes: `<em>Do actions</em> dan <em>makes damage</em> adalah kesalahan kolokasi langsung yang sering menahan nilai di Band 6.`,
+        natural: `I’d say governments need to <span class="chunk-pill">take urgent action</span> because plastic waste <span class="chunk-pill">does serious damage</span> to marine life. They can <span class="chunk-pill">get people to recycle</span> through small incentives, while still <span class="chunk-pill">taking local costs into account</span> and <span class="chunk-pill">setting an example</span> with public bins.`,
+        annotations: [
+          `<strong>take urgent action</strong> &amp; <strong>does serious damage</strong>: kolokasi akurat untuk topik isu publik.`,
+          `<strong>get people to recycle</strong>: kausatif persuasif (<em>get + person + to + V1</em>).`,
+          `<strong>taking … into account</strong> &amp; <strong>setting an example</strong>: frasa fleksibel untuk argumen Part 3.`
+        ]
+      }
+    ];
+
+    const STUDY_ROADMAP = [
+      { id: `s1`, title: `Sesi 1 · Do vs. Make (Collocations)`, duration: `1 Sesi`, focus: `Bedakan proses vs. hasil, kuasai kata benda uncountable (research, progress), dan selesaikan 8 soal diagnostik tanpa salah.` },
+      { id: `s2`, title: `Sesi 2 · Different Uses of GET`, duration: `1 Sesi`, focus: `Latih 5 pola konstruksi get (noun, adj/V3, to+place, someone to do, something done) dalam kalimat pengalaman pribadi.` },
+      { id: `s3`, title: `Sesi 3 · Uses of GO`, duration: `1 Sesi`, focus: `Otomatiskan perbedaan go + V-ing, go to, go for a, go on a, serta pengecualian go home/downtown.` },
+      { id: `s4`, title: `Sesi 4–5 · Have & Take`, duration: `1–2 Sesi`, focus: `Kuasai preposisi pengikat (have an impact on, have difficulty V-ing, take part in, take advantage of, take into account).` },
+      { id: `s5`, title: `Sesi 6–7 · Give, Keep, Put & Set`, duration: `2 Sesi`, focus: `Bangun kalimat Part 2 &amp; Part 3 memakai keep + V-ing, put effort into, put off, give rise to, dan set a goal.` },
+      { id: `s6`, title: `Sesi 8–9 · Speaking Retrieval &amp; Application`, duration: `2 Sesi`, focus: `Latih menjawab pertanyaan acak Part 1–3 dengan rekam suara 60 detik: gabungkan kontraksi, tenses tepat, dan minimal 3 kolokasi alami.` }
+    ];
+
+    // =========================================================================
+    // STATE & PERSISTENCE
+    // =========================================================================
+
+    let appState = {
+      drillAnswers: {},       // { dm1: 'doing', ... }
+      completedSessions: [],  // ['s1', 's2']
+      selectedGetIdx: 0,
+      selectedGoIdx: 0,
+      selectedSpkIdx: 0,
+      showUpgradeDetails: false
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful fallback if host rejects
+        }
+      }
+    }
+
+    function updateProgressSummary() {
+      const drillKeys = Object.keys(appState.drillAnswers);
+      let correctCount = 0;
+      for (let i = 0; i < DO_MAKE_DRILLS.length; i++) {
+        const item = DO_MAKE_DRILLS[i];
+        if (appState.drillAnswers[item.id] === item.answer) {
+          correctCount++;
+        }
+      }
+      const sessionsDone = appState.completedSessions.length;
+      const totalUnits = DO_MAKE_DRILLS.length + STUDY_ROADMAP.length;
+      const doneUnits = drillKeys.length + sessionsDone;
+      const pct = Math.round((doneUnits / totalUnits) * 100);
+
+      const statDrill = document.getElementById('stat-drill');
+      const statSessions = document.getElementById('stat-sessions');
+      const statPct = document.getElementById('stat-pct');
+      const progressFill = document.getElementById('progress-fill-el');
+      const progressBar = document.getElementById('progress-bar-el');
+      const drillBadge = document.getElementById('drill-score-badge');
+
+      if (statDrill) statDrill.textContent = `${correctCount} / ${DO_MAKE_DRILLS.length}`;
+      if (statSessions) statSessions.textContent = `${sessionsDone} / ${STUDY_ROADMAP.length}`;
+      if (statPct) statPct.textContent = `${pct}%`;
+      if (progressFill) progressFill.style.width = `${pct}%`;
+      if (progressBar) progressBar.setAttribute('aria-valuenow', String(pct));
+      if (drillBadge) drillBadge.textContent = `${correctCount} / ${DO_MAKE_DRILLS.length} Tepat`;
+    }
+
+    // =========================================================================
+    // RENDER & INTERACTION HANDLERS (Hoisted function declarations)
+    // =========================================================================
+
+    function toggleUpgradeReasons() {
+      appState.showUpgradeDetails = !appState.showUpgradeDetails;
+      applyUpgradeDetailsVisibility();
+      persistState();
+    }
+
+    function applyUpgradeDetailsVisibility() {
+      const details = document.querySelectorAll('.upgrade-detail');
+      const btn = document.getElementById('btn-toggle-upgrade-notes');
+      for (let i = 0; i < details.length; i++) {
+        details[i].style.display = appState.showUpgradeDetails ? 'block' : 'none';
+      }
+      if (btn) {
+        btn.textContent = appState.showUpgradeDetails ? 'Sembunyikan Penjelasan Pola' : 'Tampilkan Penjelasan Pola';
+        if (appState.showUpgradeDetails) {
+          btn.classList.add('btn--active');
+        } else {
+          btn.classList.remove('btn--active');
+        }
+      }
+    }
+
+    function renderDoMakeDrills() {
+      const container = document.getElementById('do-make-drill-list');
+      if (!container) return;
+
+      let html = '';
+      for (let i = 0; i < DO_MAKE_DRILLS.length; i++) {
+        const q = DO_MAKE_DRILLS[i];
+        const chosen = appState.drillAnswers[q.id] || '';
+        const isAnswered = chosen !== '';
+        const isCorrect = chosen === q.answer;
+        const feedbackClass = isAnswered
+          ? (isCorrect ? 'drill-feedback is-visible is-correct' : 'drill-feedback is-visible is-wrong')
+          : 'drill-feedback';
+
+        const opt0Class = chosen === q.options[0] ? 'btn btn--secondary btn--active' : 'btn btn--secondary';
+        const opt1Class = chosen === q.options[1] ? 'btn btn--secondary btn--active' : 'btn btn--secondary';
+        const statusLabel = isCorrect ? '<strong style="color:var(--positive);">TEPAT:</strong> ' : '<strong style="color:var(--error);">PERLU KOREKSI:</strong> ';
+
+        html += `
+          <div class="drill-item">
+            <div class="drill-prompt">${q.prompt}</div>
+            <div class="drill-controls">
+              <button type="button" class="${opt0Class}" onclick="answerDoMake('${q.id}', '${q.options[0]}')">${q.options[0]}</button>
+              <button type="button" class="${opt1Class}" onclick="answerDoMake('${q.id}', '${q.options[1]}')">${q.options[1]}</button>
+            </div>
+            <div class="${feedbackClass}">
+              ${isAnswered ? statusLabel + q.explain : ''}
+            </div>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+      updateProgressSummary();
+    }
+
+    function answerDoMake(id, choice) {
+      appState.drillAnswers[id] = choice;
+      renderDoMakeDrills();
+      persistState();
+    }
+
+    function selectGetPattern(idx) {
+      appState.selectedGetIdx = idx;
+      renderGetExplorer();
+      persistState();
+    }
+
+    function renderGetExplorer() {
+      const idx = appState.selectedGetIdx;
+      const data = GET_PATTERNS[idx] || GET_PATTERNS[0];
+      const buttons = document.querySelectorAll('[data-get-idx]');
+      for (let i = 0; i < buttons.length; i++) {
+        if (Number(buttons[i].getAttribute('data-get-idx')) === idx) {
+          buttons[i].classList.add('btn--active');
+        } else {
+          buttons[i].classList.remove('btn--active');
+        }
+      }
+
+      const container = document.getElementById('get-explorer-detail');
+      if (!container) return;
+      container.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); border-bottom:1px solid var(--outline-variant); padding-bottom:var(--space-sm);">
+          <h3 class="subhead">${data.title}</h3>
+          <span class="mono-formula">${data.formula}</span>
+        </div>
+        <div class="aspect-breakdown">
+          <div class="aspect-cell">
+            <span class="aspect-cell-label">1. Meaning</span>
+            <p style="font-size:0.9375rem;">${data.meaning}</p>
+          </div>
+          <div class="aspect-cell">
+            <span class="aspect-cell-label">2. Construction</span>
+            <p style="font-size:0.9375rem;">${data.construction}</p>
+          </div>
+          <div class="aspect-cell">
+            <span class="aspect-cell-label">3. Collocation Lazim</span>
+            <p style="font-size:0.9375rem; font-weight:600; color:var(--secondary);">${data.collocation}</p>
+          </div>
+          <div class="aspect-cell">
+            <span class="aspect-cell-label">4. Speaking Application &amp; Catatan</span>
+            <p style="font-size:0.9375rem;">${data.speaking}</p>
+            <p style="font-size:0.85rem; color:var(--error); margin-top:var(--space-xs);">${data.pitfall}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectGoPattern(idx) {
+      appState.selectedGoIdx = idx;
+      renderGoExplorer();
+      persistState();
+    }
+
+    function renderGoExplorer() {
+      const idx = appState.selectedGoIdx;
+      const data = GO_PATTERNS[idx] || GO_PATTERNS[0];
+      const buttons = document.querySelectorAll('[data-go-idx]');
+      for (let i = 0; i < buttons.length; i++) {
+        if (Number(buttons[i].getAttribute('data-go-idx')) === idx) {
+          buttons[i].classList.add('btn--active');
+        } else {
+          buttons[i].classList.remove('btn--active');
+        }
+      }
+
+      const container = document.getElementById('go-pattern-detail');
+      if (!container) return;
+      container.innerHTML = `
+        <div style="background:var(--surface-container); padding:var(--space-md); border-radius:var(--rounded); display:flex; flex-direction:column; gap:var(--space-sm);">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-xs);">
+            <strong style="font-size:1.05rem;">${data.title}</strong>
+            <span class="mono-formula" style="background:var(--surface-container-low);">${data.formula}</span>
+          </div>
+          <p style="font-size:0.9375rem;">${data.meaning}</p>
+          <p style="font-size:0.92rem;"><strong>Contoh frasa:</strong> ${data.examples}</p>
+          <p style="font-size:0.92rem; color:var(--secondary);"><strong>Di Speaking:</strong> ${data.speaking}</p>
+          <p style="font-size:0.85rem; color:var(--error);"><strong>Waspada:</strong> ${data.warning}</p>
+        </div>
+      `;
+    }
+
+    function filterPhraseBank() {
+      const selectEl = document.getElementById('verb-filter-select');
+      const searchEl = document.getElementById('phrase-search-input');
+      const tbody = document.getElementById('phrase-bank-tbody');
+      const countBadge = document.getElementById('phrase-count-badge');
+      if (!tbody) return;
+
+      const verbVal = selectEl ? selectEl.value : 'all';
+      const q = searchEl ? searchEl.value.trim().toLowerCase() : '';
+
+      const filtered = [];
+      for (let i = 0; i < PHRASE_BANK.length; i++) {
+        const item = PHRASE_BANK[i];
+        const matchVerb = verbVal === 'all' || item.verb === verbVal;
+        const haystack = `${item.verb} ${item.phrase} ${item.pattern} ${item.meaning} ${item.example}`.toLowerCase();
+        const matchSearch = q === '' || haystack.indexOf(q) !== -1;
+        if (matchVerb && matchSearch) {
+          filtered.push(item);
+        }
+      }
+
+      if (countBadge) {
+        countBadge.textContent = `${filtered.length} Frasa`;
+      }
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="4" style="text-align:center; padding:var(--space-lg); color:var(--on-surface-variant);">
+              Tidak ada kolokasi yang cocok dengan kata kunci <strong>“${q}”</strong>. Coba hapus kata kunci atau pilih “Semua” pada filter kata kerja.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      let rowsHtml = '';
+      for (let i = 0; i < filtered.length; i++) {
+        const r = filtered[i];
+        rowsHtml += `
+          <tr>
+            <td><span class="tag-chip">${r.verb}</span></td>
+            <td><strong>${r.phrase}</strong><div style="font-size:0.85rem; color:var(--on-surface-variant); margin-top:2px;">${r.meaning}</div></td>
+            <td><span class="mono-formula">${r.pattern}</span></td>
+            <td>
+              <div>${r.example}</div>
+              <div style="font-size:0.85rem; color:var(--error); margin-top:4px;">${r.mistake}</div>
+            </td>
+          </tr>
+        `;
+      }
+      tbody.innerHTML = rowsHtml;
+    }
+
+    function selectSpeakingPrompt(idx) {
+      appState.selectedSpkIdx = idx;
+      renderSpeakingSim();
+      persistState();
+    }
+
+    function renderSpeakingSim() {
+      const idx = appState.selectedSpkIdx;
+      const item = SPEAKING_PROMPTS[idx] || SPEAKING_PROMPTS[0];
+      const buttons = document.querySelectorAll('[data-spk-idx]');
+      for (let i = 0; i < buttons.length; i++) {
+        if (Number(buttons[i].getAttribute('data-spk-idx')) === idx) {
+          buttons[i].classList.add('btn--active');
+        } else {
+          buttons[i].classList.remove('btn--active');
+        }
+      }
+
+      const container = document.getElementById('speaking-sim-content');
+      if (!container) return;
+
+      let annHtml = '';
+      for (let i = 0; i < item.annotations.length; i++) {
+        annHtml += `<li style="margin-bottom:var(--space-xs);">${item.annotations[i]}</li>`;
+      }
+
+      container.innerHTML = `
+        <div style="background:var(--surface-container); padding:var(--space-md); border-radius:var(--rounded); margin-bottom:var(--space-md);">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-xs); margin-bottom:var(--space-xs);">
+            <span class="dossier-meta">${item.part}</span>
+            <span class="tag-chip">Target Tenses: ${item.targetTense}</span>
+          </div>
+          <p style="font-family:var(--font-headline); font-size:1.2rem; font-weight:600; color:var(--on-surface);">${item.question}</p>
+        </div>
+
+        <div class="speaking-compare">
+          <div class="speaking-box speaking-box--basic">
+            <span class="dossier-meta">Respons Dasar (Terbatas di Band 5.5–6.0)</span>
+            <blockquote class="speaking-quote">${item.basic}</blockquote>
+            <p style="font-size:0.9rem; color:var(--on-surface-variant);">${item.basicNotes}</p>
+          </div>
+
+          <div class="speaking-box speaking-box--natural">
+            <span class="dossier-meta" style="color:var(--positive);">Respons Alami (Target Band 7.5+)</span>
+            <blockquote class="speaking-quote">${item.natural}</blockquote>
+            <ul style="font-size:0.9rem; padding-left:1.15rem; margin:0; color:var(--on-surface);">
+              ${annHtml}
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRoadmap() {
+      const container = document.getElementById('roadmap-session-list');
+      if (!container) return;
+
+      let html = '';
+      for (let i = 0; i < STUDY_ROADMAP.length; i++) {
+        const s = STUDY_ROADMAP[i];
+        const isDone = appState.completedSessions.indexOf(s.id) !== -1;
+        html += `
+          <div class="session-item ${isDone ? 'is-done' : ''}">
+            <label class="session-check-label" for="chk-${s.id}">
+              <input type="checkbox" class="session-check" id="chk-${s.id}" ${isDone ? 'checked' : ''} onchange="toggleSessionDone('${s.id}')">
+            </label>
+            <div>
+              <div style="font-weight:700; color:var(--on-surface);">${s.title}</div>
+              <div style="font-size:0.9rem; color:var(--on-surface-variant); margin-top:2px;">${s.focus}</div>
+            </div>
+            <span class="tag-chip session-duration">${s.duration}</span>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+      updateProgressSummary();
+    }
+
+    function toggleSessionDone(sessionId) {
+      const idx = appState.completedSessions.indexOf(sessionId);
+      if (idx === -1) {
+        appState.completedSessions.push(sessionId);
+      } else {
+        appState.completedSessions.splice(idx, 1);
+      }
+      renderRoadmap();
+      persistState();
+    }
+
+    function resetAllProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Klik lagi untuk konfirmasi reset';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Reset Progres';
+      appState = {
+        drillAnswers: {},
+        completedSessions: [],
+        selectedGetIdx: 0,
+        selectedGoIdx: 0,
+        selectedSpkIdx: 0,
+        showUpgradeDetails: false
+      };
+      renderDoMakeDrills();
+      renderGetExplorer();
+      renderGoExplorer();
+      renderSpeakingSim();
+      renderRoadmap();
+      applyUpgradeDetailsVisibility();
+      persistState();
+    }
+
+    function exportStudyNotes() {
+      const lines = [
+        `RINGKASAN KONSTRUKSI KATA KERJA & KOLOKASI (NATURAL SPEAKING)`,
+        `=============================================================`,
+        ``,
+        `1. EMPAT ASPEK BELAJAR SETIAP VERB:`,
+        `- Meaning: pahami makna inti & pergeseran arti`,
+        `- Construction: struktur pengikut (noun, adj, V-ing, to-inf, V3)`,
+        `- Collocation: pasangan kata yang lazim dipakai native speakers`,
+        `- Speaking Application: pakai secara spontan dalam chunks & tenses tepat`,
+        ``,
+        `2. CONTOH TRANSFORMASI BAND 7+:`,
+        `- I improved my English -> I made progress in my English`,
+        `- I became tired -> I got tired`,
+        `- I visited some places -> I went sightseeing`,
+        `- I rested for a while -> I took a break`,
+        `- I continued practising -> I kept practising`,
+        ``,
+        `3. PROGRES LATIHAN ANDA:`,
+        `- Sesi selesai: ${appState.completedSessions.length} dari ${STUDY_ROADMAP.length}`
+      ];
+
+      for (let i = 0; i < STUDY_ROADMAP.length; i++) {
+        const s = STUDY_ROADMAP[i];
+        const mark = appState.completedSessions.indexOf(s.id) !== -1 ? '[SELESAI]' : '[BELUM]';
+        lines.push(`  ${mark} ${s.title} (${s.duration})`);
+      }
+
+      const content = lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'ringkasan-verb-collocations-speaking.txt'
+        });
+      }
+    }
+
+    // =========================================================================
+    // SCROLL REVEAL & INITIALIZATION
+    // =========================================================================
+
+    function setupScrollReveal() {
+      const sections = document.querySelectorAll('.reveal-section');
+      if (!('IntersectionObserver' in window)) return;
+
+      const observer = new IntersectionObserver(function(entries) {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add('is-visible');
+            entries[i].target.classList.remove('will-animate');
+            observer.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.08 });
+
+      for (let i = 0; i < sections.length; i++) {
+        const rect = sections[i].getBoundingClientRect();
+        if (rect.top > window.innerHeight * 0.92) {
+          sections[i].classList.add('will-animate');
+          observer.observe(sections[i]);
+        }
+      }
+    }
+
+    async function initArtifact() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.drillAnswers && typeof saved.drillAnswers === 'object') {
+              appState.drillAnswers = saved.drillAnswers;
+            }
+            if (Array.isArray(saved.completedSessions)) {
+              appState.completedSessions = saved.completedSessions;
+            }
+            if (typeof saved.selectedGetIdx === 'number') {
+              appState.selectedGetIdx = saved.selectedGetIdx;
+            }
+            if (typeof saved.selectedGoIdx === 'number') {
+              appState.selectedGoIdx = saved.selectedGoIdx;
+            }
+            if (typeof saved.selectedSpkIdx === 'number') {
+              appState.selectedSpkIdx = saved.selectedSpkIdx;
+            }
+            if (typeof saved.showUpgradeDetails === 'boolean') {
+              appState.showUpgradeDetails = saved.showUpgradeDetails;
+            }
+          }
+        } catch (err) {
+          // Proceed with default empty state
+        }
+      }
+
+      renderDoMakeDrills();
+      renderGetExplorer();
+      renderGoExplorer();
+      filterPhraseBank();
+      renderSpeakingSim();
+      renderRoadmap();
+      applyUpgradeDetailsVisibility();
+      setupScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initArtifact);
+  </script>
+</body>
+</html>
