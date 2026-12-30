@@ -413,4 +413,29 @@ window.QUIZZES = [
     desc: "Peta lengkap tata bahasa kondisional untuk dibaca sebelum atau sesudah latihan.",
     file: "Peta_Lengkap_Tata_Bahasa_Kondisional_—_Complete_Conditiona.html"
   },
+  {
+    id: "causative2",
+    skill: "Grammar",
+    type: "Kuis",
+    title: "Causative Grammar Mastery & IELTS Application Platform",
+    desc: "Latihan 120 soal kausatif dari level dasar sampai penerapan IELTS, dengan remedial.",
+    file: "causative_grammar_mastery_ielts_application_platform.html",
+    total: 120
+  },
+  {
+    id: "kausatif-silabus",
+    skill: "Materi",
+    type: "Materi",
+    title: "Silabus Lengkap Tata Bahasa Kausatif — Level 1 hingga Level 4",
+    desc: "Silabus tata bahasa kausatif dari Level 1 sampai Level 4, untuk dibaca sebelum atau sesudah latihan.",
+    file: "Silabus_Lengkap_Tata_Bahasa_Kausatif_—_Level_1_hingga_Leve.html"
+  },
+  {
+    id: "speaking-verb-kolokasi",
+    skill: "Speaking",
+    type: "Materi",
+    title: "Konstruksi Kata Kerja & Kolokasi untuk Speaking Alami",
+    desc: "Konstruksi kata kerja dan kolokasi (get, have, take) agar Speaking terdengar alami.",
+    file: "get-have-take-speaking-natural.html"
+  },
 ];
