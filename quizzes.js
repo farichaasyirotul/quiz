@@ -193,15 +193,6 @@ window.QUIZZES = [
     file: "rangkuman_lengkap_cleft_sentences_pola_grammar_ielts_band_7_8.html"
   },
   {
-    id: "ellipsis",
-    skill: "Grammar",
-    type: "Kuis",
-    title: "Ellipsis & Substitution",
-    desc: "Menghindari pengulangan dengan ellipsis dan substitution, plus tingkat keyakinan jawaban.",
-    file: "ellipsis_substitution.html",
-    total: 100
-  },
-  {
     id: "matching",
     skill: "Reading",
     type: "Kuis",
