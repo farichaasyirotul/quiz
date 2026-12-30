@@ -42,14 +42,17 @@
         function (a) { return new Date(a.nextReviewAt) <= new Date(); },
         function (a) { return a.errorPattern || a.module; });
     },
-    conditional: function () {
-      var s = read("conditional_mastery_v1");
-      return summarize(Object.values((s && s.progress) || {}),
-        function (a) { return a.correct; },
-        function (a) { return a.attempts; },
-        function (a) { return a.nextDueTs <= Date.now(); },
-        function (a) { return a.grammarCat; });
-    },
+    conditional: (function (topics, map) {
+      return function () {
+        var s = (read("conditional_mastery_v1") || {}).answers || {};
+        return summarize(Object.keys(s).filter(function (id) { return id in map && (s[id].checked || s[id].isCorrect); }),
+          function (id) { return s[id].isCorrect; },
+          function (id) { return s[id].attempts || 1; },
+          function (id) { return !s[id].isCorrect; },
+          function (id) { return topics[map[id]]; });
+      };
+    })(["Structural","Tense and Aspect","Modal","Conditional Meaning","Conditional Expression","Syntactic Analysis","Semantic and Logical","Academic Application"],
+      {"B01":0,"B02":5,"B03":0,"B04":1,"B05":1,"B06":3,"B07":1,"B08":1,"B09":1,"B10":1,"B11":0,"B12":3,"B13":1,"B14":1,"B15":6,"I01":1,"I02":1,"I03":1,"I04":1,"I05":2,"I06":2,"I07":2,"I08":2,"I09":4,"I10":4,"I11":4,"I12":4,"I13":6,"I14":0,"I15":4,"I16":6,"I17":0,"I18":0,"I19":7,"I20":0,"A01":1,"A02":1,"A03":6,"A04":3,"A05":5,"A06":0,"A07":0,"A08":0,"A09":3,"A10":7,"A11":0,"A12":7,"A13":2,"A14":1,"A15":2,"A16":0,"A17":1,"A18":6,"A19":0,"A20":6,"S01":5,"S02":5,"S03":4,"S04":5,"S05":5,"S06":0,"S07":0,"S08":0,"S09":6,"S10":0,"S11":1,"S12":1,"S13":6,"S14":1,"S15":6,"S16":5,"S17":7,"S18":0,"S19":7,"S20":1,"R01":3,"R02":2,"R03":3,"R04":6,"R05":3,"R06":6,"R07":2,"R08":3,"R09":6,"R10":7,"R11":2,"R12":3,"R13":6,"R14":6,"R15":5,"L01":3,"L02":4,"L03":3,"L04":1,"L05":2,"L06":1,"L07":4,"L08":3,"L09":1,"L10":4,"W01":7,"W02":7,"W03":1,"W04":7,"W05":4,"W06":0,"W07":4,"W08":1,"W09":0,"W10":0,"W11":7,"W12":2,"W13":0,"W14":5,"W15":7,"SP01":1,"SP02":1,"SP03":4,"SP04":7,"SP05":2}),
     verb: function () {
       var s = read("vp-stats") || { a: 0, c: 0 };
       var wrong = read("vp-wrong") || [];

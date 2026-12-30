@@ -44,10 +44,10 @@ window.QUIZZES = [
     id: "conditional",
     skill: "Grammar",
     type: "Kuis",
-    title: "Conditional Sentences",
-    desc: "Kalimat pengandaian lewat latihan makna dan struktur.",
+    title: "Conditional Sentences: Mastery & IELTS Application",
+    desc: "Kalimat pengandaian dari dasar sampai penerapan IELTS, dengan pelajaran, latihan 120 soal, dan remedial.",
     file: "conditional.html",
-    total: 300
+    total: 120
   },
   {
     id: "causative",
@@ -413,5 +413,13 @@ window.QUIZZES = [
     title: "Anatomi Penjelas Kata Benda: Adjective, Phrase, Adjectival, & Clause",
     desc: "Anatomi penjelas kata benda: adjective, phrase, adjectival, dan clause, untuk dibaca sebelum atau sesudah latihan.",
     file: "Anatomi_Penjelas_Kata_Benda__Adjective,_Phrase,_Adjectival.html"
+  },
+  {
+    id: "kondisional-peta",
+    skill: "Materi",
+    type: "Materi",
+    title: "Peta Lengkap Tata Bahasa Kondisional — Complete Conditional Grammar Map",
+    desc: "Peta lengkap tata bahasa kondisional untuk dibaca sebelum atau sesudah latihan.",
+    file: "Peta_Lengkap_Tata_Bahasa_Kondisional_—_Complete_Conditiona.html"
   },
 ];
