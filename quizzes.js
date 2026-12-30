@@ -180,9 +180,9 @@ window.QUIZZES = [
     skill: "Grammar",
     type: "Kuis",
     title: "Advanced Cleft Sentences",
-    desc: "Mengenali dan memakai cleft sentence untuk menekankan informasi di Writing dan Speaking.",
+    desc: "Cleft sentence dari dasar sampai penerapan IELTS, dengan 150 soal inti, remedial, dan ujian akhir.",
     file: "cleft-sentences.html",
-    total: 100
+    total: 150
   },
   {
     id: "cleft-materi",
@@ -454,5 +454,13 @@ window.QUIZZES = [
     title: "Modals, Hedging, dan Reporting Verbs — Panduan Akademik & IELTS",
     desc: "Panduan akademik modals, hedging, dan reporting verbs untuk dibaca sebelum atau sesudah latihan.",
     file: "Modals,_Hedging,_dan_Reporting_Verbs_—_Panduan_Akademik___.html"
+  },
+  {
+    id: "cleft-kurikulum",
+    skill: "Materi",
+    type: "Materi",
+    title: "Kurikulum Cleft Sentences (36 Modul) & Aplikasi IELTS",
+    desc: "Kurikulum cleft sentences 36 modul dan penerapannya di IELTS, untuk dibaca sebelum atau sesudah latihan.",
+    file: "Kurikulum_Cleft_Sentences_(36_Modul)___Aplikasi_IELTS.html"
   },
 ];
