@@ -488,4 +488,37 @@ window.QUIZZES = [
     desc: "Kurikulum pronoun 64 modul dari dasar sampai IELTS, untuk dibaca sebelum atau sesudah latihan.",
     file: "Pronoun_Mastery__Basic_to_IELTS_—_Kurikulum_64_Modul.html"
   },
+  {
+    id: "preposition160",
+    skill: "Grammar",
+    type: "Kuis",
+    title: "Preposition Mastery & IELTS Application Platform (80 Modul · 160 Soal)",
+    desc: "Latihan 160 soal preposisi dari dasar sampai penerapan IELTS, dengan 80 modul belajar.",
+    file: "preposition_mastery_ielts_application_platform_80_modul_160_soal.html",
+    total: 160
+  },
+  {
+    id: "preposition-materi-1",
+    skill: "Materi",
+    type: "Materi",
+    title: "Preposition Mastery — Panduan Dasar hingga IELTS Academic (50 Materi)",
+    desc: "Panduan preposisi dari dasar sampai IELTS Academic, 50 materi.",
+    file: "Preposition-1_Mastery_—_Panduan_Dasar_hingga_IELTS_Academic_.html"
+  },
+  {
+    id: "preposition-materi-2",
+    skill: "Materi",
+    type: "Materi",
+    title: "Kurikulum Preposisi IELTS Level 5–8: Sintaksis Lanjutan hingga Eksekusi Band 8",
+    desc: "Kurikulum preposisi IELTS Level 5–8, dari sintaksis lanjutan sampai Band 8.",
+    file: "Preposition-2_IELTS_Level_5–8__Sintaksis_Lanjutan_hi.html"
+  },
+  {
+    id: "preposition-materi-3",
+    skill: "Materi",
+    type: "Materi",
+    title: "Anatomi Preposisi & Sintaksis Akademik: Dari Kategori Kata hingga IELTS Band 7+",
+    desc: "Anatomi preposisi dan sintaksis akademik untuk target Band 7+.",
+    file: "Preposition-3_Sintaksis_Akademik__Dari_Kategori_Kata.html"
+  },
 ];
