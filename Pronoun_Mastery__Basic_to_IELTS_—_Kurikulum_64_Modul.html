@@ -1,0 +1,2184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Pronoun Mastery: Basic to IELTS — Kurikulum 64 Modul</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --secondary-container: #e3eff3;
+      --tertiary: #785008;
+      --gold-tag-bg: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-container: #fbeae8;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --secondary-border: 1px solid #c8c4b8;
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Semantic tokens */
+      --positive: #1f6b48;
+      --positive-container: #e4f3eb;
+      --warning: #8a5600;
+      --warning-container: #fdf3dc;
+      --focus: #1f4e5f;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.35rem, 1.4rem + 3.4vw, 4rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Header & Bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 var(--space-md);
+      max-width: 68ch;
+    }
+    .hero-lede {
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      max-width: 66ch;
+      margin: 0 0 var(--space-lg);
+    }
+
+    /* KPI Figures Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.04em;
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .kpi-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      margin-top: var(--space-sm);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+      width: 0%;
+    }
+    .progress-fill.gold {
+      background: var(--data-2);
+    }
+
+    /* Navigation & Filter Control Panel */
+    .control-panel {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .jump-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .jump-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--secondary-border);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .jump-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .jump-btn .jump-code {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+    }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .text-input, .select-input, .textarea-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.55rem 0.75rem;
+      background: var(--surface-container-low);
+      border: var(--secondary-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .select-input {
+      padding-right: 2rem;
+    }
+    .text-input:hover, .select-input:hover, .textarea-input:hover {
+      border-color: var(--outline);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.55rem var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      border: var(--secondary-border);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--outline);
+    }
+    .btn-gold:hover:not(:disabled) {
+      background: var(--gold-tag-bg);
+    }
+
+    /* Level Section */
+    .level-section {
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-title-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .level-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .level-goal {
+      font-weight: 600;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0;
+      max-width: 65ch;
+    }
+    .level-stat-pill {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Interactive Lab Panel */
+    .lab-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .lab-tag {
+      background: var(--gold-tag-bg);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+    .lab-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .lab-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .lab-tab-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--secondary-border);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .lab-tab-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .lab-tab-btn.active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+
+    .sentence-stage {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      font-family: var(--font-headline);
+      font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem);
+      line-height: 1.65;
+    }
+    .token-btn {
+      display: inline-block;
+      min-height: 36px;
+      padding: 0.1rem 0.45rem;
+      margin: 0.1rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--secondary);
+      background: var(--secondary-container);
+      color: var(--secondary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: inherit;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .token-btn:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .token-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .token-btn.ambig {
+      background: var(--warning-container);
+      color: var(--warning);
+      border-color: var(--warning);
+    }
+    .token-btn.ambig.active {
+      background: var(--warning);
+      color: var(--on-primary);
+    }
+
+    .inspector-box {
+      background: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .inspector-box.warn {
+      border-left-color: var(--warning);
+      background: var(--warning-container);
+    }
+    .inspector-box.good {
+      border-left-color: var(--positive);
+      background: var(--positive-container);
+    }
+    .inspector-box.err {
+      border-left-color: var(--error);
+      background: var(--error-container);
+    }
+    .inspector-kicker {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+    }
+
+    /* Reference Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+    }
+    table.grammar-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      text-align: left;
+    }
+    table.grammar-table th {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.65rem 0.75rem;
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+    table.grammar-table td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.grammar-table tr:last-child td {
+      border-bottom: none;
+    }
+    .mono-cell {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Modules Grid */
+    .card-wrapper {
+      container-type: inline-size;
+    }
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .module-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .module-card.mastered {
+      border-color: var(--positive);
+      background: var(--surface-container-low);
+      box-shadow: inset 4px 0 0 var(--positive);
+    }
+    .module-card.hidden-by-filter {
+      display: none;
+    }
+    .module-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .module-num {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--secondary);
+      letter-spacing: 0.05em;
+    }
+    .status-chip {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .status-chip.done {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .module-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .module-desc {
+      font-size: 0.9125rem;
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .module-example {
+      background: var(--background);
+      border-left: 2px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .module-example strong {
+      color: var(--secondary);
+    }
+    .module-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .master-toggle {
+      min-height: 44px;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--rounded);
+      border: var(--secondary-border);
+      background: var(--surface-container-low);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .master-toggle:hover {
+      background: var(--surface-container);
+    }
+    .master-toggle.is-done {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    /* Diagnostic Quiz Block */
+    .quiz-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .quiz-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .quiz-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-q {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .quiz-opt-btn {
+      min-height: 44px;
+      text-align: left;
+      padding: 0.45rem 0.75rem;
+      border-radius: var(--rounded);
+      border: var(--secondary-border);
+      background: var(--surface-container-low);
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .quiz-opt-btn.correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .quiz-opt-btn.wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      font-size: 0.84rem;
+      line-height: 1.5;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      display: none;
+    }
+    .quiz-feedback.show {
+      display: block;
+    }
+    .quiz-feedback.ok {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .quiz-feedback.bad {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Two-column Reading & Listening Splits */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .passage-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      line-height: 1.75;
+    }
+    .antecedent-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0.05rem 0.3rem;
+      border-radius: var(--badge-radius);
+      font-weight: 600;
+    }
+
+    /* Listening Beat Timeline */
+    .beat-list {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .beat-card {
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      opacity: 0.45;
+      transition: opacity var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .beat-card.revealed {
+      opacity: 1;
+    }
+    .beat-card.current {
+      border-color: var(--secondary);
+      border-left: 4px solid var(--secondary);
+      background: var(--secondary-container);
+    }
+    .speaker-tag {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--secondary);
+      letter-spacing: 0.05em;
+    }
+
+    /* Error Log & Footer */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .log-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .log-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .log-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .empty-state {
+      background: var(--surface-container-low);
+      border: 1px dashed var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+    .form-msg {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--error);
+      min-height: 1.25rem;
+    }
+    .form-msg.ok {
+      color: var(--positive);
+    }
+
+    .sources-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    @container (max-width: 520px) {
+      .module-card { padding: var(--space-md); }
+    }
+
+    @media (max-width: 820px) {
+      .split-grid { grid-template-columns: 1fr; }
+      .filter-row { grid-template-columns: 1fr; }
+      .log-form { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .section-title-row {
+        grid-template-columns: 1fr;
+      }
+      .lab-card, .quiz-box, .aside-box {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- HEADER & OVERVIEW -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Kurikulum IELTS</span>
+          <span class="dossier-meta">4 Level Grammar + 2 Level Keterampilan IELTS &middot; 64 Modul</span>
+        </div>
+        <span class="dossier-meta" id="sync-status">Progres Siap Disimpan</span>
+      </div>
+
+      <h1 class="hero-title">Pronoun Mastery: Basic to IELTS</h1>
+      <p class="standfirst">Kurikulum bertahap dari penguasaan kasus kata ganti dasar hingga resolusi referensi wacana akademik, IELTS Reading, dan IELTS Listening.</p>
+      <p class="hero-lede">
+        Sebagian besar kesalahan tata bahasa dan kehilangan makna pada tulisan akademik terjadi bukan karena kekurangan kosakata, melainkan karena referensi pronoun yang kabur, ketidakcocokan kasus (<em>subject</em> vs <em>object</em>), atau kegagalan melacak <em>antecedent</em> lintas klausa. Panduan interaktif ini menyusun 64 modul dari fondasi hingga strategi ujian.
+      </p>
+
+      <!-- KPI Summary -->
+      <section class="kpi-grid" aria-label="Ringkasan Progres Belajar">
+        <article class="figure-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Modul Dikuasai</span>
+            <span class="index-num">01</span>
+          </div>
+          <div class="kpi-value" id="kpi-modules">0 / 64</div>
+          <p class="kpi-sub">Tandai setiap modul setelah memahami aturan &amp; contohnya.</p>
+          <div class="progress-track"><div class="progress-fill" id="bar-modules"></div></div>
+        </article>
+
+        <article class="figure-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Diagnostik Benar</span>
+            <span class="index-num">02</span>
+          </div>
+          <div class="kpi-value" id="kpi-quiz">0 / 18</div>
+          <p class="kpi-sub">Latihan terarah di tiap akhir level dengan umpan balik instan.</p>
+          <div class="progress-track"><div class="progress-fill gold" id="bar-quiz"></div></div>
+        </article>
+
+        <article class="figure-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Struktur Level</span>
+            <span class="index-num">03</span>
+          </div>
+          <div class="kpi-value">6 Level</div>
+          <p class="kpi-sub">Basic, Intermediate, Advanced, Super Advanced, Reading, Listening.</p>
+        </article>
+
+        <article class="figure-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Catatan Error</span>
+            <span class="index-num">04</span>
+          </div>
+          <div class="kpi-value" id="kpi-errors">0</div>
+          <p class="kpi-sub">Pola kesalahan pribadi yang tersimpan di log evaluasi Anda.</p>
+        </article>
+      </section>
+
+      <!-- Navigator & Filter -->
+      <nav class="control-panel" aria-label="Navigasi Level dan Pencarian Modul">
+        <div class="jump-links">
+          <button type="button" class="jump-btn" onclick="scrollToSection('level-1')"><span class="jump-code">L1</span> Basic (1–10)</button>
+          <button type="button" class="jump-btn" onclick="scrollToSection('level-2')"><span class="jump-code">L2</span> Intermediate (11–22)</button>
+          <button type="button" class="jump-btn" onclick="scrollToSection('level-3')"><span class="jump-code">L3</span> Advanced (23–38)</button>
+          <button type="button" class="jump-btn" onclick="scrollToSection('level-4')"><span class="jump-code">L4</span> Super Adv (39–50)</button>
+          <button type="button" class="jump-btn" onclick="scrollToSection('level-5')"><span class="jump-code">L5</span> Reading (51–58)</button>
+          <button type="button" class="jump-btn" onclick="scrollToSection('level-6')"><span class="jump-code">L6</span> Listening (59–64)</button>
+          <button type="button" class="jump-btn" onclick="scrollToSection('error-log-section')"><span class="jump-code">LOG</span> Catatan &amp; Ekspor</button>
+        </div>
+
+        <div class="filter-row">
+          <div class="field-group">
+            <label class="field-label" for="search-module">Cari Modul atau Topik Grammar</label>
+            <input type="text" id="search-module" class="text-input" placeholder="Contoh: reflexive, whose, ambigu, reading, distractor..." oninput="applyModuleFilter()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="filter-status">Filter Status Penguasaan</label>
+            <select id="filter-status" class="select-input" onchange="applyModuleFilter()">
+              <option value="all">Semua 64 Modul</option>
+              <option value="todo">Belum Dikuasai</option>
+              <option value="done">Sudah Dikuasai</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="clearModuleFilter()">Reset Filter</button>
+        </div>
+        <div id="filter-summary" class="dossier-meta">Menampilkan seluruh 64 modul pada 6 level.</div>
+      </nav>
+    </header>
+
+    <!-- ============================================================ -->
+    <!-- LEVEL 1 -->
+    <!-- ============================================================ -->
+    <section class="level-section" id="level-1" aria-labelledby="h-level-1">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Level 01</span>
+          <span class="dossier-meta">Modul 1–10 &middot; Fondasi Bentuk &amp; Kasus</span>
+        </div>
+        <span class="dossier-meta" id="stat-level-1">0 / 10 Dikuasai</span>
+      </div>
+
+      <div class="section-title-row">
+        <div>
+          <h2 class="level-heading" id="h-level-1">Basic Pronouns</h2>
+          <p class="level-goal">Tujuan: Memahami jenis pronoun, bentuk perubahan kasus, dan fungsi gramatikalnya di dalam kalimat.</p>
+        </div>
+        <div class="level-stat-pill">10 Modul Inti</div>
+      </div>
+
+      <!-- Lab 1: Token & Case Inspector -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <span class="lab-tag">Lab Interaktif Level 1</span>
+            <h3 class="lab-title">Bedah Fungsi Kalimat &amp; Pembeda Pronoun vs Determiner</h3>
+          </div>
+          <div class="lab-tabs" role="group" aria-label="Pilih kalimat contoh Level 1">
+            <button type="button" class="lab-tab-btn active" id="l1-btn-0" onclick="selectLab1Sentence(0)">Contoh 1: She gave him her book</button>
+            <button type="button" class="lab-tab-btn" id="l1-btn-1" onclick="selectLab1Sentence(1)">Contoh 2: My sister and I / between you and me</button>
+            <button type="button" class="lab-tab-btn" id="l1-btn-2" onclick="selectLab1Sentence(2)">Contoh 3: This book vs This is</button>
+          </div>
+        </div>
+        <div class="sentence-stage" id="l1-sentence-stage"></div>
+        <div class="inspector-box" id="l1-inspector">
+          <span class="inspector-kicker">Klik salah satu kata yang disorot di atas</span>
+          <p style="margin:0;">Pilih token kata ganti untuk memeriksa jenis gramatikal, posisi sintaksis, dan jebakan kesalahan yang sering muncul.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="grammar-table">
+            <thead>
+              <tr>
+                <th>Subject Pronoun</th>
+                <th>Object Pronoun</th>
+                <th>Possessive Adjective (DET)</th>
+                <th>Possessive Pronoun (PRO)</th>
+                <th>Reflexive / Intensive</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono-cell">I</td><td class="mono-cell">me</td><td class="mono-cell">my (+ noun)</td><td class="mono-cell">mine</td><td class="mono-cell">myself</td></tr>
+              <tr><td class="mono-cell">you</td><td class="mono-cell">you</td><td class="mono-cell">your (+ noun)</td><td class="mono-cell">yours</td><td class="mono-cell">yourself / yourselves</td></tr>
+              <tr><td class="mono-cell">he / she / it</td><td class="mono-cell">him / her / it</td><td class="mono-cell">his / her / its (+ noun)</td><td class="mono-cell">his / hers / —</td><td class="mono-cell">himself / herself / itself</td></tr>
+              <tr><td class="mono-cell">we / they</td><td class="mono-cell">us / them</td><td class="mono-cell">our / their (+ noun)</td><td class="mono-cell">ours / theirs</td><td class="mono-cell">ourselves / themselves</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card-wrapper">
+        <div class="modules-grid" id="grid-level-1"></div>
+      </div>
+
+      <div class="quiz-box" id="quiz-level-1"></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- LEVEL 2 -->
+    <!-- ============================================================ -->
+    <section class="level-section" id="level-2" aria-labelledby="h-level-2">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Level 02</span>
+          <span class="dossier-meta">Modul 11–22 &middot; Klausa Relatif, Substitusi &amp; Agreement</span>
+        </div>
+        <span class="dossier-meta" id="stat-level-2">0 / 12 Dikuasai</span>
+      </div>
+
+      <div class="section-title-row">
+        <div>
+          <h2 class="level-heading" id="h-level-2">Intermediate Pronouns</h2>
+          <p class="level-goal">Tujuan: Menguasai hubungan pronoun dengan noun, klausa relatif, kalimat pengandaian subjek semu, dan kesesuaian makna.</p>
+        </div>
+        <div class="level-stat-pill">12 Modul</div>
+      </div>
+
+      <!-- Lab 2: Relative Clause Omission & Dummy Subject Switcher -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <span class="lab-tag">Lab Interaktif Level 2</span>
+            <h3 class="lab-title">Laboratorium Omission Klausa Relatif &amp; Dummy Subjects (It vs There)</h3>
+          </div>
+          <div class="lab-tabs" role="group" aria-label="Pilih mode analisis Level 2">
+            <button type="button" class="lab-tab-btn active" id="l2-btn-0" onclick="selectLab2Mode(0)">1. Subject vs Object Relative (Omission)</button>
+            <button type="button" class="lab-tab-btn" id="l2-btn-1" onclick="selectLab2Mode(1)">2. Defining vs Non-defining</button>
+            <button type="button" class="lab-tab-btn" id="l2-btn-2" onclick="selectLab2Mode(2)">3. Dummy It vs Existential There</button>
+          </div>
+        </div>
+        <div id="l2-stage"></div>
+      </div>
+
+      <div class="card-wrapper">
+        <div class="modules-grid" id="grid-level-2"></div>
+      </div>
+
+      <div class="quiz-box" id="quiz-level-2"></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- LEVEL 3 -->
+    <!-- ============================================================ -->
+    <section class="level-section" id="level-3" aria-labelledby="h-level-3">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Level 03</span>
+          <span class="dossier-meta">Modul 23–38 &middot; Referensi Kompleks &amp; Resolusi Ambiguitas</span>
+        </div>
+        <span class="dossier-meta" id="stat-level-3">0 / 16 Dikuasai</span>
+      </div>
+
+      <div class="section-title-row">
+        <div>
+          <h2 class="level-heading" id="h-level-3">Advanced Pronouns</h2>
+          <p class="level-goal">Tujuan: Menganalisis referensi lintas klausa, struktur kompleks, kasus formal, dan mendeteksi potensi ambiguitas pronoun.</p>
+        </div>
+        <div class="level-stat-pill">16 Modul</div>
+      </div>
+
+      <!-- Lab 3: Ambiguity & Rewrite Workbench -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <span class="lab-tag">Lab Interaktif Level 3</span>
+            <h3 class="lab-title">Detektor Ambiguitas Antecedent &amp; Strategi Perbaikan Band 8</h3>
+          </div>
+          <div class="lab-tabs" role="group" aria-label="Pilih studi kasus ambiguitas">
+            <button type="button" class="lab-tab-btn active" id="l3-case-0" onclick="selectLab3Case(0)">Kasus A: Bank &amp; Fintech</button>
+            <button type="button" class="lab-tab-btn" id="l3-case-1" onclick="selectLab3Case(1)">Kasus B: Contract &amp; Agreement</button>
+          </div>
+        </div>
+
+        <div class="sentence-stage" id="l3-sentence-stage"></div>
+
+        <div class="lab-tabs" role="group" aria-label="Uji interpretasi dan perbaikan">
+          <button type="button" class="lab-tab-btn active" id="l3-act-0" onclick="selectLab3Action(0)">Diagnosis Ambiguitas</button>
+          <button type="button" class="lab-tab-btn" id="l3-act-1" onclick="selectLab3Action(1)">Kandidat Rujukan 1</button>
+          <button type="button" class="lab-tab-btn" id="l3-act-2" onclick="selectLab3Action(2)">Kandidat Rujukan 2</button>
+          <button type="button" class="lab-tab-btn" id="l3-act-3" onclick="selectLab3Action(3)">Perbaikan Akademik (Cleft / Noun)</button>
+        </div>
+
+        <div class="inspector-box warn" id="l3-inspector"></div>
+      </div>
+
+      <div class="card-wrapper">
+        <div class="modules-grid" id="grid-level-3"></div>
+      </div>
+
+      <div class="quiz-box" id="quiz-level-3"></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- LEVEL 4 -->
+    <!-- ============================================================ -->
+    <section class="level-section" id="level-4" aria-labelledby="h-level-4">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Level 04</span>
+          <span class="dossier-meta">Modul 39–50 &middot; Kohesi Wacana &amp; Register Akademik</span>
+        </div>
+        <span class="dossier-meta" id="stat-level-4">0 / 12 Dikuasai</span>
+      </div>
+
+      <div class="section-title-row">
+        <div>
+          <h2 class="level-heading" id="h-level-4">Super Advanced Pronouns</h2>
+          <p class="level-goal">Tujuan: Memahami fungsi pronoun dalam kohesi paragraf akademik, extended reference, serta ketepatan register IELTS Band 7–8.5.</p>
+        </div>
+        <div class="level-stat-pill">12 Modul</div>
+      </div>
+
+      <!-- Lab 4: Extended Reference & Register Transformer -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <span class="lab-tag">Lab Interaktif Level 4</span>
+            <h3 class="lab-title">Extended Reference &amp; Peningkatan Register IELTS Writing</h3>
+          </div>
+          <div class="lab-tabs" role="group" aria-label="Pilih level register tulisan">
+            <button type="button" class="lab-tab-btn active" id="l4-reg-0" onclick="selectLab4Register(0)">1. Extended Reference (This vs This Policy)</button>
+            <button type="button" class="lab-tab-btn" id="l4-reg-1" onclick="selectLab4Register(1)">2. Band 5.5 Informal &rarr; Band 8 Akademik</button>
+            <button type="button" class="lab-tab-btn" id="l4-reg-2" onclick="selectLab4Register(2)">3. Reference Chain Lintas Kalimat</button>
+          </div>
+        </div>
+        <div id="l4-stage"></div>
+      </div>
+
+      <div class="card-wrapper">
+        <div class="modules-grid" id="grid-level-4"></div>
+      </div>
+
+      <div class="quiz-box" id="quiz-level-4"></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- LEVEL 5 -->
+    <!-- ============================================================ -->
+    <section class="level-section" id="level-5" aria-labelledby="h-level-5">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Level 05</span>
+          <span class="dossier-meta">Modul 51–58 &middot; Strategi IELTS Reading</span>
+        </div>
+        <span class="dossier-meta" id="stat-level-5">0 / 8 Dikuasai</span>
+      </div>
+
+      <div class="section-title-row">
+        <div>
+          <h2 class="level-heading" id="h-level-5">Pronouns in IELTS Reading</h2>
+          <p class="level-goal">Tujuan: Mengidentifikasi dengan presisi apa yang dirujuk oleh pronoun dalam teks akademik panjang, termasuk jebakan True/False/Not Given.</p>
+        </div>
+        <div class="level-stat-pill">8 Modul IELTS</div>
+      </div>
+
+      <!-- Lab 5: Interactive IELTS Reading Passage Reference Tracer -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <span class="lab-tag">Lab Interaktif Level 5</span>
+            <h3 class="lab-title">Pelacak Antecedent dalam Teks IELTS Academic Reading</h3>
+          </div>
+          <span class="dossier-meta">Klik pronoun yang digarisbawahi pada teks di kiri</span>
+        </div>
+        <div class="split-grid">
+          <div class="passage-box" id="l5-passage"></div>
+          <div class="inspector-box" id="l5-inspector">
+            <span class="inspector-kicker">Instruksi Pelacakan</span>
+            <p style="margin:0;">Klik kata ganti yang disorot (misalnya <strong>It</strong>, <strong>whose</strong>, <strong>such interventions</strong>, <strong>they</strong>, <strong>which</strong>) untuk melihat rujukan tepatnya di dalam teks serta alasan gramatikalnya.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-wrapper">
+        <div class="modules-grid" id="grid-level-5"></div>
+      </div>
+
+      <div class="quiz-box" id="quiz-level-5"></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- LEVEL 6 -->
+    <!-- ============================================================ -->
+    <section class="level-section" id="level-6" aria-labelledby="h-level-6">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Level 06</span>
+          <span class="dossier-meta">Modul 59–64 &middot; Strategi IELTS Listening</span>
+        </div>
+        <span class="dossier-meta" id="stat-level-6">0 / 6 Dikuasai</span>
+      </div>
+
+      <div class="section-title-row">
+        <div>
+          <h2 class="level-heading" id="h-level-6">Pronouns in IELTS Listening</h2>
+          <p class="level-goal">Tujuan: Mengikuti referensi pembicara secara real-time saat pembicara berpindah topik, mengoreksi diri, atau menggunakan distraktor.</p>
+        </div>
+        <div class="level-stat-pill">6 Modul IELTS</div>
+      </div>
+
+      <!-- Lab 6: Interactive Listening Dialogue & Distractor Stepper -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <span class="lab-tag">Lab Interaktif Level 6</span>
+            <h3 class="lab-title">Simulator Perpindahan Referensi &amp; Distraktor Multi-Pembicara</h3>
+          </div>
+          <div class="lab-tabs" role="group" aria-label="Kontrol langkah simulasi listening">
+            <button type="button" class="btn btn-secondary" id="l6-prev" onclick="stepLab6(-1)">Langkah Sebelumnya</button>
+            <button type="button" class="btn btn-primary" id="l6-next" onclick="stepLab6(1)">Putar Giliran Bicara Berikutnya</button>
+          </div>
+        </div>
+        <div class="split-grid">
+          <div class="beat-list" id="l6-beats"></div>
+          <div class="inspector-box" id="l6-tracker"></div>
+        </div>
+      </div>
+
+      <div class="card-wrapper">
+        <div class="modules-grid" id="grid-level-6"></div>
+      </div>
+
+      <div class="quiz-box" id="quiz-level-6"></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PERSONAL ERROR LOG & EXPORT -->
+    <!-- ============================================================ -->
+    <section class="aside-box" id="error-log-section" aria-labelledby="h-error-log">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Evaluasi Mandiri</span>
+          <span class="dossier-meta">Error Notebook &amp; Ekspor Progres</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+          <button type="button" class="btn btn-secondary" onclick="exportProgressCsv()">Ekspor Progres (CSV)</button>
+          <button type="button" class="btn btn-secondary" id="btn-reset-all" onclick="handleResetAll(this)">Reset Semua Progres</button>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="level-heading" id="h-error-log" style="font-size: var(--subhead-size);">Catatan Kesalahan Pronoun Pribadi (Error Log)</h2>
+        <p style="margin: var(--space-xs) 0 0; color: var(--on-surface-variant);">
+          Berdasarkan prinsip belajar IELTS jangka panjang, jangan berpindah level hanya karena selesai membaca. Catat pola kesalahan yang sering berulang agar dapat ditinjau ulang.
+        </p>
+      </div>
+
+      <form class="log-form" onsubmit="addErrorNote(event)">
+        <div class="field-group">
+          <label class="field-label" for="err-wrong">Bentuk Salah / Jebakan yang Ditemui</label>
+          <input type="text" id="err-wrong" class="text-input" placeholder="Misal: Between you and I / It's tail">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="err-fix">Bentuk Benar &amp; Alasan Singkat</label>
+          <input type="text" id="err-fix" class="text-input" placeholder="Misal: Between you and me (objek preposisi)">
+        </div>
+        <button type="submit" class="btn btn-primary">Simpan ke Log</button>
+      </form>
+      <div class="form-msg" id="log-form-msg" aria-live="polite"></div>
+
+      <div class="log-list" id="error-log-list"></div>
+    </section>
+
+    <footer class="sources-footer">
+      <strong>Landasan Materi &amp; Referensi Kurikulum</strong>
+      <span>Disusun dari materi kurasi grammar dan persiapan IELTS Academic: <em>Understanding and Using English Grammar</em> (Betty Azar — Pronouns, Adjective Clauses, Conditionals), <em>Improve Your Grammar: The Essentials</em> (Units 3, 30–32), <em>From Grammar to Band 7+</em>, <em>IELTS Academic: From Accurate to Natural</em>, <em>Oxford Practice Grammar Advanced</em> (Unit 8), <em>IELTS Grammar Sheets</em> (Conditionals, Prepositions, Nominalisation), <em>Test-English</em> (A1–B2 Grammar Points), serta catatan evaluasi TOEFL/IELTS Grammar Indonesia.</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const LEVELS = [
+      { id: 1, name: `Level 1 — Basic Pronouns`, start: 1, end: 10 },
+      { id: 2, name: `Level 2 — Intermediate Pronouns`, start: 11, end: 22 },
+      { id: 3, name: `Level 3 — Advanced Pronouns`, start: 23, end: 38 },
+      { id: 4, name: `Level 4 — Super Advanced Pronouns`, start: 39, end: 50 },
+      { id: 5, name: `Level 5 — Pronouns in IELTS Reading`, start: 51, end: 58 },
+      { id: 6, name: `Level 6 — Pronouns in IELTS Listening`, start: 59, end: 64 }
+    ];
+
+    const MODULES = [
+      // LEVEL 1 (1-10)
+      { id: 1, level: 1, title: `Introduction to Pronouns: definition, function, dan antecedent`, desc: `Pronoun menggantikan kata benda (antecedent) agar kalimat tidak berulang. Bedakan Pronoun (PRO) yang berdiri sendiri dari Determiner (DET) yang wajib diikuti kata benda.`, example: `<strong>Some</strong> like it hot (PRO) vs <strong>Some people</strong> like it hot (DET).` },
+      { id: 2, level: 1, title: `Subject Pronouns: I, you, he, she, it, we, they`, desc: `Digunakan sebagai pelaku tindakan sebelum kata kerja (verb). Pronoun tunggal merujuk noun tunggal; pronoun jamak merujuk noun jamak. Untuk hewan peliharaan yang jenis kelaminnya jelas, she/he dapat menggantikan it.`, example: `<strong>She</strong> gave him her book. / I read some books. <strong>They</strong> were good.` },
+      { id: 3, level: 1, title: `Object Pronouns: me, you, him, her, it, us, them`, desc: `Digunakan sebagai penerima tindakan setelah kata kerja transitif atau setelah preposisi. Jangan tertukar dengan possessive pronoun di posisi objek.`, example: `I want to go to a Rihanna concert. I really like <strong>her</strong> (bukan hers).` },
+      { id: 4, level: 1, title: `Subject vs Object Pronouns`, desc: `Saat muncul dua subjek atau dua objek berpasangan, uji dengan menghapus orang lainnya agar bentuk kasusnya terlihat jelas. Letakkan diri Anda di posisi terakhir.`, example: `<strong>My sister and I</strong> went to Rome. / It is a secret between <strong>you and me</strong>.` },
+      { id: 5, level: 1, title: `Possessive Adjectives: my, your, his, her, its, our, their`, desc: `Berfungsi memodifikasi kata benda di belakangnya (possessive determiner). Waspadai perbedaan bentuk kepemilikan its vs singkatan it's (it is / it has).`, example: `A hippopotamus spends most of <strong>its</strong> time in the water (bukan it's).` },
+      { id: 6, level: 1, title: `Possessive Pronouns: mine, yours, his, hers, ours, theirs`, desc: `Berdiri sendiri menggantikan frasa noun kepemilikan dan tidak boleh diikuti kata benda. Tidak memakai tanda apostrof (theirs, bukan their's).`, example: `I don't have my mobile phone. Can I use <strong>yours</strong>? (yours = your phone).` },
+      { id: 7, level: 1, title: `Reflexive Pronouns: myself, yourself, himself, dan lainnya`, desc: `Dipakai ketika objek adalah orang yang sama dengan subjek. Tidak boleh dipakai sebagai pengganti sopan untuk me setelah verb atau preposisi.`, example: `I blame <strong>myself</strong> for what happened. (Salah: Please contact myself &rarr; Benar: contact <strong>me</strong>).` },
+      { id: 8, level: 1, title: `Intensive Pronouns: penggunaan untuk penekanan`, desc: `Memiliki bentuk yang sama dengan reflexive pronoun, tetapi berfungsi memberi penekanan bahwa subjek sendiri yang melakukan tindakan tanpa bantuan pihak lain.`, example: `She brought up her children <strong>herself</strong> (atau by herself / on her own).` },
+      { id: 9, level: 1, title: `Demonstrative Pronouns: this, that, these, those`, desc: `Demonstrative Pronoun berdiri sendiri diikuti verb/to be untuk menunjuk benda, sedangkan Demonstrative Adjective wajib diikuti noun. Pada question tag, this/that menjadi it dan these/those menjadi they.`, example: `<strong>This</strong> is my favorite book (PRO) vs <strong>This book</strong> is mine (DET).` },
+      { id: 10, level: 1, title: `Interrogative Pronouns: who, whom, whose, what, which`, desc: `Menanyakan subjek atau objek dalam pertanyaan. Pada Subject Question (menanyakan pelaku dengan who/what/which), jangan gunakan auxiliary do/does/did di Present/Past Simple.`, example: `<strong>Who</strong> ate the cake? (Subject Question, bukan Who did eat the cake?).` },
+
+      // LEVEL 2 (11-22)
+      { id: 11, level: 2, title: `Indefinite Pronouns: someone, anyone, everyone, nobody`, desc: `Secara gramatikal diperlakukan tunggal dalam bahasa formal (Everything is big in New York), namun dalam percakapan, question tag, dan gaya IELTS modern memakai they/their untuk netral gender.`, example: `Everyone took the test, didn't <strong>they</strong>? / Nothing is wrong, is <strong>it</strong>?` },
+      { id: 12, level: 2, title: `Distributive Pronouns: each, either, neither`, desc: `Menunjuk anggota kelompok secara satu per satu atau berpasangan. Bila menjadi subjek tunggal, menuntut verb dan rujukan yang selaras jumlahnya.`, example: `<strong>Neither</strong> my parents nor my brother was there. / <strong>Each</strong> candidate must submit their ID.` },
+      { id: 13, level: 2, title: `Reciprocal Pronouns: each other, one another`, desc: `Menunjukkan aksi timbal balik: pihak A melakukan sesuatu kepada pihak B dan pihak B melakukan hal yang sama kepada pihak A.`, example: `When the twins found <strong>each other</strong>, they had been living apart for ten years.` },
+      { id: 14, level: 2, title: `Relative Pronouns: who, whom, whose, which, that`, desc: `Menghubungkan klausa penjelas (adjective clause) ke noun antecedent: who/whom untuk orang, which untuk benda, whose untuk kepemilikan, that untuk orang/benda.`, example: `The researcher <strong>who</strong> conducted the study published the findings.` },
+      { id: 15, level: 2, title: `Relative Pronoun as Subject and Object`, desc: `Jika pronoun langsung diikuti kata kerja, ia adalah Subject. Jika diikuti subjek + kata kerja lain, ia adalah Object dari klausa relatif tersebut.`, example: `The book <strong>that</strong> I bought is expensive (that = object dari bought).` },
+      { id: 16, level: 2, title: `Omitting Relative Pronouns: zero relative pronouns`, desc: `Object relative pronoun dapat dihilangkan dalam defining clause untuk membuat kalimat lebih ringkas. Subject relative pronoun tidak bisa dihilangkan begitu saja kecuali melalui reduksi klausa.`, example: `The book <strong>I bought</strong> is expensive. (that dihilangkan secara gramatikal).` },
+      { id: 17, level: 2, title: `Pronouns in Defining and Non-defining Relative Clauses`, desc: `Defining clause memberi informasi esensial tanpa koma (boleh memakai that). Non-defining clause memberi informasi tambahan yang diapit koma dan terlarang memakai that.`, example: `The report<strong>, which</strong> was published last year<strong>,</strong> shows a decline.` },
+      { id: 18, level: 2, title: `Dummy Pronouns: introductory it dan existential there`, desc: `It digunakan untuk waktu, tanggal, cuaca, jarak, serta pola it + be + adj + to-infinitive. There digunakan untuk menyatakan keberadaan sesuatu di suatu tempat.`, example: `<strong>It</strong> has been hard for him to find a job. / <strong>There</strong> has been a lot of improvement.` },
+      { id: 19, level: 2, title: `One/Ones as Substitutes`, desc: `Menggantikan countable noun tunggal (one) atau jamak (ones) yang sudah disebut sebelumnya agar penulis tidak mengulang kata benda yang sama.`, example: `Green methods cost more than conventional <strong>ones</strong>.` },
+      { id: 20, level: 2, title: `Another, Other, Others, the Other, the Others`, desc: `Another + singular noun; other + plural noun; others berdiri sendiri sebagai pronoun jamak tanpa noun; the other menunjuk yang kedua dari dua benda/orang.`, example: `Where is <strong>the other</strong> shoe? / I have visited many <strong>other</strong> countries.` },
+      { id: 21, level: 2, title: `Generic Pronouns: one, you, we, they`, desc: `Merujuk manusia secara umum. Untuk menghindari bias gender pada noun generik tunggal (a student), ubah subjek menjadi jamak (Students... their) atau gunakan singular they yang diterima di IELTS.`, example: `<strong>Everyone</strong> should have the right to express <strong>their</strong> opinion.` },
+      { id: 22, level: 2, title: `Pronoun Agreement: singular, plural, dan collective reference`, desc: `Noun kolektif (council, family, company) memakai it/its jika bertindak sebagai satu unit utuh, dan they/their jika anggotanya bertindak sebagai individu.`, example: `A council of student representatives was formed and <strong>its</strong> task was to liaise.` },
+
+      // LEVEL 3 (23-38)
+      { id: 23, level: 3, title: `Antecedent Identification`, desc: `Kemampuan melacak kata benda rujukan yang tepat di antara beberapa noun phrase dalam satu kalimat kompleks sebelum menentukan pronoun pengganti.`, example: `A short presentation is better than a long talk because the audience may lose track of <strong>its</strong> main point.` },
+      { id: 24, level: 3, title: `Pronoun–Antecedent Agreement in Complex Sentences`, desc: `Menjaga kesesuaian antara head noun dan pronoun meskipun terpisah jarak panjang oleh frasa preposisi atau klausa relatif.`, example: `Banks that provide reliable digital services <strong>are</strong> more likely to retain <strong>their</strong> customers.` },
+      { id: 25, level: 3, title: `Ambiguous Pronoun Reference`, desc: `Terjadi ketika terdapat dua atau lebih kandidat antecedent berjenis/jumlah sama sehingga pembaca tidak tahu pasti siapa yang dirujuk oleh it atau they.`, example: `When the bank acquired the fintech company, <strong>it</strong> expanded <strong>its</strong> digital services (bank atau fintech?).` },
+      { id: 26, level: 3, title: `Pronoun Reference across Multiple Clauses`, desc: `Melacak pergeseran subjek dan objek antar klausa utama dan bawahan agar rantai pronoun tidak melompat ke rujukan yang keliru.`, example: `Both parties signed the contract at the same time as the agreement and passed <strong>it</strong> (ambigu!) to the lawyers.` },
+      { id: 27, level: 3, title: `Anaphoric, Cataphoric, and Exophoric Reference`, desc: `Anaphoric merujuk ke kata yang sudah muncul sebelumnya; Cataphoric menunjuk ke depan (Before she arrived, Clara called); Exophoric merujuk konteks luar teks (I, you).`, example: `Although <strong>it</strong> was risky, <strong>the new tariff policy</strong> was enacted.` },
+      { id: 28, level: 3, title: `Personal Pronouns vs Demonstrative Reference`, desc: `Personal pronoun (it) melanjutkan entitas yang sedang menjadi fokus utama, sedangkan demonstrative (this/that) menunjuk, mengontraskan, atau menggeser fokus ke gagasan baru.`, example: `It is my dog's birthday today (waktu/dummy) vs <strong>This</strong> is my favourite dog (penunjukan).` },
+      { id: 29, level: 3, title: `Relative Pronoun vs Relative Adverb`, desc: `Relative pronoun (which/that) mengisi slot subjek/objek noun; relative adverb (where/when/why) menggantikan frasa keterangan tempat, waktu, atau alasan.`, example: `This is the city <strong>where</strong> I grew up (bukan which I grew up).` },
+      { id: 30, level: 3, title: `Whose vs Of Which`, desc: `Whose digunakan untuk kepemilikan orang maupun benda dalam tulisan modern; struktur the + noun + of which dipakai untuk benda dalam gaya akademik sangat formal.`, example: `Countries <strong>whose</strong> economies are growing attract investment.` },
+      { id: 31, level: 3, title: `Whoever, Whomever, Whatever, Whichever`, desc: `Nominal relative pronouns yang bertindak sebagai gabungan antecedent + connector tanpa memerlukan kata benda di depannya.`, example: `<strong>Whoever</strong> wins the contract must comply with audit rules.` },
+      { id: 32, level: 3, title: `Compound Indefinite Pronouns`, desc: `Pola some-/any-/no-/every- (-one, -body, -thing). Di soal Reading & Grammar, perhatikan perbedaan konteks positif (someone) dan syarat/negatif (anyone).`, example: `Rufus started barking if <strong>anyone</strong> came near the cottage.` },
+      { id: 33, level: 3, title: `Pronouns in Passive and Reduced Clauses`, desc: `Klausa relatif hanya dapat direduksi menjadi participle jika relative pronoun-nya berperan sebagai subjek. Pada kalimat pasif, pronoun pelaku sering dihilangkan.`, example: `The woman <strong>standing over there</strong> (asal: who is standing) vs The man <strong>that I just met</strong> (tidak bisa direduksi).` },
+      { id: 34, level: 3, title: `Pronoun Case in Coordination`, desc: `Pada struktur koordinasi (A and B), kedua unsur harus sejajar kasusnya: subject dengan subject, object dengan object.`, example: `After work, Mr. Gray asked to speak to <strong>Tim and me</strong> (bukan Tim and I).` },
+      { id: 35, level: 3, title: `Pronoun Case after Prepositions and Comparisons`, desc: `Setelah preposisi di awal klausa relatif hanya boleh whom/which. Setelah than atau as...as, gunakan object pronoun (me) atau subject pronoun + verb (I am).`, example: `You aren't as determined as <strong>I am</strong> (atau as <strong>me</strong>, bukan than me).` },
+      { id: 36, level: 3, title: `Pronoun Reference in Nominal Clauses`, desc: `Klausa nominal (what = the thing that; that-clause) sering memakai dummy it sebagai subjek pengantar sebelum komplemen to-infinitive atau klausa.`, example: `<strong>What</strong> I don't understand is why we are here. / <strong>It</strong> enables families to prepare.` },
+      { id: 37, level: 3, title: `Pronoun Reference and Ellipsis`, desc: `Menghindari pengulangan kata kerja atau klausa dengan menggunakan substitusi do so atau pelesapan (ellipsis) yang terikat pada antecedent terdekat.`, example: `They asked him to lower prices, and he agreed to <strong>do so</strong>.` },
+      { id: 38, level: 3, title: `Pronoun Reference in Cleft and Complex Sentences`, desc: `Kalimat cleft (It + be + X + who/that...) menyorot satu konstituen khusus sehingga sekaligus menghilangkan ambiguitas pelaku.`, example: `<strong>It was the bank that</strong> expanded its digital services after the acquisition.` },
+
+      // LEVEL 4 (39-50)
+      { id: 39, level: 4, title: `Anaphora and Antecedent Resolution`, desc: `Menjamin kejelasan rujukan pada kalimat akademik panjang di mana klausa penjelas bersarang dapat mengaburkan topik utama.`, example: `Charles Darwin worked four hours a day, <strong>which</strong> suggests output depends on focus.` },
+      { id: 40, level: 4, title: `Cataphoric Reference in Academic Discourse`, desc: `Penanda wacana (signposting) yang mengarahkan pembaca ke informasi yang akan segera muncul berikutnya dalam teks.`, example: `As we shall see in <strong>the following</strong> section, <strong>this</strong> pattern reverses.` },
+      { id: 41, level: 4, title: `Demonstrative Reference: this, that, these, those + abstract ideas`, desc: `Demonstrative tanpa noun (This) dapat merangkum keseluruhan klausa, tindakan, atau kebijakan sebelumnya menjadi satu gagasan abstrak.`, example: `The government introduced a new digital banking policy. <strong>This</strong> was intended to improve inclusion.` },
+      { id: 42, level: 4, title: `Extended Reference: this finding, these results, such changes`, desc: `Dalam IELTS Writing Task 2, memasangkan this/these/such dengan shell noun (this policy, these results, such methods) mencegah kebingungan pembaca dan menaikkan skor kohesi.`, example: `Green methods can be expensive, but <strong>such methods</strong> enhance a company's image.` },
+      { id: 43, level: 4, title: `Discourse Reference and Cohesion`, desc: `Menghubungkan antar kalimat secara mulus tanpa mengulang konektor dasar ("and", "also") secara mekanis. Gunakan variasi pronominal dan rujukan leksikal.`, example: `Automation replaces routine tasks. <strong>This shift</strong> requires urgent retraining.` },
+      { id: 44, level: 4, title: `Pronoun Reference across Paragraphs`, desc: `Hindari memulai paragraf baru dengan it, they, atau this yang berdiri sendiri. Perkenalkan ulang topik atau gunakan this/such + noun phrase di kalimat topik.`, example: `Paragraf 2: <strong>This digital transition</strong> (lebih jelas daripada <strong>It</strong>) poses challenges for older workers.` },
+      { id: 45, level: 4, title: `Reference Chains and Topic Continuity`, desc: `Membangun rantai rujukan konsisten dalam satu paragraf: subjek awal -> relative pronoun -> personal pronoun -> extended demonstrative.`, example: `<strong>Those who favour</strong> shorter hours argue... <strong>People</strong> need time... Shorter hours make <strong>this</strong> possible.` },
+      { id: 46, level: 4, title: `Ambiguity, Competing Antecedents, and Misinterpretation`, desc: `Saat dua frasa benda bersaing dalam satu paragraf, ganti pronoun yang berisiko salah tafsir dengan istilah spesifik atau the former / the latter.`, example: `Madrid is the centre of power, while Barcelona regards <strong>itself</strong> as... (<strong>the former</strong> / <strong>the latter</strong>).` },
+      { id: 47, level: 4, title: `Generic vs Specific Reference`, desc: `Membedakan generalisasi tak terhitung/jamak tanpa artikel (Information is power) dari rujukan spesifik (This information) agar tidak terjadi lompatan cakupan makna.`, example: `<strong>Employees who</strong> work long hours (generik) vs <strong>The employees</strong> in this study (spesifik).` },
+      { id: 48, level: 4, title: `Impersonal and Formal Pronoun Constructions`, desc: `Mengganti kata ganti personal santai (you, I think) pada Task 2 dengan konstruksi impersonal atau nominalisasi untuk menjaga objektivitas akademik.`, example: `Ganti "If you study abroad..." menjadi "Studying abroad allows <strong>individuals</strong> to..."` },
+      { id: 49, level: 4, title: `Pronoun Choice and Academic Register`, desc: `Mengubah susunan bertele-tele berisi banyak pronoun menjadi frasa nomina ternominalisasi dengan pasangan preposisi yang tepat (rise in, impact on, solution to).`, example: `Instead of "Prices rose and <strong>this</strong> affected health", write "<strong>A rise in</strong> prices had a major <strong>impact on</strong> health."` },
+      { id: 50, level: 4, title: `Advanced Pronoun Error Diagnosis`, desc: `Audit 4 tahap sebelum esai selesai: cek subject-verb agreement, kejelasan antecedent this/it, kesesuaian jumlah they/its, dan register formal.`, example: `Cek ulang: apakah setiap <strong>it</strong> dan <strong>this</strong> punya rujukan tunggal yang tak terbantahkan?` },
+
+      // LEVEL 5 (51-58)
+      { id: 51, level: 5, title: `Identifying Pronoun Antecedents`, desc: `Saat bertemu pronoun di teks Reading, pindai kalimat yang sama lalu kalimat tepat sebelumnya untuk menemukan kandidat noun dengan jumlah dan kategori semantik yang cocok.`, example: `Researchers developed a new model. <strong>It</strong> was subsequently tested. (It = <strong>a new model</strong>).` },
+      { id: 52, level: 5, title: `Reference Questions in Reading`, desc: `Untuk menjawab "What does X refer to?", masukkan kandidat jawaban ke posisi pronoun tersebut dan uji apakah makna kalimat tetap logis secara tata bahasa.`, example: `Uji substitusi: "[A new model] was subsequently tested" (logis) vs "[Researchers] was tested" (salah).` },
+      { id: 53, level: 5, title: `Pronoun Paraphrase and Noun Substitution`, desc: `Soal IELTS Reading jarang mengulang kata benda secara persis; mereka memparafrasekan rujukan pronoun menggunakan sinonim, kategori lebih luas, atau one/such.`, example: `Teks: "solar panels... <strong>these devices</strong>". Soal: "renewable energy <strong>equipment</strong>".` },
+      { id: 54, level: 5, title: `Demonstrative Reference in Academic Passages`, desc: `Kata this/these/that/those dalam bacaan ilmiah sering merujuk pada satu proses utuh atau temuan eksperimen di kalimat sebelumnya, bukan sekadar satu kata benda.`, example: `Emissions dropped by 18%. <strong>This decline</strong> surprised analysts.` },
+      { id: 55, level: 5, title: `Resolving Multiple Possible Antecedents`, desc: `Gunakan petunjuk kata kerja (verb selectional restriction) dan pasif/aktif setelah pronoun untuk mengeliminasi noun yang secara makna tidak mungkin melakukan/menerima aksi tersebut.`, example: `The council rejected the proposal because <strong>it</strong> was incomplete (hanya proposal yang bisa "incomplete").` },
+      { id: 56, level: 5, title: `Pronoun Reference in True/False/Not Given`, desc: `Waspadai pertanyaan TFNG yang membalik atau menggeser rujukan pronoun—misalnya menisbahkan opini kelompok A (they) kepada kelompok B.`, example: `Teks: "Critics questioned the data, though <strong>they</strong> praised the method." Cek siapa "they" sebelum menilai True/False.` },
+      { id: 57, level: 5, title: `Reference in Matching Information`, desc: `Informasi penting sering tersembunyi di tengah paragraf di balik kalimat yang dimulai dengan pronoun (This approach, It also revealed). Lacak ke atas untuk menemukan nama topiknya.`, example: `Kalimat 3: "<strong>It</strong> also reduced costs" masih membahas topik yang diperkenalkan di Kalimat 1.` },
+      { id: 58, level: 5, title: `Reference across Long and Complex Sentences`, desc: `Bedah klausa aposisi, sisipan koma non-defining (, which...), dan frasa partisipial untuk melihat apakah which merujuk pada noun terakhir atau keseluruhan klausa utama.`, example: `Urbanisation rose sharply, <strong>which</strong> strained housing supply (which = kenaikan urbanisasi tersebut).` },
+
+      // LEVEL 6 (59-64)
+      { id: 59, level: 6, title: `Identifying Pronoun References in Conversations`, desc: `Pada Listening Section 1–2, pembicara cepat mengganti objek percakapan dengan it, that, atau one. Jaga fokus pada noun terakhir yang disepakati.`, example: `A: "What about the blue locker?" B: "<strong>It</strong> is already taken."` },
+      { id: 60, level: 6, title: `Pronoun Reference in Academic Lectures`, desc: `Dalam monolog Section 4, dosen memperkenalkan istilah teknis lalu merujuknya berulang kali dengan it, this phenomenon, atau those factors selama 30–60 detik.`, example: `Dosen memperkenalkan "thermal inertia", lalu menjelaskannya dengan "<strong>This</strong> explains why..."` },
+      { id: 61, level: 6, title: `Tracking People, Objects, and Ideas`, desc: `Petakan peran pembicara (I, we, my supervisor) dan objek yang dibahas saat narator berpindah antara pengalaman masa lalu dan rencana masa depan.`, example: `<strong>They</strong> (panitia) changed the venue, so <strong>we</strong> have to move our display.` },
+      { id: 62, level: 6, title: `Pronoun Reference in Multiple Speakers`, desc: `Pada Section 3 (diskusi mahasiswa dan tutor), perhatikan siapa pemilik pendapat ketika seseorang berkata "I agree with that" atau "Yours sounds more practical than mine".`, example: `Tutor: "<strong>That</strong> (ide pembicara kedua) fits the rubric better than the first draft."` },
+      { id: 63, level: 6, title: `Pronoun-based Paraphrasing`, desc: `Lembar soal Listening menampilkan kata benda lengkap (mis. "the library budget"), sementara audio hanya menyebut "it" atau "that funding" setelah topik dibuka.`, example: `Soal: "Reason for cutting ___". Audio: "The lab equipment was pricey, so we reduced <strong>it</strong>."` },
+      { id: 64, level: 6, title: `Pronoun Reference and Distractors`, desc: `Pola jebakan klasik Listening: pembicara menyebut Opsi A, lalu membatalkannya dengan penanda kontras dan pronoun pengganti (actually, not that one—let's take the other).`, example: `"I booked Room 12... oh wait, <strong>it</strong> is being painted, so we're using <strong>the other one</strong> next door."` }
+    ];
+
+    const LAB1_DATA = [
+      {
+        tokens: [
+          { text: `She`, interactive: true, role: `Subject Pronoun (Modul 2)`, detail: `Berfungsi sebagai subjek pelaku kata kerja "gave". Merujuk pada orang ketiga tunggal perempuan yang sudah diketahui dari konteks sebelumnya.` },
+          { text: `gave`, interactive: false },
+          { text: `him`, interactive: true, role: `Object Pronoun (Modul 3)`, detail: `Berfungsi sebagai indirect object (penerima) setelah kata kerja "gave". Bentuk subjeknya adalah "he", tetapi posisi objek mewajibkan "him".` },
+          { text: `her`, interactive: true, role: `Possessive Adjective / Determiner (Modul 5)`, detail: `Berfungsi sebagai determiner kepemilikan yang memodifikasi head noun "book". Harus diikuti noun; tidak boleh berdiri sendiri menjadi "hers book".` },
+          { text: `book.`, interactive: true, role: `Head Noun dalam Noun Phrase (Modul 1 & 5)`, detail: `"her book" membentuk satu Noun Phrase utuh sebagai direct object dari kata kerja "gave".` }
+        ]
+      },
+      {
+        tokens: [
+          { text: `My`, interactive: true, role: `Possessive Adjective (Modul 5)`, detail: `Memodifikasi kata benda "sister" membentuk frasa subjek "My sister".` },
+          { text: `sister and`, interactive: false },
+          { text: `I`, interactive: true, role: `Subject Pronoun dalam Koordinasi (Modul 4 & 34)`, detail: `Benar! Uji dengan menghapus "My sister and": "I went to Rome" (bukan "Me went to Rome"). Selalu letakkan diri sendiri di akhir.` },
+          { text: `went to Rome. It is a secret between`, interactive: false },
+          { text: `you and`, interactive: false },
+          { text: `me.`, interactive: true, role: `Object Pronoun setelah Preposisi (Modul 4 & 35)`, detail: `Benar! Setelah preposisi "between", harus memakai object pronoun "me", bukan "between you and I".` }
+        ]
+      },
+      {
+        tokens: [
+          { text: `This`, interactive: true, role: `Demonstrative Adjective / DET (Modul 9)`, detail: `Diikuti langsung oleh kata benda "book", sehingga berfungsi sebagai determiner (DET) yang menjelaskan buku mana yang dimaksud.` },
+          { text: `book is`, interactive: false },
+          { text: `mine,`, interactive: true, role: `Possessive Pronoun (Modul 6)`, detail: `Berdiri sendiri tanpa kata benda di belakangnya (= my book). Jangan menambahkan noun setelah "mine".` },
+          { text: `and`, interactive: false },
+          { text: `that`, interactive: true, role: `Demonstrative Pronoun / PRO (Modul 9)`, detail: `Berdiri sendiri diikuti to be "is", sehingga berfungsi sebagai Demonstrative Pronoun (PRO) yang menggantikan kata benda.` },
+          { text: `is`, interactive: false },
+          { text: `yours.`, interactive: true, role: `Possessive Pronoun (Modul 6)`, detail: `Menggantikan "your book". Bentuk jamak dan tunggal sama-sama memakai "yours" tanpa apostrof.` }
+        ]
+      }
+    ];
+
+    const LAB2_DATA = [
+      {
+        html: `
+          <div class="sentence-stage" style="margin-bottom:var(--space-md);">
+            <div><strong>Subject Relative (Wajib ada):</strong> The researcher <span class="antecedent-highlight">who</span> conducted the study published the findings.</div>
+            <div style="margin-top:var(--space-sm);"><strong>Object Relative (Bisa dihilangkan):</strong> The book <span class="antecedent-highlight">(that)</span> I bought is expensive. &rarr; <em>The book I bought is expensive.</em></div>
+          </div>
+          <div class="inspector-box good">
+            <span class="inspector-kicker">Aturan Penentu Omission (Modul 15–16)</span>
+            <p style="margin:0;">Lihat kata tepat setelah relative pronoun: jika diikuti langsung oleh <strong>kata kerja</strong> (<em>conducted</em>), pronoun itu adalah <strong>Subject</strong> dan tidak boleh dihapus. Jika diikuti oleh <strong>subjek baru</strong> (<em>I bought</em>), pronoun itu adalah <strong>Object</strong> dan boleh dihilangkan pada defining clause.</p>
+          </div>`
+      },
+      {
+        html: `
+          <div class="sentence-stage" style="margin-bottom:var(--space-md);">
+            <div><strong>Defining (Tanpa Koma):</strong> The book <strong>that / which</strong> I read was excellent.</div>
+            <div style="margin-top:var(--space-sm);"><strong>Non-defining (Pakai Koma):</strong> The report<strong>, which</strong> was published last year<strong>,</strong> shows a decline.</div>
+          </div>
+          <div class="inspector-box warn">
+            <span class="inspector-kicker">Aturan Koma IELTS Writing (Modul 17)</span>
+            <p style="margin:0;">Begitu Anda memakai tanda koma untuk memberi informasi tambahan (non-defining), <strong>that</strong> menjadi salah secara gramatikal. Gunakan hanya <strong>which</strong> (benda), <strong>who/whom</strong> (orang), atau <strong>whose</strong> (kepemilikan).</p>
+          </div>`
+      },
+      {
+        html: `
+          <div class="sentence-stage" style="margin-bottom:var(--space-md);">
+            <div>1. <strong>It</strong>'s been an hour since I ordered my pizza. <em>(Waktu &rarr; pakai It)</em></div>
+            <div style="margin-top:var(--space-xs);">2. <strong>There</strong>'s been a lot of improvement in our products. <em>(Keberadaan &rarr; pakai There, bukan It)</em></div>
+            <div style="margin-top:var(--space-xs);">3. <strong>It</strong>'s been hard for him to find a job. <em>(Pola It + be + adj + to-infinitive)</em></div>
+          </div>
+          <div class="inspector-box">
+            <span class="inspector-kicker">Dummy Subject It vs Existential There (Modul 18)</span>
+            <p style="margin:0;">Gunakan <strong>It</strong> untuk waktu, tanggal, cuaca, jarak, dan subjek pengantar sebelum <em>to-infinitive</em>. Gunakan <strong>There</strong> ketika Anda menyatakan bahwa sesuatu <em>ada / terjadi</em>.</p>
+          </div>`
+      }
+    ];
+
+    const LAB3_CASES = [
+      {
+        sentenceTokens: [
+          { text: `When`, cls: `` },
+          { text: `the bank`, cls: `token-btn`, key: `c1` },
+          { text: `acquired`, cls: `` },
+          { text: `the fintech company,`, cls: `token-btn`, key: `c2` },
+          { text: `it`, cls: `token-btn ambig`, key: `amb` },
+          { text: `expanded`, cls: `` },
+          { text: `its`, cls: `token-btn ambig`, key: `amb` },
+          { text: `digital services.`, cls: `` }
+        ],
+        actions: [
+          { type: `warn`, kicker: `Diagnosis Ambiguitas (Modul 25)`, text: `Secara tata bahasa kalimat ini benar, tetapi <strong>it</strong> dan <strong>its</strong> memiliki dua kandidat antecedent tunggal netral (<em>the bank</em> dan <em>the fintech company</em>). Dalam IELTS Academic Writing, pembaca dipaksa menebak siapa yang memperluas layanan.` },
+          { type: `good`, kicker: `Jika yang dimaksud adalah "the bank"`, text: `Interpretasi 1: Setelah mengakuisisi startup fintech, pihak bank memperluas layanan digital milik bank tersebut. Namun kalimat aslinya gagal mengunci makna ini.` },
+          { type: `good`, kicker: `Jika yang dimaksud adalah "the fintech company"`, text: `Interpretasi 2: Perusahaan fintech itu yang memperluas layanannya berkat akuisisi. Karena kedua interpretasi masuk akal, kalimat harus diperjelas.` },
+          { type: `good`, kicker: `3 Opsi Perbaikan Akademik Band 8 (Modul 25 & 38)`, text: `<strong>1. Ulangi Noun:</strong> "...<strong>the bank</strong> expanded its digital services."<br><strong>2. Cleft Sentence:</strong> "After the acquisition, <strong>it was the bank that</strong> expanded its digital services."<br><strong>3. Klausa Pasif/Reduksi:</strong> "Having acquired the fintech company, <strong>the bank</strong> expanded its digital services."` }
+        ]
+      },
+      {
+        sentenceTokens: [
+          { text: `Both parties signed`, cls: `` },
+          { text: `the contract`, cls: `token-btn`, key: `c1` },
+          { text: `at the same time as`, cls: `` },
+          { text: `the agreement`, cls: `token-btn`, key: `c2` },
+          { text: `and passed`, cls: `` },
+          { text: `it`, cls: `token-btn ambig`, key: `amb` },
+          { text: `to the lawyers.`, cls: `` }
+        ],
+        actions: [
+          { type: `warn`, kicker: `Diagnosis Ambiguitas (Sumber: Improve Your Grammar Unit 31)`, text: `Kata ganti <strong>it</strong> berdiri setelah dua dokumen berbeda (<em>the contract</em> dan <em>the agreement</em>). Pengacara tidak tahu dokumen mana yang dikirim kepada mereka.` },
+          { type: `good`, kicker: `Kandidat 1: the contract`, text: `Jika hanya kontrak yang diserahkan, ganti <strong>it</strong> menjadi <strong>the contract</strong> atau <strong>the former</strong>.` },
+          { type: `good`, kicker: `Kandidat 2: both documents`, text: `Jika kedua dokumen diserahkan bersama-sama, <strong>it</strong> salah jumlah dan harus diganti <strong>them</strong> atau <strong>both documents</strong>.` },
+          { type: `good`, kicker: `Perbaikan Akademik yang Jelas`, text: `<strong>Perbaikan:</strong> "Both parties signed the contract at the same time as the agreement and passed <strong>the former</strong> (atau <strong>both documents</strong>) to the lawyers."` }
+        ]
+      }
+    ];
+
+    const LAB4_DATA = [
+      {
+        html: `
+          <div class="sentence-stage" style="margin-bottom:var(--space-md);">
+            <div><strong>Versi Dasar:</strong> The government introduced a new digital banking policy. <span class="antecedent-highlight">This</span> was intended to improve financial inclusion.</div>
+            <div style="margin-top:var(--space-sm);"><strong>Versi Extended Reference (Band 7.5+):</strong> The government introduced a new digital banking policy. <span class="antecedent-highlight">This initiative</span> was intended to improve financial inclusion.</div>
+          </div>
+          <div class="inspector-box good">
+            <span class="inspector-kicker">Extended Reference &amp; Shell Nouns (Modul 41–42)</span>
+            <p style="margin:0;">Pada versi dasar, <strong>This</strong> merujuk pada keseluruhan tindakan/kebijakan kalimat sebelumnya, bukan hanya satu noun tunggal. Dengan menambahkan <em>shell noun</em> (<strong>This initiative / This policy / Such a measure</strong>), rujukan menjadi jauh lebih presisi dan akademik.</p>
+          </div>`
+      },
+      {
+        html: `
+          <div class="sentence-stage" style="margin-bottom:var(--space-md);">
+            <div><strong>Informal / Terjemahan Harfiah:</strong> If <strong>you</strong> work long hours, <strong>it</strong> can hurt <strong>your</strong> health, and <strong>this</strong> may replace <strong>your</strong> family time.</div>
+            <div style="margin-top:var(--space-sm);"><strong>Akademik Natural (IELTS Band 8):</strong> <strong>A person who</strong> works long hours may find that <strong>their</strong> health suffers, <strong>which</strong> reduces time spent with family.</div>
+          </div>
+          <div class="inspector-box">
+            <span class="inspector-kicker">Menghindari "You" Informal &amp; Nominalisasi (Modul 48–49)</span>
+            <p style="margin:0;">Dalam Task 2, hindari sapaan <em>you</em> dan klausa <em>it</em> yang kabur. Gunakan konstruksi impersonal (<em>a person who... their</em>), non-defining relative clause (<em>, which reduces...</em>), atau nominalisasi dengan preposisi tepat (<em>impact on health</em>).</p>
+          </div>`
+      },
+      {
+        html: `
+          <div class="sentence-stage" style="margin-bottom:var(--space-md);">
+            <strong>Rantai Kohesi Paragraf (Sumber: IELTS Academic):</strong><br>
+            <span class="antecedent-highlight">[1] Those who</span> favour shorter working hours argue that work should serve life. <span class="antecedent-highlight">[2] People</span> need time to be with <span class="antecedent-highlight">[3] the people they</span> love, and shorter hours make <span class="antecedent-highlight">[4] this</span> possible. Charles Darwin worked four hours a day, <span class="antecedent-highlight">[5] which</span> suggests output depends on focus.
+          </div>
+          <div class="inspector-box good">
+            <span class="inspector-kicker">Topic Continuity Lintas Kalimat (Modul 45)</span>
+            <p style="margin:0;">Perhatikan perpindahan kohesif yang alami: <strong>[1] Those who</strong> (kelompok umum) &rarr; <strong>[2] People / [3] they</strong> &rarr; <strong>[4] this</strong> (merujuk seluruh gagasan memiliki waktu luang) &rarr; <strong>[5] which</strong> (merujuk seluruh fakta tentang Darwin).</p>
+          </div>`
+      }
+    ];
+
+    const LAB5_TOKENS = [
+      { type: `text`, val: `In 2022, central banks piloted a cross-border payment framework. ` },
+      { type: `ref`, id: `r1`, label: `It`, target: `a cross-border payment framework`, reason: `Pronoun tunggal netral "It" langsung merujuk pada objek utama kalimat sebelumnya ("a cross-border payment framework"), bukan "central banks" yang berbentuk jamak.` },
+      { type: `text`, val: ` was subsequently tested in seven countries ` },
+      { type: `ref`, id: `r2`, label: `whose`, target: `seven countries`, reason: `Relative pronoun kepemilikan "whose" merujuk ke antecedent tepat di depannya ("seven countries") — ekonomi milik ketujuh negara tersebut.` },
+      { type: `text`, val: ` economies relied heavily on remittances. However, several regional lenders delayed adoption because ` },
+      { type: `ref`, id: `r3`, label: `they`, target: `several regional lenders`, reason: `Secara gramatikal "they" merujuk pada subjek terdekat di klausa utama ("several regional lenders"), bukan "seven countries", diperkuat makna bahwa pihak pemberi pinjamanlah yang membutuhkan pembaruan perangkat lunak.` },
+      { type: `text`, val: ` lacked compatible software. Regulators therefore subsidised technical upgrades, ` },
+      { type: `ref`, id: `r4`, label: `which`, target: `the subsidising of technical upgrades (keseluruhan klausa sebelumnya)`, reason: `Non-defining ", which" setelah koma tidak hanya merujuk pada "upgrades", melainkan keseluruhan tindakan regulator mensubsidi pembaruan tersebut.` },
+      { type: `text`, val: ` doubled participation within a year. Critics warned that ` },
+      { type: `ref`, id: `r5`, label: `such interventions`, target: `subsidised technical upgrades / pemerintah mensubsidi pembaruan`, reason: `Extended reference dengan "such + noun" merangkum kebijakan subsidi yang baru dijelaskan di kalimat sebelumnya (Modul 53–54).` },
+      { type: `text`, val: ` might distort competition if maintained indefinitely.` }
+    ];
+
+    const LAB6_BEATS = [
+      {
+        speaker: `Pembicara 1 (Maya)`,
+        text: `For our group presentation on urban transport, should we focus on the electric bus network or the cycle-lane expansion?`,
+        state: `Dua kandidat topik diperkenalkan: <strong>(A) electric bus network</strong> dan <strong>(B) cycle-lane expansion</strong>. Belum ada yang dipilih.`
+      },
+      {
+        speaker: `Pembicara 2 (Leo)`,
+        text: `Well, the bus network has plenty of budget data online, so it looks easier to analyse at first glance.`,
+        state: `<strong>"it"</strong> di sini merujuk pada <strong>electric bus network (A)</strong>. HATI-HATI: Ini adalah jebakan awal (distractor) jika Anda berhenti mendengar di sini.`
+      },
+      {
+        speaker: `Pembicara 1 (Maya)`,
+        text: `True, but Dr. Evans told us yesterday that another team already picked that one. Besides, the city just released new survey numbers for the bike lanes.`,
+        state: `<strong>"that one"</strong> merujuk ke <strong>bus network (A)</strong> dan langsung <em>dibatalkan</em> karena sudah diambil tim lain. Fokus bergeser ke <strong>bike lanes (B)</strong>.`
+      },
+      {
+        speaker: `Pembicara 2 (Leo)`,
+        text: `Oh, right! In that case, let's go with the other option—those survey figures will make our charts much stronger.`,
+        state: `KESIMPULAN: <strong>"the other option"</strong> = <strong>cycle-lane expansion (B)</strong>, dan <strong>"those survey figures"</strong> mengonfirmasi data survei jalur sepeda. Jawaban soal Listening: <strong>Cycle-lane expansion</strong>.`
+      }
+    ];
+
+    const QUIZZES = {
+      1: [
+        { q: `1. I want to go to a Rihanna concert. I really like ___. (Test-English A2)`, opts: [`hers`, `her`, `she`], ans: 1, exp: `Setelah kata kerja "like", posisi yang dibutuhkan adalah object pronoun (her), bukan possessive pronoun (hers).` },
+        { q: `2. My friends asked to borrow my car because ___ was in the garage. (Betty Azar Ex 1)`, opts: [`their's`, `their`, `theirs`], ans: 2, exp: `Possessive pronoun yang berdiri sendiri tanpa noun adalah "theirs" (tanpa tanda apostrof).` },
+        { q: `3. It is a secret between you and ___. (Grammar Guide #9)`, opts: [`I`, `myself`, `me`], ans: 2, exp: `Setelah preposisi "between", gunakan object pronoun "me". "Myself" hanya untuk aksi refleksif atau penekanan.` }
+      ],
+      2: [
+        { q: `4. ___ has been a lot of improvement in the quality of our products. (Test-English Dummy Pronouns)`, opts: [`It`, `There`, `That`], ans: 1, exp: `Untuk menyatakan keberadaan sesuatu ("ada banyak peningkatan"), gunakan existential "There", bukan "It".` },
+        { q: `5. The report, ___ was published last year, shows a sharp decline. (From Grammar to Band 7+)`, opts: [`that`, `which`, `what`], ans: 1, exp: `Pada non-defining relative clause yang diapit tanda koma, "that" tidak diperbolehkan; gunakan "which".` },
+        { q: `6. I have been to New Zealand, Australia and many ___ countries. (Test-English B1)`, opts: [`another`, `others`, `other`], ans: 2, exp: `"other" diikuti plural noun (countries), "another" diikuti singular noun, sedangkan "others" tidak diikuti noun.` }
+      ],
+      3: [
+        { q: `7. You aren't as determined as ___. (Test-English Comparisons)`, opts: [`than me`, `I am`, `mine`], ans: 1, exp: `Pada perbandingan "as ... as", gunakan subject pronoun + verb ("as I am") atau object pronoun ("as me"), bukan "than me".` },
+        { q: `8. Manakah perbaikan paling jelas untuk: "When the bank acquired the fintech company, it expanded its services"?`, opts: [`When the bank acquired it, it expanded.`, `Having acquired the fintech company, the bank expanded its services.`, `When the bank acquired the fintech company, they expanded.`], ans: 1, exp: `Menggunakan klausa partisipial dan menyebut ulang subjek "the bank" menghilangkan ambiguitas rujukan "it".` },
+        { q: `9. The researcher ___ I interviewed was very helpful. (IELTS Academic 5.2)`, opts: [`whom`, `which`, `whose`], ans: 0, exp: `Dalam gaya formal untuk objek orang setelah noun "researcher", gunakan "whom" (atau dihilangkan pada defining clause).` }
+      ],
+      4: [
+        { q: `10. Kalimat: "The council passed new zoning rules. ___ faced opposition from developers." Pilihan paling kohesif untuk Band 7.5+ adalah:`, opts: [`It`, `This`, `These regulations`], ans: 2, exp: `Extended reference ("These regulations") merujuk jelas pada frasa jamak "new zoning rules" tanpa risiko "It/This" ambigu.` },
+        { q: `11. Manakah kalimat paling sesuai untuk register IELTS Writing Task 2? (IELTS Academic Ch.11)`, opts: [`Everyone should have the right to express their opinion.`, `You should always express your opinion clearly.`, `Everyone should express his opinion only.`], ans: 0, exp: `Singular "they/their" diterima luas dalam IELTS akademik modern dan jauh lebih formal daripada sapaan langsung "you".` },
+        { q: `12. "Green methods are costly, but ___ can enhance a company's image." (Improve Your Grammar 31)`, opts: [`such methods`, `they methods`, `this`], ans: 0, exp: `"such + noun" (such methods) merujuk balik secara eksplisit dan ringkas pada konsep yang baru dibahas.` }
+      ],
+      5: [
+        { q: `13. "Researchers tested three prototypes. Only one proved durable enough for Arctic use." Kata "one" merujuk pada:`, opts: [`Researchers`, `A prototype`, `Arctic use`], ans: 1, exp: `Substitusi "one" menggantikan singular countable noun dari frasa jamak "three prototypes" -> satu prototipe.` },
+        { q: `14. "Urbanisation rose sharply, which strained local housing." Kata "which" merujuk pada:`, opts: [`local housing`, `sharply`, `the sharp rise in urbanisation`], ans: 2, exp: `Klausa ", which..." setelah koma dapat merujuk ke keseluruhan proposisi/peristiwa di klausa sebelumnya.` },
+        { q: `15. Di soal TFNG, teks menulis: "Early investors doubted the app, yet they later funded its expansion." Pernyataan soal: "The app's founders funded its expansion." Statusnya:`, opts: [`TRUE`, `FALSE`, `NOT GIVEN`], ans: 1, exp: `FALSE: "they" merujuk pada "early investors", bukan "the app's founders". Salah melacak rujukan "they" menjebak peserta memilih TRUE.` }
+      ],
+      6: [
+        { q: `16. Audio: "I initially chose the Monday workshop, though it clashes with lab, so let's switch to the other one." Pilihan pembicara adalah:`, opts: [`The Monday workshop`, `The lab session`, `The alternative workshop`], ans: 2, exp: `"it" (Monday workshop) dibatalkan karena bentrok; "the other one" menjadi pilihan final (pola distractor).` },
+        { q: `17. Audio Dosen: "Soil salinisation reduces crop yield. This process accelerates during droughts." Di lembar soal tertulis: "Drought speeds up ___". Jawabannya:`, opts: [`soil salinisation`, `crop yield`, `this`], ans: 0, exp: `Audio memakai extended reference "This process", sedangkan lembar soal meminta istilah spesifiknya ("soil salinisation").` },
+        { q: `18. Audio Diskusi: "Tutor: Sam's proposal is thorough, whereas Mia's needs clearer data—I'd model yours on his." Siapa yang harus ditiru pendengar?`, opts: [`Mia`, `Sam`, `Tutor`], ans: 1, exp: `Kata ganti "his" merujuk kepada "Sam" karena proposal Sam dinilai menyeluruh (thorough).` }
+      ]
+    };
+
+    // Application state persisted via notebookAppApi
+    let appState = {
+      mastered: {},
+      quizAnswers: {},
+      errorLog: []
+    };
+
+    let currentLab1Idx = 0;
+    let currentLab2Idx = 0;
+    let currentLab3Case = 0;
+    let currentLab3Act = 0;
+    let currentLab4Idx = 0;
+    let currentLab6Beat = 0;
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    async function persistState() {
+      const statusEl = document.getElementById('sync-status');
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+          if (statusEl) statusEl.textContent = `Tersimpan otomatis`;
+        }
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `Gagal menyinkronkan`;
+      }
+    }
+
+    function renderModules() {
+      LEVELS.forEach(lvl => {
+        const grid = document.getElementById(`grid-level-${lvl.id}`);
+        if (!grid) return;
+        const lvlModules = MODULES.filter(m => m.level === lvl.id);
+        grid.innerHTML = lvlModules.map(m => {
+          const isDone = Boolean(appState.mastered[m.id]);
+          const numStr = String(m.id).padStart(2, '0');
+          return `
+            <article class="module-card ${isDone ? 'mastered' : ''}" id="mod-card-${m.id}" data-id="${m.id}">
+              <div>
+                <div class="module-head">
+                  <span class="module-num">MODUL ${numStr}</span>
+                  <span class="status-chip ${isDone ? 'done' : ''}" id="mod-chip-${m.id}">${isDone ? 'Dikuasai' : 'Belum'}</span>
+                </div>
+                <h3 class="module-title">${m.title}</h3>
+                <p class="module-desc">${m.desc}</p>
+              </div>
+              <div>
+                <div class="module-example">${m.example}</div>
+                <div class="module-actions">
+                  <span class="dossier-meta">Level ${m.level}</span>
+                  <button type="button" class="master-toggle ${isDone ? 'is-done' : ''}" id="mod-btn-${m.id}" onclick="toggleModuleMastery(${m.id})">
+                    ${isDone ? 'Sudah Dikuasai' : 'Tandai Dikuasai'}
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      });
+      applyModuleFilter();
+    }
+
+    function toggleModuleMastery(modId) {
+      appState.mastered[modId] = !appState.mastered[modId];
+      if (!appState.mastered[modId]) delete appState.mastered[modId];
+      const isDone = Boolean(appState.mastered[modId]);
+
+      const card = document.getElementById(`mod-card-${modId}`);
+      const chip = document.getElementById(`mod-chip-${modId}`);
+      const btn = document.getElementById(`mod-btn-${modId}`);
+      if (card) card.classList.toggle('mastered', isDone);
+      if (chip) {
+        chip.classList.toggle('done', isDone);
+        chip.textContent = isDone ? `Dikuasai` : `Belum`;
+      }
+      if (btn) {
+        btn.classList.toggle('is-done', isDone);
+        btn.textContent = isDone ? `Sudah Dikuasai` : `Tandai Dikuasai`;
+      }
+      updateKPIs();
+      applyModuleFilter();
+      persistState();
+    }
+
+    function applyModuleFilter() {
+      const searchEl = document.getElementById('search-module');
+      const statusEl = document.getElementById('filter-status');
+      const summaryEl = document.getElementById('filter-summary');
+      const q = searchEl ? searchEl.value.trim().toLowerCase() : '';
+      const filterVal = statusEl ? statusEl.value : 'all';
+
+      let visibleCount = 0;
+      MODULES.forEach(m => {
+        const card = document.getElementById(`mod-card-${m.id}`);
+        if (!card) return;
+        const isDone = Boolean(appState.mastered[m.id]);
+        const hay = `${m.id} ${m.title} ${m.desc} ${m.example}`.toLowerCase();
+        const matchText = !q || hay.includes(q);
+        const matchStatus = filterVal === 'all' || (filterVal === 'done' && isDone) || (filterVal === 'todo' && !isDone);
+        const show = matchText && matchStatus;
+        card.classList.toggle('hidden-by-filter', !show);
+        if (show) visibleCount++;
+      });
+
+      if (summaryEl) {
+        summaryEl.textContent = `Menampilkan ${visibleCount} dari ${MODULES.length} modul.`;
+      }
+    }
+
+    function clearModuleFilter() {
+      const searchEl = document.getElementById('search-module');
+      const statusEl = document.getElementById('filter-status');
+      if (searchEl) searchEl.value = '';
+      if (statusEl) statusEl.value = 'all';
+      applyModuleFilter();
+    }
+
+    function updateKPIs() {
+      const totalDone = Object.keys(appState.mastered).filter(k => appState.mastered[k]).length;
+      const kpiMod = document.getElementById('kpi-modules');
+      const barMod = document.getElementById('bar-modules');
+      if (kpiMod) kpiMod.textContent = `${totalDone} / 64`;
+      if (barMod) barMod.style.width = `${Math.round((totalDone / 64) * 100)}%`;
+
+      LEVELS.forEach(lvl => {
+        const lvlMods = MODULES.filter(m => m.level === lvl.id);
+        const lvlDone = lvlMods.filter(m => appState.mastered[m.id]).length;
+        const statEl = document.getElementById(`stat-level-${lvl.id}`);
+        if (statEl) statEl.textContent = `${lvlDone} / ${lvlMods.length} Dikuasai`;
+      });
+
+      let totalCorrect = 0;
+      Object.keys(QUIZZES).forEach(lvlKey => {
+        QUIZZES[lvlKey].forEach((item, idx) => {
+          const qKey = `${lvlKey}-${idx}`;
+          if (appState.quizAnswers[qKey] === item.ans) totalCorrect++;
+        });
+      });
+
+      const kpiQuiz = document.getElementById('kpi-quiz');
+      const barQuiz = document.getElementById('bar-quiz');
+      if (kpiQuiz) kpiQuiz.textContent = `${totalCorrect} / 18`;
+      if (barQuiz) barQuiz.style.width = `${Math.round((totalCorrect / 18) * 100)}%`;
+
+      const kpiErr = document.getElementById('kpi-errors');
+      if (kpiErr) kpiErr.textContent = String(appState.errorLog.length);
+    }
+
+    // LAB 1
+    function selectLab1Sentence(idx) {
+      currentLab1Idx = idx;
+      for (let i = 0; i < LAB1_DATA.length; i++) {
+        const b = document.getElementById(`l1-btn-${i}`);
+        if (b) b.classList.toggle('active', i === idx);
+      }
+      const stage = document.getElementById('l1-sentence-stage');
+      const insp = document.getElementById('l1-inspector');
+      const data = LAB1_DATA[idx];
+      if (!stage || !data) return;
+
+      stage.innerHTML = data.tokens.map((t, tIdx) => {
+        if (!t.interactive) return `<span>${t.text}</span>`;
+        return `<button type="button" class="token-btn" id="l1-tok-${tIdx}" onclick="inspectLab1Token(${tIdx})">${t.text}</button>`;
+      }).join(' ');
+
+      const firstInteractive = data.tokens.findIndex(t => t.interactive);
+      if (firstInteractive !== -1) {
+        inspectLab1Token(firstInteractive);
+      } else if (insp) {
+        insp.innerHTML = `<span class="inspector-kicker">Siap dianalisis</span><p style="margin:0;">Klik token di atas.</p>`;
+      }
+    }
+
+    function inspectLab1Token(tIdx) {
+      const data = LAB1_DATA[currentLab1Idx];
+      if (!data || !data.tokens[tIdx]) return;
+      data.tokens.forEach((t, idx) => {
+        const el = document.getElementById(`l1-tok-${idx}`);
+        if (el) el.classList.toggle('active', idx === tIdx);
+      });
+      const tok = data.tokens[tIdx];
+      const insp = document.getElementById('l1-inspector');
+      if (insp) {
+        insp.innerHTML = `
+          <span class="inspector-kicker">${tok.role}</span>
+          <p style="margin:0;"><strong>"${tok.text}"</strong> — ${tok.detail}</p>
+        `;
+      }
+    }
+
+    // LAB 2
+    function selectLab2Mode(idx) {
+      currentLab2Idx = idx;
+      for (let i = 0; i < LAB2_DATA.length; i++) {
+        const b = document.getElementById(`l2-btn-${i}`);
+        if (b) b.classList.toggle('active', i === idx);
+      }
+      const stage = document.getElementById('l2-stage');
+      if (stage && LAB2_DATA[idx]) stage.innerHTML = LAB2_DATA[idx].html;
+    }
+
+    // LAB 3
+    function selectLab3Case(caseIdx) {
+      currentLab3Case = caseIdx;
+      for (let i = 0; i < LAB3_CASES.length; i++) {
+        const b = document.getElementById(`l3-case-${i}`);
+        if (b) b.classList.toggle('active', i === caseIdx);
+      }
+      const stage = document.getElementById('l3-sentence-stage');
+      const data = LAB3_CASES[caseIdx];
+      if (stage && data) {
+        stage.innerHTML = data.sentenceTokens.map(t => {
+          if (!t.cls) return `<span>${t.text}</span>`;
+          const actIdx = t.key === 'c1' ? 1 : (t.key === 'c2' ? 2 : 0);
+          return `<button type="button" class="${t.cls}" onclick="selectLab3Action(${actIdx})">${t.text}</button>`;
+        }).join(' ');
+      }
+      selectLab3Action(0);
+    }
+
+    function selectLab3Action(actIdx) {
+      currentLab3Act = actIdx;
+      for (let i = 0; i < 4; i++) {
+        const b = document.getElementById(`l3-act-${i}`);
+        if (b) b.classList.toggle('active', i === actIdx);
+      }
+      const data = LAB3_CASES[currentLab3Case];
+      const insp = document.getElementById('l3-inspector');
+      if (!data || !insp) return;
+      const act = data.actions[actIdx];
+      insp.className = `inspector-box ${act.type}`;
+      insp.innerHTML = `
+        <span class="inspector-kicker">${act.kicker}</span>
+        <p style="margin:0;">${act.text}</p>
+      `;
+    }
+
+    // LAB 4
+    function selectLab4Register(idx) {
+      currentLab4Idx = idx;
+      for (let i = 0; i < LAB4_DATA.length; i++) {
+        const b = document.getElementById(`l4-reg-${i}`);
+        if (b) b.classList.toggle('active', i === idx);
+      }
+      const stage = document.getElementById('l4-stage');
+      if (stage && LAB4_DATA[idx]) stage.innerHTML = LAB4_DATA[idx].html;
+    }
+
+    // LAB 5
+    function renderLab5Passage() {
+      const box = document.getElementById('l5-passage');
+      if (!box) return;
+      box.innerHTML = LAB5_TOKENS.map(tok => {
+        if (tok.type === 'text') return tok.val;
+        return `<button type="button" class="token-btn" id="l5-ref-${tok.id}" onclick="inspectLab5Ref('${tok.id}')">${tok.label}</button>`;
+      }).join('');
+      inspectLab5Ref('r1');
+    }
+
+    function inspectLab5Ref(refId) {
+      const found = LAB5_TOKENS.find(t => t.type === 'ref' && t.id === refId);
+      if (!found) return;
+      LAB5_TOKENS.forEach(t => {
+        if (t.type === 'ref') {
+          const el = document.getElementById(`l5-ref-${t.id}`);
+          if (el) el.classList.toggle('active', t.id === refId);
+        }
+      });
+      const insp = document.getElementById('l5-inspector');
+      if (insp) {
+        insp.className = `inspector-box good`;
+        insp.innerHTML = `
+          <span class="inspector-kicker">Rujukan Reading Ditemukan</span>
+          <p style="margin:0 0 var(--space-xs);"><strong>Pronoun:</strong> "${found.label}"</p>
+          <p style="margin:0 0 var(--space-xs);"><strong>Antecedent Tepat:</strong> <span class="antecedent-highlight">${found.target}</span></p>
+          <p style="margin:0;">${found.reason}</p>
+        `;
+      }
+    }
+
+    // LAB 6
+    function renderLab6() {
+      const list = document.getElementById('l6-beats');
+      const tracker = document.getElementById('l6-tracker');
+      const prevBtn = document.getElementById('l6-prev');
+      const nextBtn = document.getElementById('l6-next');
+      if (!list || !tracker) return;
+
+      list.innerHTML = LAB6_BEATS.map((b, i) => {
+        const revealed = i <= currentLab6Beat;
+        const isCurrent = i === currentLab6Beat;
+        return `
+          <div class="beat-card ${revealed ? 'revealed' : ''} ${isCurrent ? 'current' : ''}">
+            <div class="speaker-tag">Giliran ${i + 1} &middot; ${b.speaker}</div>
+            <p style="margin:var(--space-xs) 0 0;">${revealed ? b.text : '(Klik "Putar Giliran Bicara Berikutnya" untuk membuka transkrip pembicara ini)'}</p>
+          </div>
+        `;
+      }).join('');
+
+      const activeBeat = LAB6_BEATS[currentLab6Beat];
+      tracker.className = currentLab6Beat === 2 ? `inspector-box warn` : (currentLab6Beat === 3 ? `inspector-box good` : `inspector-box`);
+      tracker.innerHTML = `
+        <span class="inspector-kicker">Pelacak Referensi Real-Time (Giliran ${currentLab6Beat + 1} / ${LAB6_BEATS.length})</span>
+        <p style="margin:0;">${activeBeat.state}</p>
+      `;
+
+      if (prevBtn) prevBtn.disabled = currentLab6Beat === 0;
+      if (nextBtn) nextBtn.disabled = currentLab6Beat === LAB6_BEATS.length - 1;
+    }
+
+    function stepLab6(delta) {
+      const next = currentLab6Beat + delta;
+      if (next < 0 || next >= LAB6_BEATS.length) return;
+      currentLab6Beat = next;
+      renderLab6();
+    }
+
+    // QUIZZES
+    function renderQuizzes() {
+      Object.keys(QUIZZES).forEach(lvlKey => {
+        const box = document.getElementById(`quiz-level-${lvlKey}`);
+        if (!box) return;
+        const items = QUIZZES[lvlKey];
+        const correctInLvl = items.filter((item, idx) => appState.quizAnswers[`${lvlKey}-${idx}`] === item.ans).length;
+
+        box.innerHTML = `
+          <div class="quiz-header">
+            <div>
+              <span class="dossier-pill">Uji Diagnostik Level ${lvlKey}</span>
+              <span class="dossier-meta" style="margin-left:var(--space-sm);">3 Soal Pilihan Ganda</span>
+            </div>
+            <span class="index-num" id="quiz-score-${lvlKey}">${correctInLvl} / ${items.length} Benar</span>
+          </div>
+          <div class="quiz-items">
+            ${items.map((item, idx) => {
+              const qKey = `${lvlKey}-${idx}`;
+              const chosen = appState.quizAnswers[qKey];
+              const answered = chosen !== undefined;
+              const isCorrect = answered && chosen === item.ans;
+              return `
+                <article class="quiz-item">
+                  <p class="quiz-q">${item.q}</p>
+                  <div class="quiz-options">
+                    ${item.opts.map((opt, oIdx) => {
+                      let cls = `quiz-opt-btn`;
+                      if (answered) {
+                        if (oIdx === item.ans) cls += ` correct`;
+                        else if (oIdx === chosen) cls += ` wrong`;
+                      }
+                      return `<button type="button" class="${cls}" onclick="answerQuiz(${lvlKey}, ${idx}, ${oIdx})">${opt}</button>`;
+                    }).join('')}
+                  </div>
+                  <div class="quiz-feedback ${answered ? (isCorrect ? 'show ok' : 'show bad') : ''}">
+                    ${answered ? (isCorrect ? `Benar: ${item.exp}` : `Belum tepat: ${item.exp}`) : ''}
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `;
+      });
+    }
+
+    function answerQuiz(lvlKey, qIdx, optIdx) {
+      const qKey = `${lvlKey}-${qIdx}`;
+      appState.quizAnswers[qKey] = optIdx;
+      renderQuizzes();
+      updateKPIs();
+      persistState();
+    }
+
+    // ERROR LOG
+    function renderErrorLog() {
+      const container = document.getElementById('error-log-list');
+      if (!container) return;
+      if (!appState.errorLog.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            Belum ada catatan kesalahan tersimpan. Gunakan formulir di atas untuk mencatat jebakan pronoun yang sering Anda temui (misalnya <em>between you and me</em> atau <em>their vs theirs</em>).
+          </div>
+        `;
+        return;
+      }
+      container.innerHTML = appState.errorLog.map((entry, idx) => `
+        <div class="log-item">
+          <div>
+            <div><strong style="color:var(--error);">Salah:</strong> ${escapeHtml(entry.wrong)}</div>
+            <div><strong style="color:var(--positive);">Benar:</strong> ${escapeHtml(entry.fix)}</div>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="deleteErrorNote(${idx})">Hapus</button>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function addErrorNote(ev) {
+      ev.preventDefault();
+      const wrongEl = document.getElementById('err-wrong');
+      const fixEl = document.getElementById('err-fix');
+      const msgEl = document.getElementById('log-form-msg');
+      if (!wrongEl || !fixEl || !msgEl) return;
+
+      const wrong = wrongEl.value.trim();
+      const fix = fixEl.value.trim();
+      if (!wrong || !fix) {
+        msgEl.className = `form-msg`;
+        msgEl.textContent = `Isi kedua kolom (bentuk salah dan perbaikan) sebelum menyimpan.`;
+        return;
+      }
+
+      appState.errorLog.unshift({ wrong, fix, createdAt: new Date().toISOString().slice(0, 10) });
+      wrongEl.value = '';
+      fixEl.value = '';
+      msgEl.className = `form-msg ok`;
+      msgEl.textContent = `Catatan kesalahan berhasil ditambahkan.`;
+
+      renderErrorLog();
+      updateKPIs();
+      persistState();
+    }
+
+    function deleteErrorNote(idx) {
+      appState.errorLog.splice(idx, 1);
+      renderErrorLog();
+      updateKPIs();
+      persistState();
+    }
+
+    function exportProgressCsv() {
+      const rows = [`Modul,Level,Judul,Status`];
+      MODULES.forEach(m => {
+        const status = appState.mastered[m.id] ? `Dikuasai` : `Belum`;
+        const safeTitle = `"${m.title.replace(/"/g, '""')}"`;
+        rows.push(`${m.id},${m.level},${safeTitle},${status}`);
+      });
+      const csvContent = rows.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: 'pronoun-mastery-progress.csv'
+        });
+      }
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Klik Sekali Lagi untuk Reset`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Reset Semua Progres`;
+      appState = { mastered: {}, quizAnswers: {}, errorLog: [] };
+      renderModules();
+      renderQuizzes();
+      renderErrorLog();
+      updateKPIs();
+      persistState();
+    }
+
+    function renderAll() {
+      renderModules();
+      selectLab1Sentence(0);
+      selectLab2Mode(0);
+      selectLab3Case(0);
+      selectLab4Register(0);
+      renderLab5Passage();
+      renderLab6();
+      renderQuizzes();
+      renderErrorLog();
+      updateKPIs();
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = {
+              mastered: saved.mastered || {},
+              quizAnswers: saved.quizAnswers || {},
+              errorLog: Array.isArray(saved.errorLog) ? saved.errorLog : []
+            };
+          }
+        }
+      } catch (err) {
+        // start with default empty state
+      }
+
+      renderAll();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        // ignore if shim absent
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
