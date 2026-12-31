@@ -1,0 +1,2175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Anatomi Preposisi &amp; Sintaksis Akademik: Dari Kategori Kata hingga IELTS Band 7+</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --button-outline: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --secondary-bg: #e9f1f4;
+      --tertiary: #785008;
+      --tag-bg: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-bg: #fdeceb;
+
+      /* Semantic tokens */
+      --positive: #1f6b48;
+      --positive-bg: #eaf4ef;
+      --warning: #8a5a00;
+      --warning-bg: #fdf4df;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.15rem, 1.4rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+
+    .page-shell * { min-width: 0; }
+
+    /* Dossier bar (Briefing Treatment 1) */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.1875rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Typography (Briefing Treatment 2) */
+    h1.hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+      max-width: 24ch;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      line-height: 1.4;
+      margin: 0 0 var(--space-lg);
+      max-width: 62ch;
+    }
+    .prose {
+      max-width: 68ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    h3.sub-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .section-deck {
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg);
+      max-width: 64ch;
+    }
+
+    /* Quick Jump Navigation */
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+      margin-top: var(--space-md);
+    }
+    .jump-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface);
+      text-decoration: none;
+      padding: 0.45rem 0.75rem;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .jump-link:hover {
+      background: var(--surface-container-high);
+      color: var(--secondary);
+    }
+
+    /* Figure cards & grids (Briefing Treatment 3) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.9rem, 1.5rem + 1.2vw, 2.5rem);
+      font-weight: 600;
+      line-height: 1.05;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--secondary);
+      margin: var(--space-xs) 0;
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .figure-caption {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Numbered index badges (Briefing Treatment 4) */
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Warm stone callouts (Briefing Treatment 5) */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-box-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs);
+    }
+
+    /* Asymmetric split layout */
+    .split-editorial {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Tags & semantic marks */
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+      background: var(--tag-bg);
+      color: var(--tertiary);
+    }
+    .tag-petrol {
+      background: var(--secondary-bg);
+      color: var(--secondary);
+    }
+    .tag-positive {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .tag-error {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Linguistic example strips */
+    .example-pair {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .ex-good, .ex-bad {
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      line-height: 1.45;
+    }
+    .ex-good {
+      background: var(--positive-bg);
+      border-left: 3px solid var(--positive);
+      color: var(--on-surface);
+    }
+    .ex-bad {
+      background: var(--error-bg);
+      border-left: 3px solid var(--error);
+      color: var(--on-surface);
+    }
+    .mark-ok {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--positive);
+      margin-right: var(--space-xs);
+    }
+    .mark-no {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--error);
+      margin-right: var(--space-xs);
+    }
+    .prep-hl {
+      font-weight: 700;
+      color: var(--secondary);
+      text-decoration: underline;
+      text-decoration-color: var(--primary-container);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+    .formula-box {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      display: inline-block;
+      margin: var(--space-xs) 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    .dossier-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      white-space: nowrap;
+    }
+    .dossier-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    .dossier-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Buttons & Controls */
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-radius: var(--rounded);
+      padding: 0.55rem 0.95rem;
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--button-outline);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-secondary[aria-pressed="true"],
+    .btn-chip[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 240px;
+    }
+    .input-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .text-input {
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--button-outline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+
+    /* Interactive Lab 1: Category Disambiguator */
+    .lab-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .lab-sentence-display {
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.65rem);
+      line-height: 1.4;
+      color: var(--on-surface);
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      margin: var(--space-md) 0;
+    }
+    .target-word-badge {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0.05rem 0.4rem;
+      border-radius: var(--badge-radius);
+      font-weight: 700;
+    }
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .feedback-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--secondary);
+      background: var(--surface-container);
+      display: none;
+    }
+    .feedback-box.visible { display: block; }
+    .feedback-box.is-correct {
+      background: var(--positive-bg);
+      border-left-color: var(--positive);
+    }
+    .feedback-box.is-wrong {
+      background: var(--error-bg);
+      border-left-color: var(--error);
+    }
+
+    /* Interactive Lab 2: PP Attachment SVG */
+    .svg-frame {
+      width: 100%;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+    .syntax-svg {
+      width: 100%;
+      min-width: 560px;
+      height: auto;
+      display: block;
+    }
+    .svg-node-box {
+      fill: var(--surface-container);
+      stroke: var(--outline);
+      stroke-width: 1.25;
+      rx: 4;
+    }
+    .svg-node-pp {
+      fill: var(--primary-container);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      rx: 4;
+    }
+    .svg-node-head {
+      fill: var(--secondary-bg);
+      stroke: var(--secondary);
+      stroke-width: 1.5;
+      rx: 4;
+    }
+    .svg-edge {
+      stroke: var(--on-surface-variant);
+      stroke-width: 1.5;
+      fill: none;
+    }
+    .svg-edge-active {
+      stroke: var(--secondary);
+      stroke-width: 2.5;
+      fill: none;
+    }
+    .svg-edge-alt {
+      stroke: var(--data-4);
+      stroke-width: 2.5;
+      stroke-dasharray: 5 4;
+      fill: none;
+    }
+    .svg-text-label {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 600;
+      fill: var(--on-surface);
+      text-anchor: middle;
+    }
+    .svg-text-word {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      fill: var(--on-surface);
+      text-anchor: middle;
+    }
+    .svg-text-sub {
+      font-family: var(--font-label);
+      font-size: 10px;
+      fill: var(--on-surface-variant);
+      text-anchor: middle;
+    }
+
+    /* 15 Topics Module Cards */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .module-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .module-card[hidden] { display: none; }
+    .module-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .module-title {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    /* IELTS Task 1 Chart SVG */
+    .chart-svg {
+      width: 100%;
+      min-width: 540px;
+      height: auto;
+      display: block;
+    }
+    .chart-axis {
+      stroke: var(--outline);
+      stroke-width: 1.25;
+    }
+    .chart-grid {
+      stroke: var(--data-context);
+      stroke-width: 0.75;
+      stroke-dasharray: 3 3;
+    }
+    .chart-line-main {
+      fill: none;
+      stroke: var(--data-1);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .chart-line-compare {
+      fill: none;
+      stroke: var(--data-2);
+      stroke-width: 2.5;
+      stroke-dasharray: 6 4;
+      stroke-linecap: round;
+    }
+    .chart-dot {
+      fill: var(--surface-container-low);
+      stroke: var(--data-1);
+      stroke-width: 2.5;
+    }
+    .chart-dot-gold {
+      fill: var(--primary-container);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+    }
+    .chart-highlight-band {
+      fill: var(--secondary-bg);
+      opacity: 0.85;
+    }
+    .chart-annot-line {
+      stroke: var(--data-4);
+      stroke-width: 2;
+    }
+
+    /* Diagnostic Quiz */
+    .quiz-progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin: var(--space-sm) 0 var(--space-md);
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .quiz-choice {
+      text-align: left;
+      justify-content: flex-start;
+      padding: var(--space-sm) var(--space-md);
+      width: 100%;
+    }
+    .quiz-choice.chosen-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-choice.chosen-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    /* Collapsible details for secondary checklists */
+    details.dossier-details {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.dossier-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--secondary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      .split-editorial {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+
+    <!-- OPENING DOSSIER -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Dossier Linguistik</span>
+          <span class="dossier-meta">Sintaksis Preposisi · 15 Topik Lanjutan · IELTS Band 7+</span>
+        </div>
+        <span class="dossier-meta" id="mastery-badge">Kalibrasi Diagnostik: 0 / 10</span>
+      </div>
+
+      <h1 class="hero-title">Anatomi Preposisi &amp; Sintaksis Akademik: Dari Kategori Kata hingga IELTS Band 7+</h1>
+      <p class="standfirst">Preposisi bukan sekadar daftar kata depan untuk dihafal. Kesalahan dalam membedakan kategori kata, menentukan komplemen, dan memilih kolokasi langsung menggerus ketepatan makna serta skor Grammatical Range and Accuracy.</p>
+
+      <div class="split-editorial">
+        <div>
+          <p class="prose">Pada tingkat dasar, preposisi sering diperkenalkan hanya sebagai penunjuk tempat dan waktu (<em>at, on, in</em>). Namun dalam penulisan akademik dan ujian IELTS, preposisi bekerja sebagai simpul struktural yang mengikat nomina, verba, adjektiva, hingga klausa utuh. Satu kalimat pendek seperti <em>“I arrived to Dhaka in 9 am”</em> sudah menyimpan dua kesalahan preposisi dalam enam kata.</p>
+          <p class="prose">Panduan ini membedah sistem preposisi secara menyeluruh dalam tiga pilar analisis—perbedaan kategori gramatikal, struktur sintaksis <em>Prepositional Phrase</em> (PP), serta aplikasi presisi pada IELTS Writing Task 1 &amp; Task 2—yang terintegrasi dengan 15 topik lanjutan.</p>
+        </div>
+        <aside class="aside-box">
+          <p class="aside-box-title">Peta Hasil Belajar</p>
+          <p style="margin:0; font-size:0.9375rem;">Setelah menuntaskan dossier ini, Anda akan mampu menguji apakah <em>to</em> bertindak sebagai preposisi atau penanda infinitif, memetakan <em>PP attachment</em> pada kalimat ambigu, serta memperbaiki jebakan <em>omission</em>, <em>insertion</em>, dan kolokasi akademik.</p>
+        </aside>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <span class="figure-label">Pilar Analisis 01</span>
+          <div class="value">5 Kategori</div>
+          <p class="figure-caption">Uji pembeda antara preposisi, konjungsi subordinatif, adverbia, partikel <em>phrasal verb</em>, dan <em>infinitive marker to</em>.</p>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">Pilar Analisis 02</span>
+          <div class="value">Head + Comp</div>
+          <p class="figure-caption">Anatomi sintaksis PP, perbedaan <em>complement</em> vs <em>adjunct</em>, dan ambiguitas <em>multiple PP attachment</em>.</p>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">Pilar Analisis 03</span>
+          <div class="value">15 Topik</div>
+          <p class="figure-caption">Cakupan utuh dari <em>wh-clause complement</em>, <em>pied-piping</em>, hingga kolokasi data IELTS Task 1 &amp; Task 2.</p>
+        </div>
+      </div>
+
+      <nav class="jump-nav" aria-label="Navigasi bagian dossier">
+        <a class="jump-link" href="#pilar-1"><span class="index-num">01</span> Pembeda Kategori</a>
+        <a class="jump-link" href="#pilar-2"><span class="index-num">02</span> Sintaksis PP &amp; Attachment</a>
+        <a class="jump-link" href="#topik-15"><span class="index-num">03</span> 15 Topik Esensial</a>
+        <a class="jump-link" href="#pilar-3"><span class="index-num">04</span> Lab IELTS Task 1 &amp; 2</a>
+        <a class="jump-link" href="#lab-diagnostik"><span class="index-num">05</span> Uji Diagnostik</a>
+      </nav>
+    </header>
+
+    <!-- PILAR I: PREPOSITION VS KATEGORI GRAMATIKAL LAIN -->
+    <section id="pilar-1" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Pilar I</span>
+          <span class="dossier-meta">Disambiguasi Kelas Kata · Aspek Pendalaman 1</span>
+        </div>
+      </div>
+      <h2 class="section-title">Satu Bentuk Kata, Lima Peran Gramatikal yang Berbeda</h2>
+      <p class="section-deck">Jangan menghafal daftar kata secara terisolasi. Kata seperti <em>before</em>, <em>since</em>, <em>up</em>, dan <em>to</em> berpindah kelas kata bergantung pada struktur pengikutnya.</p>
+
+      <div class="table-wrap">
+        <table class="dossier-table">
+          <thead>
+            <tr>
+              <th>Pasangan Kontras</th>
+              <th>Ciri Preposisi</th>
+              <th>Ciri Kategori Pembanding</th>
+              <th>Uji Diagnostik Cepat</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Preposition</strong><br>vs<br><strong>Subordinating Conjunction</strong></td>
+              <td>Diikuti oleh <strong>Noun Phrase (NP)</strong> atau <strong>Gerund (-ing)</strong>.<br><em>“Please stay quiet <span class="prep-hl">during</span> the lecture.”</em><br><em>“<span class="prep-hl">Before</span> starting the engine…”</em></td>
+              <td>Diikuti oleh <strong>Klausa Lengkap (S + V)</strong>.<br><em>“She listened <span class="prep-hl">while</span> he explained.”</em><br><em>“<span class="prep-hl">Before</span> I start the engine…”</em></td>
+              <td>Cek setelah kata hubung: jika hanya ada benda/frasa nomina → Preposisi. Jika ada Subjek + Verba finit → Subordinating Conjunction.</td>
+            </tr>
+            <tr>
+              <td><strong>Preposition</strong><br>vs<br><strong>Conjunction (Komparatif/Peran)</strong></td>
+              <td><em>Like</em> = mirip dengan (+ NP).<br><em>As</em> = dalam kapasitas/peran (+ NP).<br><em>“She works <span class="prep-hl">as</span> a nurse.”</em></td>
+              <td><em>As</em> = konjungsi pembuka klausa cara/alasan.<br><em>“People who sleep like a baby <span class="prep-hl">does</span>…”</em> (klausa S+V).</td>
+              <td>Jangan tukar <em>like</em> (kemiripan) dengan <em>as</em> (profesi/peran). <em>“Works like a nurse”</em> bermakna seolah-olah perawat, bukan berprofesi perawat.</td>
+            </tr>
+            <tr>
+              <td><strong>Preposition</strong><br>vs<br><strong>Adverb</strong></td>
+              <td>Wajib memiliki objek/komplemen di belakangnya.<br><em>“She walked <span class="prep-hl">up</span> the stairs.”</em></td>
+              <td>Berdiri sendiri memodifikasi verba tanpa objek benda.<br><em>“Prices went <span class="prep-hl">up</span>.”</em> / <em>“Come <span class="prep-hl">in</span>.”</em></td>
+              <td>Tanyakan “apa/siapa?” setelah kata tersebut. Jika tidak ada objek yang mengikutinya, kata tersebut adalah Adverb.</td>
+            </tr>
+            <tr>
+              <td><strong>Preposition</strong><br>vs<br><strong>Particle (Phrasal Verb)</strong></td>
+              <td>Menempel pada objeknya; tidak bisa pindah ke belakang objek.<br><em>“Look <span class="prep-hl">at</span> the report.”</em> → <em>“Look <span class="prep-hl">at</span> it.”</em></td>
+              <td>Mengubah makna inti verba; pada tipe separabel, objek pronomina wajib masuk di tengah.<br><em>“Look the word <span class="prep-hl">up</span>.”</em> → <em>“Look it <span class="prep-hl">up</span>.”</em></td>
+              <td>Uji Pronomina: jika <em>“it/them”</em> wajib diselipkan di tengah (<em>turn it down</em>), kata kecil itu adalah Particle, bukan Preposition.</td>
+            </tr>
+            <tr>
+              <td><strong>Preposition <em>to</em></strong><br>vs<br><strong>Infinitive Marker <em>to</em></strong></td>
+              <td>Diikuti oleh <strong>Noun</strong> atau <strong>Verb-ing (Gerund)</strong>.<br><em>“I look forward <span class="prep-hl">to</span> meeting you.”</em><br><em>“Be used <span class="prep-hl">to</span> getting up early.”</em></td>
+              <td>Diikuti oleh <strong>Base Verb (V1)</strong>.<br><em>“They decided <span class="prep-hl">to</span> move to London.”</em><br><em>“She refused <span class="prep-hl">to</span> pay.”</em></td>
+              <td><strong>Tes Substitusi Nomina:</strong> Ganti kata setelah <em>to</em> dengan <em>“the trip / this”</em>. Jika berterima (<em>look forward to the trip</em>), maka <em>to</em> = Preposisi → wajib pakai <strong>-ing</strong>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INTERACTIVE LAB 1: CATEGORY DISAMBIGUATOR -->
+      <div class="lab-panel" style="margin-top: var(--space-lg);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <div>
+            <span class="tag tag-petrol">Lab Interaktif 01</span>
+            <h3 class="sub-title" style="margin-top:var(--space-xs); margin-bottom:0;">Penguji Kategori Kata dalam Konteks Nyata</h3>
+          </div>
+          <span class="dossier-meta" id="cat-lab-counter">Kasus 1 dari 6</span>
+        </div>
+
+        <div class="lab-sentence-display" id="cat-lab-sentence">Memuat kalimat…</div>
+
+        <div class="option-grid" id="cat-lab-options"></div>
+
+        <div class="feedback-box" id="cat-lab-feedback" aria-live="polite"></div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:var(--space-md); gap:var(--space-sm); flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary" onclick="prevCategoryCase()">Kasus Sebelumnya</button>
+          <button type="button" class="btn btn-primary" onclick="nextCategoryCase()">Kasus Berikutnya</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PILAR II: SINTAKSIS PREPOSITIONAL PHRASE -->
+    <section id="pilar-2" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Pilar II</span>
+          <span class="dossier-meta">Sintaksis Prepositional Phrase · Aspek Pendalaman 2</span>
+        </div>
+      </div>
+      <h2 class="section-title">Dari Head hingga Ambiguitas: Bedah Struktur Prepositional Phrase</h2>
+      <p class="section-deck">Memahami siapa menjadi induk (<em>Head</em>), apa yang melengkapinya (<em>Complement</em>), dan ke mana frasa preposisi menempel (<em>PP Attachment</em>) mencegah kesalahan kesesuaian subjek-verba serta kalimat ganda makna.</p>
+
+      <div class="split-editorial">
+        <div class="figure-card">
+          <span class="index-num">Anatomi Internal</span>
+          <h3 class="sub-title" style="margin-top:var(--space-sm);">Head of PP &amp; Prepositional Complement</h3>
+          <p class="prose">Sebuah <em>Prepositional Phrase</em> (PP) dibangun dari dua unsur inti: <strong>Head (P)</strong> dan <strong>Prepositional Complement</strong>. Berbeda dengan kesalahpahaman umum, komplemen preposisi bukan hanya Noun Phrase.</p>
+          <div class="formula-box">PP = Head (Preposition) + Complement (NP | Gerund | Wh-clause | PP)</div>
+          <div class="example-pair">
+            <div class="ex-good"><span class="mark-ok">✓</span> <strong>Aturan Subjek Emas:</strong> <em>“A <u>box</u> [of magazines] <strong>is</strong> under the stairs.”</em><br><span style="font-size:0.875rem; color:var(--on-surface-variant);">Objek preposisi (<em>magazines</em>) <strong>tidak pernah</strong> menjadi subjek verba. Verba mengikuti head noun <em>box</em> (tunggal → <em>is</em>). Demikian juga: <em>“Each of the billion people <strong>has</strong> a reason.”</em></span></div>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <span class="index-num">Pembeda Fungsi</span>
+          <h3 class="sub-title" style="margin-top:var(--space-sm);">Complement vs Adjunct dalam Kalimat</h3>
+          <p class="prose"><strong>Complement</strong> bersifat wajib untuk menuntaskan makna kata sebelumnya. <strong>Adjunct</strong> bersifat opsional (keterangan waktu/tempat/cara) dan bisa dipindah atau dihapus tanpa merusak inti makna.</p>
+          <div class="example-pair">
+            <div class="ex-good"><span class="mark-ok">COMP</span> <em>“The press criticised the minister <strong>for the delay</strong>.”</em> (Wajib melengkapi pola <em>criticise X for Y</em>).</div>
+            <div class="ex-good"><span class="mark-ok">ADJ</span> <em>“The students studied <strong>in the library</strong> <strong>in the afternoon</strong>.”</em> (Opsional; urutan umum: <em>Place</em> sebelum <em>Time</em>).</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-title" style="margin-top:var(--space-xl);">Empat Peran Sintaksis PP: Modifier vs Complement</h3>
+      <div class="card-grid-2">
+        <div class="figure-card">
+          <span class="tag tag-petrol">01 · Modifier dalam NP</span>
+          <h4 style="margin:var(--space-xs) 0; font-family:var(--font-headline); font-size:1.15rem;">PP sebagai Postmodifier Nomina</h4>
+          <p style="margin:0; font-size:0.9375rem;">Menempel tepat setelah <em>head noun</em> untuk membatasi atau mendeskripsikan nomina tersebut (berfungsi seperti adjektiva).</p>
+          <div class="example-pair">
+            <div class="ex-good"><span class="mark-ok">✓</span> <em>“Please buy the scarf <span class="prep-hl">with dots</span>.”</em> (= <em>dotted scarf</em>)</div>
+            <div class="ex-good"><span class="mark-ok">✓</span> <em>“The man <span class="prep-hl">on the radio</span> has a calm voice.”</em></div>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <span class="tag tag-petrol">02 · Verb Complement</span>
+          <h4 style="margin:var(--space-xs) 0; font-family:var(--font-headline); font-size:1.15rem;">PP sebagai Komplemen Verba</h4>
+          <p style="margin:0; font-size:0.9375rem;">Verba intransitif/preposisional atau <em>phrasal verb</em> menuntut PP tertentu agar maknanya tidak runtuh.</p>
+          <div class="example-pair">
+            <div class="ex-good"><span class="mark-ok">✓</span> <em>“Success depends <span class="prep-hl">on consistent practice</span>.”</em></div>
+            <div class="ex-good"><span class="mark-ok">✓</span> <em>“High fees prevent students <span class="prep-hl">from studying</span>.”</em></div>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <span class="tag tag-petrol">03 · Adjective Complement</span>
+          <h4 style="margin:var(--space-xs) 0; font-family:var(--font-headline); font-size:1.15rem;">PP sebagai Komplemen Adjektiva</h4>
+          <p style="margin:0; font-size:0.9375rem;">Hadir langsung di samping adjektiva predikatif. Bedakan dari klausa keterangan waktu yang memodifikasi verba <em>be</em>.</p>
+          <div class="example-pair">
+            <div class="ex-good"><span class="mark-ok">✓</span> <em>“I was happy <span class="prep-hl">about my promotion</span>.”</em> (Melengkapi <em>happy</em>)</div>
+            <div class="ex-bad"><span class="mark-no">!</span> <em>“I was happy when I was promoted.”</em> (Bukan Adj Complement, melainkan Adverb Clause yang memodifikasi <em>was</em>).</div>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <span class="tag tag-petrol">04 · Noun Complement</span>
+          <h4 style="margin:var(--space-xs) 0; font-family:var(--font-headline); font-size:1.15rem;">PP sebagai Komplemen Nomina</h4>
+          <p style="margin:0; font-size:0.9375rem;">Berbeda dengan modifier biasa, komplemen diperlukan untuk melengkapi makna inti nomina abstrak agar pembaca mengerti rujukannya.</p>
+          <div class="example-pair">
+            <div class="ex-good"><span class="mark-ok">✓</span> <em>“A <span class="prep-hl">rise in inflation</span> is likely.”</em> (Tanpa <em>in inflation</em>, makna tidak tuntas).</div>
+            <div class="ex-good"><span class="mark-ok">✓</span> <em>“His <span class="prep-hl">devotion to his family</span> is admirable.”</em></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 2: PP ATTACHMENT & STRUCTURAL AMBIGUITY -->
+      <div class="lab-panel" style="margin-top: var(--space-lg);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:var(--space-md);">
+          <div>
+            <span class="tag tag-petrol">Lab Interaktif 02</span>
+            <h3 class="sub-title" style="margin-top:var(--space-xs); margin-bottom:var(--space-xs);">Visualisasi Multiple PP Attachment &amp; Structural Ambiguity</h3>
+            <p style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);">Ketika lebih dari satu PP berderet, ke simpul mana PP menempel? Pilih skenario kalimat dan ubah mode penempelan (<em>attachment</em>) untuk melihat perbedaan pohon sintaksis dan maknanya.</p>
+          </div>
+        </div>
+
+        <div class="control-row" style="margin-top:var(--space-md);">
+          <button type="button" class="btn btn-secondary btn-chip" id="att-case-0" aria-pressed="true" onclick="selectAttachmentCase(0)">Kasus A: Ambiguitas VP vs NP</button>
+          <button type="button" class="btn btn-secondary btn-chip" id="att-case-1" aria-pressed="false" onclick="selectAttachmentCase(1)">Kasus B: Multiple Nested PP</button>
+          <button type="button" class="btn btn-secondary btn-chip" id="att-case-2" aria-pressed="false" onclick="selectAttachmentCase(2)">Kasus C: Kalimat Akademik IELTS</button>
+        </div>
+
+        <div class="control-row" id="att-mode-controls" style="margin-top:var(--space-sm);">
+          <button type="button" class="btn btn-secondary btn-chip" id="att-mode-high" aria-pressed="true" onclick="setAttachmentMode('high')">High Attachment (Menempel ke Verb / VP)</button>
+          <button type="button" class="btn btn-secondary btn-chip" id="att-mode-low" aria-pressed="false" onclick="setAttachmentMode('low')">Low Attachment (Menempel ke Noun / NP)</button>
+        </div>
+
+        <div class="svg-frame" style="margin-top:var(--space-md);">
+          <svg id="pp-tree-svg" class="syntax-svg" viewBox="0 0 740 270" role="img" aria-label="Diagram pohon sintaksis PP attachment"></svg>
+        </div>
+
+        <div class="aside-box" style="margin-top:var(--space-md);" id="att-explanation"></div>
+      </div>
+    </section>
+
+    <!-- 15 TOPIK ESENSIAL PREPOSISI LANJUTAN -->
+    <section id="topik-15" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Katalog 15 Topik</span>
+          <span class="dossier-meta">Materi Lanjutan Terpadu · Topik 01–15</span>
+        </div>
+        <span class="dossier-meta" id="module-count-label">Menampilkan 15 dari 15 topik</span>
+      </div>
+      <h2 class="section-title">Lima Belas Topik Lanjutan Preposisi &amp; Struktur Akademik</h2>
+      <p class="section-deck">Seluruh lima belas topik inti disusun sistematis lengkap dengan pola struktur, perbandingan contoh tepat vs keliru, dan variasi register.</p>
+
+      <div class="lab-panel" style="padding:var(--space-md) var(--space-lg);">
+        <div class="control-row">
+          <div class="input-group">
+            <label class="input-label" for="topic-search">Cari kata kunci atau preposisi (mis. wh-clause, despite, nominalisation)</label>
+            <input type="text" id="topic-search" class="text-input" placeholder="Ketik kata kunci…" oninput="filterModules()">
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs);">
+            <button type="button" class="btn btn-secondary btn-chip" data-filter="all" aria-pressed="true" onclick="setModuleFilter('all', this)">Semua (15)</button>
+            <button type="button" class="btn btn-secondary btn-chip" data-filter="struktur" aria-pressed="false" onclick="setModuleFilter('struktur', this)">Komplemen &amp; Frasa</button>
+            <button type="button" class="btn btn-secondary btn-chip" data-filter="kesalahan" aria-pressed="false" onclick="setModuleFilter('kesalahan', this)">Omission &amp; Insertion</button>
+            <button type="button" class="btn btn-secondary btn-chip" data-filter="relasi" aria-pressed="false" onclick="setModuleFilter('relasi', this)">Variasi &amp; Relasi</button>
+            <button type="button" class="btn btn-secondary btn-chip" data-filter="akademik" aria-pressed="false" onclick="setModuleFilter('akademik', this)">Akademik &amp; Wacana</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modules-grid" id="modules-grid"></div>
+      <div class="aside-box" id="modules-empty" style="display:none; margin-top:var(--space-md);">
+        <p class="aside-box-title">Tidak Ada Topik yang Cocok</p>
+        <p style="margin:0 0 var(--space-sm);">Tidak ditemukan topik untuk kata kunci tersebut. Bersihkan pencarian untuk menampilkan kembali seluruh 15 topik.</p>
+        <button type="button" class="btn btn-secondary" onclick="resetModuleFilters()">Tampilkan Semua 15 Topik</button>
+      </div>
+    </section>
+
+    <!-- PILAR III: PENGGUNAAN DALAM IELTS -->
+    <section id="pilar-3" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Pilar III</span>
+          <span class="dossier-meta">Presisi IELTS Writing Task 1 &amp; Task 2 · Aspek Pendalaman 3</span>
+        </div>
+      </div>
+      <h2 class="section-title">Preposisi Data &amp; Kolokasi Argumen pada IELTS Band 7+</h2>
+      <p class="section-deck">Dalam Academic Task 1, salah memilih antara <em>to</em> dan <em>by</em> mengubah angka tren sepenuhnya. Dalam Task 2, rantai kolokasi seperti <em>result in</em> vs <em>result from</em> menentukan logika sebab-akibat.</p>
+
+      <!-- Task 1 Interactive Annotated Chart -->
+      <div class="figure-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:var(--space-md);">
+          <div>
+            <span class="tag tag-petrol">IELTS Academic Task 1 · Grafik Beranotasi</span>
+            <h3 class="sub-title" style="margin-top:var(--space-xs); margin-bottom:0.2rem;">Peta Preposisi Tren: Angka, Selisih, dan Bingkai Waktu</h3>
+            <p style="margin:0; font-size:0.92rem; color:var(--on-surface-variant);">Klik salah satu kategori preposisi di bawah untuk menyorot posisi eksaknya pada kurva data (2010–2025).</p>
+          </div>
+          <div class="control-row">
+            <button type="button" class="btn btn-secondary btn-chip" id="t1-btn-all" aria-pressed="true" onclick="highlightTask1('all')">Semua Penanda</button>
+            <button type="button" class="btn btn-secondary btn-chip" id="t1-btn-range" aria-pressed="false" onclick="highlightTask1('range')">from … to … / stood at</button>
+            <button type="button" class="btn btn-secondary btn-chip" id="t1-btn-delta" aria-pressed="false" onclick="highlightTask1('delta')">increase in / of / by</button>
+            <button type="button" class="btn btn-secondary btn-chip" id="t1-btn-time" aria-pressed="false" onclick="highlightTask1('time')">at the beginning / by the end / over / throughout</button>
+          </div>
+        </div>
+
+        <div class="svg-frame" style="margin-top:var(--space-md); border:none; padding:var(--space-xs) 0;">
+          <svg id="task1-chart-svg" class="chart-svg" viewBox="0 0 740 310" role="img" aria-label="Grafik tren IELTS Task 1 beranotasi preposisi"></svg>
+        </div>
+
+        <div class="card-grid-2" style="margin-top:var(--space-md);">
+          <div class="aside-box">
+            <p class="aside-box-title">Distingsi Wajib Task 1: in vs of vs by vs to</p>
+            <ul style="margin:0; padding-left:1.2rem; font-size:0.9375rem;">
+              <li><strong>increase in + [topik yang naik]:</strong> <em>“There was a sharp increase <strong>in</strong> university enrolment.”</em></li>
+              <li><strong>increase of + [besaran angka pada nomina]:</strong> <em>“There was an increase <strong>of</strong> 30% between 2010 and 2020.”</em> (BUKAN <em>✗ increase by 30%</em> setelah nomina).</li>
+              <li><strong>increase by + [besaran selisih pada verba]:</strong> <em>“Enrolment increased <strong>by</strong> 30 percentage points.”</em></li>
+              <li><strong>increase from X to Y:</strong> Menandai titik awal dan titik akhir: <em>“rose <strong>from</strong> 20% <strong>to</strong> 50%.”</em></li>
+            </ul>
+          </div>
+          <div class="aside-box">
+            <p class="aside-box-title">Penanda Waktu Grafik Task 1</p>
+            <ul style="margin:0; padding-left:1.2rem; font-size:0.9375rem;">
+              <li><strong>at the beginning (of the period):</strong> Mematok angka pembuka pada tahun awal (2010: <em>stood at 20%</em>).</li>
+              <li><strong>by the end (of the period):</strong> Menunjukkan capaian kumulatif paling lambat pada tahun akhir (2025: <em>had reached 62%</em>).</li>
+              <li><strong>over the period:</strong> Melintasi rentang waktu tren (<em>grew steadily <strong>over</strong> the 15-year period</em>).</li>
+              <li><strong>throughout the period:</strong> Konsisten dari awal hingga akhir tanpa putus (<em>remained higher than Region B <strong>throughout</strong> the period</em>).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task 2 Collocation Matrix -->
+      <h3 class="sub-title" style="margin-top:var(--space-xl);">Kolokasi Kritis IELTS Writing Task 2</h3>
+      <div class="table-wrap">
+        <table class="dossier-table">
+          <thead>
+            <tr>
+              <th>Kolokasi Akademik</th>
+              <th>Arah Logika / Makna</th>
+              <th>Kalimat Model Band 8</th>
+              <th>Kesalahan Band 6 yang Harus Dihindari</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>account for</strong></td>
+              <td>Menyumbang porsi (Task 1) / menjelaskan alasan (Task 2)</td>
+              <td><em>“Transport <strong>accounts for</strong> nearly a quarter of carbon emissions.”</em></td>
+              <td>✗ <em>accounts of 25%</em> / ✗ <em>accounts 25%</em> (tanpa <em>for</em>)</td>
+            </tr>
+            <tr>
+              <td><strong>contribute to</strong></td>
+              <td>Turut menyebabkan / menyumbang terhadap suatu hasil</td>
+              <td><em>“A variety of factors <strong>contribute to</strong> urban congestion.”</em></td>
+              <td>✗ <em>contribute for obesity</em></td>
+            </tr>
+            <tr>
+              <td><strong>result in</strong> vs <strong>result from</strong></td>
+              <td><strong>in</strong> = Sebab → Akibat<br><strong>from</strong> = Akibat ← Sebab</td>
+              <td><em>“Industrial pollution <strong>results in</strong> respiratory illness.”</em><br><em>“Respiratory illness <strong>results from</strong> industrial pollution.”</em></td>
+              <td>✗ <em>result to illness</em> (tidak pernah memakai <em>to</em>)</td>
+            </tr>
+            <tr>
+              <td><strong>access to</strong></td>
+              <td>Nomina: akses menuju layanan/fasilitas</td>
+              <td><em>“Many rural children still lack <strong>access to</strong> quality education.”</em></td>
+              <td>✗ <em>lack of access of education</em></td>
+            </tr>
+            <tr>
+              <td><strong>demand for</strong></td>
+              <td>Nomina: permintaan/kebutuhan akan sesuatu</td>
+              <td><em>“There is a growing <strong>demand for</strong> renewable energy.”</em></td>
+              <td>✗ <em>demand of renewable energy</em></td>
+            </tr>
+            <tr>
+              <td><strong>impact on</strong></td>
+              <td>Nomina: dampak terhadap sesuatu</td>
+              <td><em>“Social media has a profound <strong>impact on</strong> teenagers.”</em></td>
+              <td>✗ <em>impact of health</em> / ✗ <em>effect in teenagers</em></td>
+            </tr>
+            <tr>
+              <td><strong>investment in</strong></td>
+              <td>Nomina: penanaman modal/dana di bidang tertentu</td>
+              <td><em>“Public <strong>investment in</strong> infrastructure brings long-term benefits.”</em></td>
+              <td>✗ <em>invest on education</em> / ✗ <em>investment for</em></td>
+            </tr>
+            <tr>
+              <td><strong>compared with / to</strong><br>vs <strong>in contrast to</strong></td>
+              <td><em>compared with/to</em> = membandingkan nilai<br><em>in contrast to</em> = mengontraskan dua kubu</td>
+              <td><em>“Costs rose <strong>compared with</strong> last year.”</em><br><em>“<strong>In contrast to</strong> private schools, public institutions rely on state funds.”</em></td>
+              <td>✗ <em>compared than last year</em> / ✗ <em>in contrast with</em> (hati-hati: <em>in contrast to</em> jauh lebih standar)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- LABORATORIUM DIAGNOSTIK & UJI KALIBRASI -->
+    <section id="lab-diagnostik" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Uji Kalibrasi</span>
+          <span class="dossier-meta">Diagnostik Kesalahan IELTS · Tersimpan Otomatis</span>
+        </div>
+        <span class="dossier-meta" id="quiz-score-summary">Skor: 0 / 10</span>
+      </div>
+      <h2 class="section-title">Laboratorium Perbaikan Kalimat: Ubah Kesalahan Band 6 ke Band 8</h2>
+      <p class="section-deck">Setiap butir diambil dari pola kesalahan paling persisten: <em>preposition omission</em>, <em>insertion</em>, <em>to + -ing</em>, <em>wh-clause</em>, hingga presisi data Task 1. Progres Anda tersimpan otomatis selama sesi berlangsung.</p>
+
+      <div class="lab-panel">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <span class="index-num" id="quiz-q-badge">Soal 01 / 10</span>
+          <span class="tag" id="quiz-q-category">Dependent Preposition</span>
+        </div>
+
+        <div class="quiz-progress-track" aria-hidden="true">
+          <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+        </div>
+
+        <p style="font-weight:600; color:var(--on-surface-variant); margin:0 0 var(--space-xs); font-size:0.9rem;">Perbaiki atau pilih versi kalimat yang akurat secara sintaksis dan kolokasi:</p>
+        <div class="lab-sentence-display" id="quiz-prompt">Memuat soal…</div>
+
+        <div style="display:flex; flex-direction:column; gap:var(--space-sm);" id="quiz-options"></div>
+
+        <div class="feedback-box" id="quiz-feedback" aria-live="polite"></div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:var(--space-lg); gap:var(--space-sm); flex-wrap:wrap;">
+          <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary" onclick="prevQuizQuestion()">Sebelumnya</button>
+            <button type="button" class="btn btn-primary" onclick="nextQuizQuestion()">Soal Berikutnya</button>
+          </div>
+          <button type="button" class="btn btn-secondary" id="reset-quiz-btn" onclick="handleResetQuiz(this)">Atur Ulang Skor</button>
+        </div>
+      </div>
+
+      <details class="dossier-details" style="margin-top:var(--space-md);">
+        <summary>Lihat Ringkasan Audit 10 Kesalahan yang Paling Sering Menggerus Skor Writing</summary>
+        <div class="table-wrap" style="margin-top:var(--space-md);">
+          <table class="dossier-table">
+            <thead>
+              <tr>
+                <th>Versi Keliru (Band 6)</th>
+                <th>Versi Akurat (Band 8)</th>
+                <th>Prinsip Kaidah</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><em>We discussed about the plan.</em></td><td><em>We discussed the plan.</em></td><td><em>Discuss</em> adalah verba transitif langsung (tanpa <em>about</em>).</td></tr>
+              <tr><td><em>Despite of the rain, we went out.</em></td><td><em>Despite the rain, we went out.</em></td><td><em>Despite</em> tidak memakai <em>of</em> (hanya <em>in spite of</em>).</td></tr>
+              <tr><td><em>I look forward to meet you.</em></td><td><em>I look forward to meeting you.</em></td><td><em>To</em> adalah preposisi sehingga wajib diikuti Gerund (<em>-ing</em>).</td></tr>
+              <tr><td><em>According to me, fees are high.</em></td><td><em>In my opinion, fees are high.</em></td><td><em>According to</em> merujuk sumber pihak luar, bukan diri sendiri.</td></tr>
+              <tr><td><em>The price rose with 5%.</em></td><td><em>The price rose by 5%.</em></td><td>Besaran selisih perubahan memakai <em>by</em>, bukan <em>with</em>.</td></tr>
+              <tr><td><em>There is no solution of this problem.</em></td><td><em>There is no solution to this problem.</em></td><td>Kolokasi tetap: <em>a solution to</em>, <em>access to</em>, <em>an answer to</em>.</td></tr>
+              <tr><td><em>Many schools lack of resources.</em></td><td><em>Many schools lack resources.</em></td><td>Verba <em>lack</em> tanpa <em>of</em>; nomina <em>a lack of</em> memakai <em>of</em>.</td></tr>
+              <tr><td><em>She arrived to London on 2019.</em></td><td><em>She arrived in London in 2019.</em></td><td><em>Arrive in</em> (kota/negara) + <em>in</em> (tahun).</td></tr>
+              <tr><td><em>The man for who I waited left.</em></td><td><em>The man for whom I waited left.</em></td><td>Setelah preposisi hanya boleh <em>whom</em> atau <em>which</em>.</td></tr>
+              <tr><td><em>A box of magazines are here.</em></td><td><em>A box of magazines is here.</em></td><td>Objek preposisi (<em>magazines</em>) bukan subjek; verba ikut <em>box</em>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <!-- CATATAN SUMBER -->
+    <footer class="aside-box">
+      <p class="aside-box-title">Sumber Rujukan Materi</p>
+      <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">Seluruh kaidah sintaksis, tabel kolokasi, dan contoh kalimat pada dossier ini disintesis dari materi rujukan pengguna: <em>Review Grammar &amp; Prepositional Phrase</em> (Grammar Monster &amp; Langeek), <em>Betty Azar: Understanding and Using English Grammar</em>, <em>From Grammar to Band 7+</em>, <em>IELTS Academic: From Accurate to Natural</em>, <em>IELTS Grammar Sheet 08 (Prepositions)</em>, <em>Sheet 09 (Collocations &amp; Phrasal Verbs)</em>, <em>Sheet 14 (Nominalisation)</em>, <em>Improve Your Grammar: The Essentials</em>, serta <em>Grammar Guide</em>.</p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA LAYER (Template literals strictly used for apostrophe safety)
+    // =========================================================================
+
+    const categoryCases = [
+      {
+        sentenceHTML: `I look forward <span class="target-word-badge">to</span> meeting the research team next week.`,
+        target: `to`,
+        options: [`Preposition`, `Infinitive Marker`, `Adverb`, `Subordinating Conjunction`, `Particle`],
+        correct: `Preposition`,
+        explanation: `Di sini <em>to</em> adalah <strong>Preposition</strong>, bukan penanda infinitif. Buktinya, Anda bisa mengganti <em>meeting the team</em> dengan nomina (<em>"look forward to the meeting"</em>). Karena preposisi wajib diikuti objek nomina atau Gerund, kata kerjanya harus <strong>meeting</strong> (bukan <em>meet</em>).`
+      },
+      {
+        sentenceHTML: `She listened carefully <span class="target-word-badge">while</span> the lecturer explained the syntax tree.`,
+        target: `while`,
+        options: [`Preposition`, `Infinitive Marker`, `Adverb`, `Subordinating Conjunction`, `Particle`],
+        correct: `Subordinating Conjunction`,
+        explanation: `<em>While</em> diikuti oleh klausa lengkap bersubjek dan berpredikat (<em>the lecturer explained…</em>), sehingga ia berperan sebagai <strong>Subordinating Conjunction</strong>. Jika diikuti frasa benda seperti <em>"the lecture"</em>, barulah kita memakai preposisi <em>during</em>.`
+      },
+      {
+        sentenceHTML: `The analyst looked the unfamiliar idiom <span class="target-word-badge">up</span> in the corpus.`,
+        target: `up`,
+        options: [`Preposition`, `Infinitive Marker`, `Adverb`, `Subordinating Conjunction`, `Particle`],
+        correct: `Particle`,
+        explanation: `<em>Up</em> di sini adalah <strong>Particle</strong> dari phrasal verb separabel <em>look up</em> (= mencari informasi). Perhatikan bahwa <em>up</em> bisa berada setelah objek (<em>looked the idiom up</em>) dan tidak membentuk frasa preposisi dengan <em>the unfamiliar idiom</em>.`
+      },
+      {
+        sentenceHTML: `Tuition fees and living costs went <span class="target-word-badge">up</span> sharply last year.`,
+        target: `up`,
+        options: [`Preposition`, `Infinitive Marker`, `Adverb`, `Subordinating Conjunction`, `Particle`],
+        correct: `Adverb`,
+        explanation: `Kata <em>up</em> pada <em>went up</em> tidak memiliki objek nomina di belakangnya (<em>sharply</em> dan <em>last year</em> adalah keterangan cara dan waktu), sehingga ia berfungsi sebagai <strong>Adverb</strong> (atau partikel intransitif tanpa komplemen NP).`
+      },
+      {
+        sentenceHTML: `Always fasten your seat belt <span class="target-word-badge">before</span> starting the engine.`,
+        target: `before`,
+        options: [`Preposition`, `Infinitive Marker`, `Adverb`, `Subordinating Conjunction`, `Particle`],
+        correct: `Preposition`,
+        explanation: `<em>Before</em> diikuti langsung oleh Gerund/participle phrase <em>starting the engine</em> (bukan klausa S+V finit), sehingga dalam fungsi ini <em>before</em> bertindak sebagai <strong>Preposition</strong>. Bandingkan dengan <em>"before I start the engine"</em> di mana <em>before</em> menjadi Subordinating Conjunction.`
+      },
+      {
+        sentenceHTML: `Governments decided <span class="target-word-badge">to</span> allocate more funding to public schools.`,
+        target: `to`,
+        options: [`Preposition`, `Infinitive Marker`, `Adverb`, `Subordinating Conjunction`, `Particle`],
+        correct: `Infinitive Marker`,
+        explanation: `Verba <em>decide</em> mengambil komplemen infinitif (<em>decide + to + V1</em>). Tes substitusi nomina gagal di sini (✗ <em>"decided to the allocation"</em>), dan verba setelahnya berbentuk dasar (<em>allocate</em>), membuktikan <em>to</em> pertama adalah <strong>Infinitive Marker</strong> (sedangkan <em>to</em> sebelum <em>public schools</em> adalah preposisi).`
+      }
+    ];
+
+    const attachmentCases = [
+      {
+        title: `The researcher observed the patient with a high-resolution microscope.`,
+        hasAmbiguity: true,
+        highLabel: `High Attachment (PP menempel ke Verb "observed")`,
+        lowLabel: `Low Attachment (PP menempel ke Noun "the patient")`,
+        highMeaning: `<strong>Makna High Attachment (VP-modifier):</strong> Peneliti menggunakan mikroskop beresolusi tinggi sebagai <em>alat</em> untuk mengamati pasien. PP <em>"with a high-resolution microscope"</em> berfungsi sebagai Adverbial Adjunct of Instrument yang memodifikasi verba <em>observed</em>.`,
+        lowMeaning: `<strong>Makna Low Attachment (NP-modifier):</strong> Peneliti mengamati pasien yang sedang <em>membawa/memiliki</em> mikroskop beresolusi tinggi. PP <em>"with a high-resolution microscope"</em> berfungsi sebagai Postmodifier Adjectival di dalam Noun Phrase <em>the patient</em>.`,
+        nodes: {
+          root: `S (Clause)`,
+          subj: `NP: The researcher`,
+          verb: `V: observed`,
+          obj: `NP: the patient`,
+          pp: `PP: with a high-resolution microscope`
+        }
+      },
+      {
+        title: `A raisin dropped in a glass of fresh champagne bounces from the bottom to the top.`,
+        hasAmbiguity: false,
+        fixedMeaning: `<strong>Struktur Nested PP (PP Bertingkat — Grammar Monster):</strong> Perhatikan bagaimana PP dapat bersarang di dalam PP lain! Frasa <em>"in a glass [of fresh champagne]"</em> adalah Adverbial PP yang menempel ke verba <em>dropped</em>, dan di dalamnya terdapat NP-modifier PP <em>"of fresh champagne"</em> yang menjelaskan <em>glass</em>. Sementara di predikat utama, <em>"from the bottom"</em> dan <em>"to the top"</em> menjadi Adverbial PP berpasangan bagi <em>bounces</em>.`,
+        nodes: {
+          root: `S: A raisin [dropped in a glass of fresh champagne] bounces…`,
+          subj: `NP + Participle: A raisin dropped in [NP: a glass [PP: of fresh champagne]]`,
+          verb: `V: bounces`,
+          obj: `PP1 (Asal): from the bottom`,
+          pp: `PP2 (Tujuan): to the top`
+        }
+      },
+      {
+        title: `The report analysed the impact of social media on teenagers in urban schools.`,
+        hasAmbiguity: true,
+        highLabel: `High Attachment ("in urban schools" → lokasi "analysed" / konteks keseluruhan)`,
+        lowLabel: `Low Attachment ("in urban schools" → membatasi "teenagers")`,
+        highMeaning: `<strong>High Attachment (Klausa/Konteks Penelitian):</strong> Di lingkungan sekolah perkotaan, laporan tersebut menganalisis dampak media sosial pada remaja secara umum (lokasi pelaksanaan studi atau bingkai klausa).`,
+        lowMeaning: `<strong>Low Attachment (Pembatas Nomina "teenagers"):</strong> Laporan menganalisis dampak media sosial khususnya pada <em>kelompok remaja yang bersekolah di wilayah perkotaan</em>. Sementara <em>"of social media"</em> dan <em>"on teenagers"</em> adalah Noun Complement berantai bagi head noun <em>impact</em>.`,
+        nodes: {
+          root: `S (Academic Clause)`,
+          subj: `NP: The report`,
+          verb: `V: analysed`,
+          obj: `NP: the impact [of social media] [on teenagers]`,
+          pp: `PP3: in urban schools`
+        }
+      }
+    ];
+
+    const fifteenModules = [
+      {
+        num: `01`,
+        cat: `struktur`,
+        catLabel: `Komplemen & Frasa`,
+        title: `Preposition Complement Types`,
+        formula: `P + [ NP | Gerund (-ing) | Wh-clause | Adv/PP ]`,
+        desc: `Komplemen preposisi tidak terbatas pada kata benda (NP). Dalam wacana akademik, preposisi kerap mengambil bentuk kata kerja <em>-ing</em> (gerund) atau klausa utuh setelahnya.`,
+        good: `She is interested <span class="prep-hl">in learning</span> languages; we are aware <span class="prep-hl">of what happened</span>.`,
+        bad: `She is interested <span class="prep-hl">in learn</span> languages.`
+      },
+      {
+        num: `02`,
+        cat: `struktur`,
+        catLabel: `Komplemen & Frasa`,
+        title: `Preposition + Wh-Clause`,
+        formula: `P + [ wh-word + Subject + Verb ] (urutan pernyataan)`,
+        desc: `Preposisi dapat langsung diikuti klausa tanya tidak langsung (<em>what, how, why, whether</em>). Kuncinya: pertahankan urutan Subjek + Verba (bukan inversi kalimat tanya).`,
+        good: `It depends <span class="prep-hl">on what they decide</span>. / We talked <span class="prep-hl">about how the policy works</span>.`,
+        bad: `It depends <span class="prep-hl">on what do they decide</span>.`
+      },
+      {
+        num: `03`,
+        cat: `struktur`,
+        catLabel: `Komplemen & Frasa`,
+        title: `Preposition + Infinitive (for + NP + to-V)`,
+        formula: `Noun/Adj + for + [Subject of Infinitive] + to-V`,
+        desc: `Preposisi umumnya menolak <em>to-infinitive</em> langsung, tetapi <strong>for</strong> berperan mengantarkan subjek bagi <em>to-infinitive</em>. Tanpa subjek perantara, nomina seperti <em>ability</em> atau <em>attempt</em> langsung mengambil <em>to-infinitive</em>.`,
+        good: `There is no reason <span class="prep-hl">for him to leave</span>. / Her ability <span class="prep-hl">to solve</span> problems is impressive.`,
+        bad: `There is no reason <span class="prep-hl">for to leave</span>.`
+      },
+      {
+        num: `04`,
+        cat: `struktur`,
+        catLabel: `Komplemen & Frasa`,
+        title: `Complex Prepositions (3+ Kata)`,
+        formula: `P + Noun + P + Complement (NP / -ing)`,
+        desc: `Rangkaian tiga kata yang berfungsi sebagai satu unit preposisi formal untuk kerangka argumen dan transisi IELTS Writing.`,
+        good: `<span class="prep-hl">In terms of</span> cost, <span class="prep-hl">with regard to</span> safety, <span class="prep-hl">on behalf of</span> staff, <span class="prep-hl">in addition to</span> fees.`,
+        bad: `<span class="prep-hl">In addition</span> fees, costs rose. (Tanpa <em>to</em>, <em>in addition</em> hanya adverbia penghubung kalimat).`
+      },
+      {
+        num: `05`,
+        cat: `struktur`,
+        catLabel: `Komplemen & Frasa`,
+        title: `Prepositional Verbs vs Phrasal Verbs`,
+        formula: `Prep Verb: V + P + Pron | Phrasal Separable: V + Pron + Particle`,
+        desc: `<em>Look at</em> adalah prepositional verb (tak terpisahkan; makna tetap). <em>Look up</em> adalah phrasal verb (makna baru = mencari; objek pronomina wajib diselipkan di tengah). Phrasal 3 kata (<em>come up with, put up with</em>) tidak pernah dipisah.`,
+        good: `She looked <span class="prep-hl">at it</span>. / She looked <span class="prep-hl">it up</span>. / We <span class="prep-hl">carried out</span> a survey.`,
+        bad: `She looked <span class="prep-hl">up it</span>. / Police <span class="prep-hl">looked at into</span> the case.`
+      },
+      {
+        num: `06`,
+        cat: `struktur`,
+        catLabel: `Komplemen & Frasa`,
+        title: `Multi-Word Prepositions (2 Kata)`,
+        formula: `Adv/Prep + Prep + NP`,
+        desc: `Gabungan dua kata yang bertindak sebagai satu preposisi gerak, batas, atau sumber rujukan: <em>out of, up to, away from, next to, because of, instead of, according to</em>.`,
+        good: `He walked <span class="prep-hl">out of</span> the room. / Prices rose <span class="prep-hl">up to</span> 15%. / <span class="prep-hl">According to</span> the report…`,
+        bad: `<span class="prep-hl">According to me</span>, it is wrong. (Gunakan <em>In my opinion</em> untuk pendapat pribadi).`
+      },
+      {
+        num: `07`,
+        cat: `kesalahan`,
+        catLabel: `Omission & Insertion`,
+        title: `Preposition Omission (Verba Tanpa Preposisi)`,
+        formula: `Transitive Verb + Direct Object (Ø Preposition)`,
+        desc: `Banyak pembelajar menyisipkan preposisi karena terpengaruh bahasa ibu atau padanan sinonimnya. Verba berikut wajib langsung diikuti objek: <em>discuss, mention, enter, reach, emphasise, marry, resemble, lack, attend</em>.`,
+        good: `We need to <span class="prep-hl">discuss the issue</span>. / Schools <span class="prep-hl">lack resources</span>. / Students <span class="prep-hl">attend lectures</span>.`,
+        bad: `We need to <span class="prep-hl">discuss about</span> the issue. / Many schools <span class="prep-hl">lack of</span> resources.`
+      },
+      {
+        num: `08`,
+        cat: `kesalahan`,
+        catLabel: `Omission & Insertion`,
+        title: `Preposition Insertion Errors`,
+        formula: `despite + NP (tanpa of) | return (tanpa back) | next/last + waktu (Ø)`,
+        desc: `Kesalahan menyisipkan preposisi tambahan yang dilarang secara gramatikal: <em>despite</em> (tidak pernah pakai <em>of</em>), <em>return</em> (sudah bermakna <em>come back</em>), <em>go home/abroad</em>, <em>except</em>, serta kata waktu dengan <em>this/last/next/every</em>.`,
+        good: `<span class="prep-hl">Despite the fact that</span> it rained… / He <span class="prep-hl">returned to</span> Dhaka. / See you <span class="prep-hl">next week</span>.`,
+        bad: `<span class="prep-hl">Despite of</span> the rain… / He <span class="prep-hl">returned back</span>. / I will see you <span class="prep-hl">in next week</span>.`
+      },
+      {
+        num: `09`,
+        cat: `relasi`,
+        catLabel: `Variasi & Relasi`,
+        title: `Preposition Alternation`,
+        formula: `different from/to/than | argument with/about`,
+        desc: `Sebagian kata menerima lebih dari satu preposisi. Ada yang bermakna sama (<em>compared with/to</em>, <em>article about/on</em>), ada pula yang mengubah makna rujukan (<em>argument with</em> orang vs <em>argument about</em> topik).`,
+        good: `It is <span class="prep-hl">different from</span> (atau <em>to/than</em>) the old method. / An <span class="prep-hl">argument with</span> Tom <span class="prep-hl">about</span> study habits.`,
+        bad: `It is <span class="prep-hl">different with</span> the old method. / Prices rose <span class="prep-hl">compared than</span> last year.`
+      },
+      {
+        num: `10`,
+        cat: `relasi`,
+        catLabel: `Variasi & Relasi`,
+        title: `Regional and Register Variation`,
+        formula: `BrE: at the weekend vs AmE: on the weekend | Formal: P + whom/which`,
+        desc: `Bahasa Inggris memiliki perbedaan konvensi geografis dan tingkat keformalan. Dalam register akademik formal, preposisi diletakkan di depan kata ganti penghubung (<em>pied-piping</em>), dan hanya <em>whom</em>, <em>which</em>, atau <em>whose</em> yang sah.`,
+        good: `BrE: <span class="prep-hl">at the weekend</span> · AmE: <span class="prep-hl">on the weekend</span>. / Formal: <em>a man <span class="prep-hl">for whom</span> everybody had respect.</em>`,
+        bad: `He was a man <span class="prep-hl">for who</span> / <span class="prep-hl">for that</span> everybody had respect.`
+      },
+      {
+        num: `11`,
+        cat: `relasi`,
+        catLabel: `Variasi & Relasi`,
+        title: `Temporal Relationships`,
+        formula: `for (durasi) | since (awal) | by (tenggat) | until (terus hingga)`,
+        desc: `Presisi waktu menuntut pembedaan ketat: <em>within</em> (sebelum batas berakhir) vs <em>in</em> (setelah jangka waktu dari sekarang); <em>throughout</em> (sepanjang penuh) vs <em>over</em> (selama tren berlangsung); <em>during</em> (+ nomina) vs <em>while</em> (+ klausa).`,
+        good: `Prices rose <span class="prep-hl">throughout the year</span>. / Reply <span class="prep-hl">within</span> two days. / Submit <span class="prep-hl">by</span> Friday.`,
+        bad: `Submit it <span class="prep-hl">until</span> Friday (untuk tenggat). / I have studied <span class="prep-hl">since</span> five years.`
+      },
+      {
+        num: `12`,
+        cat: `relasi`,
+        catLabel: `Variasi & Relasi`,
+        title: `Spatial and Abstract Relationships`,
+        formula: `beyond (melampaui) | beneath (di bawah) | across (permukaan) | throughout`,
+        desc: `Preposisi ruang meluas ke ranah abstrak dalam esai ilmiah: <em>beyond</em> (di luar jangkauan/nalar), <em>beneath</em> (di balik lapisan permukaan), <em>across</em> (melintasi sektor/wilayah), <em>between</em> (dua hal) vs <em>among</em> (tiga atau lebih).`,
+        good: `The issue is <span class="prep-hl">beyond</span> the scope of this study. / Coal lies <span class="prep-hl">beneath</span> the ground. / Popular <span class="prep-hl">among</span> teens.`,
+        bad: `The gap <span class="prep-hl">among</span> the two groups is widening. (Dua entitas wajib memakai <em>between</em>).`
+      },
+      {
+        num: `13`,
+        cat: `akademik`,
+        catLabel: `Akademik & Wacana`,
+        title: `Preposition in Nominalisation`,
+        formula: `Verb/Adj → Nominalised Head Noun + Dependent Prep`,
+        desc: `Saat mengubah verba menjadi nomina akademik (<em>implement → the implementation of the policy</em>), nomina baru mewajibkan preposisi pasangannya. Jaga kalimat tetap ringan (maksimal 1–2 frasa <em>of</em>) dan pastikan verba cocok dengan Head Noun pertama.`,
+        good: `<span class="prep-hl">The implementation of</span> the policy… / <span class="prep-hl">The increase in</span> prices <span class="prep-hl">has</span> worried families.`,
+        bad: `The increase in prices <span class="prep-hl">have</span> worried families. / <span class="prep-hl">The decision of cut</span> taxes.`
+      },
+      {
+        num: `14`,
+        cat: `akademik`,
+        catLabel: `Akademik & Wacana`,
+        title: `Preposition in Academic Collocations`,
+        formula: `access to | impact on | increase in | reliance on | solution to`,
+        desc: `Dalam IELTS, pasangan Noun/Verb/Adjective + Preposition dinilai pada kriteria <em>Lexical Resource</em> dan <em>Grammatical Accuracy</em>. Hafalkan sebagai satu kesatuan (<em>chunk</em>), bukan kata terpisah.`,
+        good: `Lack <span class="prep-hl">access to</span> healthcare; <span class="prep-hl">impact on</span> mental health; sharp <span class="prep-hl">increase in</span> crime; <span class="prep-hl">responsible for</span> the budget.`,
+        bad: `Access <span class="prep-hl">of</span> education; impact <span class="prep-hl">of</span> health; responsible <span class="prep-hl">of</span> the budget.`
+      },
+      {
+        num: `15`,
+        cat: `akademik`,
+        catLabel: `Akademik & Wacana`,
+        title: `Preposition in Information Structure`,
+        formula: `Pied-piping: NP + [Prep + which/whom] + S + V | Fronted PP`,
+        desc: `Preposisi mengatur fokus dan kohesi informasi: mengedepankan PP di awal kalimat memberi bingkai penekanan (<em>“In the coming months…”</em>), sedangkan <em>pied-piping</em> menjaga struktur klausa relatif formal tetap rapi tanpa akhir menggantung.`,
+        good: `<em>The issue <span class="prep-hl">with which</span> researchers are concerned…</em> / <em><span class="prep-hl">In contrast to</span> earlier findings, the data show…</em>`,
+        bad: `<em>The issue <span class="prep-hl">which</span> researchers are concerned <span class="prep-hl">with</span>…</em> (Kurang formal) / <em>The issue <span class="prep-hl">with that</span>…</em>`
+      }
+    ];
+
+    const quizQuestions = [
+      {
+        category: `Preposition Omission`,
+        prompt: `“In my essay, I will <span class="target-word-badge">discuss about</span> the causes of urban air pollution.”`,
+        options: [
+          `I will discuss the causes of urban air pollution.`,
+          `I will discuss on the causes of urban air pollution.`,
+          `I will discuss for the causes of urban air pollution.`,
+          `I will discuss with the causes of urban air pollution.`
+        ],
+        correctIdx: 0,
+        rationale: `Verba <strong>discuss</strong> mengambil objek langsung tanpa preposisi (tidak memakai <em>about</em>). Namun bentuk nominanya memakai <em>about</em>: <em>“have a discussion about…”</em>.`
+      },
+      {
+        category: `Preposition to + -ing`,
+        prompt: `“Most graduates are looking forward <span class="target-word-badge">to work</span> in multinational companies.”`,
+        options: [
+          `Most graduates are looking forward to worked in multinational companies.`,
+          `Most graduates are looking forward to working in multinational companies.`,
+          `Most graduates are looking forward for working in multinational companies.`,
+          `Most graduates are looking forward work in multinational companies.`
+        ],
+        correctIdx: 1,
+        rationale: `Dalam ungkapan <em>look forward to</em>, kata <strong>to</strong> adalah preposisi (terbukti bisa diikuti nomina: <em>look forward to the weekend</em>), sehingga kata kerja setelahnya wajib berbentuk Gerund (<strong>-ing</strong>).`
+      },
+      {
+        category: `Preposition Insertion`,
+        prompt: `“<span class="target-word-badge">Despite of</span> the government subsidies, tuition fees remained unaffordable.”`,
+        options: [
+          `Despite from the government subsidies, tuition fees remained unaffordable.`,
+          `In spite the government subsidies, tuition fees remained unaffordable.`,
+          `Despite the government subsidies, tuition fees remained unaffordable.`,
+          `Although the government subsidies, tuition fees remained unaffordable.`
+        ],
+        correctIdx: 2,
+        rationale: `<strong>Despite</strong> tidak pernah diikuti <em>of</em>. Gunakan <em>Despite + NP</em> atau <em>In spite of + NP</em>. Pilihan <em>Although</em> salah karena <em>although</em> wajib diikuti klausa lengkap (S+V).`
+      },
+      {
+        category: `Task 1 Data Preposition`,
+        prompt: `“Between 2015 and 2020, the cost of living saw an <span class="target-word-badge">increase by</span> 12 per cent.”`,
+        options: [
+          `…saw an increase of 12 per cent.`,
+          `…saw an increase to 12 per cent.`,
+          `…saw an increase in 12 per cent.`,
+          `…saw an increase at 12 per cent.`
+        ],
+        correctIdx: 0,
+        rationale: `Setelah <strong>nomina</strong> (<em>an increase</em>), besaran angka selisih memakai <strong>of</strong> (<em>an increase of 12%</em>). Gunakan <strong>by</strong> setelah <strong>verba</strong> (<em>increased by 12%</em>), dan <strong>in</strong> untuk menandai apa yang berubah (<em>an increase in the cost of living</em>).`
+      },
+      {
+        category: `Task 2 Causality`,
+        prompt: `“Severe traffic congestion often <span class="target-word-badge">results to</span> higher levels of air pollution.”`,
+        options: [
+          `…often results from higher levels of air pollution.`,
+          `…often results in higher levels of air pollution.`,
+          `…often results on higher levels of air pollution.`,
+          `…often results for higher levels of air pollution.`
+        ],
+        correctIdx: 1,
+        rationale: `Kemacetan adalah <em>sebab</em> dan polusi udara adalah <em>akibat</em>. Pola Sebab → Akibat wajib memakai <strong>result in</strong> (tidak pernah <em>result to</em>). Sebaliknya, <em>result from</em> bermakna “disebabkan oleh”.`
+      },
+      {
+        category: `Preposition + Wh-Clause`,
+        prompt: `“Long-term economic stability depends <span class="target-word-badge">on how do governments manage</span> public debt.”`,
+        options: [
+          `…depends on how governments manage public debt.`,
+          `…depends of how governments manage public debt.`,
+          `…depends on how do governments managing public debt.`,
+          `…depends about how governments manage public debt.`
+        ],
+        correctIdx: 0,
+        rationale: `Ada dua koreksi sekaligus: <em>depend</em> berpasangan dengan <strong>on</strong>, dan di dalam komplemen <em>wh-clause</em> urutan kata harus mengikuti pola pernyataan (Subjek + Verba: <em>how governments manage</em>), bukan urutan tanya.`
+      },
+      {
+        category: `Information Structure (Pied-Piping)`,
+        prompt: `“Climate change is an urgent issue <span class="target-word-badge">with that</span> policymakers must deal.”`,
+        options: [
+          `…an urgent issue with who policymakers must deal.`,
+          `…an urgent issue with which policymakers must deal.`,
+          `…an urgent issue of which policymakers must deal.`,
+          `…an urgent issue which policymakers must deal.`
+        ],
+        correctIdx: 1,
+        rationale: `Setelah preposisi (dalam <em>pied-piping</em> formal), bahasa Inggris baku hanya memperbolehkan <strong>which</strong> (benda/isu) atau <strong>whom</strong> (orang)—tidak pernah <em>that</em> atau <em>who</em>. Kolokasi verbanya adalah <em>deal with</em>.`
+      },
+      {
+        category: `Preposition in Nominalisation`,
+        prompt: `“There is an urgent <span class="target-word-badge">demand of</span> affordable housing in metropolitan cities.”`,
+        options: [
+          `There is an urgent demand to affordable housing…`,
+          `There is an urgent demand on affordable housing…`,
+          `There is an urgent demand for affordable housing…`,
+          `There is an urgent demand about affordable housing…`
+        ],
+        correctIdx: 2,
+        rationale: `Nomina hasil nominalisasi yang menunjukkan kebutuhan atau permintaan selalu berkolokasi dengan <strong>for</strong>: <em>demand for</em>, <em>need for</em>, <em>reason for</em>.`
+      },
+      {
+        category: `Temporal Precision`,
+        prompt: `“All applicants must submit their research proposals <span class="target-word-badge">until</span> Friday at 5 p.m.”`,
+        options: [
+          `…submit their research proposals by Friday at 5 p.m.`,
+          `…submit their research proposals since Friday at 5 p.m.`,
+          `…submit their research proposals during Friday at 5 p.m.`,
+          `…submit their research proposals for Friday at 5 p.m.`
+        ],
+        correctIdx: 0,
+        rationale: `Untuk tenggat waktu (“tidak lebih lambat dari”), wajib gunakan <strong>by</strong>. Kata <em>until</em> digunakan untuk tindakan yang berlangsung terus-menerus hingga titik waktu tertentu (<em>I will wait until Friday</em>).`
+      },
+      {
+        category: `NP Head Agreement`,
+        prompt: `“The sharp <span class="target-word-badge">rise in energy prices have</span> placed heavy pressure on low-income households.”`,
+        options: [
+          `The sharp rise of energy prices have placed…`,
+          `The sharp rise in energy prices has placed…`,
+          `The sharp rise on energy prices has placed…`,
+          `The sharp rise in energy prices are placing…`
+        ],
+        correctIdx: 1,
+        rationale: `<em>Energy prices</em> duduk di dalam PP (<em>in energy prices</em>) sehingga tidak bisa menjadi subjek. Head noun subjeknya adalah <em>rise</em> (tunggal), maka verbanya wajib tunggal: <strong>has placed</strong>, dengan kolokasi nomina <em>rise in</em>.`
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE & PERSISTENCE (notebookAppApi)
+    // =========================================================================
+
+    let appState = {
+      catCaseIdx: 0,
+      attCaseIdx: 0,
+      attMode: `high`,
+      task1Focus: `all`,
+      quizIdx: 0,
+      quizAnswers: {} // { questionIndex: selectedOptionIndex }
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Graceful no-op in preview
+        }
+      }
+    }
+
+    // =========================================================================
+    // LAB 1: CATEGORY DISAMBIGUATOR
+    // =========================================================================
+
+    function renderCategoryLab() {
+      const idx = appState.catCaseIdx;
+      const item = categoryCases[idx];
+      if (!item) return;
+
+      const counterEl = document.getElementById(`cat-lab-counter`);
+      const sentenceEl = document.getElementById(`cat-lab-sentence`);
+      const optionsEl = document.getElementById(`cat-lab-options`);
+      const feedbackEl = document.getElementById(`cat-lab-feedback`);
+
+      if (counterEl) counterEl.textContent = `Kasus ${idx + 1} dari ${categoryCases.length}`;
+      if (sentenceEl) sentenceEl.innerHTML = item.sentenceHTML;
+
+      if (optionsEl) {
+        optionsEl.innerHTML = ``;
+        item.options.forEach(function(opt) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `btn btn-secondary`;
+          btn.textContent = opt;
+          btn.onclick = function() { checkCategoryAnswer(opt, btn); };
+          optionsEl.appendChild(btn);
+        });
+      }
+
+      if (feedbackEl) {
+        feedbackEl.className = `feedback-box`;
+        feedbackEl.innerHTML = ``;
+      }
+    }
+
+    function checkCategoryAnswer(selectedOpt, clickedBtn) {
+      const item = categoryCases[appState.catCaseIdx];
+      const feedbackEl = document.getElementById(`cat-lab-feedback`);
+      const optionsEl = document.getElementById(`cat-lab-options`);
+      if (!item || !feedbackEl || !optionsEl) return;
+
+      const allBtns = optionsEl.querySelectorAll(`button`);
+      allBtns.forEach(function(b) {
+        b.setAttribute(`aria-pressed`, b === clickedBtn ? `true` : `false`);
+      });
+
+      const isRight = selectedOpt === item.correct;
+      feedbackEl.className = `feedback-box visible ${isRight ? `is-correct` : `is-wrong`}`;
+      feedbackEl.innerHTML = `<strong>${isRight ? `Tepat!` : `Kurang tepat — jawaban yang benar: ${item.correct}.`}</strong><br>${item.explanation}`;
+    }
+
+    function prevCategoryCase() {
+      appState.catCaseIdx = (appState.catCaseIdx - 1 + categoryCases.length) % categoryCases.length;
+      renderCategoryLab();
+      persistState();
+    }
+
+    function nextCategoryCase() {
+      appState.catCaseIdx = (appState.catCaseIdx + 1) % categoryCases.length;
+      renderCategoryLab();
+      persistState();
+    }
+
+    // =========================================================================
+    // LAB 2: PP ATTACHMENT & STRUCTURAL AMBIGUITY SVG
+    // =========================================================================
+
+    function selectAttachmentCase(idx) {
+      appState.attCaseIdx = idx;
+      for (let i = 0; i < 3; i++) {
+        const btn = document.getElementById(`att-case-${i}`);
+        if (btn) btn.setAttribute(`aria-pressed`, i === idx ? `true` : `false`);
+      }
+      renderAttachmentDiagram();
+      persistState();
+    }
+
+    function setAttachmentMode(mode) {
+      appState.attMode = mode;
+      const highBtn = document.getElementById(`att-mode-high`);
+      const lowBtn = document.getElementById(`att-mode-low`);
+      if (highBtn) highBtn.setAttribute(`aria-pressed`, mode === `high` ? `true` : `false`);
+      if (lowBtn) lowBtn.setAttribute(`aria-pressed`, mode === `low` ? `true` : `false`);
+      renderAttachmentDiagram();
+      persistState();
+    }
+
+    function renderAttachmentDiagram() {
+      const c = attachmentCases[appState.attCaseIdx];
+      const svg = document.getElementById(`pp-tree-svg`);
+      const expEl = document.getElementById(`att-explanation`);
+      const modeControls = document.getElementById(`att-mode-controls`);
+      if (!c || !svg || !expEl) return;
+
+      if (modeControls) {
+        modeControls.style.display = c.hasAmbiguity ? `flex` : `none`;
+        const highBtn = document.getElementById(`att-mode-high`);
+        const lowBtn = document.getElementById(`att-mode-low`);
+        if (highBtn) highBtn.textContent = c.highLabel || `High Attachment`;
+        if (lowBtn) lowBtn.textContent = c.lowLabel || `Low Attachment`;
+      }
+
+      const isHigh = !c.hasAmbiguity || appState.attMode === `high`;
+
+      if (!c.hasAmbiguity) {
+        expEl.innerHTML = `<p class="aside-box-title">Analisis Struktur Bertingkat</p><p style="margin:0;">${c.fixedMeaning}</p>`;
+        svg.innerHTML = `
+          <text x="370" y="22" class="svg-text-sub">${c.title}</text>
+          <rect x="290" y="36" width="160" height="32" class="svg-node-box"></rect>
+          <text x="370" y="56" class="svg-text-label">S (Main Clause)</text>
+
+          <line x1="330" y1="68" x2="170" y2="110" class="svg-edge"></line>
+          <line x1="410" y1="68" x2="520" y2="110" class="svg-edge-active"></line>
+
+          <rect x="30" y="110" width="280" height="36" class="svg-node-head"></rect>
+          <text x="170" y="126" class="svg-text-label">NP Subject + Participle Modifier</text>
+          <text x="170" y="140" class="svg-text-sub">A raisin dropped…</text>
+
+          <line x1="170" y1="146" x2="170" y2="178" class="svg-edge-active"></line>
+          <rect x="30" y="178" width="280" height="38" class="svg-node-pp"></rect>
+          <text x="170" y="195" class="svg-text-word">PP (Adv): in [NP a glass [PP of champagne]]</text>
+          <text x="170" y="209" class="svg-text-sub">PP bersarang (of champagne memodifikasi glass)</text>
+
+          <rect x="410" y="110" width="220" height="36" class="svg-node-head"></rect>
+          <text x="520" y="132" class="svg-text-label">VP: bounces (Main Verb)</text>
+
+          <line x1="480" y1="146" x2="430" y2="184" class="svg-edge-active"></line>
+          <line x1="560" y1="146" x2="620" y2="184" class="svg-edge-active"></line>
+
+          <rect x="345" y="184" width="165" height="36" class="svg-node-pp"></rect>
+          <text x="427" y="206" class="svg-text-word">PP1: from the bottom</text>
+
+          <rect x="525" y="184" width="175" height="36" class="svg-node-pp"></rect>
+          <text x="612" y="206" class="svg-text-word">PP2: to the top</text>
+        `;
+        return;
+      }
+
+      expEl.innerHTML = `<p class="aside-box-title">Analisis Attachment: ${isHigh ? `High Attachment (VP)` : `Low Attachment (NP)`}</p><p style="margin:0;">${isHigh ? c.highMeaning : c.lowMeaning}</p>`;
+
+      const badgeTxt = isHigh ? `Modifies Verb (VP)` : `Modifies Noun (NP)`;
+
+      svg.innerHTML = `
+        <text x="370" y="20" class="svg-text-sub">${c.title}</text>
+        <rect x="300" y="34" width="140" height="32" class="svg-node-box"></rect>
+        <text x="370" y="54" class="svg-text-label">${c.nodes.root}</text>
+
+        <line x1="340" y1="66" x2="120" y2="108" class="svg-edge"></line>
+        <line x1="400" y1="66" x2="430" y2="108" class="svg-edge-active"></line>
+
+        <rect x="20" y="108" width="200" height="36" class="svg-node-box"></rect>
+        <text x="120" y="130" class="svg-text-word">${c.nodes.subj}</text>
+
+        <rect x="330" y="108" width="200" height="36" class="svg-node-head"></rect>
+        <text x="430" y="130" class="svg-text-label">VP (Verb Phrase)</text>
+
+        <line x1="390" y1="144" x2="225" y2="196" class="svg-edge"></line>
+        <line x1="430" y1="144" x2="400" y2="196" class="svg-edge"></line>
+
+        <rect x="145" y="196" width="155" height="40" class="svg-node-box"></rect>
+        <text x="222" y="220" class="svg-text-word">${c.nodes.verb}</text>
+
+        <rect x="315" y="196" width="175" height="40" class="${isHigh ? `svg-node-box` : `svg-node-head`}"></rect>
+        <text x="402" y="220" class="svg-text-word">${c.nodes.obj}</text>
+
+        ${isHigh
+          ? `<path d="M 480 144 C 555 150, 595 168, 615 194" class="svg-edge-active"></path>
+             <line x1="490" y1="216" x2="515" y2="216" class="svg-edge-alt" opacity="0.28"></line>`
+          : `<path d="M 480 144 C 555 150, 595 168, 615 194" class="svg-edge-alt" opacity="0.28"></path>
+             <line x1="490" y1="216" x2="515" y2="216" class="svg-edge-active"></line>`
+        }
+
+        <rect x="515" y="194" width="215" height="44" class="svg-node-pp"></rect>
+        <text x="622" y="213" class="svg-text-label">Target PP</text>
+        <text x="622" y="228" class="svg-text-sub">${c.nodes.pp}</text>
+
+        <text x="${isHigh ? 610 : 455}" y="${isHigh ? 160 : 256}" class="svg-text-label" style="fill:var(--secondary);">${badgeTxt}</text>
+      `;
+    }
+
+    // =========================================================================
+    // 15 ESSENTIAL MODULES FILTERING
+    // =========================================================================
+
+    let activeModuleFilter = `all`;
+
+    function renderModules() {
+      const grid = document.getElementById(`modules-grid`);
+      if (!grid) return;
+      grid.innerHTML = ``;
+
+      fifteenModules.forEach(function(m) {
+        const card = document.createElement(`article`);
+        card.className = `module-card`;
+        card.dataset.cat = m.cat;
+        card.dataset.search = `${m.num} ${m.title} ${m.desc} ${m.formula} ${m.good} ${m.bad}`.toLowerCase();
+        card.innerHTML = `
+          <div class="module-header">
+            <span class="index-num">${m.num}</span>
+            <span class="tag tag-petrol">${m.catLabel}</span>
+          </div>
+          <h3 class="module-title">${m.title}</h3>
+          <div class="formula-box">${m.formula}</div>
+          <p style="margin:0; font-size:0.9375rem; color:var(--on-surface);">${m.desc}</p>
+          <div class="example-pair" style="margin-top:auto;">
+            <div class="ex-good"><span class="mark-ok">✓</span> ${m.good}</div>
+            <div class="ex-bad"><span class="mark-no">✗</span> ${m.bad}</div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function setModuleFilter(cat, btnEl) {
+      activeModuleFilter = cat;
+      const buttons = document.querySelectorAll(`[data-filter]`);
+      buttons.forEach(function(b) {
+        b.setAttribute(`aria-pressed`, b === btnEl ? `true` : `false`);
+      });
+      filterModules();
+    }
+
+    function filterModules() {
+      const inputEl = document.getElementById(`topic-search`);
+      const query = inputEl ? inputEl.value.trim().toLowerCase() : ``;
+      const cards = document.querySelectorAll(`.module-card`);
+      let visibleCount = 0;
+
+      cards.forEach(function(card) {
+        const matchesCat = activeModuleFilter === `all` || card.dataset.cat === activeModuleFilter;
+        const matchesQuery = !query || card.dataset.search.includes(query);
+        const show = matchesCat && matchesQuery;
+        card.hidden = !show;
+        if (show) visibleCount++;
+      });
+
+      const countLabel = document.getElementById(`module-count-label`);
+      const emptyBox = document.getElementById(`modules-empty`);
+      if (countLabel) countLabel.textContent = `Menampilkan ${visibleCount} dari ${fifteenModules.length} topik`;
+      if (emptyBox) emptyBox.style.display = visibleCount === 0 ? `block` : `none`;
+    }
+
+    function resetModuleFilters() {
+      const inputEl = document.getElementById(`topic-search`);
+      if (inputEl) inputEl.value = ``;
+      const allBtn = document.querySelector(`[data-filter="all"]`);
+      if (allBtn) setModuleFilter(`all`, allBtn);
+    }
+
+    // =========================================================================
+    // IELTS TASK 1 ANNOTATED CHART
+    // =========================================================================
+
+    function highlightTask1(mode) {
+      appState.task1Focus = mode;
+      [`all`, `range`, `delta`, `time`].forEach(function(m) {
+        const b = document.getElementById(`t1-btn-${m}`);
+        if (b) b.setAttribute(`aria-pressed`, m === mode ? `true` : `false`);
+      });
+      renderTask1Chart();
+      persistState();
+    }
+
+    function renderTask1Chart() {
+      const svg = document.getElementById(`task1-chart-svg`);
+      if (!svg) return;
+
+      const mode = appState.task1Focus;
+      const showRange = mode === `all` || mode === `range`;
+      const showDelta = mode === `all` || mode === `delta`;
+      const showTime = mode === `all` || mode === `time`;
+
+      // Coordinates: X: 2010(90), 2015(260), 2020(430), 2025(620)
+      // Y: 0%(250) .. 70%(40) => 3px per 1%
+      // Series A (Enrolment): 2010=20%(190), 2015=35%(145), 2020=50%(100), 2025=62%(64)
+      // Series B (Reference): 2010=15%(205), 2015=22%(184), 2020=24%(178), 2025=24%(178)
+
+      svg.innerHTML = `
+        <!-- Highlight bands for time -->
+        ${showTime ? `<rect x="90" y="40" width="530" height="210" class="chart-highlight-band"></rect>` : ``}
+
+        <!-- Gridlines -->
+        <line x1="70" y1="250" x2="670" y2="250" class="chart-axis"></line>
+        <line x1="70" y1="40" x2="70" y2="250" class="chart-axis"></line>
+        <line x1="70" y1="190" x2="670" y2="190" class="chart-grid"></line>
+        <line x1="70" y1="130" x2="670" y2="130" class="chart-grid"></line>
+        <line x1="70" y1="70" x2="670" y2="70" class="chart-grid"></line>
+
+        <!-- Y labels -->
+        <text x="58" y="254" class="svg-text-sub" style="text-anchor:end;">0%</text>
+        <text x="58" y="194" class="svg-text-sub" style="text-anchor:end;">20%</text>
+        <text x="58" y="134" class="svg-text-sub" style="text-anchor:end;">40%</text>
+        <text x="58" y="74" class="svg-text-sub" style="text-anchor:end;">60%</text>
+
+        <!-- X labels -->
+        <text x="90" y="270" class="svg-text-label">2010</text>
+        <text x="260" y="270" class="svg-text-label">2015</text>
+        <text x="430" y="270" class="svg-text-label">2020</text>
+        <text x="620" y="270" class="svg-text-label">2025</text>
+
+        <!-- Series B (Plateau / stood at) -->
+        <polyline points="90,205 260,184 430,178 620,178" class="chart-line-compare"></polyline>
+        <circle cx="430" cy="178" r="4.5" class="chart-dot-gold"></circle>
+        <circle cx="620" cy="178" r="4.5" class="chart-dot-gold"></circle>
+
+        <!-- Series A (Main growth) -->
+        <polyline points="90,190 260,145 430,100 620,64" class="chart-line-main"></polyline>
+        <circle cx="90" cy="190" r="5" class="chart-dot"></circle>
+        <circle cx="260" cy="145" r="5" class="chart-dot"></circle>
+        <circle cx="430" cy="100" r="5" class="chart-dot"></circle>
+        <circle cx="620" cy="64" r="5" class="chart-dot"></circle>
+
+        <!-- Annotations: Range (from...to / stood at) -->
+        ${showRange ? `
+          <text x="95" y="176" class="svg-text-label" style="text-anchor:start; fill:var(--data-1);">rose FROM 20% (2010)</text>
+          <text x="435" y="88" class="svg-text-label" style="text-anchor:start; fill:var(--data-1);">TO 50% (2020)</text>
+          <text x="525" y="166" class="svg-text-label" style="fill:var(--tertiary);">stood AT 24% (2020–2025)</text>
+        ` : ``}
+
+        <!-- Annotations: Delta (by / of / in) -->
+        ${showDelta ? `
+          <line x1="430" y1="190" x2="430" y2="105" class="chart-annot-line" stroke-dasharray="3 2"></line>
+          <line x1="90" y1="190" x2="430" y2="190" class="chart-annot-line" stroke-dasharray="3 2"></line>
+          <rect x="275" y="118" width="146" height="40" class="svg-node-pp"></rect>
+          <text x="348" y="135" class="svg-text-label">Selisih +30 pts:</text>
+          <text x="348" y="149" class="svg-text-sub">increased BY 30% / rise OF 30%</text>
+        ` : ``}
+
+        <!-- Annotations: Time (at the beginning / by the end / over / throughout) -->
+        ${showTime ? `
+          <text x="90" y="290" class="svg-text-sub" style="fill:var(--secondary);">AT THE BEGINNING</text>
+          <text x="355" y="290" class="svg-text-label" style="fill:var(--secondary);">OVER / THROUGHOUT THE PERIOD (2010–2025)</text>
+          <text x="620" y="290" class="svg-text-sub" style="fill:var(--secondary);">BY THE END</text>
+        ` : ``}
+      `;
+    }
+
+    // =========================================================================
+    // DIAGNOSTIC LAB (QUIZ WITH STATE PERSISTENCE)
+    // =========================================================================
+
+    function updateScoreSummary() {
+      let score = 0;
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      quizQuestions.forEach(function(q, i) {
+        if (appState.quizAnswers[i] === q.correctIdx) score++;
+      });
+
+      const badge = document.getElementById(`mastery-badge`);
+      const scoreEl = document.getElementById(`quiz-score-summary`);
+      const fillEl = document.getElementById(`quiz-progress-fill`);
+
+      if (badge) badge.textContent = `Kalibrasi Diagnostik: ${score} / ${quizQuestions.length}`;
+      if (scoreEl) scoreEl.textContent = `Skor: ${score} / ${quizQuestions.length} (${answeredCount} dijawab)`;
+      if (fillEl) fillEl.style.width = `${(answeredCount / quizQuestions.length) * 100}%`;
+    }
+
+    function renderQuiz() {
+      const idx = appState.quizIdx;
+      const q = quizQuestions[idx];
+      if (!q) return;
+
+      const badgeEl = document.getElementById(`quiz-q-badge`);
+      const catEl = document.getElementById(`quiz-q-category`);
+      const promptEl = document.getElementById(`quiz-prompt`);
+      const optsEl = document.getElementById(`quiz-options`);
+      const fbEl = document.getElementById(`quiz-feedback`);
+
+      if (badgeEl) badgeEl.textContent = `Soal ${String(idx + 1).padStart(2, `0`)} / ${quizQuestions.length}`;
+      if (catEl) catEl.textContent = q.category;
+      if (promptEl) promptEl.innerHTML = q.prompt;
+
+      const savedChoice = appState.quizAnswers[idx];
+
+      if (optsEl) {
+        optsEl.innerHTML = ``;
+        q.options.forEach(function(opt, optIdx) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `btn btn-secondary quiz-choice`;
+          btn.textContent = `${String.fromCharCode(65 + optIdx)}. ${opt}`;
+
+          if (typeof savedChoice === `number`) {
+            if (optIdx === q.correctIdx) {
+              btn.classList.add(`chosen-correct`);
+            } else if (optIdx === savedChoice) {
+              btn.classList.add(`chosen-wrong`);
+            }
+            if (optIdx === savedChoice) btn.setAttribute(`aria-pressed`, `true`);
+          }
+
+          btn.onclick = function() { selectQuizOption(optIdx); };
+          optsEl.appendChild(btn);
+        });
+      }
+
+      if (fbEl) {
+        if (typeof savedChoice === `number`) {
+          const ok = savedChoice === q.correctIdx;
+          fbEl.className = `feedback-box visible ${ok ? `is-correct` : `is-wrong`}`;
+          fbEl.innerHTML = `<strong>${ok ? `Benar.` : `Belum tepat.`}</strong> ${q.rationale}`;
+        } else {
+          fbEl.className = `feedback-box`;
+          fbEl.innerHTML = ``;
+        }
+      }
+
+      updateScoreSummary();
+    }
+
+    function selectQuizOption(optIdx) {
+      appState.quizAnswers[appState.quizIdx] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function prevQuizQuestion() {
+      appState.quizIdx = (appState.quizIdx - 1 + quizQuestions.length) % quizQuestions.length;
+      renderQuiz();
+      persistState();
+    }
+
+    function nextQuizQuestion() {
+      appState.quizIdx = (appState.quizIdx + 1) % quizQuestions.length;
+      renderQuiz();
+      persistState();
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik Sekali Lagi untuk Reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Atur Ulang Skor`;
+      appState.quizAnswers = {};
+      appState.quizIdx = 0;
+      renderQuiz();
+      persistState();
+    }
+
+    // =========================================================================
+    // SCROLL REVEAL & BOOTSTRAP
+    // =========================================================================
+
+    function setupScrollReveal() {
+      const els = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach(function(el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      els.forEach(function(el) { observer.observe(el); });
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.catCaseIdx === `number`) appState.catCaseIdx = saved.catCaseIdx;
+            if (typeof saved.attCaseIdx === `number`) appState.attCaseIdx = saved.attCaseIdx;
+            if (typeof saved.attMode === `string`) appState.attMode = saved.attMode;
+            if (typeof saved.task1Focus === `string`) appState.task1Focus = saved.task1Focus;
+            if (typeof saved.quizIdx === `number`) appState.quizIdx = saved.quizIdx;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) {
+              appState.quizAnswers = saved.quizAnswers;
+            }
+          }
+        } catch (e) {
+          // Fallback to default state
+        }
+      }
+
+      renderModules();
+      filterModules();
+      renderCategoryLab();
+      selectAttachmentCase(appState.attCaseIdx);
+      setAttachmentMode(appState.attMode);
+      highlightTask1(appState.task1Focus);
+      renderQuiz();
+      setupScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,2659 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="briefing">
+<title>Kurikulum Preposisi IELTS Level 5–8: Sintaksis Lanjutan hingga Eksekusi Band 8</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Briefing Style Tokens */
+  --background: #faf9f5;
+  --surface-container-low: #ffffff;
+  --surface-container: #f1efe8;
+  --surface-container-high: #e6e2d6;
+
+  --on-surface: #17181a;
+  --on-surface-variant: #56585c;
+
+  --outline: #17181a;
+  --outline-variant: #dedad0;
+  --border-secondary: #c8c4b8;
+
+  --primary: #17181a;
+  --on-primary: #faf9f5;
+  --primary-container: #f2b705;
+  --on-primary-container: #17181a;
+  --secondary: #1f4e5f;
+  --on-secondary: #ffffff;
+  --tertiary: #785008;
+  --error: #b42318;
+  --on-error: #ffffff;
+
+  --data-1: #1f4e5f;
+  --data-2: #d99000;
+  --data-3: #2b6e52;
+  --data-4: #b84a39;
+  --data-context: #c4bfb2;
+
+  --font-headline: 'Source Serif 4', serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'Geist Mono', monospace;
+
+  --rounded: 0.25rem;
+  --rounded-lg: 0.375rem;
+  --rounded-full: 0.25rem;
+
+  --section-rule: 1.5px solid var(--outline);
+  --card-border: 1px solid var(--outline-variant);
+  --badge-radius: 2px;
+  --heading-tracking: -0.02em;
+  --label-tracking: 0.08em;
+
+  /* 3. Shared Tokens */
+  --positive: #2b6e52;
+  --positive-bg: #e7f3ed;
+  --warning: #785008;
+  --warning-bg: #f5e6c4;
+  --error-bg: #fdeceb;
+  --secondary-bg: #e7f0f3;
+  --focus: #1f4e5f;
+
+  /* Type scale: Narrative */
+  --display-size: clamp(2.15rem, 1.35rem + 3.2vw, 3.6rem);
+  --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.35rem);
+  --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+  --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.085rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; margin: 0; padding: 0; }
+header { position: static !important; }
+
+body {
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-grid {
+  display: grid;
+  gap: var(--space-xl);
+  padding: var(--space-lg);
+  max-width: 1180px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Typography */
+h1, h2, h3, h4 {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  letter-spacing: var(--heading-tracking);
+  color: var(--on-surface);
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--display-size);
+  line-height: 1.08;
+}
+
+h2 {
+  font-size: var(--headline-size);
+  line-height: 1.14;
+}
+
+h3 {
+  font-size: var(--subhead-size);
+  line-height: 1.24;
+}
+
+p {
+  margin: 0;
+  max-width: 68ch;
+}
+
+.prose-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.standfirst {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  line-height: 1.45;
+  color: var(--secondary);
+  max-width: 64ch;
+  margin-top: var(--space-sm);
+}
+
+.mono-code {
+  font-family: var(--font-label);
+  font-size: 0.9em;
+  background: var(--surface-container);
+  padding: 0.1rem 0.35rem;
+  border-radius: var(--badge-radius);
+}
+
+/* Dossier section bars (Treatment 1) */
+.dossier-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.dossier-bar-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.dossier-pill {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.6875rem;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--badge-radius);
+  display: inline-block;
+}
+
+.dossier-meta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Quick Jump Nav */
+.section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding-top: var(--space-sm);
+}
+
+.nav-jump-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+
+.nav-jump-btn:hover {
+  background: var(--surface-container);
+}
+
+.nav-jump-btn:active {
+  background: var(--surface-container-high);
+}
+
+/* Cards & Panels (Treatments 3, 4, 5) */
+.figure-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+
+.figure-card .value {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.35rem);
+  line-height: 1.1;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--on-surface);
+}
+
+.aside-box {
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+}
+
+.index-num {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  color: var(--secondary);
+  background: var(--surface-container);
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--badge-radius);
+  display: inline-block;
+}
+
+/* Tags & Chips */
+.tag-amber {
+  display: inline-block;
+  background: var(--warning-bg);
+  color: var(--tertiary);
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--rounded);
+}
+
+.tag-slate {
+  display: inline-block;
+  background: var(--secondary-bg);
+  color: var(--secondary);
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--rounded);
+}
+
+.tag-positive {
+  display: inline-block;
+  background: var(--positive-bg);
+  color: var(--positive);
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--rounded);
+}
+
+.tag-error {
+  display: inline-block;
+  background: var(--error-bg);
+  color: var(--error);
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--rounded);
+}
+
+/* Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 1px solid var(--primary);
+  border-radius: var(--rounded);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.btn-primary:hover {
+  opacity: 0.88;
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--rounded);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.btn-secondary:hover {
+  background: var(--surface-container);
+}
+
+.btn-secondary.is-active {
+  background: var(--secondary);
+  color: var(--on-secondary);
+  border-color: var(--secondary);
+}
+
+/* Grid Patterns */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.asymmetric-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.priority-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.card-wrapper {
+  container-type: inline-size;
+}
+
+.two-col-compare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-md);
+}
+
+@container (max-width: 480px) {
+  .two-col-compare {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Progress Bar */
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  overflow: hidden;
+  margin-top: var(--space-sm);
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--secondary);
+  transition: width var(--dur-short) var(--ease-out);
+}
+
+/* Topic Mastery Cards */
+.topic-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+
+.topic-card.is-mastered {
+  border-color: var(--positive);
+  background: var(--surface-container-low);
+}
+
+.topic-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.topic-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.topic-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.1rem;
+  line-height: 1.25;
+  color: var(--on-surface);
+}
+
+.mastery-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: 0 var(--space-sm);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.mastery-toggle[aria-pressed="true"] {
+  background: var(--positive-bg);
+  color: var(--positive);
+  border-color: var(--positive);
+}
+
+/* Example Box */
+.example-block {
+  background: var(--surface-container);
+  padding: var(--space-sm) var(--space-md);
+  border-left: 3px solid var(--secondary);
+  border-radius: 0 var(--rounded) var(--rounded) 0;
+  font-size: 0.9375rem;
+}
+
+.example-block.is-error-note {
+  border-left-color: var(--error);
+  background: var(--error-bg);
+}
+
+.prep-hl {
+  font-weight: 700;
+  color: var(--secondary);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.err-strike {
+  color: var(--error);
+  text-decoration: line-through;
+  font-weight: 600;
+}
+
+.ok-fix {
+  color: var(--positive);
+  font-weight: 700;
+}
+
+/* Tables */
+.data-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table.briefing-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface-container-low);
+  font-size: 0.9375rem;
+}
+
+table.briefing-table th {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--section-rule);
+  background: var(--surface-container-low);
+}
+
+table.briefing-table td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: top;
+}
+
+table.briefing-table tbody tr:hover {
+  background: var(--surface-container);
+}
+
+/* Interactive Distinction Switcher */
+.pill-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* Syntactic Token Inspector */
+.token-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+}
+
+.syntax-token {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--surface-container);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--rounded);
+  cursor: pointer;
+  text-align: left;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.syntax-token:hover {
+  background: var(--surface-container-high);
+}
+
+.syntax-token.is-selected {
+  background: var(--primary-container);
+  border-color: var(--outline);
+  color: var(--on-primary-container);
+}
+
+.syntax-token .tok-text {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.syntax-token .tok-role {
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--secondary);
+}
+
+.syntax-token.is-selected .tok-role {
+  color: var(--on-primary-container);
+}
+
+/* Form Controls */
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.control-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--on-surface);
+}
+
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: end;
+}
+
+input[type="range"] {
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--secondary);
+  cursor: pointer;
+}
+
+input[type="number"], input[type="text"], select {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+}
+
+select {
+  padding-right: var(--space-xl);
+}
+
+/* Quiz / Practice Options */
+.option-list {
+  display: grid;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.option-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--rounded);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.option-btn:hover {
+  background: var(--surface-container);
+}
+
+.option-btn.is-correct {
+  background: var(--positive-bg);
+  border-color: var(--positive);
+  color: var(--positive);
+  font-weight: 600;
+}
+
+.option-btn.is-wrong {
+  background: var(--error-bg);
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.feedback-panel {
+  margin-top: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  background: var(--surface-container);
+  border-left: 3px solid var(--secondary);
+  font-size: 0.9375rem;
+}
+
+.feedback-panel.is-ok {
+  background: var(--positive-bg);
+  border-left-color: var(--positive);
+}
+
+.feedback-panel.is-bad {
+  background: var(--error-bg);
+  border-left-color: var(--error);
+}
+
+/* Chart Container */
+.chart-box {
+  width: 100%;
+  min-height: 240px;
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+}
+
+.map-box {
+  width: 100%;
+  min-height: 250px;
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+}
+
+/* Utility */
+.status-banner {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+.hidden-panel {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    grid-template-columns: 1fr;
+    padding: var(--space-md);
+    gap: var(--space-lg);
+  }
+  .asymmetric-split {
+    grid-template-columns: 1fr;
+  }
+  .two-col-compare {
+    grid-template-columns: 1fr;
+  }
+  .figure-card {
+    padding: var(--space-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-grid">
+
+  <!-- MASTHEAD / OPENING BRIEFING -->
+  <header id="top">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">Kurikulum IELTS</span>
+        <span class="dossier-meta">Level 5–8 · Materi 51–80 · Target Band 7.0–8.5+</span>
+      </div>
+      <span class="dossier-meta" id="save-status-indicator">Siap · Penyimpanan Sesi Aktif</span>
+    </div>
+
+    <h1>Arsitektur Preposisi IELTS: Dari Sintaksis Lanjutan hingga Eksekusi Band 8</h1>
+    <p class="standfirst">
+      Preposisi adalah elemen kecil dengan penalti terbesar dalam IELTS. Panduan ini memetakan 30 kompetensi inti (Level 5–8) beserta 6 pembedaan struktural krusial agar analisis Reading, ketajaman Listening, presisi data Writing, dan kefasihan Speaking berjalan dalam satu sistem yang terukur.
+    </p>
+
+    <nav class="section-nav" aria-label="Navigasi cepat bagian kurikulum">
+      <button type="button" class="nav-jump-btn" onclick="scrollToSection('prioritas')">01 Prioritas IELTS</button>
+      <button type="button" class="nav-jump-btn" onclick="scrollToSection('pembedaan')">02 Enam Pembedaan Wajib</button>
+      <button type="button" class="nav-jump-btn" onclick="scrollToSection('level-5')">03 Level 5 (51–60)</button>
+      <button type="button" class="nav-jump-btn" onclick="scrollToSection('level-6')">04 Level 6 Reading (61–66)</button>
+      <button type="button" class="nav-jump-btn" onclick="scrollToSection('level-7')">05 Level 7 Listening (67–71)</button>
+      <button type="button" class="nav-jump-btn" onclick="scrollToSection('level-8')">06 Level 8 Writing &amp; Speaking (72–80)</button>
+    </nav>
+  </header>
+
+  <!-- EXECUTIVE METRICS & PROGRESS TRACKER -->
+  <section aria-label="Ringkasan progres penguasaan">
+    <div class="kpi-strip">
+      <div class="figure-card">
+        <span class="dossier-meta">Cakupan Kurikulum</span>
+        <div class="value">30 Modul</div>
+        <p class="status-banner">Materi 51–80 (Level 5 hingga Level 8)</p>
+      </div>
+      <div class="figure-card">
+        <span class="dossier-meta">Pilar Fondasi</span>
+        <div class="value">6 Distingsi</div>
+        <p class="status-banner">Particle, Conjunction, Gerund, Peran Semantis</p>
+      </div>
+      <div class="figure-card">
+        <span class="dossier-meta">Progres Penguasaan Anda</span>
+        <div class="value" id="mastery-counter">0 / 30</div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="mastery-progress-bar"></div>
+        </div>
+        <p class="status-banner" id="mastery-status-text">Tandai modul yang sudah dikuasai pada kartu materi.</p>
+      </div>
+      <div class="figure-card">
+        <span class="dossier-meta">Skor Klinik Error</span>
+        <div class="value" id="clinic-score-kpi">0 / 10</div>
+        <p class="status-banner">Diagnosis naturalness &amp; kolokasi Band 8</p>
+        <div class="pill-bar" style="margin-top: var(--space-sm);">
+          <button type="button" class="btn-secondary" onclick="exportProgressCsv()">Unduh Ringkasan CSV</button>
+          <button type="button" class="btn-secondary" id="reset-progress-btn" onclick="resetAllProgress(this)">Reset Progres</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 01: PRIORITAS PENGUASAAN UNTUK IELTS -->
+  <section id="prioritas">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">01 · Strategi Belajar</span>
+        <span class="dossier-meta">Alokasi Waktu &amp; Dampak Skor</span>
+      </div>
+      <span class="dossier-meta">Matriks Prioritas</span>
+    </div>
+
+    <h2>Tidak semua konstruksi preposisi memiliki bobot nilai yang setara di ujian IELTS</h2>
+    <p style="margin-top: var(--space-sm);">
+      Dalam penulisan akademik dan percakapan spontan, sebagian besar kehilangan poin di kriteria <em>Grammatical Range and Accuracy</em> serta <em>Lexical Resource</em> berasal dari kesalahan pasangan preposisi terikat, gerund pasca-preposisi, dan deskripsi angka Task 1. Sebaliknya, konstruksi sintaksis ultra-formal seperti <em>pied-piping</em> berfungsi sebagai pengayaan untuk menembus Band 8.0–9.0.
+    </p>
+
+    <div class="priority-grid" style="margin-top: var(--space-lg);">
+      <div class="figure-card" style="border-top: 3px solid var(--error);">
+        <div class="dossier-bar-left" style="margin-bottom: var(--space-sm);">
+          <span class="tag-error">Prioritas Sangat Tinggi</span>
+          <span class="dossier-meta">Wajib Kuasai 100%</span>
+        </div>
+        <h3>Penentu Akurasi Harian &amp; Skor Task 1–2</h3>
+        <ul style="padding-left: 1.25rem; margin: var(--space-sm) 0 0 0;">
+          <li><strong>Dependent prepositions &amp; collocations</strong> (<em>depend on, impact on, access to</em>)</li>
+          <li><strong>Prepositions in noun phrases</strong> (<em>a rise in prices, a lack of funding</em>)</li>
+          <li><strong>Preposition + gerund</strong> (<em>interested in learning, committed to reducing</em>)</li>
+          <li><strong>Prepositions of time, place, movement</strong> (<em>at/on/in, within/by, through/across</em>)</li>
+          <li><strong>Prepositions for Task 1 data description</strong> (<em>increase in, of, by, to, peaked at</em>)</li>
+        </ul>
+      </div>
+
+      <div class="figure-card" style="border-top: 3px solid var(--secondary);">
+        <div class="dossier-bar-left" style="margin-bottom: var(--space-sm);">
+          <span class="tag-slate">Prioritas Tinggi</span>
+          <span class="dossier-meta">Penentu Reading &amp; Kohesi</span>
+        </div>
+        <h3>Pengurai Kalimat Kompleks &amp; Jebakan Makna</h3>
+        <ul style="padding-left: 1.25rem; margin: var(--space-sm) 0 0 0;">
+          <li><strong>Prepositional phrase attachment</strong> (menempel pada <em>noun</em> atau <em>verb</em>)</li>
+          <li><strong>Prepositions in relative clauses</strong> (<em>the study on which...</em> / <em>the city where...</em>)</li>
+          <li><strong>Preposition vs conjunction</strong> (<em>because of</em> + NP vs <em>because</em> + Clause)</li>
+          <li><strong>Preposition vs particle</strong> (<em>look at</em> vs <em>look up</em> + posisi objek)</li>
+        </ul>
+      </div>
+
+      <div class="figure-card" style="border-top: 3px solid var(--tertiary);">
+        <div class="dossier-bar-left" style="margin-bottom: var(--space-sm);">
+          <span class="tag-amber">Pengayaan</span>
+          <span class="dossier-meta">Akselerator Band 8.0–9.0</span>
+        </div>
+        <h3>Diferensiasi Akademik Tingkat Lanjut</h3>
+        <ul style="padding-left: 1.25rem; margin: var(--space-sm) 0 0 0;">
+          <li><strong>Pied-piping &amp; wh-complement</strong> (<em>the extent to which...</em>, <em>for whom...</em>)</li>
+          <li><strong>Advanced syntactic analysis</strong> (<em>complement</em> vs <em>adjunct</em>, <em>cleft &amp; inversion</em>)</li>
+        </ul>
+        <div class="aside-box" style="margin-top: var(--space-md);">
+          <p style="font-size: 0.9rem;">
+            <strong>Aturan praktis:</strong> Pastikan 5 kelompok <em>Prioritas Sangat Tinggi</em> bebas dari kesalahan sebelum memaksa penggunaan pola inversi atau <em>pied-piping</em> dalam esai.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 02: ENAM MATERI TAMBAHAN YANG TIDAK BOLEH TERLEWAT -->
+  <section id="pembedaan">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">02 · Fondasi Kritis</span>
+        <span class="dossier-meta">6 Distingsi Struktural Wajib</span>
+      </div>
+      <span class="dossier-meta">Laboratorium Interaktif</span>
+    </div>
+
+    <h2>Enam pembedaan gramatikal yang mencegah kesalahan struktural di seluruh modul</h2>
+    <p style="margin-top: var(--space-sm);">
+      Banyak pembelajar tingkat lanjut masih mencampuradukkan preposisi dengan partikel frasal, konjungsi, atau penanda infinitif <span class="mono-code">to</span>. Pilih salah satu pilar di bawah untuk membedah struktur dan uji diagnostiknya.
+    </p>
+
+    <div class="figure-card" style="margin-top: var(--space-lg);">
+      <div class="pill-bar" role="tablist" aria-label="Pilih salah satu dari 6 materi fondasi">
+        <button type="button" class="btn-secondary is-active" id="dist-btn-1" onclick="selectDistinction(1)">1. Preposition vs Particle</button>
+        <button type="button" class="btn-secondary" id="dist-btn-2" onclick="selectDistinction(2)">2. Preposition vs Conjunction</button>
+        <button type="button" class="btn-secondary" id="dist-btn-3" onclick="selectDistinction(3)">3. Preposition vs Infinitive "to"</button>
+        <button type="button" class="btn-secondary" id="dist-btn-4" onclick="selectDistinction(4)">4. Preposition + Gerund</button>
+        <button type="button" class="btn-secondary" id="dist-btn-5" onclick="selectDistinction(5)">5. Stranding vs Pied-Piping</button>
+        <button type="button" class="btn-secondary" id="dist-btn-6" onclick="selectDistinction(6)">6. Semantic Roles (7 Peran)</button>
+      </div>
+
+      <div id="distinction-stage" style="margin-top: var(--space-lg);" class="card-wrapper">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03: LEVEL 5 — SUPER ADVANCED PREPOSITION STRUCTURES (51–60) -->
+  <section id="level-5">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">03 · Level 5 (Materi 51–60)</span>
+        <span class="dossier-meta">Super Advanced Preposition Structures</span>
+      </div>
+      <span class="dossier-meta">Academic Discourse</span>
+    </div>
+
+    <h2>Menganalisis konstruksi kompleks, makna abstrak, dan fungsi preposisi dalam wacana akademik</h2>
+    <p style="margin-top: var(--space-sm);">
+      Pada Level 5, preposisi tidak lagi sekadar penunjuk lokasi fisik atau waktu. Ia berfungsi sebagai pengikat struktur sintaksis dalam klausa relatif formal, nominalisasi padat, konstruksi pasif, serta pembingkai fokus kalimat.
+    </p>
+
+    <!-- INTERACTIVE SYNTACTIC ANATOMY LAB -->
+    <div class="figure-card" style="margin-top: var(--space-lg);">
+      <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+        <div class="dossier-bar-left">
+          <span class="tag-amber">Laboratorium Sintaksis</span>
+          <span class="dossier-meta">Klik Segmen Kalimat untuk Bedah Konstituen</span>
+        </div>
+        <div class="pill-bar">
+          <button type="button" class="btn-secondary is-active" id="syn-case-0" onclick="loadSyntaxCase(0)">Contoh Utama (to which)</button>
+          <button type="button" class="btn-secondary" id="syn-case-1" onclick="loadSyntaxCase(1)">Pied-Piping (for whom)</button>
+          <button type="button" class="btn-secondary" id="syn-case-2" onclick="loadSyntaxCase(2)">Nominalisation + Agreement</button>
+          <button type="button" class="btn-secondary" id="syn-case-3" onclick="loadSyntaxCase(3)">Cleft &amp; Attachment</button>
+        </div>
+      </div>
+
+      <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+        Klik salah satu kotak frasa di bawah untuk memeriksa analisis fungsi sintaksisnya:
+      </p>
+
+      <div id="syntax-tokens-container" class="token-row"></div>
+
+      <div id="syntax-detail-box" class="aside-box"></div>
+    </div>
+
+    <!-- TOPIC CARDS 51–60 -->
+    <div class="topic-grid" style="margin-top: var(--space-lg);" id="level5-grid">
+      <!-- Rendered via JS for clean interactivity and state sync -->
+    </div>
+  </section>
+
+  <!-- SECTION 04: LEVEL 6 — IELTS READING (61–66) -->
+  <section id="level-6">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">04 · Level 6 (Materi 61–66)</span>
+        <span class="dossier-meta">IELTS Academic Reading</span>
+      </div>
+      <span class="dossier-meta">Attachment &amp; Paraphrasing</span>
+    </div>
+
+    <h2>Mengenali hubungan makna, struktur frasa nomina, dan parafrase berbasis preposisi dalam teks akademik</h2>
+    <p style="margin-top: var(--space-sm);">
+      Dalam IELTS Reading, parafrase jarang hanya mengganti satu kata dengan sinonim langsung; penguji sering mengubah klausa penuh menjadi frasa preposisional atau membalik hubungan pelaku-sasaran lewat preposisi (<span class="mono-code">by</span> vs <span class="mono-code">to</span>, <span class="mono-code">despite</span> vs <span class="mono-code">due to</span>).
+    </p>
+
+    <div class="topic-grid" style="margin-top: var(--space-lg);" id="level6-grid"></div>
+
+    <!-- INTERACTIVE READING PRACTICE LAB -->
+    <div class="figure-card" style="margin-top: var(--space-lg);">
+      <div class="dossier-bar" style="margin-bottom: var(--space-md);">
+        <div class="dossier-bar-left">
+          <span class="tag-slate">Simulasi IELTS Reading</span>
+          <span class="dossier-meta">6 Tipe Soal Resmi · Deteksi Preposisi Kunci</span>
+        </div>
+        <span class="dossier-meta" id="reading-score-label">Skor: 0 / 6</span>
+      </div>
+
+      <div class="asymmetric-split">
+        <div class="prose-stack">
+          <h3>Teks Akademik: Ekspansi Teknologi Finansial dan Ketimpangan Akses</h3>
+          <div class="aside-box" style="border-top: 2px solid var(--secondary);">
+            <p style="margin-bottom: var(--space-sm);">
+              <strong>[Paragraf A]</strong> Over the past decade, investment <span class="prep-hl">in</span> digital payment systems has grown <span class="prep-hl">by</span> more than 40% across Southeast Asia. Despite the rapid expansion <span class="prep-hl">of</span> mobile banking, a significant proportion <span class="prep-hl">of</span> rural households remain excluded <span class="prep-hl">from</span> formal credit networks due <span class="prep-hl">to</span> inadequate broadband infrastructure.
+            </p>
+            <p style="margin-bottom: var(--space-sm);">
+              <strong>[Paragraf B]</strong> According <span class="prep-hl">to</span> Dr. Haryanto, who conducted longitudinal fieldwork <span class="prep-hl">with</span> regional cooperatives <span class="prep-hl">between</span> 2018 and 2023, the extent <span class="prep-hl">to which</span> digital tools improve household resilience depends heavily <span class="prep-hl">on</span> financial literacy. Without targeted training, low-income borrowers are particularly vulnerable <span class="prep-hl">to</span> hidden service fees.
+            </p>
+            <p>
+              <strong>[Paragraf C]</strong> In contrast <span class="prep-hl">to</span> Haryanto’s cautious view, economist Clara Chen argues that competition <span class="prep-hl">among</span> fintech startups has led <span class="prep-hl">to</span> a sharp decline <span class="prep-hl">in</span> transaction costs, enabling small merchants to participate <span class="prep-hl">in</span> national supply chains <span class="prep-hl">for</span> the first time.
+            </p>
+          </div>
+          <p class="status-banner">
+            Petunjuk analisis: Perhatikan bagaimana setiap preposisi yang digarisbawahi mengikat angka, syarat sebab-akibat, dan atribusi pendapat peneliti.
+          </p>
+        </div>
+
+        <div id="reading-quiz-container" class="prose-stack">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 05: LEVEL 7 — IELTS LISTENING (67–71) -->
+  <section id="level-7">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">05 · Level 7 (Materi 67–71)</span>
+        <span class="dossier-meta">IELTS Listening</span>
+      </div>
+      <span class="dossier-meta">Distractors &amp; Map Labelling</span>
+    </div>
+
+    <h2>Menangkap informasi spesifik melalui preposisi waktu, arah, dan pengecoh dalam audio</h2>
+    <p style="margin-top: var(--space-sm);">
+      Di IELTS Listening, perbedaan antara <span class="mono-code">by Friday</span> dan <span class="mono-code">until Friday</span>, atau <span class="mono-code">across the bridge</span> dan <span class="mono-code">past the library</span>, langsung menentukan apakah jawaban Anda benar atau terjebak distraktor penutur.
+    </p>
+
+    <div class="topic-grid" style="margin-top: var(--space-lg);" id="level7-grid"></div>
+
+    <!-- INTERACTIVE LISTENING & MAP LAB -->
+    <div class="figure-card" style="margin-top: var(--space-lg);">
+      <div class="dossier-bar" style="margin-bottom: var(--space-md);">
+        <div class="dossier-bar-left">
+          <span class="tag-slate">Simulasi Listening &amp; Map Labelling</span>
+          <span class="dossier-meta">6 Tipe Soal · Deteksi Distraktor Preposisi</span>
+        </div>
+        <span class="dossier-meta" id="listening-score-label">Skor: 0 / 6</span>
+      </div>
+
+      <div class="asymmetric-split">
+        <div class="prose-stack">
+          <h3>Peta Vektor Kampus &amp; Transkrip Audio Bertahap</h3>
+          <div class="map-box">
+            <svg viewBox="0 0 520 290" width="100%" role="img" aria-label="Denah vektor lokasi kampus untuk latihan Map Labelling IELTS Listening" style="display: block; height: auto;">
+              <!-- Background zones -->
+              <rect x="10" y="10" width="500" height="270" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5" rx="4"/>
+              <!-- River / Canal -->
+              <path d="M 10 155 Q 180 135 320 160 T 510 145" fill="none" stroke="var(--data-1)" stroke-width="14" opacity="0.22"/>
+              <text x="415" y="136" font-family="Geist Mono, monospace" font-size="10" fill="var(--data-1)">CANAL</text>
+              <!-- Main Road Horizontal & Vertical -->
+              <rect x="20" y="220" width="480" height="22" fill="var(--surface-container-high)"/>
+              <text x="205" y="235" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface)">MAIN STREET (ENTRANCE)</text>
+              <rect x="235" y="30" width="22" height="210" fill="var(--surface-container-high)"/>
+              <!-- Bridge -->
+              <rect x="231" y="138" width="30" height="28" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <text x="268" y="154" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--tertiary)">BRIDGE</text>
+              <!-- Buildings -->
+              <rect x="45" y="170" width="110" height="42" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="1.5" rx="3"/>
+              <text x="100" y="195" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Main Library</text>
+
+              <rect x="330" y="170" width="120" height="42" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="1.5" rx="3"/>
+              <text x="390" y="195" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Admin Hall</text>
+
+              <!-- Target Spot A (Past Library, West of Bridge, Opposite Park) -->
+              <rect x="45" y="42" width="120" height="58" fill="var(--secondary-bg)" stroke="var(--data-1)" stroke-width="1.5" stroke-dasharray="4 3" rx="3"/>
+              <text x="105" y="68" text-anchor="middle" font-family="Geist Mono, monospace" font-size="12" font-weight="700" fill="var(--data-1)">[TITIK A]</text>
+              <text x="105" y="84" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">Across bridge, turn left</text>
+
+              <!-- Target Spot B (Between Bridge and Cafe / East of Central Path) -->
+              <rect x="285" y="42" width="105" height="58" fill="var(--warning-bg)" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="4 3" rx="3"/>
+              <text x="337" y="68" text-anchor="middle" font-family="Geist Mono, monospace" font-size="12" font-weight="700" fill="var(--tertiary)">[TITIK B]</text>
+              <text x="337" y="84" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">Next to Cafe</text>
+
+              <rect x="410" y="42" width="80" height="58" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="1.5" rx="3"/>
+              <text x="450" y="75" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Cafe</text>
+
+              <!-- Compass -->
+              <circle cx="485" cy="260" r="14" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="1"/>
+              <text x="485" y="264" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="var(--on-surface)">N↑</text>
+            </svg>
+          </div>
+
+          <div class="aside-box">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+              <strong>Transkrip Simulasi Audio (Part 1–4)</strong>
+              <button type="button" class="btn-secondary" id="toggle-transcript-btn" onclick="toggleTranscript()">Tampilkan Transkrip &amp; Penanda Distraktor</button>
+            </div>
+            <div id="listening-transcript" class="hidden-panel" style="margin-top: var(--space-sm); font-size: 0.92rem;">
+              <p style="margin-bottom: var(--space-xs);"><strong>Dialog (Form &amp; Note):</strong> "Please submit the registration form <span class="prep-hl">by</span> Thursday afternoon, not Friday as stated in last month’s leaflet. The workshop runs <span class="prep-hl">from</span> 9 am <span class="prep-hl">to</span> 3 pm <span class="prep-hl">on</span> the third floor, though participants must arrive <span class="prep-hl">in time for</span> the briefing <span class="prep-hl">at</span> 8.45."</p>
+              <p style="margin-bottom: var(--space-xs);"><strong>Rute Peta (Map Labelling):</strong> "Entering from Main Street, walk <span class="prep-hl">past</span> the Main Library on your left and go <span class="prep-hl">across</span> the bridge over the canal. Originally the new Media Centre was planned on the left, at Point A, but we moved it to the building immediately <span class="prep-hl">beside</span> the Cafe — that is Point B."</p>
+              <p><strong>Kuliah Akademik (Lecture):</strong> "Many urban planners insist <span class="prep-hl">on</span> expanding highways; however, heavy reliance <span class="prep-hl">on</span> private vehicles inevitably contributes <span class="prep-hl">to</span> worsening air quality. Only <span class="prep-hl">through</span> sustained investment <span class="prep-hl">in</span> rail transit can cities achieve a reduction <span class="prep-hl">in</span> emissions."</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="listening-quiz-container" class="prose-stack">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 06: LEVEL 8 — IELTS WRITING & SPEAKING (72–80) -->
+  <section id="level-8">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">06 · Level 8 (Materi 72–80)</span>
+        <span class="dossier-meta">IELTS Writing Task 1 &amp; 2 · Speaking Part 1–3</span>
+      </div>
+      <span class="dossier-meta">Produksi Akademik &amp; Kefasihan</span>
+    </div>
+
+    <h2>Mempresisikan deskripsi data Task 1, kolokasi esai Task 2, dan akurasi spontan Speaking</h2>
+    <p style="margin-top: var(--space-sm);">
+      Di Level 8, preposisi bukan lagi topik analisis pasif melainkan alat produksi aktif. Satu kesalahan antara <span class="mono-code">increase of</span> dan <span class="mono-code">increase by</span> atau lupa mengubah verba menjadi <span class="mono-code">-ing</span> setelah <span class="mono-code">committed to</span> langsung menurunkan akurasi gramatikal.
+    </p>
+
+    <!-- SUB-SECTION A: WRITING TASK 1 INTERACTIVE DATA PREPOSITION SIMULATOR -->
+    <div class="figure-card" style="margin-top: var(--space-lg);">
+      <div class="dossier-bar" style="margin-bottom: var(--space-md);">
+        <div class="dossier-bar-left">
+          <span class="tag-amber">Writing Task 1 · Simulator Data</span>
+          <span class="dossier-meta">Bedah Wajib: increase in vs of vs by vs to &amp; peaked at</span>
+        </div>
+      </div>
+
+      <div class="asymmetric-split">
+        <div class="prose-stack">
+          <div class="control-row">
+            <div class="control-group" style="flex: 1 1 140px;">
+              <label class="control-label" for="t1-start-slider">Nilai Awal 2015 (%)</label>
+              <input type="range" id="t1-start-slider" min="5" max="50" value="20" oninput="syncTask1StartSlider(this.value)">
+              <input type="number" id="t1-start-num" min="5" max="50" value="20" aria-label="Angka nilai awal 2015" oninput="syncTask1StartNumber(this.value)">
+            </div>
+            <div class="control-group" style="flex: 1 1 140px;">
+              <label class="control-label" for="t1-peak-slider">Puncak 2020 (%)</label>
+              <input type="range" id="t1-peak-slider" min="35" max="90" value="60" oninput="syncTask1PeakSlider(this.value)">
+              <input type="number" id="t1-peak-num" min="35" max="90" value="60" aria-label="Angka puncak 2020" oninput="syncTask1PeakNumber(this.value)">
+            </div>
+            <div class="control-group" style="flex: 1 1 140px;">
+              <label class="control-label" for="t1-end-slider">Nilai Akhir 2025 (%)</label>
+              <input type="range" id="t1-end-slider" min="10" max="85" value="50" oninput="syncTask1EndSlider(this.value)">
+              <input type="number" id="t1-end-num" min="10" max="85" value="50" aria-label="Angka nilai akhir 2025" oninput="syncTask1EndNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <svg id="task1-svg-chart" viewBox="0 0 500 220" width="100%" role="img" aria-label="Grafik tren interaktif IELTS Task 1 untuk mempraktikkan preposisi data" style="display: block; height: auto;">
+              <!-- Rendered dynamically by JS -->
+            </svg>
+          </div>
+        </div>
+
+        <div class="prose-stack" id="task1-live-sentences">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Task 1 Process & Map Passive Prepositions -->
+      <div class="aside-box" style="margin-top: var(--space-lg);">
+        <h3 style="margin-bottom: var(--space-sm);">Preposisi Wajib Process Diagram &amp; Maps (Materi 74)</h3>
+        <div class="data-table-wrap">
+          <table class="briefing-table">
+            <thead>
+              <tr>
+                <th>Konteks</th>
+                <th>Pola Pasif / Arah</th>
+                <th>Contoh Kalimat Band 8</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Aliran &amp; Transfer</td>
+                <td><span class="mono-code">passes through</span> · <span class="mono-code">pumped from X to Y</span></td>
+                <td>Water <strong>passes through</strong> a filter before being <strong>pumped from</strong> the river <strong>to</strong> the plant.</td>
+              </tr>
+              <tr>
+                <td>Wadah &amp; Suhu</td>
+                <td><span class="mono-code">poured into</span> · <span class="mono-code">heated to</span> · <span class="mono-code">stored in</span></td>
+                <td>The liquid is <strong>poured into</strong> moulds and <strong>heated to</strong> 100 degrees Celsius.</td>
+              </tr>
+              <tr>
+                <td>Pemisahan &amp; Transformasi</td>
+                <td><span class="mono-code">divided into</span> · <span class="mono-code">converted into</span> · <span class="mono-code">separated from</span></td>
+                <td>Sand is <strong>separated from</strong> water, while waste is <strong>converted into</strong> energy.</td>
+              </tr>
+              <tr>
+                <td>Transportasi &amp; Lokasi Peta</td>
+                <td><span class="mono-code">transported by</span> · <span class="mono-code">on the coast</span> · <span class="mono-code">adjacent to</span></td>
+                <td>Goods are <strong>transported by</strong> rail to a depot located <strong>on</strong> the northern coast.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- WRITING & SPEAKING TOPIC CARDS (72–80) -->
+    <div class="topic-grid" style="margin-top: var(--space-lg);" id="level8-grid"></div>
+
+    <!-- SUB-SECTION B: TASK 2 COLLOCATIONS & ERROR DIAGNOSIS CLINIC -->
+    <div class="figure-card" style="margin-top: var(--space-lg);">
+      <div class="dossier-bar" style="margin-bottom: var(--space-md);">
+        <div class="dossier-bar-left">
+          <span class="tag-error">Klinik Diagnosis Error (Materi 60 &amp; 77)</span>
+          <span class="dossier-meta">Perbaiki 10 Kesalahan Preposisi Klasik Band 6 → Band 8</span>
+        </div>
+        <span class="dossier-meta" id="clinic-progress-label">Selesai: 0 / 10</span>
+      </div>
+
+      <p style="margin-bottom: var(--space-md);">
+        Pilih perbaikan yang paling akurat dan natural untuk setiap kalimat di bawah. Perhatikan kata kerja yang <strong>tidak memakai preposisi</strong>, preposisi terikat pada nomina/adjektiva, dan jebakan <span class="mono-code">to + -ing</span>.
+      </p>
+
+      <div id="error-clinic-container" class="topic-grid">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <!-- SUB-SECTION C: TASK 2 CORE BANK & SPEAKING PART 1-3 NATURALNESS -->
+    <div class="asymmetric-split" style="margin-top: var(--space-lg);">
+      <div class="figure-card">
+        <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+          <div class="dossier-bar-left">
+            <span class="tag-slate">Writing Task 2</span>
+            <span class="dossier-meta">Frasa Nomina &amp; Argumen Akademik</span>
+          </div>
+        </div>
+        <div class="data-table-wrap">
+          <table class="briefing-table">
+            <thead>
+              <tr>
+                <th>Kolokasi Inti Task 2</th>
+                <th>Pola &amp; Fungsi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>The impact of technology on education</strong></td>
+                <td><span class="mono-code">impact of [X] on [Y]</span> (bukan <em>impact to</em>)</td>
+              </tr>
+              <tr>
+                <td><strong>Access to financial services</strong></td>
+                <td><span class="mono-code">access to [NP]</span> (bukan <em>access of/for</em>)</td>
+              </tr>
+              <tr>
+                <td><strong>An increase in economic productivity</strong></td>
+                <td><span class="mono-code">increase in [metrik abstrak]</span></td>
+              </tr>
+              <tr>
+                <td><strong>A reduction in operational costs</strong></td>
+                <td><span class="mono-code">reduction in [kategori]</span></td>
+              </tr>
+              <tr>
+                <td><strong>Investment in digital infrastructure</strong></td>
+                <td><span class="mono-code">investment in [sektor]</span> (bukan <em>for</em>)</td>
+              </tr>
+              <tr>
+                <td><strong>Governments are responsible for protecting…</strong></td>
+                <td><span class="mono-code">responsible for + V-ing</span></td>
+              </tr>
+              <tr>
+                <td><strong>Youth are vulnerable to online risks</strong></td>
+                <td><span class="mono-code">vulnerable to [NP]</span></td>
+              </tr>
+              <tr>
+                <td><strong>The elderly are dependent on families</strong></td>
+                <td><span class="mono-code">dependent on [NP]</span> (bukan <em>of</em>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+          <div class="dossier-bar-left">
+            <span class="tag-positive">Speaking Part 1–3</span>
+            <span class="dossier-meta">Naturalness tanpa Terdengar Kaku</span>
+          </div>
+        </div>
+        <div class="prose-stack">
+          <div class="example-block">
+            <strong>Part 1 (Rutinitas &amp; Tempat Tinggal):</strong>
+            <br>Gunakan pasangan natural: <em>"I usually stay <span class="prep-hl">at</span> home <span class="prep-hl">on</span> weekends, though I occasionally travel <span class="prep-hl">on</span> the bus to meet friends <span class="prep-hl">in</span> the city centre."</em> (Hindari: <em>in home, in the bus, at London</em>).
+          </div>
+          <div class="example-block">
+            <strong>Part 2 (Cerita &amp; Pengalaman):</strong>
+            <br>Gunakan <em>stranding</em> alami alih-alih <em>pied-piping</em> yang kaku: <em>"He is the childhood friend <span class="prep-hl">(who)</span> I used to hang out <span class="prep-hl">with</span> every weekend."</em>
+          </div>
+          <div class="example-block">
+            <strong>Part 3 (Diskusi Abstrak):</strong>
+            <br>Padukan kolokasi abstrak untuk mendongkrak <em>Lexical Resource</em>: <em>"In terms <span class="prep-hl">of</span> long-term career growth, young adults are increasingly keen <span class="prep-hl">on</span> working <span class="prep-hl">for</span> firms committed <span class="prep-hl">to</span> sustainability, even <span class="prep-hl">at</span> the expense <span class="prep-hl">of</span> a higher starting salary."</em>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES NOTE -->
+  <footer class="aside-box" style="margin-bottom: var(--space-xl);">
+    <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">Referensi Sumber</span>
+        <span class="dossier-meta">Landasan Kurikulum &amp; Analisis Tata Bahasa</span>
+      </div>
+    </div>
+    <p style="font-size: 0.9rem; color: var(--on-surface-variant);">
+      Materi, contoh sintaksis, dan pembedaan kesalahan umum disusun dan disintesiskan dari korpus bahan ajar tata bahasa akademik serta persiapan IELTS: <em>Understanding and Using English Grammar</em> (Betty Azar), <em>From Grammar to Band 7+</em>, <em>IELTS Academic: From Accurate to Natural</em>, <em>IELTS Grammar Sheets (Prepositions &amp; Nominalisation)</em>, <em>Improve Your Grammar: The Essentials</em>, serta catatan ringkasan tata bahasa fungsional (<em>Test English</em>, <em>Grammar Monster</em>, <em>Lemongrad</em>).
+    </p>
+  </footer>
+
+</div>
+
+<api-shim></api-shim>
+<script>
+// === DATA DEFINITIONS (backtick literals for safe apostrophe/quote handling) ===
+
+const DISTINCTIONS_DATA = [
+  {
+    id: 1,
+    title: `1. Preposition vs Particle (Prepositional Verb vs Phrasal Verb)`,
+    summary: `Perbedaan mendasar terletak pada ikatan terhadap kata kerja dan kebebasan posisi objek. Pada prepositional verb, kata depan tetap mengawali objeknya. Pada phrasal verb (transitive separable), partikel dapat berpindah ke belakang objek—dan WAJIB berada di belakang jika objek berupa kata ganti (pronoun).`,
+    leftLabel: `Prepositional Verb (Tak Terpisahkan)`,
+    leftExamples: [
+      `<strong>Look <span class="prep-hl">at</span></strong> the document.`,
+      `<strong>Look <span class="prep-hl">at</span></strong> it. <span class="tag-positive">Benar</span>`,
+      `<span class="err-strike">Look the document at.</span> <span class="tag-error">Salah</span>`,
+      `<span class="err-strike">Look it at.</span> <span class="tag-error">Salah</span>`
+    ],
+    rightLabel: `Phrasal Verb (Partikel Dapat Bergeser)`,
+    rightExamples: [
+      `<strong>Look <span class="prep-hl">up</span></strong> the information.`,
+      `She <strong>looked</strong> the word <strong><span class="prep-hl">up</span></strong>. <span class="tag-positive">Benar</span>`,
+      `She <strong>looked</strong> it <strong><span class="prep-hl">up</span></strong>. <span class="tag-positive">Wajib posisi belakang</span>`,
+      `<span class="err-strike">She looked up it.</span> <span class="tag-error">Salah (pronoun)</span>`
+    ],
+    takeaway: `Uji cepat: coba ganti objek dengan "it" atau "them". Jika boleh masuk di tengah ("looked it up"), itu adalah particle dalam phrasal verb; jika tidak boleh ("listen to it", "depend on it"), itu adalah prepositional verb.`
+  },
+  {
+    id: 2,
+    title: `2. Preposition vs Conjunction (Komplemen Frasa Nomina vs Klausa)`,
+    summary: `Preposisi hanya boleh diikuti oleh Noun Phrase (NP) atau Gerund, bukan klausa lengkap (Subject + Verb). Sebaliknya, konjungsi subordinatif diikuti klausa lengkap. Jika ingin meletakkan klausa "that" setelah preposisi, sisipkan ungkapan penyangga "the fact".`,
+    leftLabel: `Preposition + Noun Phrase / Gerund`,
+    leftExamples: [
+      `<strong>Because <span class="prep-hl">of</span></strong> <em>the new policy</em>, costs fell.`,
+      `<strong>Despite</strong> <em>the heavy rain</em>, we went out.`,
+      `<strong>During</strong> <em>the lecture</em>, take notes.`,
+      `Interested <span class="prep-hl">in</span> <strong>the fact that</strong> costs fell.`
+    ],
+    rightLabel: `Conjunction + Subject + Finite Verb`,
+    rightExamples: [
+      `<strong>Because</strong> <em>the policy changed</em>, costs fell.`,
+      `<strong>Although</strong> <em>it rained heavily</em>, we went out.`,
+      `<strong>While</strong> <em>he explained</em>, she listened.`,
+      `<span class="err-strike">Despite of the rain / Focused on that costs fell.</span> <span class="tag-error">Salah</span>`
+    ],
+    takeaway: `Catatan krusial IELTS: "despite" TIDAK pernah memakai "of" ("despite the rain" atau "in spite of the rain"). Jangan pernah menaruh klausa "that" langsung setelah preposisi tanpa "the fact".`
+  },
+  {
+    id: 3,
+    title: `3. Preposition "to" vs Infinitive Marker "to"`,
+    summary: `Kata "to" tidak selalu menjadi penanda to-infinitive (to + V1). Dalam banyak frasa akademik, "to" adalah preposisi sejati sehingga verba setelahnya WAJIB berbentuk gerund (-ing).`,
+    leftLabel: `Preposition "to" + Gerund (-ing) / Noun`,
+    leftExamples: [
+      `I am accustomed <span class="prep-hl">to</span> <strong>working</strong> long hours.`,
+      `I look forward <span class="prep-hl">to</span> <strong>meeting</strong> you.`,
+      `Cars contribute <span class="prep-hl">to</span> <strong>polluting</strong> the air.`,
+      `The firm is committed <span class="prep-hl">to</span> <strong>reducing</strong> waste.`
+    ],
+    rightLabel: `Infinitive Marker "to" + Base Verb (V1)`,
+    rightExamples: [
+      `I want <span class="prep-hl">to</span> <strong>work</strong> abroad.`,
+      `The decision <span class="prep-hl">to</span> <strong>cut</strong> taxes surprised voters.`,
+      `Governments need <span class="prep-hl">to</span> <strong>invest</strong> more.`,
+      `<span class="err-strike">I look forward to see you / committed to improve.</span> <span class="tag-error">Salah</span>`
+    ],
+    takeaway: `Tes Substitusi "IT": Coba letakkan kata benda atau "it" setelah "to". "I am accustomed to [it]" masuk akal -> maka "to" adalah preposisi (+ V-ing). "I want to [it]" tidak masuk akal -> maka "to" adalah infinitive marker (+ V1).`
+  },
+  {
+    id: 4,
+    title: `4. Preposition + Gerund (Gerund-Participial Clause)`,
+    summary: `Setiap kali kata kerja mengikuti preposisi (baik setelah verb, adjective, noun, maupun konjungsi waktu/kontras berwujud preposisi), kata kerja tersebut harus berbentuk -ing (gerund).`,
+    leftLabel: `Struktur Umum Wajib Gerund`,
+    leftExamples: [
+      `<strong>Adj + Prep:</strong> interested <span class="prep-hl">in</span> <strong>learning</strong>; good <span class="prep-hl">at</span> <strong>solving</strong>`,
+      `<strong>Verb + Prep:</strong> insist <span class="prep-hl">on</span> <strong>working</strong>; prevent <span class="prep-hl">from</span> <strong>becoming</strong>`,
+      `<strong>Noun + Prep:</strong> a way <span class="prep-hl">of</span> <strong>reducing</strong>; the key <span class="prep-hl">to</span> <strong>achieving</strong>`,
+      `<strong>Clause Prep:</strong> <span class="prep-hl">Before</span> <strong>conducting</strong> the study; <span class="prep-hl">Instead of</span> <strong>driving</strong>`
+    ],
+    rightLabel: `Kesalahan Umum yang Harus Dihindari`,
+    rightExamples: [
+      `<span class="err-strike">Without to think, he agreed.</span> -> <span class="ok-fix">Without thinking</span>`,
+      `<span class="err-strike">By work hard, firms grow.</span> -> <span class="ok-fix">By working hard</span>`,
+      `<span class="err-strike">Responsible for manage funds.</span> -> <span class="ok-fix">Responsible for managing</span>`,
+      `<span class="err-strike">For to reduce costs...</span> -> <span class="ok-fix">To reduce costs...</span>`
+    ],
+    takeaway: `Gerund-participial clause dapat berfungsi penuh sebagai complement preposisi, termasuk setelah preposisi komplek seperti "in addition to", "instead of", "apart from", dan "despite".`
+  },
+  {
+    id: 5,
+    title: `5. Preposition Stranding vs Pied-Piping (Register & Aturan Pronoun)`,
+    summary: `Ketika objek preposisi dipindahkan menjadi relative pronoun atau kata tanya, bahasa Inggris menyediakan dua pola gramatikal yang sama-sama benar namun berbeda tingkat formalitasnya.`,
+    leftLabel: `Pied-Piping (Formal · Academic Writing)`,
+    leftExamples: [
+      `The person <span class="prep-hl">to whom</span> I spoke was helpful.`,
+      `The study <span class="prep-hl">on which</span> the report is based.`,
+      `The team signed Maradona, <span class="prep-hl">in whose</span> skills they hoped.`,
+      `<strong>Aturan ketat:</strong> Hanya <span class="mono-code">whom / which / whose</span> setelah preposisi.`
+    ],
+    rightLabel: `Preposition Stranding (Natural · Speaking)`,
+    rightExamples: [
+      `The person <strong>(who/that)</strong> I spoke <span class="prep-hl">to</span> was helpful.`,
+      `The study <strong>(which/that)</strong> the report is based <span class="prep-hl">on</span>.`,
+      `<span class="err-strike">The man for who I voted / car for that he paid.</span> <span class="tag-error">Salah</span>`,
+      `<span class="err-strike">The man who I spoke to him.</span> <span class="tag-error">Salah (objek ganda)</span>`
+    ],
+    takeaway: `Jangan pernah memakai "who" atau "that" tepat setelah preposisi ("to who", "in that" dalam relative clause adalah ilegal), dan jangan mengulang objek pronomina ("him/it") di akhir klausa.`
+  },
+  {
+    id: 6,
+    title: `6. Semantic Roles of Prepositions (7 Peran Makna Inti)`,
+    summary: `Satu preposisi dapat memikul peran makna yang berbeda tergantung konteks predikatnya. Mengenali 7 peran semantis ini membantu membedah pertanyaan Wh- di Listening/Reading dan memilih preposisi presisi di Writing.`,
+    leftLabel: `Peran Spasial, Arah & Pelaku`,
+    leftExamples: [
+      `<strong>Location (Lokasi):</strong> <span class="prep-hl">in</span> the building · <span class="prep-hl">at</span> the airport · <span class="prep-hl">on</span> the coast`,
+      `<strong>Source (Sumber/Asal):</strong> <span class="prep-hl">from</span> Indonesia · <span class="prep-hl">out of</span> the tunnel`,
+      `<strong>Goal (Tujuan):</strong> <span class="prep-hl">to</span> the university · <span class="prep-hl">into</span> the hall`,
+      `<strong>Recipient (Penerima):</strong> sent <span class="prep-hl">to</span> the customer · provided <span class="prep-hl">for</span> participants`
+    ],
+    rightLabel: `Peran Instrumen, Agen & Kausal`,
+    rightExamples: [
+      `<strong>Instrument (Alat):</strong> analysed <span class="prep-hl">with</span> a computer · written <span class="prep-hl">with</span> a pen`,
+      `<strong>Agent (Pelaku Pasif):</strong> conducted <span class="prep-hl">by</span> the researcher · written <span class="prep-hl">by</span> Orwell`,
+      `<strong>Cause (Sebab):</strong> delayed <span class="prep-hl">because of</span> the policy · <span class="prep-hl">due to</span> inflation`,
+      `<strong>Jebakan:</strong> Jangan tukar <em>by</em> (pelaku/cara) dengan <em>with</em> (alat fisik).`
+    ],
+    takeaway: `Bandingkan: "The report was written BY the researcher (Agent) WITH statistical software (Instrument) FROM survey data (Source) FOR policymakers (Recipient)."`
+  }
+];
+
+const SYNTAX_CASES = [
+  {
+    title: `Contoh Utama Kurikulum: Interrogative Relative Construction`,
+    compareNote: `Perbandingan: Pada "the book which I read", "which" menggantikan objek langsung. Pada contoh ini, "to which" menempati posisi prepositional complement dari verba "affects... to an extent".`,
+    tokens: [
+      { text: `The extent`, role: `NP Head`, detail: `<strong>The extent</strong> adalah Head Noun Phrase subjek utama kalimat. Kata benda abstrak seperti <em>extent, degree, manner, point</em> sering menuntut komplemen relatif berpreposisi untuk menentukan batas maknanya.` },
+      { text: `to`, role: `Preposition`, detail: `<strong>to</strong> adalah preposisi yang secara semantis berkolokasi dengan <em>extent</em> (<em>to an extent</em>). Dalam struktur formal (pied-piping), preposisi ditarik ke depan mendahului wh-expression.` },
+      { text: `which`, role: `Wh-Expression`, detail: `<strong>which</strong> bersama <em>to</em> membentuk frasa <em>to which</em> (preposition + wh-expression). Diikuti oleh klausa utuh <em>digital technology affects financial inclusion</em>, konstruksi ini berfungsi sebagai interrogative relative construction dalam prepositional complement—berbeda dari relative pronoun biasa.` },
+      { text: `digital technology affects financial inclusion`, role: `Complement Clause`, detail: `Klausa terikat dengan struktur S + V + O lengkap. Tidak ada objek yang hilang karena posisi yang diikat oleh <em>which</em> adalah adverbial derajat (<em>to [some] extent</em>).` },
+      { text: `remains uncertain.`, role: `Main Predicate`, detail: `Predikat matriks untuk subjek <em>The extent...</em>. Perhatikan kesesuaian subjek-verba tunggal: <em>The extent ... remains</em> (bukan <em>remain</em>).` }
+    ]
+  },
+  {
+    title: `Pied-Piping vs Stranding: Formal Object of Preposition`,
+    compareNote: `Register: "for whom" (Formal Academic/Writing) setara secara gramatikal dengan "who/that everybody had respect for" (Natural Speaking).`,
+    tokens: [
+      { text: `He was`, role: `Matrix Clause`, detail: `Klausa utama yang memperkenalkan anteseden (<em>a man</em>).` },
+      { text: `a man`, role: `Antecedent NP`, detail: `Nomina tunggal insani yang menjadi target modifikasi klausa relatif.` },
+      { text: `for`, role: `Preposition`, detail: `<strong>for</strong> diletakkan sebelum relative pronoun (pied-piping) karena berasal dari kolokasi <em>have great respect for someone</em>.` },
+      { text: `whom`, role: `Object Pronoun`, detail: `<strong>whom</strong> wajib dipakai setelah preposisi untuk manusia. Menggunakan <em>for who</em> atau <em>for that</em> adalah pelanggaran sintaksis.` },
+      { text: `everybody had great respect.`, role: `Relative Clause`, detail: `Subjek <em>everybody</em> + verba <em>had</em> + objek <em>great respect</em>. Tidak boleh menambahkan <em>for him</em> di akhir kalimat.` }
+    ]
+  },
+  {
+    title: `Nominalisation & Subject-Verb Agreement`,
+    compareNote: `Aturan Emas: Objek preposisi ("of official working hours") TIDAK PERNAH menjadi subjek verba. Verba selalu mengikuti Head Noun pertama.`,
+    tokens: [
+      { text: `The sharp increase`, role: `Head NP (Singular)`, detail: `<strong>The sharp increase</strong> adalah subjek inti berbentuk tunggal. Nominalisasi dari verba <em>increase</em> memungkinkan kalimat akademik yang padat.` },
+      { text: `in`, role: `Prep (What changes)`, detail: `<strong>in</strong> digunakan setelah <em>increase/rise/fall</em> untuk menandai metrik yang berubah (bukan <em>of</em>).` },
+      { text: `consumer prices`, role: `Object of Prep`, detail: `Meskipun berbentuk jamak (<em>prices</em>), frasa ini terkunci di dalam Prepositional Phrase dan bukan penentu verba.` },
+      { text: `has worried`, role: `Singular Verb`, detail: `<strong>has</strong> cocok dengan Head Noun <em>increase</em> (tunggal). Menulis <em>have worried</em> adalah jebakan klasik Band 6.` },
+      { text: `low-income households.`, role: `Direct Object`, detail: `Objek langsung dari <em>has worried</em> tanpa preposisi tambahan.` }
+    ]
+  },
+  {
+    title: `Cleft Focus & Prepositional Attachment`,
+    compareNote: `Bandingkan fokus objek ("the place that I love") vs fokus adverbial tempat ("the place where / at which I met her").`,
+    tokens: [
+      { text: `It is`, role: `Cleft Opener`, detail: `Pembuka <em>It-cleft</em> untuk menyorot satu konstituen tertentu dalam argumen akademik.` },
+      { text: `through`, role: `Preposition (Means)`, detail: `<strong>through</strong> menandai cara atau sarana (<em>means/instrument</em>) yang memicu terjadinya hasil.` },
+      { text: `targeted investment in training`, role: `Nested NP + PP`, detail: `<em>investment</em> menuntut preposisi <em>in</em>. Di sini PP <em>in training</em> menempel pada nomina <em>investment</em>, bukan pada verba.` },
+      { text: `that`, role: `Cleft Relativiser`, detail: `Menghubungkan elemen fokus dengan sisa proposisi.` },
+      { text: `cities can reduce congestion.`, role: `Main Proposition`, detail: `Hasil yang dicapai melalui sarana yang difokuskan pada awal kalimat.` }
+    ]
+  }
+];
+
+const LEVEL5_TOPICS = [
+  {
+    id: `51`,
+    tag: `Pengayaan`,
+    tagClass: `tag-amber`,
+    title: `Preposition Stranding vs Pied-Piping`,
+    desc: `Memindahkan preposisi ke depan wh-pronoun (<em>pied-piping: the study on which</em>) vs membiarkannya di akhir klausa (<em>stranding: the study the report is based on</em>).`,
+    example: `<strong>Formal:</strong> The criteria <span class="prep-hl">by which</span> applicants are assessed.<br><strong>Natural:</strong> The criteria (that) applicants are assessed <span class="prep-hl">by</span>.`
+  },
+  {
+    id: `52`,
+    tag: `Sintaksis Inti`,
+    tagClass: `tag-slate`,
+    title: `Prepositional Complement vs Adjunct`,
+    desc: `Complement wajib hadir untuk melengkapi makna noun, adjective, atau verb; Adjunct bersifat opsional (waktu, tempat, cara) dan dapat dihapus tanpa merusak inti gramatikal.`,
+    example: `<strong>Complement (Wajib):</strong> We felt a sense <span class="prep-hl">of despair</span>. / Don't look <span class="prep-hl">into the mirror</span>.<br><strong>Adjunct (Opsional):</strong> I was playing <span class="prep-hl">in the garden</span>.`
+  },
+  {
+    id: `53`,
+    tag: `Presisi Makna`,
+    tagClass: `tag-slate`,
+    title: `Preposition Selection & Semantic Restrictions`,
+    desc: `Satu head word dapat berubah makna drastis jika preposisinya berganti, atau dibatasi maknanya oleh animasi/konsep objek.`,
+    example: `<em>Argument <span class="prep-hl">with</span> Tom</em> (orang) vs <em>argument <span class="prep-hl">about</span> study habits</em> (topik).<br><em>Provide meals <span class="prep-hl">for</span> participants</em> vs <em>provide researchers <span class="prep-hl">with</span> data</em>.`
+  },
+  {
+    id: `54`,
+    tag: `Prioritas Tinggi`,
+    tagClass: `tag-slate`,
+    title: `Preposition Attachment in Complex Sentences`,
+    desc: `Menentukan apakah sebuah PP memodifikasi Noun terdekat (fungsi adjektiva) atau Verb utama (fungsi adverbia), serta menjaga jarak agar tidak ambigu.`,
+    example: `<em>The man <span class="prep-hl">on the radio</span> has a boring voice</em> (menempel pada <em>man</em>).<br><em>A raisin dropped <span class="prep-hl">in a glass of champagne</span>...</em> (PP bertingkat).`
+  },
+  {
+    id: `55`,
+    tag: `Kepadatan Akademik`,
+    tagClass: `tag-slate`,
+    title: `Prepositional Phrases in Reduced Relative Clauses`,
+    desc: `Memadatkan klausa relatif (<em>who is / which was</em>) menjadi frasa preposisi atau participle + PP tepat di belakang nomina.`,
+    example: `<em>The tall woman <span class="prep-hl">in the red skirt</span></em> (= who is in the red skirt).<br><em>A policy introduced <span class="prep-hl">in 2015</span></em> (= which was introduced in 2015).`
+  },
+  {
+    id: `56`,
+    tag: `Sangat Tinggi`,
+    tagClass: `tag-error`,
+    title: `Prepositions in Nominalisation`,
+    desc: `Mengubah verba/adjektiva menjadi frasa nomina padat lalu mengikatnya dengan pasangan preposisi tetap dan verba penghubung yang sesuai pada head noun pertama.`,
+    example: `<em>Industrial pollution has led <span class="prep-hl">to</span> a sharp rise <span class="prep-hl">in</span> respiratory illness.</em><br>Aturan agreement: <em>The increase in prices <span class="ok-fix">has</span></em> (bukan <em>have</em>).`
+  },
+  {
+    id: `57`,
+    tag: `Proses & Riset`,
+    tagClass: `tag-slate`,
+    title: `Prepositions in Passive Constructions`,
+    desc: `Membedakan peran agen (<em>by</em>), alat (<em>with</em>), materi transformasi (<em>into / from</em>), serta mempertahankan preposisi milik verba pasif.`,
+    example: `<em>The report was written <span class="prep-hl">by</span> Orwell <span class="prep-hl">with</span> a pen.</em><br><em>Waste is converted <span class="prep-hl">into</span> energy and separated <span class="prep-hl">from</span> ash.</em>`
+  },
+  {
+    id: `58`,
+    tag: `Komparasi`,
+    tagClass: `tag-slate`,
+    title: `Prepositions in Comparative Structures`,
+    desc: `Menggunakan pasangan komparasi baku dan menghindari kontaminasi "than" atau "with" pada kata sifat/verba tertentu.`,
+    example: `<em>Different <span class="prep-hl">from</span></em> (hindari <em>different with</em>) · <em>Similar <span class="prep-hl">to</span></em> · <em>Compared <span class="prep-hl">with/to</span></em> (hindari <em>compared than</em>).<br><em>Ana is the taller <span class="prep-hl">of</span> the two girls.</em>`
+  },
+  {
+    id: `59`,
+    tag: `Pengayaan`,
+    tagClass: `tag-amber`,
+    title: `Prepositions in Cleft & Inversion Constructions`,
+    desc: `Menempatkan PP atau frasa preposisional negatif di awal kalimat untuk penekanan argumen atau membedakan fokus objek vs fokus adverbial tempat.`,
+    example: `<em>The place <span class="prep-hl">that</span> I love</em> (objek) vs <em>The place <span class="prep-hl">where / at which</span> I met her</em> (adverbial).<br><em>Only <span class="prep-hl">by</span> investing in education can nations thrive.</em>`
+  },
+  {
+    id: `60`,
+    tag: `Sangat Tinggi`,
+    tagClass: `tag-error`,
+    title: `Advanced Preposition Error Diagnosis & Naturalness`,
+    desc: `Membersihkan 3 sumber kesalahan terbesar: menambahkan preposisi pada verba transitif langsung, menukar pasangan kolokasi, dan memecah kesatuan noun-preposition dengan tanda koma.`,
+    example: `<span class="err-strike">discuss about / mention about / enter into the room / lack of resources (verb)</span>.<br><span class="ok-fix">discuss the problem · mention it · enter the room · lack resources</span>.`
+  }
+];
+
+const LEVEL6_TOPICS = [
+  {
+    id: `61`,
+    tag: `Reading`,
+    tagClass: `tag-slate`,
+    title: `Preposition Identification in Academic Passages`,
+    desc: `Memindai preposisi penanda batas waktu, sumber klaim (<em>according to</em>), dan syarat pengecualian (<em>apart from, except</em>) saat melakukan skimming cepat.`,
+    example: `Bedakan <span class="prep-hl">during</span> (selama periode nomina) dengan <span class="prep-hl">within</span> (sebelum batas akhir) dan <span class="prep-hl">over</span> (tren rentang tahun).`
+  },
+  {
+    id: `62`,
+    tag: `Prioritas Tinggi`,
+    tagClass: `tag-slate`,
+    title: `Prepositional Phrase Attachment & Interpretation`,
+    desc: `Memastikan elemen mana yang diterangkan oleh PP dalam kalimat panjang agar tidak salah menarik kesimpulan siapa melakukan apa terhadap siapa.`,
+    example: `<em>The survey <span class="prep-hl">of small firms</span> <span class="prep-hl">in rural areas</span> revealed...</em> -> yang berada di area pedesaan adalah <em>small firms</em>, bukan surveinya.`
+  },
+  {
+    id: `63`,
+    tag: `Parafrase`,
+    tagClass: `tag-slate`,
+    title: `Preposition-based Paraphrasing`,
+    desc: `Mengenali padanan lintas-kelas kata: klausa konjungsi di teks sering diparafrasekan menjadi PP di soal (atau sebaliknya).`,
+    example: `Teks: <em>Although prices fell...</em> ↔ Soal: <em>Despite the decline <span class="prep-hl">in</span> prices...</em><br>Teks: <em>Because broadband is weak...</em> ↔ Soal: <em>Due <span class="prep-hl">to</span> inadequate broadband...</em>`
+  },
+  {
+    id: `64`,
+    tag: `Sangat Tinggi`,
+    tagClass: `tag-error`,
+    title: `Prepositions in Complex Noun Phrases`,
+    desc: `Mengisolasi <em>Head Noun</em> di depan rantai preposisi <span class="mono-code">of / in / on</span> yang bertumpuk agar subjek argumen terbaca utuh.`,
+    example: `<em>Underneath the facade <span class="prep-hl">of</span> continued contraction <span class="prep-hl">of</span> official working hours...</em>`
+  },
+  {
+    id: `65`,
+    tag: `Gap-Fill`,
+    tagClass: `tag-slate`,
+    title: `Prepositions in Sentence & Summary Completion`,
+    desc: `Memanfaatkan preposisi yang menempel pada celah kosong (<em>gap</em>) di soal untuk memprediksi kelas kata dan kolokasi target di bacaan.`,
+    example: `Soal: <em>"investment ___ digital systems"</em> -> wajib cari nomina setelah <em>in</em>; jika soal menulis <em>"vulnerable ___"</em> -> cari nomina setelah <em>to</em>.`
+  },
+  {
+    id: `66`,
+    tag: `Logika Soal`,
+    tagClass: `tag-slate`,
+    title: `Prepositions in TFNG & Matching Questions`,
+    desc: `Mendeteksi distorsi makna kecil yang mengubah <em>True</em> menjadi <em>False</em> atau <em>Not Given</em>: pergantian batas angka (<em>by</em> vs <em>to</em>), arah sebab-akibat, atau cakupan kelompok.`,
+    example: `Teks: <em>"rose <span class="prep-hl">by</span> 40%"</em> (kenaikan 40%) ≠ Pernyataan soal: <em>"rose <span class="prep-hl">to</span> 40%"</em> (berhenti di angka 40%).`
+  }
+];
+
+const LEVEL7_TOPICS = [
+  {
+    id: `67`,
+    tag: `Sangat Tinggi`,
+    tagClass: `tag-error`,
+    title: `Prepositions of Time & Location in Conversations`,
+    desc: `Menguasai kontras presisi di Part 1–2: tenggat (<span class="mono-code">by</span>) vs durasi (<span class="mono-code">until</span>), tepat waktu (<span class="mono-code">on time</span>) vs cukup awal (<span class="mono-code">in time</span>), serta titik (<span class="mono-code">at</span>) vs area (<span class="mono-code">in</span>) vs permukaan/lantai (<span class="mono-code">on</span>).`,
+    example: `<em>"Submit <span class="prep-hl">by</span> Thursday, <span class="prep-hl">on</span> the third floor, <span class="prep-hl">in time for</span> the briefing <span class="prep-hl">at</span> 8.45."</em>`
+  },
+  {
+    id: `68`,
+    tag: `Sangat Tinggi`,
+    tagClass: `tag-error`,
+    title: `Prepositions of Direction & Movement`,
+    desc: `Wajib untuk soal Map/Plan Labelling: membedakan melintasi ruang tertutup (<span class="mono-code">through</span>) vs permukaan terbuka/jembatan (<span class="mono-code">across</span>), melewati (<span class="mono-code">past</span>), bersebelahan (<span class="mono-code">beside / next to</span>), dan di antara dua vs banyak (<span class="mono-code">between / among</span>).`,
+    example: `<em>"Walk <span class="prep-hl">past</span> the library, go <span class="prep-hl">across</span> the bridge, and stop <span class="prep-hl">beside</span> the cafe."</em>`
+  },
+  {
+    id: `69`,
+    tag: `Part 3–4`,
+    tagClass: `tag-slate`,
+    title: `Prepositions in Academic Lectures`,
+    desc: `Menangkap struktur argumen dosen lewat preposisi kompleks seperti <em>with a view to, in addition to, in contrast to, irrespective of, at the expense of</em>.`,
+    example: `<em>"Only <span class="prep-hl">through</span> sustained investment <span class="prep-hl">in</span> rail transit..."</em> -> menandai solusi kunci kuliah.`
+  },
+  {
+    id: `70`,
+    tag: `Pengecoh Audio`,
+    tagClass: `tag-slate`,
+    title: `Preposition-based Paraphrasing & Distractors`,
+    desc: `Penutur IELTS sering menyebutkan lokasi/waktu lama dengan preposisi awal lalu meralatnya ("originally on...", "we moved it to...", "not Friday...").`,
+    example: `Audio: <em>"was planned <span class="prep-hl">at</span> Point A, but we moved it <span class="prep-hl">to</span> the building <span class="prep-hl">beside</span> the Cafe."</em>`
+  },
+  {
+    id: `71`,
+    tag: `Gap-Fill`,
+    tagClass: `tag-slate`,
+    title: `Prepositions in Note, Form, & Table Completion`,
+    desc: `Preposisi di lembar soal menentukan apakah jawaban harus memuat preposisi lagi atau tidak—jangan menggandakan preposisi yang sudah tertulis di soal!`,
+    example: `Jika lembar soal tertulis: <em>"Location: ___ the third floor"</em> -> tulis <strong>on</strong> (jika butuh preposisi), tetapi jika tertulis <em>"Located on: ___"</em> -> tulis <strong>the third floor</strong> saja.`
+  }
+];
+
+const LEVEL8_TOPICS = [
+  {
+    id: `72`,
+    tag: `Sangat Tinggi`,
+    tagClass: `tag-error`,
+    title: `Task 1: Describing Graphs, Charts, & Tables`,
+    desc: `Memastikan setiap kategori data dan titik waktu diikat oleh preposisi yang tepat (<span class="mono-code">between X and Y</span>, <span class="mono-code">from X to Y</span>, <span class="mono-code">over the decade</span>, <span class="mono-code">at 60%</span>).`,
+    example: `<em>"Sales grew <span class="prep-hl">from</span> 20% <span class="prep-hl">to</span> 35% <span class="prep-hl">between</span> 2010 and 2020."</em>`
+  },
+  {
+    id: `73`,
+    tag: `Sangat Tinggi`,
+    tagClass: `tag-error`,
+    title: `Task 1: Change, Trends, & Comparison`,
+    desc: `Menguasai perbedaan absolut antara <strong>increase in</strong> (topik), <strong>increase of</strong> (selisih dalam nomina), <strong>increase by</strong> (selisih setelah verba), dan <strong>increase to</strong> (angka akhir).`,
+    example: `<em>"There was an increase <span class="prep-hl">of</span> 15 points <span class="prep-hl">in</span> literacy, as the rate rose <span class="prep-hl">by</span> 15% <span class="prep-hl">to</span> 85%."</em>`
+  },
+  {
+    id: `74`,
+    tag: `Task 1 Proses`,
+    tagClass: `tag-slate`,
+    title: `Task 1: Describing Processes & Maps`,
+    desc: `Menggunakan kolokasi pasif proses (<em>pumped from... to, heated to, converted into, separated from</em>) dan penanda posisi peta (<em>on the coast, to the north of</em>).`,
+    example: `<em>"The mixture is poured <span class="prep-hl">into</span> moulds and cooled <span class="prep-hl">to</span> room temperature."</em>`
+  },
+  {
+    id: `75`,
+    tag: `Task 2`,
+    tagClass: `tag-slate`,
+    title: `Task 2: Academic Arguments & Explanations`,
+    desc: `Mengaitkan klaim, konsesi, dan sebab-akibat dengan akurasi preposisional: <em>despite + NP, because of + NP, in addition to + -ing, as a result of + NP</em>.`,
+    example: `<em>"<span class="prep-hl">In addition to</span> providing training, firms should invest <span class="prep-hl">in</span> safety."</em>`
+  },
+  {
+    id: `76`,
+    tag: `Sangat Tinggi`,
+    tagClass: `tag-error`,
+    title: `Task 2: Dependent Prepositions & Collocations`,
+    desc: `Menghafal preposisi terikat sebagai satu blok leksikal: <em>impact on, access to, solution to, reliance on, lack of, vulnerable to, responsible for</em>.`,
+    example: `<em>"Investment <span class="prep-hl">in</span> digital infrastructure improves access <span class="prep-hl">to</span> financial services."</em>`
+  },
+  {
+    id: `77`,
+    tag: `Sangat Tinggi`,
+    tagClass: `tag-error`,
+    title: `Task 2: Accuracy, Editing, & Paragraph Construction`,
+    desc: `Audit mandiri sebelum mengumpulkan esai: hapus preposisi liar pada verba transitif (<em>discuss, address, emphasise, affect</em>) dan periksa bentuk <em>-ing</em> setelah preposisi <em>to</em>.`,
+    example: `<span class="err-strike">address to the problem / emphasise on education</span> -> <span class="ok-fix">address the problem / emphasise education</span>.`
+  },
+  {
+    id: `78`,
+    tag: `Speaking`,
+    tagClass: `tag-slate`,
+    title: `Speaking: Natural Prepositions in Part 1 & Part 2`,
+    desc: `Menghindari kesalahan terjemahan langsung pada topik keseharian: transportasi (<em>in a car</em> vs <em>on a bus</em>), media (<em>on TV / on social media</em>), dan kata tanpa preposisi (<em>go home, go abroad</em>).`,
+    example: `<em>"I saw an advert <span class="prep-hl">on</span> the internet while travelling <span class="prep-hl">on</span> the train."</em>`
+  },
+  {
+    id: `79`,
+    tag: `Speaking`,
+    tagClass: `tag-slate`,
+    title: `Speaking: Prepositional Collocations in Part 3`,
+    desc: `Menaikkan register argumen lisan secara natural dengan frasa kolokasi tingkat lanjut: <em>in terms of, compared with, at the expense of, committed to + -ing</em>.`,
+    example: `<em>"When it comes <span class="prep-hl">to</span> urban planning, growth shouldn't happen <span class="prep-hl">at</span> the expense <span class="prep-hl">of</span> green space."</em>`
+  },
+  {
+    id: `80`,
+    tag: `Speaking`,
+    tagClass: `tag-slate`,
+    title: `Speaking: Accuracy in Extended Responses`,
+    desc: `Menjaga kestabilan preposisi ketika berbicara panjang dengan klausa relatif (gunakan stranding yang bersih seperti <em>"the mentor I learned a lot from"</em> tanpa mengulang objek <em>"from him"</em>).`,
+    example: `<em>"That's the neighbourhood <span class="prep-hl">where</span> I grew up"</em> (bukan <em>where I grew up in</em>).`
+  }
+];
+
+const READING_QUESTIONS = [
+  {
+    id: `r1`,
+    type: `1. Matching Information`,
+    prompt: `Paragraf manakah yang menjelaskan jangkauan dampak alat digital berdasarkan tingkat literasi keuangan masyarakat?`,
+    options: [
+      `Paragraf A`,
+      `Paragraf B`,
+      `Paragraf C`
+    ],
+    correct: 1,
+    explanation: `Benar! Paragraf B menggunakan struktur "the extent to which digital tools improve household resilience depends heavily on financial literacy".`
+  },
+  {
+    id: `r2`,
+    type: `2. Matching Features`,
+    prompt: `Siapakah peneliti yang mengaitkan persaingan antar-perusahaan rintisan (<em>among fintech startups</em>) dengan penurunan biaya transaksi?`,
+    options: [
+      `Dr. Haryanto`,
+      `Clara Chen`,
+      `Keduanya sepakat pada poin ini`
+    ],
+    correct: 1,
+    explanation: `Tepat. Paragraf C dibuka dengan "In contrast to Haryanto’s cautious view, economist Clara Chen argues that competition among fintech startups has led to a sharp decline in transaction costs".`
+  },
+  {
+    id: `r3`,
+    type: `3. Sentence Completion`,
+    prompt: `Low-income borrowers face heightened risk because they are particularly vulnerable ___ hidden service fees. (Isi preposisi yang tepat sesuai teks)`,
+    options: [
+      `of`,
+      `with`,
+      `to`
+    ],
+    correct: 2,
+    explanation: `Akurat! Adjektiva "vulnerable" selalu berpasangan dengan preposisi "to" (vulnerable to hidden service fees).`
+  },
+  {
+    id: `r4`,
+    type: `4. Summary Completion`,
+    prompt: `Meskipun perbankan seluler berkembang pesat, banyak rumah tangga pedesaan tetap terpinggirkan akibat ___ infrastruktur pita lebar. (Parafrase dari "due to inadequate...")`,
+    options: [
+      `a lack of`,
+      `a rise in`,
+      `access to`
+    ],
+    correct: 0,
+    explanation: `Benar! "due to inadequate broadband infrastructure" diparafrasekan menjadi "due to a lack of broadband infrastructure".`
+  },
+  {
+    id: `r5`,
+    type: `5. True / False / Not Given`,
+    prompt: `Pernyataan: "Investment in digital payment systems in Southeast Asia reached 40% over the past decade." (Bandingkan "grew by 40%" vs "reached 40%")`,
+    options: [
+      `TRUE`,
+      `FALSE`,
+      `NOT GIVEN`
+    ],
+    correct: 1,
+    explanation: `FALSE! Teks menyatakan "has grown by more than 40%" (selisih pertumbuhannya >40%), bukan berhenti di angka total 40% ("reached / rose to 40%").`
+  },
+  {
+    id: `r6`,
+    type: `6. Yes / No / Not Given`,
+    prompt: `Pernyataan: "Dr. Haryanto believes digital tools automatically guarantee financial resilience for every rural family."`,
+    options: [
+      `YES`,
+      `NO`,
+      `NOT GIVEN`
+    ],
+    correct: 1,
+    explanation: `NO! Kata "depends heavily on financial literacy" dan "Without targeted training... vulnerable to" menyangkal klaim "automatically guarantee".`
+  }
+];
+
+const LISTENING_QUESTIONS = [
+  {
+    id: `l1`,
+    type: `1. Form Completion (Time Deadline)`,
+    prompt: `Formulir pendaftaran paling lambat harus diserahkan ___ Kamis sore (bukan Jumat seperti selebaran lama).`,
+    options: [
+      `until Thursday afternoon`,
+      `by Thursday afternoon`,
+      `within Thursday afternoon`
+    ],
+    correct: 1,
+    explanation: `Tepat! Tenggat akhir ("not later than") selalu memakai "by", sedangkan "until" dipakai untuk durasi kegiatan yang berlanjut.`
+  },
+  {
+    id: `l2`,
+    type: `2. Note Completion (Location & Punctuality)`,
+    prompt: `Lokakarya berlangsung ___ lantai tiga, dan peserta harus tiba cukup awal ___ sesi pengarahan pukul 8.45.`,
+    options: [
+      `in the third floor · on time for`,
+      `on the third floor · in time for`,
+      `at the third floor · at time for`
+    ],
+    correct: 1,
+    explanation: `Benar! Lantai bangunan selalu memakai "on" ("on the third floor"), dan "cukup awal sebelum acara" adalah "in time for".`
+  },
+  {
+    id: `l3`,
+    type: `3. Map/Plan Labelling (Peta Vektor)`,
+    prompt: `Berdasarkan rute audio ("walk past Main Library, go across the bridge... originally at A, but moved beside the Cafe"), di manakah Media Centre sekarang?`,
+    options: [
+      `Titik A (sebelah kiri setelah jembatan)`,
+      `Titik B (tepat di samping Cafe)`,
+      `Di dalam Admin Hall`
+    ],
+    correct: 1,
+    explanation: `Akurat! Titik A adalah pengecoh ("Originally..."), sedangkan preposisi lokasi akhir adalah "beside the Cafe" yaitu Titik B.`
+  },
+  {
+    id: `l4`,
+    type: `4. Table Completion (Collocation Gap)`,
+    prompt: `Pada catatan kuliah: "Over-reliance ___ private vehicles contributes ___ worsening air quality."`,
+    options: [
+      `of · for`,
+      `on · to`,
+      `in · with`
+    ],
+    correct: 1,
+    explanation: `Tepat! "reliance/dependence on" dan "contribute to" (+ noun/gerund).`
+  },
+  {
+    id: `l5`,
+    type: `5. Sentence Completion (Means & Nominalisation)`,
+    prompt: `Hanya ___ investasi berkelanjutan pada transportasi rel, kota dapat mencapai penurunan emisi.`,
+    options: [
+      `through sustained investment in`,
+      `by sustained investment of`,
+      `with sustained investment on`
+    ],
+    correct: 0,
+    explanation: `Benar! Sarana kebijakan menggunakan "through", dan nomina "investment" berpasangan dengan "in" (bukan "of/on").`
+  },
+  {
+    id: `l6`,
+    type: `6. Matching (Distractor Detection)`,
+    prompt: `Mengapa hari Jumat disebut di bagian awal rekaman pendaftaran?`,
+    options: [
+      `Hari pelaksanaan lokakarya yang diperbarui`,
+      `Informasi lama pada selebaran bulan lalu yang kini direvisi menjadi Kamis`,
+      `Batas akhir kedatangan pembicara tamu`
+    ],
+    correct: 1,
+    explanation: `Tepat! Penanda kontras "not Friday as stated in last month's leaflet" adalah pola distraktor klasik IELTS Listening Part 1.`
+  }
+];
+
+const ERROR_CLINIC_ITEMS = [
+  {
+    id: `e1`,
+    wrong: `We need to <span class="err-strike">discuss about</span> the environmental policy.`,
+    options: [
+      `We need to discuss the environmental policy.`,
+      `We need to discuss on the environmental policy.`
+    ],
+    correct: 0,
+    why: `Verba "discuss" langsung diikuti objek tanpa preposisi (hanya nomina "discussion" yang memakai "about").`
+  },
+  {
+    id: `e2`,
+    wrong: `There was a sharp <span class="err-strike">rise of</span> housing prices in 2024.`,
+    options: [
+      `There was a sharp rise by housing prices in 2024.`,
+      `There was a sharp rise in housing prices in 2024.`
+    ],
+    correct: 1,
+    why: `Untuk menyebut hal/metrik yang berubah, gunakan "rise/increase in"; gunakan "of" hanya untuk angka selisih ("a rise of 5%").`
+  },
+  {
+    id: `e3`,
+    wrong: `The firm is <span class="err-strike">committed to improve</span> workplace safety.`,
+    options: [
+      `The firm is committed to improving workplace safety.`,
+      `The firm is committed for improve workplace safety.`
+    ],
+    correct: 0,
+    why: `Dalam "be committed to", kata "to" adalah preposisi (uji: "committed to it"), sehingga wajib diikuti gerund (-ing).`
+  },
+  {
+    id: `e4`,
+    wrong: `<span class="err-strike">Despite of</span> the budget cuts, research continued.`,
+    options: [
+      `Despite the budget cuts, research continued.`,
+      `In spite the budget cuts, research continued.`
+    ],
+    correct: 0,
+    why: `"Despite" tidak pernah memakai "of" ("despite + NP" atau "in spite of + NP").`
+  },
+  {
+    id: `e5`,
+    wrong: `<span class="err-strike">According to me</span>, remote work increases productivity.`,
+    options: [
+      `In my opinion, remote work increases productivity.`,
+      `According to myself, remote work increases productivity.`
+    ],
+    correct: 0,
+    why: `"According to" hanya dipakai untuk merujuk sumber atau orang lain ("According to the report"); untuk diri sendiri gunakan "In my opinion".`
+  },
+  {
+    id: `e6`,
+    wrong: `Many rural schools still <span class="err-strike">lack of</span> qualified teachers.`,
+    options: [
+      `Many rural schools still lack qualified teachers.`,
+      `Many rural schools still lack for qualified teachers.`
+    ],
+    correct: 0,
+    why: `Sebagai verba, "lack" tidak memakai preposisi ("lack resources"); sebagai nomina baru memakai "of" ("suffer from a lack of resources").`
+  },
+  {
+    id: `e7`,
+    wrong: `The government must <span class="err-strike">emphasise on</span> vocational training.`,
+    options: [
+      `The government must emphasise vocational training.`,
+      `The government must emphasise to vocational training.`
+    ],
+    correct: 0,
+    why: `Verba "emphasise" langsung mengambil objek tanpa "on" (nomina "place emphasis on" baru memakai "on").`
+  },
+  {
+    id: `e8`,
+    wrong: `The new regulation is <span class="err-strike">similar with</span> the European model.`,
+    options: [
+      `The new regulation is similar to the European model.`,
+      `The new regulation is similar from the European model.`
+    ],
+    correct: 0,
+    why: `Pasangan tetap adjektiva ini adalah "similar to" dan "different from" (hindari "with").`
+  },
+  {
+    id: `e9`,
+    wrong: `I saw the vacancy announcement <span class="err-strike">in the internet</span>.`,
+    options: [
+      `I saw the vacancy announcement on the internet.`,
+      `I saw the vacancy announcement at the internet.`
+    ],
+    correct: 0,
+    why: `Layar, media penyiaran, dan jaringan digital menggunakan "on" ("on the internet, on TV, on social media"), sedangkan media cetak memakai "in" ("in a newspaper").`
+  },
+  {
+    id: `e10`,
+    wrong: `The researcher <span class="err-strike">whom I spoke to him</span> published the paper.`,
+    options: [
+      `The researcher to whom I spoke published the paper.`,
+      `The researcher to who I spoke published the paper.`
+    ],
+    correct: 0,
+    why: `Tidak boleh mengulang objek "him" setelah relative pronoun, dan setelah preposisi di depan hanya "whom" (bukan "who") yang gramatikal.`
+  }
+];
+
+// === APPLICATION STATE ===
+const appState = {
+  masteredIds: [],
+  activeDistinction: 1,
+  activeSyntaxCase: 0,
+  activeSyntaxToken: 2,
+  readingAnswers: {},
+  listeningAnswers: {},
+  clinicAnswers: {},
+  task1Start: 20,
+  task1Peak: 60,
+  task1End: 50,
+  transcriptVisible: false
+};
+
+let isHydrating = false;
+
+async function persistState() {
+  if (isHydrating) return;
+  const indicator = document.getElementById('save-status-indicator');
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+      await window.notebookAppApi.setAppState({
+        masteredIds: appState.masteredIds,
+        activeDistinction: appState.activeDistinction,
+        activeSyntaxCase: appState.activeSyntaxCase,
+        activeSyntaxToken: appState.activeSyntaxToken,
+        readingAnswers: appState.readingAnswers,
+        listeningAnswers: appState.listeningAnswers,
+        clinicAnswers: appState.clinicAnswers,
+        task1Start: appState.task1Start,
+        task1Peak: appState.task1Peak,
+        task1End: appState.task1End,
+        transcriptVisible: appState.transcriptVisible
+      });
+      if (indicator) indicator.textContent = `Tersimpan Otomatis`;
+    }
+  } catch (err) {
+    if (indicator) indicator.textContent = `Mode Sesi Lokal`;
+  }
+}
+
+// === NAVIGATION ===
+function scrollToSection(sectionId) {
+  const target = document.getElementById(sectionId);
+  if (target) {
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+// === RENDER TOPIC CARDS (LEVELS 5–8) ===
+function renderTopicGrid(containerId, topics) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+
+  container.innerHTML = topics.map(function (item) {
+    const mastered = appState.masteredIds.indexOf(item.id) !== -1;
+    return `
+      <article class="topic-card ${mastered ? 'is-mastered' : ''}" id="topic-card-${item.id}">
+        <div class="topic-header">
+          <div class="topic-title-group">
+            <div style="display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+              <span class="index-num">Materi ${item.id}</span>
+              <span class="${item.tagClass}">${item.tag}</span>
+            </div>
+            <h3 class="topic-title">${item.title}</h3>
+          </div>
+          <button
+            type="button"
+            class="mastery-toggle"
+            aria-pressed="${mastered ? 'true' : 'false'}"
+            onclick="toggleTopicMastery('${item.id}')"
+          >
+            ${mastered ? 'Dikuasai' : 'Tandai'}
+          </button>
+        </div>
+        <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">${item.desc}</p>
+        <div class="example-block">${item.example}</div>
+      </article>
+    `;
+  }).join('');
+}
+
+function toggleTopicMastery(topicId) {
+  const idx = appState.masteredIds.indexOf(topicId);
+  if (idx === -1) {
+    appState.masteredIds.push(topicId);
+  } else {
+    appState.masteredIds.splice(idx, 1);
+  }
+  renderAllTopicGrids();
+  updateKpis();
+  persistState();
+}
+
+function renderAllTopicGrids() {
+  renderTopicGrid('level5-grid', LEVEL5_TOPICS);
+  renderTopicGrid('level6-grid', LEVEL6_TOPICS);
+  renderTopicGrid('level7-grid', LEVEL7_TOPICS);
+  renderTopicGrid('level8-grid', LEVEL8_TOPICS);
+}
+
+// === RENDER DISTINCTION LAB (SECTION 02) ===
+function applyDistinctionUi(id) {
+  for (let i = 1; i <= 6; i++) {
+    const btn = document.getElementById('dist-btn-' + i);
+    if (btn) {
+      if (i === id) btn.classList.add('is-active');
+      else btn.classList.remove('is-active');
+    }
+  }
+  renderDistinctionStage();
+}
+
+function selectDistinction(id) {
+  appState.activeDistinction = id;
+  applyDistinctionUi(id);
+  persistState();
+}
+
+function renderDistinctionStage() {
+  const stage = document.getElementById('distinction-stage');
+  if (!stage) return;
+  const item = DISTINCTIONS_DATA.find(function (d) { return d.id === appState.activeDistinction; }) || DISTINCTIONS_DATA[0];
+
+  const leftList = item.leftExamples.map(function (ex) {
+    return `<li style="margin-bottom: var(--space-xs);">${ex}</li>`;
+  }).join('');
+
+  const rightList = item.rightExamples.map(function (ex) {
+    return `<li style="margin-bottom: var(--space-xs);">${ex}</li>`;
+  }).join('');
+
+  stage.innerHTML = `
+    <h3>${item.title}</h3>
+    <p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">${item.summary}</p>
+    <div class="two-col-compare" style="margin-top: var(--space-md);">
+      <div class="aside-box" style="border-top-color: var(--secondary);">
+        <span class="tag-slate" style="margin-bottom: var(--space-sm);">${item.leftLabel}</span>
+        <ul style="padding-left: 1.2rem; margin: 0;">${leftList}</ul>
+      </div>
+      <div class="aside-box" style="border-top-color: var(--tertiary);">
+        <span class="tag-amber" style="margin-bottom: var(--space-sm);">${item.rightLabel}</span>
+        <ul style="padding-left: 1.2rem; margin: 0;">${rightList}</ul>
+      </div>
+    </div>
+    <div class="example-block" style="margin-top: var(--space-md);">
+      <strong>Uji Cepat Pemeriksaan:</strong> ${item.takeaway}
+    </div>
+  `;
+}
+
+// === RENDER SYNTACTIC ANATOMY LAB (SECTION 03) ===
+function applySyntaxCaseUi(caseIdx) {
+  for (let i = 0; i < SYNTAX_CASES.length; i++) {
+    const btn = document.getElementById('syn-case-' + i);
+    if (btn) {
+      if (i === caseIdx) btn.classList.add('is-active');
+      else btn.classList.remove('is-active');
+    }
+  }
+  renderSyntaxInspector();
+}
+
+function loadSyntaxCase(caseIdx) {
+  appState.activeSyntaxCase = caseIdx;
+  appState.activeSyntaxToken = caseIdx === 0 ? 2 : 0;
+  applySyntaxCaseUi(caseIdx);
+  persistState();
+}
+
+function selectSyntaxToken(tokenIdx) {
+  appState.activeSyntaxToken = tokenIdx;
+  renderSyntaxInspector();
+  persistState();
+}
+
+function renderSyntaxInspector() {
+  const tokensEl = document.getElementById('syntax-tokens-container');
+  const detailEl = document.getElementById('syntax-detail-box');
+  if (!tokensEl || !detailEl) return;
+
+  const currentCase = SYNTAX_CASES[appState.activeSyntaxCase] || SYNTAX_CASES[0];
+  const activeIdx = Math.min(appState.activeSyntaxToken, currentCase.tokens.length - 1);
+
+  tokensEl.innerHTML = currentCase.tokens.map(function (tok, idx) {
+    const isSel = idx === activeIdx;
+    return `
+      <button type="button" class="syntax-token ${isSel ? 'is-selected' : ''}" onclick="selectSyntaxToken(${idx})">
+        <span class="tok-text">${tok.text}</span>
+        <span class="tok-role">${tok.role}</span>
+      </button>
+    `;
+  }).join('');
+
+  const selectedTok = currentCase.tokens[activeIdx];
+  detailEl.innerHTML = `
+    <div style="display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; margin-bottom: var(--space-xs);">
+      <span class="tag-amber">${currentCase.title}</span>
+      <span class="dossier-meta">Peran: ${selectedTok.role}</span>
+    </div>
+    <p style="margin-bottom: var(--space-sm);">${selectedTok.detail}</p>
+    <p style="font-size: 0.9rem; color: var(--on-surface-variant);"><em>${currentCase.compareNote}</em></p>
+  `;
+}
+
+// === READING & LISTENING QUIZZES ===
+function renderQuizList(containerId, questions, stateMap, handlerName) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+
+  container.innerHTML = questions.map(function (q) {
+    const chosen = stateMap[q.id];
+    const hasAnswered = typeof chosen === 'number';
+    const isRight = hasAnswered && chosen === q.correct;
+
+    const optsHtml = q.options.map(function (opt, idx) {
+      let cls = 'option-btn';
+      if (hasAnswered) {
+        if (idx === q.correct) cls += ' is-correct';
+        else if (idx === chosen) cls += ' is-wrong';
+      }
+      return `
+        <button type="button" class="${cls}" onclick="${handlerName}('${q.id}', ${idx})">
+          <span>${opt}</span>
+          ${hasAnswered && idx === q.correct ? '<span class="tag-positive">Benar</span>' : ''}
+          ${hasAnswered && idx === chosen && idx !== q.correct ? '<span class="tag-error">Keliru</span>' : ''}
+        </button>
+      `;
+    }).join('');
+
+    const fbHtml = hasAnswered
+      ? `<div class="feedback-panel ${isRight ? 'is-ok' : 'is-bad'}">${q.explanation}</div>`
+      : '';
+
+    return `
+      <div class="aside-box" style="border-top: 1.5px solid var(--border-secondary);">
+        <span class="tag-slate" style="margin-bottom: var(--space-xs);">${q.type}</span>
+        <p style="font-weight: 600; font-size: 0.95rem;">${q.prompt}</p>
+        <div class="option-list">${optsHtml}</div>
+        ${fbHtml}
+      </div>
+    `;
+  }).join('');
+}
+
+function answerReading(qId, optIdx) {
+  appState.readingAnswers[qId] = optIdx;
+  renderReadingQuiz();
+  persistState();
+}
+
+function answerListening(qId, optIdx) {
+  appState.listeningAnswers[qId] = optIdx;
+  renderListeningQuiz();
+  persistState();
+}
+
+function renderReadingQuiz() {
+  renderQuizList('reading-quiz-container', READING_QUESTIONS, appState.readingAnswers, 'answerReading');
+  let score = 0;
+  READING_QUESTIONS.forEach(function (q) {
+    if (appState.readingAnswers[q.id] === q.correct) score++;
+  });
+  const lbl = document.getElementById('reading-score-label');
+  if (lbl) lbl.textContent = `Skor: ${score} / ${READING_QUESTIONS.length}`;
+}
+
+function renderListeningQuiz() {
+  renderQuizList('listening-quiz-container', LISTENING_QUESTIONS, appState.listeningAnswers, 'answerListening');
+  let score = 0;
+  LISTENING_QUESTIONS.forEach(function (q) {
+    if (appState.listeningAnswers[q.id] === q.correct) score++;
+  });
+  const lbl = document.getElementById('listening-score-label');
+  if (lbl) lbl.textContent = `Skor: ${score} / ${LISTENING_QUESTIONS.length}`;
+}
+
+function toggleTranscript() {
+  appState.transcriptVisible = !appState.transcriptVisible;
+  applyTranscriptVisibility();
+  persistState();
+}
+
+function applyTranscriptVisibility() {
+  const box = document.getElementById('listening-transcript');
+  const btn = document.getElementById('toggle-transcript-btn');
+  if (!box || !btn) return;
+  if (appState.transcriptVisible) {
+    box.classList.remove('hidden-panel');
+    btn.textContent = `Sembunyikan Transkrip`;
+  } else {
+    box.classList.add('hidden-panel');
+    btn.textContent = `Tampilkan Transkrip & Penanda Distraktor`;
+  }
+}
+
+// === TASK 1 INTERACTIVE DATA & PREPOSITION SIMULATOR ===
+function clampNum(val, min, max) {
+  const n = Number(val);
+  if (isNaN(n)) return min;
+  return Math.max(min, Math.min(max, Math.round(n)));
+}
+
+function syncTask1StartSlider(val) {
+  const v = clampNum(val, 5, 50);
+  appState.task1Start = v;
+  const numEl = document.getElementById('t1-start-num');
+  if (numEl) numEl.value = v;
+  renderTask1Simulator();
+  persistState();
+}
+function syncTask1StartNumber(val) {
+  const v = clampNum(val, 5, 50);
+  appState.task1Start = v;
+  const slEl = document.getElementById('t1-start-slider');
+  if (slEl) slEl.value = v;
+  renderTask1Simulator();
+  persistState();
+}
+
+function syncTask1PeakSlider(val) {
+  const v = clampNum(val, 35, 90);
+  appState.task1Peak = v;
+  const numEl = document.getElementById('t1-peak-num');
+  if (numEl) numEl.value = v;
+  renderTask1Simulator();
+  persistState();
+}
+function syncTask1PeakNumber(val) {
+  const v = clampNum(val, 35, 90);
+  appState.task1Peak = v;
+  const slEl = document.getElementById('t1-peak-slider');
+  if (slEl) slEl.value = v;
+  renderTask1Simulator();
+  persistState();
+}
+
+function syncTask1EndSlider(val) {
+  const v = clampNum(val, 10, 85);
+  appState.task1End = v;
+  const numEl = document.getElementById('t1-end-num');
+  if (numEl) numEl.value = v;
+  renderTask1Simulator();
+  persistState();
+}
+function syncTask1EndNumber(val) {
+  const v = clampNum(val, 10, 85);
+  appState.task1End = v;
+  const slEl = document.getElementById('t1-end-slider');
+  if (slEl) slEl.value = v;
+  renderTask1Simulator();
+  persistState();
+}
+
+function renderTask1Simulator() {
+  const svg = document.getElementById('task1-svg-chart');
+  const textBox = document.getElementById('task1-live-sentences');
+  if (!svg || !textBox) return;
+
+  const s = appState.task1Start;
+  const p = appState.task1Peak;
+  const e = appState.task1End;
+
+  // Map 0..100% to SVG y: 185 (0%) down to 25 (100%)
+  function mapY(pct) {
+    return 185 - (pct / 100) * 160;
+  }
+
+  const x1 = 75;
+  const x2 = 250;
+  const x3 = 425;
+  const y1 = mapY(s);
+  const y2 = mapY(p);
+  const y3 = mapY(e);
+
+  svg.innerHTML = `
+    <line x1="50" y1="25" x2="465" y2="25" stroke="var(--outline-variant)" stroke-width="1"/>
+    <text x="42" y="29" text-anchor="end" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">100%</text>
+    <line x1="50" y1="105" x2="465" y2="105" stroke="var(--outline-variant)" stroke-width="1"/>
+    <text x="42" y="109" text-anchor="end" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">50%</text>
+    <line x1="50" y1="185" x2="465" y2="185" stroke="var(--on-surface)" stroke-width="1.5"/>
+    <text x="42" y="189" text-anchor="end" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">0%</text>
+
+    <text x="${x1}" y="205" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)">2015</text>
+    <text x="${x2}" y="205" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)">2020</text>
+    <text x="${x3}" y="205" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)">2025</text>
+
+    <polyline points="${x1},${y1} ${x2},${y2} ${x3},${y3}" fill="none" stroke="var(--data-1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <circle cx="${x1}" cy="${y1}" r="5.5" fill="var(--data-1)" stroke="var(--surface-container-low)" stroke-width="2"/>
+    <circle cx="${x2}" cy="${y2}" r="6.5" fill="var(--data-2)" stroke="var(--on-surface)" stroke-width="1.5"/>
+    <circle cx="${x3}" cy="${y3}" r="5.5" fill="var(--data-3)" stroke="var(--surface-container-low)" stroke-width="2"/>
+
+    <text x="${x1}" y="${y1 - 12}" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="var(--data-1)">${s}%</text>
+    <text x="${x2}" y="${y2 - 14}" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="var(--tertiary)">Peak ${p}%</text>
+    <text x="${x3}" y="${y3 - 12}" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="var(--data-3)">${e}%</text>
+  `;
+
+  const deltaUp = p - s;
+  const deltaSecond = e - p;
+  const secondTrendVerb = deltaSecond < 0 ? `declined` : (deltaSecond > 0 ? `rose` : `remained stable`);
+  const secondDeltaAbs = Math.abs(deltaSecond);
+
+  const secondSentence = deltaSecond === 0
+    ? `Between 2020 and 2025, the figure remained steady <span class="prep-hl">at</span> ${e}%.`
+    : `Between 2020 and 2025, the proportion ${secondTrendVerb} <span class="prep-hl">by</span> ${secondDeltaAbs} percentage points <span class="prep-hl">to</span> ${e}%.`;
+
+  textBox.innerHTML = `
+    <div class="example-block">
+      <span class="tag-slate" style="margin-bottom: var(--space-xs);">1. increase in + [Subjek/Kategori]</span>
+      <p>There was an increase <span class="prep-hl">in</span> the percentage of digital banking users between 2015 and 2020.</p>
+    </div>
+    <div class="example-block">
+      <span class="tag-slate" style="margin-bottom: var(--space-xs);">2. from [Awal] to [Akhir] &amp; peaked at [Puncak]</span>
+      <p>The rate climbed <span class="prep-hl">from</span> ${s}% in 2015 <span class="prep-hl">to</span> ${p}% in 2020, where the figure peaked <span class="prep-hl">at</span> ${p}%.</p>
+    </div>
+    <div class="example-block">
+      <span class="tag-amber" style="margin-bottom: var(--space-xs);">3. increase of [Selisih dalam Noun Phrase]</span>
+      <p>This 5-year climb represented an increase <span class="prep-hl">of</span> ${deltaUp >= 0 ? deltaUp : 0} percentage points (${s}% → ${p}%).</p>
+    </div>
+    <div class="example-block">
+      <span class="tag-positive" style="margin-bottom: var(--space-xs);">4. [Verb] + by [Selisih] + to [Titik Akhir]</span>
+      <p>${secondSentence}</p>
+    </div>
+  `;
+}
+
+// === ERROR CLINIC (SECTION 06) ===
+function answerClinic(eId, optIdx) {
+  appState.clinicAnswers[eId] = optIdx;
+  renderErrorClinic();
+  updateKpis();
+  persistState();
+}
+
+function renderErrorClinic() {
+  const container = document.getElementById('error-clinic-container');
+  if (!container) return;
+
+  container.innerHTML = ERROR_CLINIC_ITEMS.map(function (item, idx) {
+    const chosen = appState.clinicAnswers[item.id];
+    const hasAnswered = typeof chosen === 'number';
+    const isRight = hasAnswered && chosen === item.correct;
+
+    const optsHtml = item.options.map(function (opt, oIdx) {
+      let cls = 'option-btn';
+      if (hasAnswered) {
+        if (oIdx === item.correct) cls += ' is-correct';
+        else if (oIdx === chosen) cls += ' is-wrong';
+      }
+      return `
+        <button type="button" class="${cls}" onclick="answerClinic('${item.id}', ${oIdx})">
+          <span>${opt}</span>
+        </button>
+      `;
+    }).join('');
+
+    const fbHtml = hasAnswered
+      ? `<div class="feedback-panel ${isRight ? 'is-ok' : 'is-bad'}">${item.why}</div>`
+      : '';
+
+    return `
+      <article class="topic-card">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+          <span class="index-num">Kasus ${idx + 1}</span>
+          ${hasAnswered ? (isRight ? '<span class="tag-positive">Akurat</span>' : '<span class="tag-error">Perlu Revisi</span>') : '<span class="tag-amber">Diagnosis</span>'}
+        </div>
+        <div class="example-block is-error-note">${item.wrong}</div>
+        <div class="option-list">${optsHtml}</div>
+        ${fbHtml}
+      </article>
+    `;
+  }).join('');
+}
+
+// === KPI UPDATES, EXPORT, RESET ===
+function updateKpis() {
+  const totalTopics = 30;
+  const doneCount = appState.masteredIds.length;
+  const pct = Math.round((doneCount / totalTopics) * 100);
+
+  const counterEl = document.getElementById('mastery-counter');
+  const barEl = document.getElementById('mastery-progress-bar');
+  const textEl = document.getElementById('mastery-status-text');
+  if (counterEl) counterEl.textContent = `${doneCount} / ${totalTopics}`;
+  if (barEl) barEl.style.width = `${pct}%`;
+  if (textEl) {
+    textEl.textContent = doneCount === 0
+      ? `Tandai modul yang sudah dikuasai pada kartu materi.`
+      : `${pct}% kurikulum Level 5–8 telah ditandai dikuasai.`;
+  }
+
+  let clinicScore = 0;
+  let clinicAnswered = 0;
+  ERROR_CLINIC_ITEMS.forEach(function (item) {
+    if (typeof appState.clinicAnswers[item.id] === 'number') {
+      clinicAnswered++;
+      if (appState.clinicAnswers[item.id] === item.correct) clinicScore++;
+    }
+  });
+  const clinicKpi = document.getElementById('clinic-score-kpi');
+  const clinicProg = document.getElementById('clinic-progress-label');
+  if (clinicKpi) clinicKpi.textContent = `${clinicScore} / ${ERROR_CLINIC_ITEMS.length}`;
+  if (clinicProg) clinicProg.textContent = `Selesai: ${clinicAnswered} / ${ERROR_CLINIC_ITEMS.length}`;
+}
+
+function exportProgressCsv() {
+  const allTopics = LEVEL5_TOPICS.concat(LEVEL6_TOPICS, LEVEL7_TOPICS, LEVEL8_TOPICS);
+  const rows = [`Nomor,Level,Judul,Prioritas_Tag,Status`];
+  allTopics.forEach(function (t) {
+    const n = Number(t.id);
+    const lvl = n <= 60 ? `Level 5` : (n <= 66 ? `Level 6` : (n <= 71 ? `Level 7` : `Level 8`));
+    const status = appState.masteredIds.indexOf(t.id) !== -1 ? `Dikuasai` : `Belum`;
+    rows.push(`"${t.id}","${lvl}","${t.title.replace(/"/g, '""')}","${t.tag}","${status}"`);
+  });
+  const csvContent = rows.join('\n');
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+    window.notebookAppApi.triggerFileDownload({
+      content: csvContent,
+      contentType: 'text/csv',
+      encoding: 'UTF-8',
+      filename: 'progres_preposisi_ielts_51_80.csv'
+    });
+  }
+}
+
+function resetAllProgress(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== 'true') {
+    btn.dataset.armed = 'true';
+    btn.textContent = `Klik lagi untuk reset`;
+    return;
+  }
+  btn.dataset.armed = 'false';
+  btn.textContent = `Reset Progres`;
+
+  appState.masteredIds = [];
+  appState.readingAnswers = {};
+  appState.listeningAnswers = {};
+  appState.clinicAnswers = {};
+  appState.task1Start = 20;
+  appState.task1Peak = 60;
+  appState.task1End = 50;
+  appState.transcriptVisible = false;
+
+  syncTask1InputsToState();
+  renderAllTopicGrids();
+  renderReadingQuiz();
+  renderListeningQuiz();
+  applyTranscriptVisibility();
+  renderTask1Simulator();
+  renderErrorClinic();
+  updateKpis();
+  persistState();
+}
+
+function syncTask1InputsToState() {
+  const sSl = document.getElementById('t1-start-slider');
+  const sNum = document.getElementById('t1-start-num');
+  const pSl = document.getElementById('t1-peak-slider');
+  const pNum = document.getElementById('t1-peak-num');
+  const eSl = document.getElementById('t1-end-slider');
+  const eNum = document.getElementById('t1-end-num');
+  if (sSl) sSl.value = appState.task1Start;
+  if (sNum) sNum.value = appState.task1Start;
+  if (pSl) pSl.value = appState.task1Peak;
+  if (pNum) pNum.value = appState.task1Peak;
+  if (eSl) eSl.value = appState.task1End;
+  if (eNum) eNum.value = appState.task1End;
+}
+
+// === INITIALIZATION ===
+async function initApp() {
+  isHydrating = true;
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === 'object') {
+        if (Array.isArray(saved.masteredIds)) appState.masteredIds = saved.masteredIds;
+        if (typeof saved.activeDistinction === 'number') appState.activeDistinction = saved.activeDistinction;
+        if (typeof saved.activeSyntaxCase === 'number') appState.activeSyntaxCase = saved.activeSyntaxCase;
+        if (typeof saved.activeSyntaxToken === 'number') appState.activeSyntaxToken = saved.activeSyntaxToken;
+        if (saved.readingAnswers && typeof saved.readingAnswers === 'object') appState.readingAnswers = saved.readingAnswers;
+        if (saved.listeningAnswers && typeof saved.listeningAnswers === 'object') appState.listeningAnswers = saved.listeningAnswers;
+        if (saved.clinicAnswers && typeof saved.clinicAnswers === 'object') appState.clinicAnswers = saved.clinicAnswers;
+        if (typeof saved.task1Start === 'number') appState.task1Start = saved.task1Start;
+        if (typeof saved.task1Peak === 'number') appState.task1Peak = saved.task1Peak;
+        if (typeof saved.task1End === 'number') appState.task1End = saved.task1End;
+        if (typeof saved.transcriptVisible === 'boolean') appState.transcriptVisible = saved.transcriptVisible;
+      }
+    }
+  } catch (err) {
+    // Continue gracefully with defaults
+  } finally {
+    isHydrating = false;
+  }
+
+  syncTask1InputsToState();
+  applyDistinctionUi(appState.activeDistinction);
+  applySyntaxCaseUi(appState.activeSyntaxCase);
+  renderAllTopicGrids();
+  renderReadingQuiz();
+  renderListeningQuiz();
+  applyTranscriptVisibility();
+  renderTask1Simulator();
+  renderErrorClinic();
+  updateKpis();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>

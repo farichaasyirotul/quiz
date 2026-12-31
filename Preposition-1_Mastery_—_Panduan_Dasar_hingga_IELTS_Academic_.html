@@ -1,0 +1,2583 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Preposition Mastery — Panduan Dasar hingga IELTS Academic (50 Materi)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-button-secondary: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-container: #e4eff2;
+      --on-secondary-container: #153946;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-container: #fdeceb;
+      --on-error-container: #7a160e;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-container: #e6f2ec;
+      --on-positive-container: #184432;
+      --warning: #9a5b00;
+      --warning-container: #f5e6c4;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Focus */
+      --focus: #1f4e5f;
+      --focus-ring: 0 0 0 3px var(--secondary-container), 0 0 0 5px var(--focus);
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.375rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 24ch;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0 0;
+      max-width: 65ch;
+    }
+    .intro-prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: var(--space-md) 0 0 0;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-deck {
+      font-family: var(--font-body);
+      font-weight: 500;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 65ch;
+    }
+
+    /* Progression path strip */
+    .progression-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+    }
+    .progression-step {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+    .progression-step--accent {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .progression-arrow {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Figure cards & KPI grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+    .figure-card .kpi-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-top: var(--space-sm);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--data-1);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn--primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn--primary:hover { background: var(--secondary); border-color: var(--secondary); }
+    .btn--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--border-button-secondary);
+    }
+    .btn--secondary:hover { background: var(--surface-container); }
+    .btn--active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border: 1px solid var(--secondary);
+    }
+    .btn--positive {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border: 1px solid var(--positive);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    /* Control bar & inputs */
+    .controls-panel {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 220px;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .text-input, .select-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-button-secondary);
+      border-radius: var(--rounded);
+    }
+    .select-input { padding-right: var(--space-xl); }
+
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .jump-link:hover {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+
+    /* Topic grid & cards */
+    .level-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .topic-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+    .topic-card--mastered {
+      border-left: 4px solid var(--positive);
+    }
+    .topic-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .topic-index-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      font-variant-numeric: tabular-nums;
+    }
+    .topic-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--tertiary);
+      background: var(--warning-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .topic-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.1875rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0 0 0;
+    }
+    .topic-rule {
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0 0 0;
+      line-height: 1.55;
+    }
+    .formula-box {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-secondary-container);
+      background: var(--secondary-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      margin-top: var(--space-sm);
+      overflow-wrap: break-word;
+    }
+    .examples-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-sm) 0 0 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .example-item {
+      font-size: 0.9375rem;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border-left: 2px solid var(--outline-variant);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+    .prep-hl {
+      font-weight: 700;
+      color: var(--secondary);
+      text-decoration: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 2px;
+    }
+    .trap-row {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm);
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .trap-ok {
+      color: var(--on-positive-container);
+      font-weight: 600;
+    }
+    .topic-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .topic-source-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .mastery-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      border: 1px solid var(--border-button-secondary);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .mastery-btn:hover { background: var(--surface-container); }
+    .mastery-btn[aria-pressed="true"] {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive);
+    }
+    .mastery-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+    /* Interactive Anchor Labs */
+    .lab-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .lab-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+    .lab-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    table.briefing-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      color: var(--on-surface);
+    }
+    table.briefing-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.briefing-table tr:last-child td { border-bottom: none; }
+
+    /* Interactive sentence tokens (Lab 3) */
+    .syntax-tokens {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: stretch;
+    }
+    .syntax-token {
+      background: var(--background);
+      border: 1px solid var(--border-button-secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .syntax-token:hover { background: var(--surface-container); }
+    .syntax-token--active {
+      background: var(--secondary-container);
+      border-color: var(--secondary);
+    }
+    .syntax-token:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+    .token-role {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .token-text {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Diagnostic Quiz */
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .feedback-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--secondary);
+      background: var(--surface-container);
+      font-size: 0.9375rem;
+    }
+    .feedback-box--ok {
+      border-left-color: var(--positive);
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .feedback-box--err {
+      border-left-color: var(--error);
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* SVG Schematics */
+    .svg-frame {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 220px;
+    }
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .empty-state {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: start;
+    }
+    .hidden { display: none !important; }
+
+    .sources-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    @container (max-width: 340px) {
+      .topic-header { flex-direction: column; }
+    }
+
+    @media (max-width: 780px) {
+      .lab-split { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .controls-panel { padding: var(--space-md); }
+      .figure-card { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- OPENING DOSSIER HEADER -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">DOSSIER KURIKULUM</span>
+          <span class="dossier-meta">PREPOSITION MASTERY • BASIC HINGGA IELTS ACADEMIC</span>
+        </div>
+        <span class="dossier-meta" id="save-status">PROGRES TERSIMPAN OTOMATIS</span>
+      </div>
+
+      <h1 class="title">Preposition Mastery: Peta Lengkap 50 Materi Menuju IELTS Academic</h1>
+      <p class="standfirst">
+        Dari penanda ruang-waktu dasar hingga pelengkap sintaksis dan kolokasi terikat Band 7–9 — disusun bertahap dalam empat level agar setiap pola preposisi terbaca secara struktural, bukan hafalan acak.
+      </p>
+      <p class="intro-prose">
+        Preposisi adalah kata penghubung kecil yang menentukan sepertiga kesalahan akurasi gramatikal pada IELTS Writing dan Speaking. Panduan ini memetakan seluruh 50 topik dari fungsi paling elementer (Level 1), relasi makna dan pengemasan frasa logis (Level 2), pembedahan fungsi sintaksis frasa preposisional (Level 3), hingga kolokasi wajib serta penempatan dalam klausa relatif (Level 4).
+      </p>
+
+      <div class="progression-strip" aria-label="Alur Progresi Kurikulum">
+        <span class="progression-step">Basic (01–10)</span>
+        <span class="progression-arrow" aria-hidden="true">&rarr;</span>
+        <span class="progression-step">Intermediate (11–22)</span>
+        <span class="progression-arrow" aria-hidden="true">&rarr;</span>
+        <span class="progression-step">Advanced Phrases (23–36)</span>
+        <span class="progression-arrow" aria-hidden="true">&rarr;</span>
+        <span class="progression-step">Super Advanced Patterns (37–46)</span>
+        <span class="progression-arrow" aria-hidden="true">&rarr;</span>
+        <span class="progression-step progression-step--accent">IELTS Academic (47–50)</span>
+      </div>
+    </header>
+
+    <!-- TOP-LINE PROGRESS & LEVEL OVERVIEW CARDS -->
+    <section aria-label="Ringkasan Kemajuan Belajar">
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <span class="kpi-label">Total Penguasaan</span>
+          <div class="value" id="kpi-total-mastered">0 / 50</div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="kpi-progress-bar"></div>
+          </div>
+          <div class="kpi-sub" id="kpi-percent-text">0% materi ditandai selesai</div>
+        </div>
+        <div class="figure-card">
+          <span class="kpi-label">Level 1 • Basic</span>
+          <div class="value" id="kpi-l1">0 / 10</div>
+          <div class="kpi-sub">Ruang, waktu, gerak, agent vs instrument</div>
+        </div>
+        <div class="figure-card">
+          <span class="kpi-label">Level 2 • Intermediate</span>
+          <div class="value" id="kpi-l2">0 / 12</div>
+          <div class="kpi-sub">Sebab, konsesi, data, vs conjunction</div>
+        </div>
+        <div class="figure-card">
+          <span class="kpi-label">Level 3 • Sintaksis PP</span>
+          <div class="value" id="kpi-l3">0 / 14</div>
+          <div class="kpi-sub">Complement, postmodifier, attachment</div>
+        </div>
+        <div class="figure-card">
+          <span class="kpi-label">Level 4 • IELTS Academic</span>
+          <div class="value" id="kpi-l4">0 / 14</div>
+          <div class="kpi-sub">Kolokasi terikat, stranding, pied-piping</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTER, SEARCH & ACTION CONTROLS -->
+    <section class="controls-panel" aria-label="Navigasi dan Filter Materi">
+      <div class="controls-row">
+        <div class="field-group">
+          <label class="field-label" for="search-topics">Cari Topik, Preposisi, atau Contoh</label>
+          <input class="text-input" id="search-topics" type="search" placeholder="Misal: despite, gerund, attachment, agree on, whom..." oninput="applyFilters()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="filter-level">Saring Level</label>
+          <select class="select-input" id="filter-level" onchange="applyFilters()">
+            <option value="all">Semua Level (01–50)</option>
+            <option value="1">Level 1 — Basic (01–10)</option>
+            <option value="2">Level 2 — Intermediate (11–22)</option>
+            <option value="3">Level 3 — Advanced PP (23–36)</option>
+            <option value="4">Level 4 — IELTS Patterns (37–50)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="filter-status">Status Belajar</label>
+          <select class="select-input" id="filter-status" onchange="applyFilters()">
+            <option value="all">Semua Status</option>
+            <option value="pending">Belum Dikuasai</option>
+            <option value="mastered">Sudah Dikuasai</option>
+          </select>
+        </div>
+        <div class="button-row">
+          <button type="button" class="btn btn--secondary" onclick="resetFilters()">Tampilkan Semua</button>
+          <button type="button" class="btn btn--secondary" onclick="exportProgress()">Ekspor Catatan (.txt)</button>
+          <button type="button" class="btn btn--secondary" id="reset-progress-btn" onclick="resetMastery(this)">Reset Progres</button>
+        </div>
+      </div>
+      <nav class="jump-nav" aria-label="Lompat ke Bagian">
+        <a class="jump-link" href="#level-1">Level 1 (01–10)</a>
+        <a class="jump-link" href="#level-2">Level 2 (11–22)</a>
+        <a class="jump-link" href="#level-3">Level 3 (23–36)</a>
+        <a class="jump-link" href="#level-4">Level 4 (37–50)</a>
+        <a class="jump-link" href="#lab-ielts">Lab Diagnostik IELTS</a>
+      </nav>
+    </section>
+
+    <div id="empty-filter-state" class="empty-state hidden">
+      <strong>Tidak ada materi yang cocok dengan pencarian Anda.</strong>
+      <span>Coba ubah kata kunci atau kembalikan penyaring ke seluruh 50 materi agar seluruh kurikulum tampil kembali.</span>
+      <button type="button" class="btn btn--primary" onclick="resetFilters()">Tampilkan Seluruh 50 Materi</button>
+    </div>
+
+    <!-- LEVEL 1 -->
+    <section class="level-section" id="level-1" data-level-section="1">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">LEVEL 01 • BASIC</span>
+            <span class="dossier-meta">MATERI 01–10 • FONDASI BENTUK &amp; FUNGSI DASAR</span>
+          </div>
+          <span class="dossier-meta" id="badge-l1">0 / 10 SELESAI</span>
+        </div>
+        <h2 class="section-heading">Level 1: Preposisi Menetapkan Koordinat Ruang, Waktu, dan Peran Pelaku–Alat</h2>
+        <p class="section-deck">
+          Tujuan: memahami bentuk, fungsi dasar, dan komplemen preposisi dalam kalimat sederhana — termasuk membedakan peran semantik <em>by</em> (agent) dan <em>with</em> (instrument) serta jebakan kata tanpa preposisi.
+        </p>
+      </div>
+
+      <!-- Visual Anchor Level 1: Interactive Spatial & Movement Schematic -->
+      <article class="lab-card" aria-label="Skema Visual Ruang dan Gerak Level 1">
+        <div class="lab-header">
+          <div>
+            <span class="dossier-meta">VISUAL ANCHOR 01 • PETA DIMENSI &amp; PERAN</span>
+            <h3 class="lab-title">Pilih Skenario untuk Melihat Logika Ruang, Gerak, atau Pelaku–Alat</h3>
+          </div>
+          <div class="button-row">
+            <button type="button" class="btn btn--active" id="btn-l1-place" onclick="setLevel1Visual('place')">Dimensi at / on / in</button>
+            <button type="button" class="btn btn--secondary" id="btn-l1-move" onclick="setLevel1Visual('move')">Arah into / through / across</button>
+            <button type="button" class="btn btn--secondary" id="btn-l1-agent" onclick="setLevel1Visual('agent')">Agent (by) vs Instrument (with)</button>
+          </div>
+        </div>
+        <div class="lab-split">
+          <div class="svg-frame" id="l1-svg-container"></div>
+          <div class="aside-box" id="l1-visual-notes"></div>
+        </div>
+      </article>
+
+      <div class="topics-grid" id="grid-level-1"></div>
+    </section>
+
+    <!-- LEVEL 2 -->
+    <section class="level-section" id="level-2" data-level-section="2">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">LEVEL 02 • INTERMEDIATE</span>
+            <span class="dossier-meta">MATERI 11–22 • HUBUNGAN MAKNA &amp; POLA KALIMAT</span>
+          </div>
+          <span class="dossier-meta" id="badge-l2">0 / 12 SELESAI</span>
+        </div>
+        <h2 class="section-heading">Level 2: Preposisi Mengemas Hubungan Logis menjadi Frasa Nominal</h2>
+        <p class="section-deck">
+          Tujuan: menguasai preposisi sebab, tujuan, perbandingan, konsesi, dan angka data Task 1 — sekaligus membedakan secara tegas preposisi (+ Noun Phrase) dari konjungsi (+ Clause) dan adverbia.
+        </p>
+      </div>
+
+      <!-- Interactive Lab 2: Clause vs Prepositional Phrase Switcher -->
+      <article class="lab-card" aria-label="Lab Pembanding Klausa dan Frasa Preposisional">
+        <div class="lab-header">
+          <div>
+            <span class="dossier-meta">LAB INTERAKTIF 02 • PREPOSITION VS CONJUNCTION</span>
+            <h3 class="lab-title">Transformator Klausa (S + V) ke Frasa Preposisional (+ Noun Phrase)</h3>
+          </div>
+          <div class="button-row">
+            <button type="button" class="btn btn--active" id="btn-l2-contrast" onclick="setLevel2Relation('contrast')">Kontras / Konsesi</button>
+            <button type="button" class="btn btn--secondary" id="btn-l2-cause" onclick="setLevel2Relation('cause')">Sebab / Alasan</button>
+            <button type="button" class="btn btn--secondary" id="btn-l2-purpose" onclick="setLevel2Relation('purpose')">Tujuan (Purpose)</button>
+            <button type="button" class="btn btn--secondary" id="btn-l2-time" onclick="setLevel2Relation('time')">Waktu (Dual Role)</button>
+          </div>
+        </div>
+        <div class="table-wrap" id="l2-switcher-body"></div>
+      </article>
+
+      <div class="topics-grid" id="grid-level-2"></div>
+    </section>
+
+    <!-- LEVEL 3 -->
+    <section class="level-section" id="level-3" data-level-section="3">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">LEVEL 03 • ADVANCED PHRASES</span>
+            <span class="dossier-meta">MATERI 23–36 • FUNGSI SINTAKTIS &amp; ATTACHMENT</span>
+          </div>
+          <span class="dossier-meta" id="badge-l3">0 / 14 SELESAI</span>
+        </div>
+        <h2 class="section-heading">Level 3: Prepositional Phrase Beroperasi sebagai Modifier, Complement, dan Simpul Sintaksis</h2>
+        <p class="section-deck">
+          Tujuan: membedah peran internal frasa preposisional dalam struktur kalimat — membedakan pelengkap wajib (<em>complement</em>) dari keterangan tambahan (<em>postmodifier / adjunct</em>), melacak rantai PP dalam Noun Phrase kompleks, serta mengurai ambiguitas <em>PP attachment</em>.
+        </p>
+      </div>
+
+      <!-- Interactive Lab 3: Syntactic Anatomy & Attachment Inspector -->
+      <article class="lab-card" aria-label="Bedah Sintaksis Frasa Preposisional">
+        <div class="lab-header">
+          <div>
+            <span class="dossier-meta">LAB INTERAKTIF 03 • ANATOMI SINTAKSIS &amp; ATTACHMENT</span>
+            <h3 class="lab-title">Klik Setiap Konstituen Kalimat untuk Melihat Fungsi dan Simpul Tempelnya</h3>
+          </div>
+          <div class="button-row">
+            <button type="button" class="btn btn--active" id="btn-l3-s0" onclick="selectSyntaxSentence(0)">Digital Banking (NP Kompleks)</button>
+            <button type="button" class="btn btn--secondary" id="btn-l3-s1" onclick="selectSyntaxSentence(1)">Complement vs Postmodifier</button>
+            <button type="button" class="btn btn--secondary" id="btn-l3-s2" onclick="selectSyntaxSentence(2)">Ambiguous Attachment</button>
+            <button type="button" class="btn btn--secondary" id="btn-l3-s3" onclick="selectSyntaxSentence(3)">Opinion NP + Gerund</button>
+          </div>
+        </div>
+        <div id="l3-sentence-stage"></div>
+      </article>
+
+      <!-- Reference Comparison Table: Complement vs Postmodifier -->
+      <div class="table-wrap">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th>Struktur Noun Phrase</th>
+              <th>Pre-Head</th>
+              <th>Head Noun</th>
+              <th>Complement (Wajib)</th>
+              <th>Postmodifier (Tambahan)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Wajib melengkapi makna head</td>
+              <td><em>a</em></td>
+              <td><strong>sense</strong></td>
+              <td><em>of despair</em> (PP)</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>Tambahan identifikasi (opsional)</td>
+              <td><em>the tall</em></td>
+              <td><strong>woman</strong></td>
+              <td>—</td>
+              <td><em>in the red skirt</em> (PP)</td>
+            </tr>
+            <tr>
+              <td>Kombinasi berurutan (Complement dulu)</td>
+              <td><em>a</em></td>
+              <td><strong>feeling</strong></td>
+              <td><em>of hope</em> (PP)</td>
+              <td><em>that everyone shared</em> (Clause)</td>
+            </tr>
+            <tr>
+              <td>Rantai PP Akademik</td>
+              <td><em>the</em></td>
+              <td><strong>development</strong></td>
+              <td><em>of digital banking</em> (PP 1)</td>
+              <td><em>in rural areas</em> (PP 2: lokasi)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="topics-grid" id="grid-level-3"></div>
+    </section>
+
+    <!-- LEVEL 4 -->
+    <section class="level-section" id="level-4" data-level-section="4">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">LEVEL 04 • SUPER ADVANCED &amp; IELTS</span>
+            <span class="dossier-meta">MATERI 37–50 • KOLOKASI TERIKAT &amp; RELATIVE CLAUSE</span>
+          </div>
+          <span class="dossier-meta" id="badge-l4">0 / 14 SELESAI</span>
+        </div>
+        <h2 class="section-heading">Level 4: Pola Preposisi Terikat Menentukan Akurasi Kolokasi dan Klausa IELTS Academic</h2>
+        <p class="section-deck">
+          Tujuan: menguasai preposisi yang dikunci oleh <em>verb</em>, <em>adjective</em>, dan <em>noun</em> sebagai satu kesatuan makna (<em>chunk</em>), membedakan preposisi yang mengubah arti, serta menempatkan preposisi secara akurat pada <em>wh-clause</em> dan <em>relative clause</em> (<em>pied-piping</em> vs <em>stranding</em>).
+        </p>
+      </div>
+
+      <div class="topics-grid" id="grid-level-4"></div>
+
+      <!-- Interactive Lab 4: IELTS Academic Diagnostic & Placement Switcher -->
+      <article class="lab-card" id="lab-ielts" aria-label="Simulator Diagnostik IELTS Academic">
+        <div class="lab-header">
+          <div>
+            <span class="dossier-meta">LAB DIAGNOSTIK 04 • BAND 6 KE BAND 8+</span>
+            <h3 class="lab-title">Uji Akurasi Kolokasi IELTS &amp; Konverter Penempatan Preposisi (Pied-Piping vs Stranding)</h3>
+          </div>
+          <span class="dossier-meta" id="quiz-score-readout">SKOR UJI: 0 / 0</span>
+        </div>
+
+        <div class="lab-split">
+          <!-- Left: Interactive Diagnostic Quiz -->
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="dossier-meta" id="quiz-counter">SOAL 1 DARI 10</div>
+            <p id="quiz-prompt" style="font-weight: 600; margin: 0; font-size: 1.0625rem;"></p>
+            <div class="quiz-options" id="quiz-options"></div>
+            <div id="quiz-feedback" class="feedback-box hidden"></div>
+            <div class="button-row">
+              <button type="button" class="btn btn--secondary" onclick="prevQuiz()">Soal Sebelumnya</button>
+              <button type="button" class="btn btn--primary" onclick="nextQuiz()">Soal Berikutnya</button>
+            </div>
+          </div>
+
+          <!-- Right: Relative Clause Placement Switcher (Topics 48-50) -->
+          <div class="aside-box" style="display: grid; gap: var(--space-md);">
+            <div>
+              <span class="dossier-meta">SIMULATOR MATERI 48–50 • REGISTER KLAUSA</span>
+              <h4 style="font-family: var(--font-headline); margin: var(--space-xs) 0 0 0;">Penempatan Preposisi dalam Relative Clause</h4>
+            </div>
+            <div class="field-group" style="flex: none;">
+              <label class="field-label" for="rel-case-select">Pilih Kalimat Contoh</label>
+              <select class="select-input" id="rel-case-select" onchange="updateRelativePlacement()">
+                <option value="0">1. The meeting + I went to it (Benda)</option>
+                <option value="1">2. The candidate + I voted for her (Orang)</option>
+                <option value="2">3. The topic + Omar talked about it (Akademik)</option>
+                <option value="3">4. The issue + we discussed it (Jebakan tanpa preposisi!)</option>
+              </select>
+            </div>
+            <div id="rel-output" style="display: grid; gap: var(--space-sm);"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SOURCES NOTE -->
+    <footer class="sources-footer">
+      <strong>Catatan Sumber Materi</strong>
+      <p style="margin: 0; max-width: 75ch;">
+        Struktur kurikulum, contoh sintaksis, daftar kolokasi preposisi, dan kontras kesalahan umum disusun dan disintesiskan dari materi rujukan dalam basis pengetahuan Anda: <em>Review Grammar (Test English &amp; Grammar-Monster)</em>, <em>Understanding and Using English Grammar</em> (Betty S. Azar), <em>From Grammar to Band 7+</em>, <em>IELTS Academic: From Accurate to Natural</em>, <em>IELTS Grammar Sheets 07, 08, 09, dan 14</em>, <em>Improve Your Grammar: The Essentials</em>, <em>Grammar Guide</em>, serta catatan analisis kalimat <em>OPINION</em> dan <em>Makkar Speaking</em>.
+      </p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       CURRICULUM DATA: ALL 50 TOPICS GROUNDED IN SOURCE MATERIALS
+       ========================================================================= */
+    const TOPICS = [
+      // ---------------- LEVEL 1 (01 - 10) ----------------
+      {
+        id: 1, level: 1, tag: `Fondasi`,
+        title: `Introduction to Prepositions: Definition, Functions, and Complements`,
+        rule: `Preposisi adalah kata penghubung yang mengaitkan kata benda atau pronomina (disebut object/complement of preposition) dengan bagian lain kalimat untuk menunjukkan relasi waktu, ruang, arah, atau peran.`,
+        formula: `Preposition + Complement (Noun / Pronoun / NP / Gerund / Noun Clause)`,
+        examples: [
+          `She works <span class="prep-hl">in</span> Jakarta.`,
+          `It is a present <span class="prep-hl">from</span> her. (Complement berupa pronoun)`
+        ],
+        wrong: `I arrived to Jakarta in 9 a.m.`,
+        right: `I arrived in Jakarta at 9 a.m.`,
+        source: `Sheet 08; 4. Review Grammar`
+      },
+      {
+        id: 2, level: 1, tag: `Waktu`,
+        title: `Prepositions of Time: at, on, in`,
+        rule: `Pilih berdasarkan ukuran rentang waktu: <strong>at</strong> untuk titik waktu eksak &amp; malam, <strong>on</strong> untuk hari &amp; tanggal spesifik, dan <strong>in</strong> untuk bulan, tahun, musim, serta bagian hari. Jangan beri preposisi sebelum <em>next, last, this, every, yesterday, tomorrow</em>.`,
+        formula: `at (titik jam) &lt; on (1 hari/tanggal) &lt; in (bulan/tahun/bagian hari)`,
+        examples: [
+          `The meeting starts <span class="prep-hl">at</span> 9 a.m. / <span class="prep-hl">at</span> night / <span class="prep-hl">at</span> the weekend.`,
+          `The exam is <span class="prep-hl">on</span> Monday morning / <span class="prep-hl">on</span> 5 May, and the course begins <span class="prep-hl">in</span> July.`
+        ],
+        wrong: `See you in Monday at the morning / in next week.`,
+        right: `See you on Monday in the morning / next week (tanpa preposisi).`,
+        source: `Sheet 08; Grammar-Guide #73`
+      },
+      {
+        id: 3, level: 1, tag: `Tempat`,
+        title: `Prepositions of Place: at, on, in`,
+        rule: `<strong>at</strong> menandai titik/fungsi tempat (bus stop, airport, home, work); <strong>on</strong> menandai permukaan, lantai, jalan, pulau, transportasi umum, &amp; media layar; <strong>in</strong> menandai ruang tertutup, kota, negara, serta mobil/taksi.`,
+        formula: `at (titik/alamat) | on (permukaan/bus/TV) | in (ruang/kota/mobil)`,
+        examples: [
+          `She lives <span class="prep-hl">in</span> Jakarta, <span class="prep-hl">on</span> the third floor, and works <span class="prep-hl">at</span> the airport.`,
+          `You sit <span class="prep-hl">in</span> a taxi, but you ride <span class="prep-hl">on</span> a bus and read news <span class="prep-hl">on</span> the internet.`
+        ],
+        wrong: `She got in the bus / I am in home / on a taxi.`,
+        right: `She got on the bus / I am at home / in a taxi.`,
+        source: `Sheet 08; From Accurate to Natural 8.3`
+      },
+      {
+        id: 4, level: 1, tag: `Gerak`,
+        title: `Prepositions of Movement and Direction: to, into, onto, through, across`,
+        rule: `Menunjukkan vektor perpindahan: <strong>to</strong> (menuju tujuan), <strong>into</strong> (masuk ruang tertutup), <strong>onto</strong> (naik ke permukaan), <strong>through</strong> (menembus bagian dalam), <strong>across</strong> (melintasi permukaan). Kata kerja <em>enter, reach, go home, go abroad</em> tidak memakai preposisi arah.`,
+        formula: `Verb of Motion + to / into / onto / through / across + NP`,
+        examples: [
+          `The train goes <span class="prep-hl">through</span> a tunnel while pedestrians walk <span class="prep-hl">across</span> the bridge.`,
+          `She stepped <span class="prep-hl">onto</span> the stage and later walked <span class="prep-hl">into</span> the hall.`
+        ],
+        wrong: `The tourists enter into the museum / reached to Dhaka / went to home.`,
+        right: `The tourists enter the museum / reached Dhaka / went home.`,
+        source: `Sheet 08; From Accurate to Natural 8.3`
+      },
+      {
+        id: 5, level: 1, tag: `Posisi`,
+        title: `Prepositions of Position: above, below, under, over, between, among`,
+        rule: `<strong>above</strong> (lebih tinggi tanpa menyentuh) vs <strong>over</strong> (tepat di atas/melintasi); <strong>below</strong> (lebih rendah pada skala/suhu) vs <strong>under</strong> (tertutup di bawah benda); <strong>between</strong> untuk dua entitas diskrit dan <strong>among</strong> untuk tiga atau lebih dalam kelompok.`,
+        formula: `between (2 pihak) vs among (3+ dalam kelompok)`,
+        examples: [
+          `The picture hangs <span class="prep-hl">above</span> the desk, and a bridge stretches <span class="prep-hl">over</span> the river.`,
+          `The gap <span class="prep-hl">between</span> rich and poor is widening <span class="prep-hl">among</span> urban residents.`
+        ],
+        wrong: `Temperature fell under zero / popular between teenagers.`,
+        right: `Temperature fell below zero / popular among teenagers.`,
+        source: `Sheet 08`
+      },
+      {
+        id: 6, level: 1, tag: `Lokasi`,
+        title: `Prepositions of Location: inside, outside, behind, beside, near`,
+        rule: `Menjelaskan kedudukan statis relatif terhadap acuan: <strong>inside/outside</strong> (batas dalam/luar), <strong>in front of/behind</strong> (depan/belakang), <strong>beside/next to</strong> (tepat di sisi), <strong>opposite</strong> (berhadapan), dan <strong>near</strong> (dekat, hindari menambahkan <em>to</em>).`,
+        formula: `near + NP (bukan near to) | opposite + NP (bukan opposite to)`,
+        examples: [
+          `Keep mobile phones <span class="prep-hl">outside</span> the examination room and sit <span class="prep-hl">beside</span> your partner.`,
+          `The library stands <span class="prep-hl">near</span> the campus and <span class="prep-hl">opposite</span> the station.`
+        ],
+        wrong: `She lives near to the university / inside of the room.`,
+        right: `She lives near the university / inside the room.`,
+        source: `Sheet 08; From Accurate to Natural 8.2`
+      },
+      {
+        id: 7, level: 1, tag: `Asal & Tujuan`,
+        title: `Prepositions of Origin and Destination: from, to, into, out of`,
+        rule: `Memasangkan titik awal (<strong>from</strong>, <strong>out of</strong>) dengan titik akhir (<strong>to</strong>, <strong>into</strong>). Penting pula membedakan <em>arrive at</em> (gedung/titik kecil seperti bandara) dengan <em>arrive in</em> (kota atau negara).`,
+        formula: `from [Origin] -> to [Destination] | out of [Inside] -> into [New Space]`,
+        examples: [
+          `Many consumers bought products that came <span class="prep-hl">from</span> other countries.`,
+          `He walked <span class="prep-hl">out of</span> the office and got <span class="prep-hl">into</span> a taxi heading <span class="prep-hl">to</span> the station.`
+        ],
+        wrong: `We arrived to the airport / returned in Dhaka.`,
+        right: `We arrived at the airport / returned to Dhaka.`,
+        source: `4. Review Grammar; Sheet 08`
+      },
+      {
+        id: 8, level: 1, tag: `Cara & Sarana`,
+        title: `Prepositions of Manner and Means: by, with, through`,
+        rule: `<strong>by</strong> menunjukkan sarana transportasi, komunikasi, atau metode abstrak (tanpa artikel: <em>by bus, by email, by hand</em>); <strong>with</strong> menunjukkan cara sikap atau atribut perilaku; <strong>through</strong> menunjukkan proses atau perantara.`,
+        formula: `by + Noun (sarana tanpa a/the) | with + NP (cara) | through + NP/V-ing (proses)`,
+        examples: [
+          `Children usually learn <span class="prep-hl">through</span> playing, whereas commuters travel <span class="prep-hl">by</span> train.`,
+          `She speaks <span class="prep-hl">with</span> notable enthusiasm and prefers to communicate <span class="prep-hl">in</span> person.`
+        ],
+        wrong: `I go to work by the bus / by a car.`,
+        right: `I go to work by bus / in a car.`,
+        source: `4. Review Grammar; Makkar Speaking; Sheet 08`
+      },
+      {
+        id: 9, level: 1, tag: `Pelaku vs Alat`,
+        title: `Prepositions of Agent and Instrument: by, with`,
+        rule: `Jangan tertukar antara pelaku dan alat! <strong>by</strong> menandai <em>agent</em> (pelaku manusia/institusi/gaya aktif dalam kalimat pasif), sedangkan <strong>with</strong> menandai <em>instrument</em> (perkakas atau benda fisik yang dipakai pelaku).`,
+        formula: `Passive Verb + by [Agent/Pelaku] + with [Instrument/Alat]`,
+        examples: [
+          `The report was submitted <span class="prep-hl">by</span> the researcher. (Agent = peneliti)`,
+          `He opened the door <span class="prep-hl">with</span> a key. (Instrument = kunci)`
+        ],
+        wrong: `The door was opened by a key / written by a pen.`,
+        right: `The door was opened with a key / written with a pen (by the clerk).`,
+        source: `Kurikulum Inti; Sheet 08`
+      },
+      {
+        id: 10, level: 1, tag: `Frasa Dasar`,
+        title: `Prepositional Phrases: Preposition + Noun Phrase`,
+        rule: `Dalam kalimat nyata, objek preposisi umumnya berupa Noun Phrase yang memiliki modifier (<em>the wonderful Simba</em>). Aturan emas subjek–predikat: <strong>objek preposisi tidak pernah bisa menjadi subjek kata kerja</strong>.`,
+        formula: `[Head Subject] + [PP: Prep + NP] -> Verb mengikuti Head Subject`,
+        examples: [
+          `A box <span class="prep-hl">of</span> magazines <strong>is</strong> under the stairs. (Subjek: box, bukan magazines)`,
+          `Each <span class="prep-hl">of</span> the guide dogs <strong>is</strong> assigned a trainer.`
+        ],
+        wrong: `A box of magazines are under the stairs.`,
+        right: `A box of magazines is under the stairs.`,
+        source: `2. Review Grammar Lanjutan; 4. Review Grammar`
+      },
+
+      // ---------------- LEVEL 2 (11 - 22) ----------------
+      {
+        id: 11, level: 2, tag: `Sebab`,
+        title: `Prepositions of Cause and Reason: because of, due to, owing to`,
+        rule: `Preposisi kompleks sebab wajib diikuti <strong>Noun Phrase, Pronoun, atau Gerund</strong>. <em>Due to</em> dan <em>owing to</em> bernuansa lebih formal daripada <em>because of</em>. Untuk klausa (S + V), gunakan konjungsi <em>because, since,</em> atau <em>as</em>.`,
+        formula: `because of / due to / owing to / on account of + Noun Phrase`,
+        examples: [
+          `The concert was postponed <span class="prep-hl">because of</span> the heavy rain.`,
+          `The event was cancelled <span class="prep-hl">due to</span> lack of interest.`
+        ],
+        wrong: `We stayed home because of it was raining / because the rain.`,
+        right: `We stayed home because it was raining / because of the rain.`,
+        source: `2. Review Grammar Lanjutan; Betty Azar Ch. 19`
+      },
+      {
+        id: 12, level: 2, tag: `Tujuan`,
+        title: `Prepositions of Purpose: for, to, in order to`,
+        rule: `Gunakan <strong>for + Noun / V-ing</strong> untuk menjelaskan kegunaan benda atau alasan nominal, tetapi gunakan <strong>to / in order to / so as (not) to + V1</strong> untuk menyatakan tujuan seseorang melakukan tindakan. Jangan memakai <em>for + V-ing</em> untuk tujuan aksi personal.`,
+        formula: `for + NP (manfaat nominal) | to / in order to / so as not to + V1 (tujuan aksi)`,
+        examples: [
+          `Saving money enables families to prepare <span class="prep-hl">for</span> major future expenses.`,
+          `I am studying English <span class="prep-hl">to</span> have more job opportunities (atau <span class="prep-hl">in order to</span> gain skills).`
+        ],
+        wrong: `I am studying English for having more job opportunities / in order to not forget.`,
+        right: `I am studying English to have more job opportunities / so as not to forget.`,
+        source: `2. Review Grammar Lanjutan; 3.OPINION.docx`
+      },
+      {
+        id: 13, level: 2, tag: `Perbandingan`,
+        title: `Prepositions of Comparison: like, unlike, than, as`,
+        rule: `<strong>like</strong> (+ NP) menyatakan kemiripan; <strong>unlike</strong> (+ NP) menyatakan perbedaan kontras; <strong>as</strong> (+ NP) menyatakan peran/kapasitas aktual; <strong>than</strong> menandai pembanding dalam tingkat komparatif.`,
+        formula: `like (mirip) vs as (sebagai peran nyata) | Comparative + than`,
+        examples: [
+          `His house feels <span class="prep-hl">like</span> a second home, <span class="prep-hl">unlike</span> a formal hotel.`,
+          `She works <span class="prep-hl">as</span> a developer, and Surabaya is much more interesting <span class="prep-hl">than</span> small towns.`
+        ],
+        wrong: `She works like a software engineer (padahal itu profesinya).`,
+        right: `She works as a software engineer.`,
+        source: `2. Review Grammar Lanjutan; Sheet 08; Makkar Speaking`
+      },
+      {
+        id: 14, level: 2, tag: `Konsesi`,
+        title: `Prepositions of Contrast and Concession: despite, in spite of, notwithstanding`,
+        rule: `<strong>despite</strong> dan <strong>in spite of</strong> diikuti Noun Phrase atau Gerund (<em>-ing</em>); jika harus diikuti klausa, sisipkan <em>the fact that</em>. <strong>notwithstanding</strong> dipakai pada register hukum/akademik sangat formal. Jangan mencampur <em>despite of</em> atau <em>although ... but</em>.`,
+        formula: `Despite / In spite of + NP / V-ing / the fact that + Clause`,
+        examples: [
+          `<span class="prep-hl">Despite</span> the difficulties, the project succeeded.`,
+          `<span class="prep-hl">In spite of</span> receiving warnings from doctors, many people still smoke.`
+        ],
+        wrong: `Despite of the rain / Despite it rained, we went out.`,
+        right: `Despite the rain / Although it rained, we went out.`,
+        source: `2. Review Grammar Lanjutan; Improve Your Grammar Ch. 26`
+      },
+      {
+        id: 15, level: 2, tag: `Penambahan`,
+        title: `Prepositions of Addition and Exclusion: besides, except, apart from`,
+        rule: `<strong>besides</strong> dan <strong>in addition to</strong> berarti "di samping/selain (menambah)"; <strong>except (for)</strong> berarti "kecuali (mengeluarkan)"; sedangkan <strong>apart from</strong> bersifat ganda (bisa berarti tambahan maupun pengecualian tergantung konteks).`,
+        formula: `besides / in addition to (+ tambah) | except (+ kecualikan) | apart from (keduanya)`,
+        examples: [
+          `<span class="prep-hl">In addition to</span> cost, there are serious health concerns.`,
+          `<span class="prep-hl">Apart from</span> better transit, big cities offer libraries. / Everyone attended <span class="prep-hl">except</span> John.`
+        ],
+        wrong: `Besides of cost, we must check safety.`,
+        right: `Besides cost / In addition to cost, we must check safety.`,
+        source: `From Accurate to Natural 7.6; Makkar Speaking`
+      },
+      {
+        id: 16, level: 2, tag: `Bahan & Sumber`,
+        title: `Prepositions of Source and Material: from, of, out of`,
+        rule: `Gunakan <strong>made of</strong> bila bahan baku tetap tampak secara fisik (kayu menjadi meja); <strong>made from</strong> bila bahan berubah wujud kimia/industri (anggur menjadi wine, kayu menjadi kertas); <strong>made out of</strong> bila satu benda diubah/didaur ulang menjadi benda baru.`,
+        formula: `made of (wujud asli tampak) vs made from (berubah wujud) vs consist of (komponen)`,
+        examples: [
+          `The course consists <span class="prep-hl">of</span> three modules, and paper is manufactured <span class="prep-hl">from</span> wood pulp.`,
+          `The antique table was carved <span class="prep-hl">of</span> oak, while the lamp was made <span class="prep-hl">out of</span> recycled bottles.`
+        ],
+        wrong: `The course consists in / from three modules.`,
+        right: `The course consists of three modules.`,
+        source: `From Grammar to Band 7+ 5.4; Sheet 09`
+      },
+      {
+        id: 17, level: 2, tag: `Data & Rasio`,
+        title: `Prepositions of Measurement, Rate, and Quantity: per, by, at`,
+        rule: `Sangat krusial untuk IELTS Writing Task 1: <strong>at</strong> untuk level/titik angka (<em>stood at 40%</em>), <strong>by</strong> untuk selisih perubahan (<em>rose by 30%</em>), dan <strong>per</strong> untuk laju/rasio satuan (<em>output per hour</em>). Bandingkan dengan <em>to</em> (titik akhir) dan <em>of</em> (jumlah dalam frasa nomina).`,
+        formula: `stood at [level] | rose by [selisih] | rose to [titik akhir] | output per [satuan]`,
+        examples: [
+          `The price rose <span class="prep-hl">by</span> $50 (naik sebesar $50) and finally stood <span class="prep-hl">at</span> $150.`,
+          `Productivity, that is, output <span class="prep-hl">per</span> hour, can increase significantly.`
+        ],
+        wrong: `Sales rose to 30 percent (padahal maksudnya naik sebesar 30%).`,
+        right: `Sales rose by 30 percent (atau rose from 20% to 50%).`,
+        source: `From Grammar to Band 7+ 5.4; From Accurate to Natural Ch. 8`
+      },
+      {
+        id: 18, level: 2, tag: `Asosiasi`,
+        title: `Prepositions of Relationship and Association: with, between, among`,
+        rule: `<strong>with</strong> menyatakan keterkaitan atau interaksi bersama; <strong>between</strong> menghubungkan dua entitas atau batas rentang tahun (<em>between 2010 and 2020</em>); <strong>among</strong> menunjukkan distribusi di dalam kelompok tiga atau lebih.`,
+        formula: `between A and B (2 unsur, jangan pakai 'to') | among [Kelompok 3+]`,
+        examples: [
+          `There is a significant relationship <span class="prep-hl">between</span> trust and customer satisfaction.`,
+          `The new system is compatible <span class="prep-hl">with</span> most devices and popular <span class="prep-hl">among</span> university students.`
+        ],
+        wrong: `Between 2010 to 2020, sales fluctuated.`,
+        right: `Between 2010 and 2020 (atau from 2010 to 2020), sales fluctuated.`,
+        source: `Sheet 08; From Accurate to Natural 7.2`
+      },
+      {
+        id: 19, level: 2, tag: `Sikap Argumen`,
+        title: `Prepositions of Support and Opposition: for, against`,
+        rule: `Dalam esai argumentatif IELTS Task 2, gunakan <strong>for</strong> atau frasa <strong>in favour of</strong> untuk menyatakan dukungan, dan <strong>against</strong> untuk penolakan atau proteksi terhadap ancaman.`,
+        formula: `in favour of / vote for [Dukungan] | against [Penolakan / Pertahanan]`,
+        examples: [
+          `Many local residents are <span class="prep-hl">in favour of</span> the public transport expansion.`,
+          `I am <span class="prep-hl">against</span> the proposal because it harms small businesses.`
+        ],
+        wrong: `I am against with the idea.`,
+        right: `I am against the idea.`,
+        source: `From Accurate to Natural 7.6; Sheet 08`
+      },
+      {
+        id: 20, level: 2, tag: `Topik & Rujukan`,
+        title: `Prepositions of Topic and Reference: about, on, regarding, concerning`,
+        rule: `<strong>about</strong> dipakai untuk topik umum, <strong>on</strong> untuk kajian/publikasi spesifik, sedangkan <strong>regarding</strong>, <strong>concerning</strong>, <strong>with regard to</strong>, dan <strong>in terms of</strong> berfungsi sebagai penanda rujukan formal dalam penulisan akademik.`,
+        formula: `about (umum) | on (topik kajian) | regarding / concerning / in terms of (formal)`,
+        examples: [
+          `The researcher wrote an analytical report <span class="prep-hl">on</span> urban climate policy.`,
+          `<span class="prep-hl">In terms of</span> cost and <span class="prep-hl">with regard to</span> safety, rail transport excels.`
+        ],
+        wrong: `Concerning about the budget, we need cuts.`,
+        right: `Concerning the budget / With regard to the budget, we need cuts.`,
+        source: `From Accurate to Natural 7.6`
+      },
+      {
+        id: 21, level: 2, tag: `Bentuk Kompleks`,
+        title: `Simple vs Complex Prepositions`,
+        rule: `Simple prepositions terdiri dari satu kata (<em>in, on, by, for, despite</em>). Complex prepositions adalah gabungan dua kata (<em>due to, according to, apart from</em>) atau tiga kata (<em>in spite of, on behalf of, at the expense of, by means of</em>) yang bekerja sebagai satu unit preposisi tunggal.`,
+        formula: `1 Kata (despite) vs 2 Kata (due to) vs 3 Kata (at the expense of) + NP`,
+        examples: [
+          `Economic growth should not come <span class="prep-hl">at the expense of</span> environmental health.`,
+          `<span class="prep-hl">According to</span> the survey, sixty percent of respondents agreed.`
+        ],
+        wrong: `According to me, this policy is unfair.`,
+        right: `In my view / From my perspective, this policy is unfair. (According to dipakai untuk sumber pihak lain/data).`,
+        source: `From Accurate to Natural 7.6`
+      },
+      {
+        id: 22, level: 2, tag: `Kelas Kata`,
+        title: `Prepositions vs Adverbs vs Conjunctions`,
+        rule: `Banyak kata memiliki bentuk identik tetapi berbeda kelas kata tergantung pengikutnya: <strong>Preposition</strong> diikuti Noun Phrase, <strong>Conjunction</strong> diikuti Clause (S + V), dan <strong>Adverb</strong> berdiri tanpa objek. Kata <em>despite</em> selalu preposisi; <em>although</em> selalu konjungsi.`,
+        formula: `[Word] + NP = Preposition | [Word] + S+V = Conjunction | [Word] saja = Adverb`,
+        examples: [
+          `Before the war (Prep + NP) vs Before I talked to you (Conj + S+V) vs I saw him before (Adverb).`,
+          `<span class="prep-hl">Despite</span> the delays, we arrived on time. vs <strong>Although</strong> there were delays, we arrived on time.`
+        ],
+        wrong: `During he explained, she took notes.`,
+        right: `During the lecture (Prep + NP) / While he explained (Conj + S+V).`,
+        source: `Betty Azar Ch. 19; Sheet 08`
+      },
+
+      // ---------------- LEVEL 3 (23 - 36) ----------------
+      {
+        id: 23, level: 3, tag: `Struktur PP`,
+        title: `Structure of Prepositional Phrases`,
+        rule: `Setiap Prepositional Phrase (PP) tersusun atas Preposition sebagai inti awal dan Object/Complement of Preposition yang dapat berwujud Noun tunggal, Pronoun, Noun Phrase bermodifier, Gerund Phrase, atau Noun Clause.`,
+        formula: `PP = Preposition + { Noun | Pronoun | NP | Gerund Phrase | Noun Clause }`,
+        examples: [
+          `She stole it <span class="prep-hl">from</span> [the man across the street]. (Object = NP)`,
+          `It is obvious <span class="prep-hl">from</span> [what he said] / He beat Lee <span class="prep-hl">without</span> [overly trying].`
+        ],
+        wrong: `Despite evidence to the contrary, he insisted on argue.`,
+        right: `Despite evidence to the contrary, he insisted on arguing.`,
+        source: `4. Review Grammar; Improve Your Grammar`
+      },
+      {
+        id: 24, level: 3, tag: `Adverbial`,
+        title: `Prepositional Phrase as Adverbial`,
+        rule: `Ketika PP memodifikasi verb atau seluruh klausa, fungsinya adalah Adverbial (menjawab <em>How, Where, When, Why</em>). Posisinya fleksibel (bisa di depan atau belakang kalimat) dan terbagi menjadi <em>adjunct</em> (tambahan opsional) atau <em>adverbial complement</em> (wajib).`,
+        formula: `S + V + (O) + [PP -> Adverbial: Manner / Place / Time / Reason]`,
+        examples: [
+          `Lee raised his small mackerel <span class="prep-hl">with utmost pride</span>. (Adverb of Manner: How)`,
+          `<span class="prep-hl">Before the war</span>, Chris played football. / Dawn is tired <span class="prep-hl">from the hike</span>.`
+        ],
+        wrong: `Mengira "with utmost pride" menjelaskan "mackerel".`,
+        right: `"with utmost pride" memodifikasi verb "raised" (= proudly raised).`,
+        source: `4. Review Grammar`
+      },
+      {
+        id: 25, level: 3, tag: `Noun Modifier`,
+        title: `Prepositional Phrase as Noun Modifier`,
+        rule: `Ketika PP menjelaskan atau membatasi kata benda di depannya, ia berfungsi secara adjectival (setara dengan frasa sifat) dan tidak bisa dipindahkan ke awal kalimat tanpa merusak hubungan modifikasinya.`,
+        formula: `[Noun] + [PP -> Fungsi Adjectival: menjelaskan Noun]`,
+        examples: [
+          `Please buy the scarf <span class="prep-hl">with dots</span>. (Ekuivalen: the dotted scarf)`,
+          `The man <span class="prep-hl">on the radio</span> has a boring voice. / Give me one <span class="prep-hl">of the brown ones</span>.`
+        ],
+        wrong: `With dots, please buy the scarf.`,
+        right: `Please buy the scarf with dots. (Harus menempel setelah noun yang dijelaskan).`,
+        source: `4. Review Grammar`
+      },
+      {
+        id: 26, level: 3, tag: `Postmodifier`,
+        title: `Prepositional Phrase as Postmodifier`,
+        rule: `Dalam struktur Noun Phrase, PP sebagai <strong>postmodifier</strong> muncul setelah Head Noun untuk menambah informasi pengenal (lokasi, kepemilikan, ciri) yang <strong>bersifat opsional</strong>: jika dihapus, makna dasar nomina tetap utuh.`,
+        formula: `Pre-head + Head Noun + [Postmodifier PP (Tambahan Opsional)]`,
+        examples: [
+          `The tall <strong>woman</strong> <span class="prep-hl">in the red skirt</span> is a colleague of mine.`,
+          `A tall <strong>man</strong> <span class="prep-hl">with grey hair</span> / the <strong>parcel</strong> <span class="prep-hl">on my desk</span> that Philip left.`
+        ],
+        wrong: `Menyamakan semua PP di belakang noun sebagai complement wajib.`,
+        right: `"The tall woman is a colleague of mine" tetap bermakna utuh tanpa "in the red skirt".`,
+        source: `1. Review Grammar_Test English`
+      },
+      {
+        id: 27, level: 3, tag: `Subject Comp.`,
+        title: `Prepositional Phrase as Subject Complement`,
+        rule: `PP menjadi Subject Complement ketika hadir tepat setelah <em>linking verb</em> (<em>be, seem, feel, appear, remain</em>) untuk menyatakan lokasi wajib atau kondisi/status subjek.`,
+        formula: `Subject + Linking Verb (be/seem/feel) + [PP -> Subject Complement]`,
+        examples: [
+          `Many jobs are <span class="prep-hl">at risk</span> due to rapid automation.`,
+          `The coffee cups are <span class="prep-hl">in the top cupboard</span>. / She is <span class="prep-hl">in charge of</span> the budget.`
+        ],
+        wrong: `Menganggap PP setelah "be" selalu keterangan tambahan opsional.`,
+        right: `Jika "in the top cupboard" dihapus dari "The coffee cups are...", kalimat menjadi tidak lengkap.`,
+        source: `Sheet 08; 1. & 2. Review Grammar`
+      },
+      {
+        id: 28, level: 3, tag: `Object Comp.`,
+        title: `Prepositional Phrase as Object Complement`,
+        rule: `PP berfungsi sebagai Object Complement ketika melengkapi atau menyatakan kondisi hasil yang menimpa Direct Object setelah kata kerja tertentu seperti <em>leave, put, find, keep, consider</em>.`,
+        formula: `Subject + Verb + Direct Object + [PP -> Object Complement]`,
+        examples: [
+          `Sudden budget cuts left the research team <span class="prep-hl">in complete chaos</span>.`,
+          `The new regulation put small local retailers <span class="prep-hl">at a severe disadvantage</span>.`
+        ],
+        wrong: `Menafsirkan "in complete chaos" hanya sebagai lokasi fisik di mana tindakan terjadi.`,
+        right: `"in complete chaos" menyatakan status kondisi dari objek "the research team".`,
+        source: `2. Review Grammar Lanjutan (Grammatical Functions)`
+      },
+      {
+        id: 29, level: 3, tag: `Verb Comp.`,
+        title: `Prepositional Phrase as Verb Complement`,
+        rule: `Berbeda dari adjunct opsional, PP sebagai <strong>verb complement</strong> dituntut langsung oleh valensi kata kerja agar predikat bermakna utuh. Menghilangkan PP akan membuat makna kata kerja terpotong atau berubah.`,
+        formula: `Subject + Prepositional Verb + [PP -> Verb Complement Wajib]`,
+        examples: [
+          `Sustained output depends <span class="prep-hl">on deep focus</span> rather than long hours.`,
+          `Heavy rainfall often results <span class="prep-hl">in severe urban floods</span>.`
+        ],
+        wrong: `Sustained output depends. (Kalimat menggantung tanpa complement).`,
+        right: `Sustained output depends on deep focus.`,
+        source: `2. Review Grammar Lanjutan; From Accurate to Natural`
+      },
+      {
+        id: 30, level: 3, tag: `Adj. Comp.`,
+        title: `Prepositional Phrase as Adjective Complement`,
+        rule: `PP yang muncul tepat setelah adjective untuk melengkapi makna sifat tersebut (selalu lebih dari satu kata). Bedakan dengan klausa adverbial waktu yang memodifikasi verb utama, bukan adjective.`,
+        formula: `Linking Verb + Adjective + [PP -> Adjective Complement]`,
+        examples: [
+          `We are excited <span class="prep-hl">about your wedding</span>. / My father is unhappy <span class="prep-hl">with my work</span>.`,
+          `I was happy <span class="prep-hl">about my promotion</span>. (Bandingkan: "when I was promoted" memodifikasi "was").`
+        ],
+        wrong: `I am scared from heights / excited for the result.`,
+        right: `I am scared of heights / excited about the result.`,
+        source: `2. Review Grammar Lanjutan (Grammar-Monster)`
+      },
+      {
+        id: 31, level: 3, tag: `Noun Comp.`,
+        title: `Prepositional Phrase as Noun Complement`,
+        rule: `PP yang berdiri langsung setelah Head Noun dan <strong>wajib hadir</strong> untuk melengkapi isi makna nomina abstrak (<em>sense, rise, feeling, lack, solution</em>). Jika ada complement dan postmodifier sekaligus, <strong>complement selalu lebih dekat ke head noun</strong>.`,
+        formula: `Pre-head + Head Noun + [PP Complement (Wajib)] + [Postmodifier (Tambahan)]`,
+        examples: [
+          `We all felt a <strong>sense</strong> <span class="prep-hl">of despair</span>. / A <strong>rise</strong> <span class="prep-hl">in inflation</span> is likely.`,
+          `She has a great deal <span class="prep-hl">of experience</span> <span class="prep-hl">in teaching</span>. / A <strong>feeling</strong> <span class="prep-hl">of hope</span> that everyone shared.`
+        ],
+        wrong: `We all felt a sense. (Makna tidak lengkap tanpa "of despair").`,
+        right: `We all felt a sense of despair.`,
+        source: `1. & 2. Review Grammar (Test English & Lemongrad)`
+      },
+      {
+        id: 32, level: 3, tag: `Rantai PP`,
+        title: `Multiple Prepositional Phrases in One Sentence`,
+        rule: `Kalimat akademik IELTS sering merangkai beberapa PP secara berurutan — baik bertumpuk di dalam satu Noun Phrase maupun terpisah antara subjek dan predikat. Identifikasi peran tiap PP agar tidak salah menentukan subjek utama.`,
+        formula: `[NP: Det + Head + PP1 + PP2] + Verb + [PP3 (Adverbial)]`,
+        examples: [
+          `The <strong>development</strong> <span class="prep-hl">of digital banking</span> <span class="prep-hl">in rural areas</span> <strong>has</strong> accelerated.`,
+          `The coffee cups go <span class="prep-hl">in the top cupboard</span>; the plates go <span class="prep-hl">on the worktop</span>.`
+        ],
+        wrong: `The development of digital banking in rural areas have accelerated.`,
+        right: `Head noun subjek adalah "development" (tunggal) -> memakai "has accelerated".`,
+        source: `1. Review Grammar; Kurikulum Level 3`
+      },
+      {
+        id: 33, level: 3, tag: `Attachment`,
+        title: `Prepositional Phrase Attachment`,
+        rule: `<em>PP Attachment</em> menentukan simpul sintaksis tempat sebuah PP menempel: menempel pada Noun sebelumnya (<strong>NP-attachment</strong>: complement/modifier) atau menempel pada Verb (<strong>VP-attachment</strong>: adverbial waktu/tempat/cara).`,
+        formula: `[NP ... N [PP]] (NP-attachment) vs [VP V [NP] [PP]] (VP-attachment)`,
+        examples: [
+          `The main reason [<span class="prep-hl">for the improvement</span> [<span class="prep-hl">in cardiovascular function</span>]]... (Nested NP-attachment)`,
+          `He discussed the report <span class="prep-hl">in the morning</span>. (VP-attachment: waktu diskusi, bukan sifat laporan)`
+        ],
+        wrong: `Membaca PP di akhir kalimat selalu sebagai modifier objek di depannya.`,
+        right: `Periksa apakah PP menjawab pertanyaan tentang Noun (which one?) atau Verb (when/where/how?).`,
+        source: `Improve Your Grammar; Kurikulum Level 3`
+      },
+      {
+        id: 34, level: 3, tag: `Ambiguitas`,
+        title: `Ambiguous Prepositional Phrase Attachment`,
+        rule: `Terjadi ketika satu PP di akhir klausa bisa menempel secara logis ke Verb maupun ke Object Noun sehingga menghasilkan dua tafsiran berbeda. Dalam penulisan IELTS Academic, atasi ambiguitas dengan memindahkan PP atau memakai klausa relatif.`,
+        formula: `V + NP + PP -> Tafsir 1: [V [NP]] + [PP] | Tafsir 2: V + [NP [PP]]`,
+        examples: [
+          `I saw the man <span class="prep-hl">with binoculars</span>. (A: saya memakai teropong; B: pria yang membawa teropong)`,
+          `The committee reviewed the proposal <span class="prep-hl">for urban reform</span> <span class="prep-hl">in Jakarta</span>.`
+        ],
+        wrong: `Membiarkan frasa "in Jakarta" rancu antara lokasi rapat komite atau lokasi reformasi kota.`,
+        right: `Perjelas: "In Jakarta, the committee reviewed..." atau "...the proposal for urban reform that targets Jakarta."`,
+        source: `Kurikulum Level 3`
+      },
+      {
+        id: 35, level: 3, tag: `PP + Gerund`,
+        title: `Preposition + Gerund (-ing Form)`,
+        rule: `Kaidah mutlak bahasa Inggris: apabila sebuah kata kerja mengikuti preposisi apa pun, kata kerja tersebut wajib berbentuk <strong>Gerund (V-ing)</strong>. Waspadai perangkap <strong>"to + -ing"</strong> saat <em>to</em> berfungsi sebagai preposisi (<em>look forward to, accustomed to, committed to, addicted to</em>).`,
+        formula: `Preposition + V-ing (Gerund) | to [Preposition] + V-ing vs to [Infinitive] + V1`,
+        examples: [
+          `I was accepted <span class="prep-hl">after learning</span> some Italian. / She is good <span class="prep-hl">at solving</span> problems.`,
+          `The government is committed <span class="prep-hl">to cutting</span> emissions. / Workers are accustomed <span class="prep-hl">to working</span> remotely.`
+        ],
+        wrong: `Committed to cut emissions / insisted on argue / after learn Italian.`,
+        right: `Committed to cutting emissions / insisted on arguing / after learning Italian.`,
+        source: `1. Review Grammar; From Accurate to Natural Ch. 6–7`
+      },
+      {
+        id: 36, level: 3, tag: `NP Kompleks`,
+        title: `Prepositional Phrase in Complex Noun Phrases`,
+        rule: `Senjata utama IELTS Writing untuk mencapai Lexical Resource &amp; Grammatical Range tinggi adalah memadatkan ide menjadi Complex Noun Phrase menggunakan nominalisasi dan rantai prepositional phrase.`,
+        formula: `Determiner + Premodifier + Head Noun + PP1 (Complement) + PP2 (Postmodifier)`,
+        examples: [
+          `Another important <strong>benefit</strong> <span class="prep-hl">of saving money</span> is financial security.`,
+          `The rapid <strong>expansion</strong> <span class="prep-hl">of e-commerce</span> <span class="prep-hl">in developing economies</span> has transformed retail.`
+        ],
+        wrong: `Menulis terlalu banyak klausa pendek terputus: "People save money. It has a benefit."`,
+        right: `Padatkan menjadi subjek NP kompleks: "Another important benefit of saving money is..."`,
+        source: `3.OPINION.docx; Sheet 14`
+      },
+
+      // ---------------- LEVEL 4 (37 - 50) ----------------
+      {
+        id: 37, level: 4, tag: `Verb + Prep`,
+        title: `Verb + Preposition: depend on, rely on, belong to`,
+        rule: `Banyak kata kerja menuntut preposisi tetap sebagai satu unit leksikal (<em>depend on, rely on, belong to, consist of, suffer from, lead to, contribute to</em>). Sebaliknya, kata kerja seperti <em>discuss, emphasise, reach, enter, marry</em> mengambil objek langsung <strong>tanpa preposisi</strong>.`,
+        formula: `Verb + Fixed Prep + Object | Zero-Prep Verbs: discuss / emphasise / reach + Object`,
+        examples: [
+          `Success <span class="prep-hl">depends on</span> consistent practice, and cars <span class="prep-hl">contribute to</span> air pollution.`,
+          `We <strong>discussed</strong> the plan (tanpa <em>about</em>) and <strong>emphasised</strong> safety (tanpa <em>on</em>).`
+        ],
+        wrong: `Depend of / rely at / discuss about the problem / emphasise on quality.`,
+        right: `Depend on / rely on / discuss the problem / emphasise quality.`,
+        source: `From Grammar to Band 7+ 5.4; From Accurate to Natural Ch. 6`
+      },
+      {
+        id: 38, level: 4, tag: `Verb + Variasi`,
+        title: `Verb + Different Prepositions: agree with, agree on, agree to`,
+        rule: `Mengganti preposisi pada kata kerja yang sama akan mengubah makna atau jenis objeknya: <strong>agree with</strong> (orang/pendapat), <strong>agree on</strong> (kesepakatan topik/rencana), <strong>agree to</strong> (menyetujui usulan/syarat); <strong>result in</strong> (menimbulkan akibat) vs <strong>result from</strong> (berasal dari sebab).`,
+        formula: `agree with (orang/pandangan) | agree on (rencana bersama) | agree to (usulan/syarat)`,
+        examples: [
+          `I <span class="prep-hl">agree with</span> you, so let us <span class="prep-hl">agree on</span> a practical schedule and <span class="prep-hl">agree to</span> the terms.`,
+          `Heavy rain <span class="prep-hl">results in</span> floods, whereas floods often <span class="prep-hl">result from</span> poor drainage.`
+        ],
+        wrong: `Agree to a person / result to floods.`,
+        right: `Agree with a person / result in floods.`,
+        source: `From Grammar to Band 7+ 5.4; Sheet 09`
+      },
+      {
+        id: 39, level: 4, tag: `V + O + Prep`,
+        title: `Verb + Preposition + Object`,
+        rule: `Pola verba transitif dengan pelengkap preposisional tiga unsur (<em>ditransitive prepositional pattern</em>): kata kerja mengikat Direct Object terlebih dahulu, lalu membutuhkan preposisi spesifik untuk unsur kedua.`,
+        formula: `Verb + [Direct Object] + Preposition + [Second Object]`,
+        examples: [
+          `Schools <span class="prep-hl">provide</span> students <span class="prep-hl">with</span> digital textbooks.`,
+          `Critics <span class="prep-hl">blame</span> corporations <span class="prep-hl">for</span> plastic waste. / Regulations <span class="prep-hl">protect</span> children <span class="prep-hl">from</span> harm.`
+        ],
+        wrong: `Provide students books (tanpa with) / blame firms of waste.`,
+        right: `Provide students with books / blame firms for waste.`,
+        source: `Sheet 08; Sheet 09`
+      },
+      {
+        id: 40, level: 4, tag: `V + Prep + V-ing`,
+        title: `Verb + Preposition + Gerund`,
+        rule: `Baik pola dua unsur (<em>Verb + Prep</em>) maupun tiga unsur (<em>Verb + Object + Prep</em>), bila unsur setelah preposisi berupa tindakan, wajib menggunakan <strong>V-ing</strong>.`,
+        formula: `Verb + (Object) + Preposition + V-ing`,
+        examples: [
+          `She <span class="prep-hl">succeeded in</span> finding a research grant abroad.`,
+          `Strict rules <span class="prep-hl">prevent</span> advertisers <span class="prep-hl">from</span> targeting young children.`
+        ],
+        wrong: `Prevent advertisers to target children / insist on monitor.`,
+        right: `Prevent advertisers from targeting children / insist on monitoring.`,
+        source: `From Accurate to Natural Ch. 6; Sheet 09`
+      },
+      {
+        id: 41, level: 4, tag: `Adj + Prep`,
+        title: `Adjective + Preposition: interested in, responsible for`,
+        rule: `Kata sifat berkolokasi dengan preposisi tetap. Kelompok utama IELTS: <strong>of</strong> (<em>aware of, capable of, critical of, typical of</em>), <strong>in</strong> (<em>interested in, rich in, experienced in</em>), <strong>on</strong> (<em>dependent on, focused on</em>), <strong>to</strong> (<em>vulnerable to, relevant to, similar to</em>), dan <strong>for</strong> (<em>responsible for, essential for</em>).`,
+        formula: `Be + Adjective + Dependent Preposition + NP / V-ing`,
+        examples: [
+          `Researchers are <span class="prep-hl">interested in</span> consumer behaviour and <span class="prep-hl">aware of</span> bias.`,
+          `Governments are <span class="prep-hl">responsible for</span> protecting citizens who are <span class="prep-hl">vulnerable to</span> heat.`
+        ],
+        wrong: `Interested on science / aware about risks / responsible of budget.`,
+        right: `Interested in science / aware of risks / responsible for budget.`,
+        source: `From Accurate to Natural 7.2; From Grammar to Band 7+`
+      },
+      {
+        id: 42, level: 4, tag: `Adj + Variasi`,
+        title: `Adjective + Different Prepositions: good at, good for, good with`,
+        rule: `Adjektiva tertentu berubah makna secara tajam saat berganti preposisi: <strong>good at</strong> (cakap pada bidang/keahlian), <strong>good for</strong> (bermanfaat bagi kesehatan/tujuan), <strong>good with</strong> (terampil berinteraksi dengan orang/alat), dan <strong>good to</strong> (bersikap baik hati kepada seseorang).`,
+        formula: `good at (skill) | good for (manfaat) | good with (menangani) | good to (baik hati)`,
+        examples: [
+          `She is <span class="prep-hl">good at</span> analysing statistics, and regular exercise is <span class="prep-hl">good for</span> mental health.`,
+          `Teachers must be <span class="prep-hl">good with</span> teenagers and <span class="prep-hl">responsible to</span> the school principal.`
+        ],
+        wrong: `She is good in mathematics / angry to him.`,
+        right: `She is good at mathematics / angry with him (about the delay).`,
+        source: `From Accurate to Natural 7.3; Sheet 09`
+      },
+      {
+        id: 43, level: 4, tag: `Noun + Prep`,
+        title: `Noun + Preposition: reason for, impact on, access to`,
+        rule: `Ketika verb berubah menjadi noun (nominalisasi), preposisi ikut terkunci pada noun tersebut. Kesalahan terbanyak di IELTS Writing terjadi karena memakai <em>of</em> untuk semuanya! Hafalkan: <em>solution <strong>to</strong>, reason <strong>for</strong>, demand <strong>for</strong>, access <strong>to</strong>, effect/impact <strong>on</strong>, lack <strong>of</strong></em>.`,
+        formula: `solution/access + to | reason/demand/need + for | impact/effect + on | lack/cause + of`,
+        examples: [
+          `The main <span class="prep-hl">reason for</span> the delay was poor infrastructure, not a <span class="prep-hl">lack of</span> funding.`,
+          `Social media has a profound <span class="prep-hl">impact on</span> teenagers, so we need a <span class="prep-hl">solution to</span> addiction.`
+        ],
+        wrong: `Solution of this problem / reason of delay / access of education / effect in teens.`,
+        right: `Solution to this problem / reason for delay / access to education / effect on teens.`,
+        source: `From Accurate to Natural 7.5; Sheet 14`
+      },
+      {
+        id: 44, level: 4, tag: `Noun + Variasi`,
+        title: `Noun + Different Prepositions: relationship between, relationship with`,
+        rule: `Perbedaan arah relasi pada noun: <strong>relationship between A and B</strong> menyoroti keterkaitan dua variabel/pihak secara setara; <strong>relationship with X</strong> menyoroti relasi satu pihak terhadap pihak lain. Sama halnya: <em>increase <strong>in</strong></em> (hal yang berubah) vs <em>increase <strong>of</strong></em> (nominal persentase).`,
+        formula: `relationship between A and B vs relationship with X | increase in [Topik] vs of [Angka]`,
+        examples: [
+          `There is a significant <span class="prep-hl">relationship between</span> trust and customer satisfaction.`,
+          `Remote workers still need a strong <span class="prep-hl">relationship with</span> their managers. / An <span class="prep-hl">increase in</span> oil prices <span class="prep-hl">of</span> 10%.`
+        ],
+        wrong: `An increase of the price of oil / difference of quality.`,
+        right: `An increase in the price of oil / difference in quality (or between the two).`,
+        source: `From Accurate to Natural 7.5; Sheet 08`
+      },
+      {
+        id: 45, level: 4, tag: `Kolokasi`,
+        title: `Preposition Selection and Collocation`,
+        rule: `Pemilihan preposisi tidak mengikuti logika terjemahan harfiah bahasa ibu (<em>L1 interference</em>). Strategi Band 8 adalah menyimpan kata kerja, sifat, dan benda bersama preposisinya sebagai satu <strong>chunk</strong> utuh, termasuk frasa tetap akademik seperti <em>pose a threat to, put pressure on, at the expense of</em>.`,
+        formula: `Chunking: [Word + Prep + Pattern] -> contoh: [vulnerable to + N]`,
+        examples: [
+          `Urbanisation <span class="prep-hl">poses a threat to</span> biodiversity and <span class="prep-hl">puts pressure on</span> housing.`,
+          `Policy must protect nature <span class="prep-hl">regardless of</span> short-term profit.`
+        ],
+        wrong: `Menerjemahkan kata demi kata: "tergantung dari" -> *depend of*, "membahas tentang" -> *discuss about*.`,
+        right: `Simpan sebagai chunk: "depend on", "discuss [no prep]", "familiar with".`,
+        source: `From Accurate to Natural 7.1 &amp; 7.6; Sheet 14`
+      },
+      {
+        id: 46, level: 4, tag: `IELTS Academic`,
+        title: `Dependent Prepositions in Academic English`,
+        rule: `Tiga konteks utama IELTS: (1) <strong>Task 1</strong>: <em>rose from X to Y, increased by Z, accounted for 25%</em>; (2) <strong>Task 2</strong>: <em>contribute to, lead to, result in, in response to, in contrast to</em>; (3) <strong>Speaking</strong>: <em>in my free time, on a regular basis, on the whole</em>.`,
+        formula: `Task 1 (Data) + Task 2 (Kausalitas &amp; Konsesi) + Speaking (Fluency Chunks)`,
+        examples: [
+          `Task 1: Coal <span class="prep-hl">accounted for</span> 25% of energy, rising <span class="prep-hl">from</span> 20% <span class="prep-hl">to</span> 35% <span class="prep-hl">over</span> a decade.`,
+          `Task 2: <span class="prep-hl">In response to</span> falling demand, firms cut prices <span class="prep-hl">by means of</span> automation.`
+        ],
+        wrong: `Coal accounted 25% / In contrast of cities, villages are quiet.`,
+        right: `Coal accounted for 25% / In contrast to cities, villages are quiet.`,
+        source: `From Grammar to Band 7+; From Accurate to Natural Ch. 7–8`
+      },
+      {
+        id: 47, level: 4, tag: `Wh-Clause`,
+        title: `Preposition + Wh-Clause`,
+        rule: `Preposisi dapat mengambil seluruh <strong>Noun Clause</strong> yang diawali kata tanya (<em>what, how, why, whether, where</em>) sebagai objeknya. Pertahankan urutan kalimat pernyataan (<strong>Subject + Verb</strong>), jangan membalik menjadi urutan kalimat tanya.`,
+        formula: `Preposition + [Wh-word / whether + Subject + Verb]`,
+        examples: [
+          `It is obvious <span class="prep-hl">from</span> <em>what he said</em> that reforms are overdue.`,
+          `Long-term success depends <span class="prep-hl">on</span> <em>how governments allocate educational funding</em>.`
+        ],
+        wrong: `Success depends on how do governments allocate funding.`,
+        right: `Success depends on how governments allocate funding.`,
+        source: `4. Review Grammar; 2. Review Grammar Lanjutan`
+      },
+      {
+        id: 48, level: 4, tag: `Relative Pron.`,
+        title: `Preposition + Relative Pronoun`,
+        rule: `Saat preposisi ditempatkan tepat di depan relative pronoun (pola formal / <em>pied-piping</em>), hanya <strong>whom</strong> (untuk orang) dan <strong>which</strong> (untuk benda/ide) yang diizinkan. <strong>DILARANG keras</strong> meletakkan <em>that</em> atau <em>who</em> tepat setelah preposisi.`,
+        formula: `Noun + Preposition + { whom | which } + Subject + Verb`,
+        examples: [
+          `The topic <span class="prep-hl">about which</span> Omar talked was highly relevant.`,
+          `The candidate <span class="prep-hl">for whom</span> I voted did not win the election.`
+        ],
+        wrong: `The candidate for who I voted / The topic about that Omar talked.`,
+        right: `The candidate for whom I voted / The topic about which Omar talked.`,
+        source: `Betty Azar Chart 13-4`
+      },
+      {
+        id: 49, level: 4, tag: `Stranding`,
+        title: `Preposition Stranding`,
+        rule: `<em>Preposition stranding</em> meletakkan preposisi di akhir klausa relatif atau pertanyaan, jauh dari kata ganti yang diwakilinya. Pola ini sangat natural dalam bahasa Inggris lisan dan IELTS Speaking — sementara pada kata kerja tanpa preposisi seperti <em>discuss</em>, jangan menambah preposisi di akhir.`,
+        formula: `Noun + (which / that / who / Ø) + Subject + Verb + Preposition`,
+        examples: [
+          `The meeting (which/that) I went <span class="prep-hl">to</span> was informative. (Stranding natural)`,
+          `The issue which we <strong>discussed</strong> requires further investigation. (Tanpa preposisi karena <em>discuss</em> transitif)`
+        ],
+        wrong: `The issue which we discussed about requires investigation.`,
+        right: `The issue which we discussed (atau: the issue which we talked about).`,
+        source: `Betty Azar Chart 13-4; Kurikulum Level 4`
+      },
+      {
+        id: 50, level: 4, tag: `Sintesis Akhir`,
+        title: `Preposition Placement in Questions and Relative Clauses`,
+        rule: `Sintesis penempatan preposisi berdasarkan register: dalam <strong>Speaking / pertanyaan normal</strong> gunakan <em>stranding</em> (<em>What are you looking for?</em>); dalam <strong>Academic Writing formal</strong> gunakan <em>pied-piping</em> (<em>the method by which data were collected</em>). Ingat: pada <em>Subject Questions</em> (<em>Who ate the cake?</em>), tidak ada <em>do/did</em>.`,
+        formula: `Formal Writing: Prep + whom/which | Natural/Speaking: (that/who/Ø) + S + V + Prep`,
+        examples: [
+          `Formal: The policy <span class="prep-hl">by which</span> emissions are capped / <span class="prep-hl">To whom</span> did you submit the form?`,
+          `Natural: The people I spoke <span class="prep-hl">to</span> were friendly. / Who did you vote <span class="prep-hl">for</span>?`
+        ],
+        wrong: `The policy by that emissions are capped / To who did you speak?`,
+        right: `The policy by which emissions are capped / To whom did you speak? (atau Who did you speak to?)`,
+        source: `Betty Azar Chart 13-4; 3. Review Grammar khusus Tenses`
+      }
+    ];
+
+    /* =========================================================================
+       INTERACTIVE LAB 1 DATA (SVG SCHEMATICS)
+       ========================================================================= */
+    const LEVEL1_VISUALS = {
+      place: {
+        svg: `
+          <svg viewBox="0 0 640 240" role="img" aria-label="Diagram dimensi at, on, dan in" xmlns="http://www.w3.org/2000/svg">
+            <rect x="16" y="16" width="184" height="208" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="32" y="44" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--secondary)">AT • TITIK / FUNGSI</text>
+            <circle cx="108" cy="122" r="14" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+            <circle cx="108" cy="122" r="4" fill="var(--outline)"/>
+            <text x="108" y="168" text-anchor="middle" font-family="var(--font-body)" font-size="14" font-weight="700" fill="var(--on-surface)">at the airport</text>
+            <text x="108" y="190" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">at 9 a.m. • at home</text>
+
+            <rect x="228" y="16" width="184" height="208" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="244" y="44" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--secondary)">ON • PERMUKAAN / GARIS</text>
+            <line x1="252" y1="138" x2="388" y2="138" stroke="var(--outline)" stroke-width="3"/>
+            <rect x="296" y="106" width="48" height="28" rx="3" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="320" y="168" text-anchor="middle" font-family="var(--font-body)" font-size="14" font-weight="700" fill="var(--on-surface)">on the table</text>
+            <text x="320" y="190" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">on Monday • on a bus</text>
+
+            <rect x="440" y="16" width="184" height="208" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="456" y="44" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--secondary)">IN • RUANG / WILAYAH</text>
+            <rect x="476" y="76" width="112" height="72" rx="4" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="4 3"/>
+            <circle cx="532" cy="112" r="14" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="532" y="168" text-anchor="middle" font-family="var(--font-body)" font-size="14" font-weight="700" fill="var(--on-surface)">in Jakarta</text>
+            <text x="532" y="190" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">in July • in a taxi</text>
+          </svg>
+        `,
+        notes: `
+          <strong>Aturan Dimensi Spasial &amp; Temporal (Materi 02–03)</strong>
+          <p style="margin: var(--space-sm) 0 0 0; font-size: 0.9375rem;">
+            Bayangkan tiga tingkat zoom kamera: <strong>at</strong> (0D: titik koordinat jam atau lokasi fungsional), <strong>on</strong> (1D–2D: garis hari/tanggal, permukaan meja, rute bus), dan <strong>in</strong> (3D: wadah ruang tertutup, bulan/tahun, wilayah kota/negara).
+          </p>
+        `
+      },
+      move: {
+        svg: `
+          <svg viewBox="0 0 640 240" role="img" aria-label="Diagram arah into, through, dan across" xmlns="http://www.w3.org/2000/svg">
+            <rect x="16" y="16" width="184" height="208" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="32" y="44" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--secondary)">INTO • MASUK BATAS</text>
+            <rect x="104" y="80" width="76" height="64" fill="var(--secondary-container)" stroke="var(--outline)" stroke-width="2"/>
+            <line x1="38" y1="112" x2="132" y2="112" stroke="var(--secondary)" stroke-width="3"/>
+            <polygon points="132,105 146,112 132,119" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="108" y="172" text-anchor="middle" font-family="var(--font-body)" font-size="14" font-weight="700" fill="var(--on-surface)">walk into the room</text>
+            <text x="108" y="192" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">lawan: out of</text>
+
+            <rect x="228" y="16" width="184" height="208" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="244" y="44" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--secondary)">THROUGH • MENEMBUS</text>
+            <rect x="278" y="82" width="84" height="60" rx="12" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"/>
+            <line x1="244" y1="112" x2="386" y2="112" stroke="var(--secondary)" stroke-width="3"/>
+            <polygon points="386,105 398,112 386,119" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="320" y="172" text-anchor="middle" font-family="var(--font-body)" font-size="14" font-weight="700" fill="var(--on-surface)">through a tunnel</text>
+            <text x="320" y="192" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">di dalam lorong/hutan</text>
+
+            <rect x="440" y="16" width="184" height="208" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="456" y="44" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--secondary)">ACROSS • MELINTASI</text>
+            <rect x="466" y="114" width="132" height="22" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="1.5"/>
+            <line x1="466" y1="96" x2="588" y2="96" stroke="var(--outline)" stroke-width="3"/>
+            <polygon points="588,89 600,96 588,103" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="532" y="172" text-anchor="middle" font-family="var(--font-body)" font-size="14" font-weight="700" fill="var(--on-surface)">across the bridge</text>
+            <text x="532" y="192" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">permukaan terbuka</text>
+          </svg>
+        `,
+        notes: `
+          <strong>Arah Gerak &amp; Verba Tanpa Preposisi (Materi 04 &amp; 07)</strong>
+          <p style="margin: var(--space-sm) 0 0 0; font-size: 0.9375rem;">
+            <strong>through</strong> melewati ruang berbatas di sekeliling (terowongan, hutan), sedangkan <strong>across</strong> melintasi bidang datar terbuka (jembatan, jalan, sungai). Ingat: <em>enter</em>, <em>reach</em>, dan <em>go home</em> tidak boleh ditambah <em>into/to</em>.
+          </p>
+        `
+      },
+      agent: {
+        svg: `
+          <svg viewBox="0 0 640 240" role="img" aria-label="Perbandingan by sebagai agent dan with sebagai instrument" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="24" width="284" height="192" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <rect x="36" y="40" width="96" height="24" rx="2" fill="var(--primary-container)"/>
+            <text x="84" y="56" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-primary-container)">BY = AGENT</text>
+            <text x="36" y="96" font-family="var(--font-headline)" font-size="18" font-weight="600" fill="var(--on-surface)">Submitted by the researcher</text>
+            <text x="36" y="128" font-family="var(--font-body)" font-size="13" fill="var(--on-surface-variant)">Pelaku berkehendak yang</text>
+            <text x="36" y="148" font-family="var(--font-body)" font-size="13" fill="var(--on-surface-variant)">melakukan aksi dalam kalimat pasif.</text>
+            <text x="36" y="186" font-family="var(--font-label)" font-size="12" fill="var(--secondary)">Aktif: The researcher submitted it.</text>
+
+            <rect x="336" y="24" width="284" height="192" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <rect x="352" y="40" width="136" height="24" rx="2" fill="var(--secondary-container)"/>
+            <text x="420" y="56" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-secondary-container)">WITH = INSTRUMENT</text>
+            <text x="352" y="96" font-family="var(--font-headline)" font-size="18" font-weight="600" fill="var(--on-surface)">Opened with a key</text>
+            <text x="352" y="128" font-family="var(--font-body)" font-size="13" fill="var(--on-surface-variant)">Benda atau alat fisik yang</text>
+            <text x="352" y="148" font-family="var(--font-body)" font-size="13" fill="var(--on-surface-variant)">digunakan oleh pelaku aksi.</text>
+            <text x="352" y="186" font-family="var(--font-label)" font-size="12" fill="var(--secondary)">Uji: He used a key to open it.</text>
+          </svg>
+        `,
+        notes: `
+          <strong>Pembedaan Semantik by vs with (Materi 08–09)</strong>
+          <p style="margin: var(--space-sm) 0 0 0; font-size: 0.9375rem;">
+            Satu kalimat pasif dapat memuat keduanya sekaligus: <em>"The door was opened <strong>by</strong> the guard (Agent) <strong>with</strong> a master key (Instrument)."</em> Jika diubah menjadi <em>by a key</em>, maknanya menjadi seolah-olah kunci bergerak sendiri tanpa pelaku manusia.
+          </p>
+        `
+      }
+    };
+
+    /* =========================================================================
+       INTERACTIVE LAB 2 DATA (CLAUSE VS PREPOSITIONAL PHRASE)
+       ========================================================================= */
+    const LEVEL2_RELATIONS = {
+      contrast: {
+        rows: [
+          {
+            type: `Preposition + Noun Phrase`,
+            form: `<span class="prep-hl">Despite</span> the difficulties, the project succeeded.`,
+            note: `Langsung diikuti Noun Phrase; dilarang memakai "despite of".`
+          },
+          {
+            type: `Complex Prep + Gerund / Fact`,
+            form: `<span class="prep-hl">In spite of</span> facing severe delays, the team finished on time.`,
+            note: `Dapat diikuti V-ing atau "the fact that + S + V".`
+          },
+          {
+            type: `Conjunction + Clause (S + V)`,
+            form: `<strong>Although</strong> the project faced difficulties, it succeeded.`,
+            note: `Memperkenalkan klausa penuh (S + V); jangan tambah "but" setelah koma.`
+          }
+        ]
+      },
+      cause: {
+        rows: [
+          {
+            type: `Preposition + Noun Phrase`,
+            form: `The concert was postponed <span class="prep-hl">because of</span> the heavy rain.`,
+            note: `Prepositional phrase; bisa diletakkan di awal atau akhir kalimat.`
+          },
+          {
+            type: `Formal Complex Prep + NP`,
+            form: `The event was cancelled <span class="prep-hl">due to</span> / <span class="prep-hl">owing to</span> lack of funding.`,
+            note: `Lebih formal, ideal untuk IELTS Writing Task 1 &amp; Task 2.`
+          },
+          {
+            type: `Conjunction + Clause (S + V)`,
+            form: `We stayed indoors <strong>because</strong> / <strong>since</strong> / <strong>as</strong> it was raining.`,
+            note: `Wajib diikuti subjek dan predikat; hindari kombinasi "because ... so".`
+          }
+        ]
+      },
+      purpose: {
+        rows: [
+          {
+            type: `Preposition (for) + Nominal`,
+            form: `Saving money helps families prepare <span class="prep-hl">for</span> major future expenses.`,
+            note: `Untuk objek tujuan berbentuk kata benda atau fungsi alat.`
+          },
+          {
+            type: `Infinitive (to / in order to) + V1`,
+            form: `She noted it down <span class="prep-hl">in order to</span> remember / <span class="prep-hl">so as not to</span> forget.`,
+            note: `Untuk tujuan aksi manusia; jangan gunakan "for having".`
+          },
+          {
+            type: `Conjunction (so that) + Clause`,
+            form: `We bought more shirts <strong>so that</strong> everyone could have one.`,
+            note: `Diikuti Subject + Modal (can/could/would) + V1.`
+          }
+        ]
+      },
+      time: {
+        rows: [
+          {
+            type: `Preposition + Noun Phrase`,
+            form: `<span class="prep-hl">Before</span> the war / <span class="prep-hl">Since</span> 2010 / <span class="prep-hl">During</span> the lecture.`,
+            note: `Objek harus berupa Noun Phrase; "during" tidak pernah diikuti klausa.`
+          },
+          {
+            type: `Conjunction + Clause (S + V)`,
+            form: `<strong>Before</strong> I talked to you / <strong>While</strong> he explained / <strong>Since</strong> she graduated.`,
+            note: `Menjadi subordinator klausa adverbial karena membawa Subject + Verb.`
+          },
+          {
+            type: `Adverb (Tanpa Objek)`,
+            form: `I had never met him <strong>before</strong>.`,
+            note: `Berdiri sendiri memodifikasi verb tanpa komplemen di belakangnya.`
+          }
+        ]
+      }
+    };
+
+    /* =========================================================================
+       INTERACTIVE LAB 3 DATA (SYNTACTIC ANATOMY & ATTACHMENT)
+       ========================================================================= */
+    const SYNTAX_SENTENCES = [
+      {
+        label: `Subjek Noun Phrase Kompleks dengan Rantai Dua Prepositional Phrase (Materi 32 &amp; 36)`,
+        tokens: [
+          { text: `The`, role: `Determiner`, detail: `Penentu definit yang membuka frasa benda subjek.` },
+          { text: `development`, role: `Head Noun (Subjek)`, detail: `Inti subjek (tunggal!). Menentukan bahwa kata kerja utama harus berbentuk tunggal ("has accelerated").` },
+          { text: `of digital banking`, role: `PP 1 • Noun Complement`, detail: `Prepositional phrase wajib yang melengkapi makna nomina proses "development" (pengembangan apa?).` },
+          { text: `in rural areas`, role: `PP 2 • Postmodifier`, detail: `Prepositional phrase tambahan di dalam NP yang memberi konteks lokasi pengembangan perbankan digital.` },
+          { text: `has accelerated.`, role: `Main Verb (Predicate)`, detail: `Predikat utama dalam bentuk Present Perfect tunggal yang sepakat dengan Head Noun "development".` }
+        ],
+        summary: `Seluruh blok "The development of digital banking in rural areas" adalah satu Subject Noun Phrase. Kedua PP melekat di dalam NP tersebut (NP-attachment).`
+      },
+      {
+        label: `Urutan Complement (Wajib) vs Postmodifier (Tambahan) (Materi 26 &amp; 31)`,
+        tokens: [
+          { text: `a`, role: `Determiner`, detail: `Artikel tak tentu untuk nomina abstrak "feeling".` },
+          { text: `feeling`, role: `Head Noun`, detail: `Nomina inti yang secara semantik belum lengkap jika berdiri sendiri ("a feeling..." apa?).` },
+          { text: `of hope`, role: `PP • Noun Complement`, detail: `Complement (wajib): langsung mengikuti head noun untuk melengkapi isi perasaan tersebut.` },
+          { text: `that everyone shared`, role: `Clause • Postmodifier`, detail: `Postmodifier (tambahan): hadir setelah complement untuk memberi identifikasi tambahan yang opsional.` },
+          { text: `inspired the team.`, role: `Main Verb + Object`, detail: `Predikat dan objek utama kalimat.` }
+        ],
+        summary: `Aturan urutan dari Test English: ketika Complement dan Postmodifier muncul bersamaan, Complement selalu berada lebih dekat ke Head Noun.`
+      },
+      {
+        label: `Ambiguous Prepositional Phrase Attachment (Materi 33 &amp; 34)`,
+        tokens: [
+          { text: `I`, role: `Subject`, detail: `Subjek pelaku tindakan melihat.` },
+          { text: `saw`, role: `Main Verb`, detail: `Kata kerja utama yang bisa mengambil PP instrument (dengan apa saya melihat?).` },
+          { text: `the man`, role: `Direct Object (NP)`, detail: `Objek langsung yang dapat dimodifikasi oleh PP di belakangnya.` },
+          { text: `with binoculars.`, role: `Ambiguous PP`, detail: `SIMPUL GANDA — Tafsir 1 (VP-attachment): Saya melihat pria itu menggunakan teropong (Instrument). Tafsir 2 (NP-attachment): Saya melihat pria yang sedang membawa teropong (Postmodifier dari "the man").` }
+        ],
+        summary: `Untuk menghilangkan ambiguitas di IELTS Writing: pindahkan PP atau perluas menjadi klausa relatif ("the man who was carrying binoculars" vs "Using binoculars, I saw the man").`
+      },
+      {
+        label: `Struktur NP + Gerund &amp; Infinitive Complement (Materi 35 &amp; 36)`,
+        tokens: [
+          { text: `Another important`, role: `Det + Premodifier`, detail: `Determiner "another" diikuti premodifier adjektiva "important".` },
+          { text: `benefit`, role: `Head Noun`, detail: `Inti subjek Noun Phrase (tunggal).` },
+          { text: `of saving money`, role: `PP (Prep + Gerund Phrase)`, detail: `Preposisi "of" mengambil Gerund Phrase "saving money" sebagai komplemennya (wajib V-ing setelah preposisi).` },
+          { text: `is that it enables families`, role: `Linking Verb + Clause`, detail: `Dalam klausa ini, "families" adalah Direct Object dari "enables", bukan subjek dari kata kerja berikutnya.` },
+          { text: `to prepare for major expenses.`, role: `Infinitive + PP`, detail: `"to prepare" melengkapi objek "families", diikuti verb complement "for major expenses".` }
+        ],
+        summary: `Pola berantai ini memadukan Gerund di dalam PP subjek dan Verb + Object + Infinitive + PP di dalam predikat klausa.`
+      }
+    ];
+
+    /* =========================================================================
+       INTERACTIVE LAB 4 DATA (IELTS QUIZ + RELATIVE CLAUSE SWITCHER)
+       ========================================================================= */
+    const QUIZ_ITEMS = [
+      {
+        prompt: `Pilih perbaikan akurat untuk kalimat IELTS Task 2: "The solution of this traffic problem requires investment."`,
+        options: [
+          `The solution to this traffic problem requires investment.`,
+          `The solution for this traffic problem requires investment.`,
+          `The solution in this traffic problem requires investment.`,
+          `The solution on this traffic problem requires investment.`
+        ],
+        correct: 0,
+        why: `Kolokasi baku (Materi 43): <strong>a solution to</strong> + masalah (bukan <em>of</em>).`
+      },
+      {
+        prompt: `Lengkapi kalimat formal: "The candidate ______ I voted did not win the election."`,
+        options: [
+          `for who`,
+          `for that`,
+          `for whom`,
+          `who for`
+        ],
+        correct: 2,
+        why: `Aturan Preposition + Relative Pronoun (Materi 48): tepat setelah preposisi hanya boleh memakai <strong>whom</strong> (orang) atau <strong>which</strong> (benda).`
+      },
+      {
+        prompt: `Pilih kalimat yang benar untuk subjek dengan rantai PP (Materi 10 &amp; 32):`,
+        options: [
+          `The development of digital banking in rural areas have accelerated.`,
+          `The development of digital banking in rural areas has accelerated.`,
+          `A box of old magazines are stored under the stairs.`,
+          `Each of the guide dogs are assigned a trainer.`
+        ],
+        correct: 1,
+        why: `Objek preposisi ("digital banking", "areas", "magazines") tidak pernah menjadi subjek verb. Head noun "development" bersifat tunggal -> <strong>has accelerated</strong>.`
+      },
+      {
+        prompt: `Manakah perbaikan tepat untuk jebakan "to + -ing" (Materi 35):`,
+        options: [
+          `The government is committed to reduce carbon emissions.`,
+          `Many commuters are accustomed to work from home.`,
+          `The government is committed to cutting carbon emissions.`,
+          `Teenagers can become addicted to check their phones.`
+        ],
+        correct: 2,
+        why: `Dalam <em>committed to</em>, <em>accustomed to</em>, dan <em>addicted to</em>, kata "to" adalah preposisi, sehingga wajib diikuti Gerund (<strong>cutting</strong>).`
+      },
+      {
+        prompt: `Bedakan Preposition vs Conjunction (Materi 14 &amp; 22):`,
+        options: [
+          `Despite the project faced difficulties, it succeeded.`,
+          `Despite of the difficulties, the project succeeded.`,
+          `Although the difficulties, the project succeeded.`,
+          `Despite the difficulties, the project succeeded.`
+        ],
+        correct: 3,
+        why: `<strong>Despite</strong> adalah preposisi (diikuti Noun Phrase, tanpa "of"); <strong>Although</strong> adalah konjungsi (diikuti Clause S + V).`
+      },
+      {
+        prompt: `Pilih preposisi data IELTS Task 1 yang tepat jika harga naik dari $50 menjadi $80 (Materi 17):`,
+        options: [
+          `The price rose by $80.`,
+          `The price rose by $30 to $80.`,
+          `The price rose from $50 by $80.`,
+          `There was an increase of prices.`
+        ],
+        correct: 1,
+        why: `<strong>by</strong> menyatakan selisih kenaikan ($30), sedangkan <strong>to</strong> menyatakan titik akhir ($80). Untuk nomina objek perubahan, pakai <em>an increase in prices</em>.`
+      },
+      {
+        prompt: `Perbaiki kalimat dengan verba tanpa preposisi (Materi 37 &amp; 49):`,
+        options: [
+          `The issue which we discussed about requires further investigation.`,
+          `We discussed about the new policy during the meeting.`,
+          `The issue which we discussed requires further investigation.`,
+          `They emphasised on the importance of early education.`
+        ],
+        correct: 2,
+        why: `Verba <em>discuss</em> dan <em>emphasise</em> bersifat transitif langsung tanpa preposisi (tidak ada <em>discuss about</em> atau <em>emphasise on</em>).`
+      },
+      {
+        prompt: `Pilih penggunaan "good" yang tepat untuk keahlian dan manfaat (Materi 42):`,
+        options: [
+          `She is good in mathematics, and fruit is good at health.`,
+          `She is good at mathematics, and fruit is good for health.`,
+          `She is good to mathematics, and fruit is good with health.`,
+          `She is good for mathematics, and fruit is good to health.`
+        ],
+        correct: 1,
+        why: `<strong>good at</strong> = terampil pada bidang; <strong>good for</strong> = bermanfaat bagi; <strong>good to</strong> = baik hati kepada orang.`
+      },
+      {
+        prompt: `Pilih konstruksi Preposition + Wh-Clause yang akurat (Materi 47):`,
+        options: [
+          `Success depends on how do schools allocate resources.`,
+          `It is obvious from what did he say.`,
+          `Success depends on how schools allocate resources.`,
+          `They were surprised at why did prices rise.`
+        ],
+        correct: 2,
+        why: `Noun clause setelah preposisi memakai susunan pernyataan (<strong>Subject + Verb</strong>), bukan inversi pertanyaan.`
+      },
+      {
+        prompt: `Tentukan fungsi PP dalam kalimat "We are excited about your wedding" (Materi 30):`,
+        options: [
+          `Adjective Complement (melengkapi makna "excited")`,
+          `Noun Complement (melengkapi makna kata benda)`,
+          `Object Complement (melengkapi objek langsung)`,
+          `Adverbial of Time (menunjukkan kapan kejadian berlangsung)`
+        ],
+        correct: 0,
+        why: `Frasa "about your wedding" menempel langsung dan melengkapi makna adjektiva "excited" -> <strong>Adjective Complement</strong>.`
+      }
+    ];
+
+    const RELATIVE_CASES = [
+      {
+        base: `Kalimat dasar: The meeting was interesting. I went to it.`,
+        formal: `The meeting <span class="prep-hl">to which</span> I went was interesting.`,
+        stranded: `The meeting <strong>(which / that)</strong> I went <span class="prep-hl">to</span> was interesting.`,
+        zero: `The meeting I went <span class="prep-hl">to</span> was interesting.`,
+        invalid: `The meeting <strong>to that</strong> I went... (SALAH: 'that' tidak boleh langsung setelah preposisi)`
+      },
+      {
+        base: `Kalimat dasar: The candidate didn't win. I voted for her.`,
+        formal: `The candidate <span class="prep-hl">for whom</span> I voted did not win.`,
+        stranded: `The candidate <strong>(who / whom / that)</strong> I voted <span class="prep-hl">for</span> did not win.`,
+        zero: `The candidate I voted <span class="prep-hl">for</span> did not win.`,
+        invalid: `The candidate <strong>for who</strong> I voted... (SALAH: wajib 'whom' tepat setelah preposisi)`
+      },
+      {
+        base: `Kalimat dasar: The topic was interesting. Omar talked about it.`,
+        formal: `The topic <span class="prep-hl">about which</span> Omar talked was interesting.`,
+        stranded: `The topic <strong>(which / that)</strong> Omar talked <span class="prep-hl">about</span> was interesting.`,
+        zero: `The topic Omar talked <span class="prep-hl">about</span> was interesting.`,
+        invalid: `The topic <strong>about that</strong> Omar talked... (SALAH: ganti 'that' menjadi 'which')`
+      },
+      {
+        base: `Kalimat dasar: The issue requires study. We discussed it. (Verba TANPA preposisi!)`,
+        formal: `The issue <strong>which</strong> we discussed requires further investigation.`,
+        stranded: `The issue <strong>(which / that)</strong> we discussed requires further investigation.`,
+        zero: `The issue we discussed requires further investigation.`,
+        invalid: `The issue <strong>about which</strong> we discussed / which we discussed <strong>about</strong> (SALAH: 'discuss' tidak pakai preposisi!)`
+      }
+    ];
+
+    /* =========================================================================
+       STATE MANAGEMENT (Persisted via notebookAppApi)
+       ========================================================================= */
+    const appState = {
+      masteredIds: [],
+      quizIndex: 0,
+      quizAnswers: {},
+      selectedSyntaxSentence: 0,
+      selectedTokenIdx: 2,
+      level1Visual: `place`,
+      level2Relation: `contrast`,
+      relCaseIndex: 0
+    };
+
+    function padTwo(n) {
+      return n < 10 ? `0` + n : String(n);
+    }
+
+    async function persistState() {
+      const statusEl = document.getElementById(`save-status`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+          if (statusEl) statusEl.textContent = `PROGRES TERSIMPAN`;
+        } catch (err) {
+          if (statusEl) statusEl.textContent = `GAGAL MENYIMPAN LOKAL`;
+        }
+      }
+    }
+
+    /* =========================================================================
+       RENDER FUNCTIONS
+       ========================================================================= */
+    function renderTopics() {
+      const searchEl = document.getElementById(`search-topics`);
+      const levelEl = document.getElementById(`filter-level`);
+      const statusEl = document.getElementById(`filter-status`);
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const levelFilter = levelEl ? levelEl.value : `all`;
+      const statusFilter = statusEl ? statusEl.value : `all`;
+
+      const grids = {
+        1: document.getElementById(`grid-level-1`),
+        2: document.getElementById(`grid-level-2`),
+        3: document.getElementById(`grid-level-3`),
+        4: document.getElementById(`grid-level-4`)
+      };
+
+      Object.keys(grids).forEach(function (k) {
+        if (grids[k]) grids[k].innerHTML = ``;
+      });
+
+      let visibleCount = 0;
+      const countsByLevel = { 1: 0, 2: 0, 3: 0, 4: 0 };
+
+      TOPICS.forEach(function (t) {
+        const isMastered = appState.masteredIds.indexOf(t.id) !== -1;
+        if (levelFilter !== `all` && String(t.level) !== levelFilter) return;
+        if (statusFilter === `mastered` && !isMastered) return;
+        if (statusFilter === `pending` && isMastered) return;
+
+        if (query) {
+          const hay = (
+            t.title + ` ` + t.rule + ` ` + t.formula + ` ` +
+            t.examples.join(` `) + ` ` + t.wrong + ` ` + t.right + ` ` + t.tag
+          ).toLowerCase();
+          if (hay.indexOf(query) === -1) return;
+        }
+
+        visibleCount += 1;
+        countsByLevel[t.level] += 1;
+
+        const targetGrid = grids[t.level];
+        if (!targetGrid) return;
+
+        const card = document.createElement(`article`);
+        card.className = isMastered ? `topic-card topic-card--mastered` : `topic-card`;
+        card.id = `topic-` + t.id;
+
+        const examplesHtml = t.examples.map(function (ex) {
+          return `<li class="example-item">` + ex + `</li>`;
+        }).join(``);
+
+        card.innerHTML = `
+          <div>
+            <div class="topic-header">
+              <div class="topic-index-row">
+                <span class="index-num">` + padTwo(t.id) + `</span>
+                <span class="topic-tag">` + t.tag + `</span>
+              </div>
+              <button type="button" class="mastery-btn" aria-pressed="` + (isMastered ? `true` : `false`) + `" onclick="toggleMastery(` + t.id + `)">
+                ` + (isMastered ? `Dikuasai` : `Tandai Selesai`) + `
+              </button>
+            </div>
+            <h3 class="topic-title">` + t.title + `</h3>
+            <p class="topic-rule">` + t.rule + `</p>
+            <div class="formula-box">` + t.formula + `</div>
+            <ul class="examples-list">` + examplesHtml + `</ul>
+            <div class="trap-row">
+              <div><strong>Hindari:</strong> ` + t.wrong + `</div>
+              <div class="trap-ok"><strong>Tepat:</strong> ` + t.right + `</div>
+            </div>
+          </div>
+          <div class="topic-footer">
+            <span class="topic-source-note">Sumber: ` + t.source + `</span>
+            <span class="dossier-meta">LEVEL 0` + t.level + `</span>
+          </div>
+        `;
+        targetGrid.appendChild(card);
+      });
+
+      [1, 2, 3, 4].forEach(function (lvl) {
+        const sec = document.querySelector(`[data-level-section="` + lvl + `"]`);
+        if (sec) {
+          if (countsByLevel[lvl] === 0) {
+            sec.classList.add(`hidden`);
+          } else {
+            sec.classList.remove(`hidden`);
+          }
+        }
+      });
+
+      const emptyEl = document.getElementById(`empty-filter-state`);
+      if (emptyEl) {
+        if (visibleCount === 0) {
+          emptyEl.classList.remove(`hidden`);
+        } else {
+          emptyEl.classList.add(`hidden`);
+        }
+      }
+
+      updateProgressKPIs();
+    }
+
+    function updateProgressKPIs() {
+      const totalDone = appState.masteredIds.length;
+      const pct = Math.round((totalDone / 50) * 100);
+
+      const totalEl = document.getElementById(`kpi-total-mastered`);
+      if (totalEl) totalEl.textContent = totalDone + ` / 50`;
+
+      const barEl = document.getElementById(`kpi-progress-bar`);
+      if (barEl) barEl.style.width = pct + `%`;
+
+      const pctEl = document.getElementById(`kpi-percent-text`);
+      if (pctEl) pctEl.textContent = pct + `% materi ditandai selesai`;
+
+      const totals = { 1: 10, 2: 12, 3: 14, 4: 14 };
+      const doneByLvl = { 1: 0, 2: 0, 3: 0, 4: 0 };
+
+      TOPICS.forEach(function (t) {
+        if (appState.masteredIds.indexOf(t.id) !== -1) {
+          doneByLvl[t.level] += 1;
+        }
+      });
+
+      [1, 2, 3, 4].forEach(function (lvl) {
+        const kpiEl = document.getElementById(`kpi-l` + lvl);
+        if (kpiEl) kpiEl.textContent = doneByLvl[lvl] + ` / ` + totals[lvl];
+        const badgeEl = document.getElementById(`badge-l` + lvl);
+        if (badgeEl) badgeEl.textContent = doneByLvl[lvl] + ` / ` + totals[lvl] + ` SELESAI`;
+      });
+    }
+
+    /* =========================================================================
+       INTERACTIVE HANDLERS (Hoisted function declarations)
+       ========================================================================= */
+    function toggleMastery(id) {
+      const idx = appState.masteredIds.indexOf(id);
+      if (idx === -1) {
+        appState.masteredIds.push(id);
+      } else {
+        appState.masteredIds.splice(idx, 1);
+      }
+      renderTopics();
+      persistState();
+    }
+
+    function applyFilters() {
+      renderTopics();
+    }
+
+    function resetFilters() {
+      const searchEl = document.getElementById(`search-topics`);
+      const levelEl = document.getElementById(`filter-level`);
+      const statusEl = document.getElementById(`filter-status`);
+      if (searchEl) searchEl.value = ``;
+      if (levelEl) levelEl.value = `all`;
+      if (statusEl) statusEl.value = `all`;
+      renderTopics();
+    }
+
+    function resetMastery(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik Lagi untuk Konfirmasi Reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Progres`;
+      appState.masteredIds = [];
+      appState.quizAnswers = {};
+      appState.quizIndex = 0;
+      renderTopics();
+      renderQuiz();
+      persistState();
+    }
+
+    function exportProgress() {
+      const done = appState.masteredIds.slice().sort(function (a, b) { return a - b; });
+      const lines = [
+        `PREPOSITION MASTERY — LAPORAN PROGRES BELAJAR`,
+        `Total Dikuasai: ` + done.length + ` / 50 Materi`,
+        ``,
+        `Daftar Materi yang Sudah Dikuasai:`
+      ];
+      if (done.length === 0) {
+        lines.push(`(Belum ada materi yang ditandai selesai.)`);
+      } else {
+        done.forEach(function (id) {
+          const t = TOPICS.find(function (item) { return item.id === id; });
+          if (t) lines.push(padTwo(t.id) + `. [Level ` + t.level + `] ` + t.title);
+        });
+      }
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `preposition_mastery_progress.txt`
+        });
+      } else {
+        const statusEl = document.getElementById(`save-status`);
+        if (statusEl) statusEl.textContent = `EKSPOR TERSEDIA DI LINGKUNGAN NOTEBOOK`;
+      }
+    }
+
+    function setLevel1Visual(key) {
+      const data = LEVEL1_VISUALS[key] || LEVEL1_VISUALS.place;
+      appState.level1Visual = key;
+      const svgBox = document.getElementById(`l1-svg-container`);
+      const noteBox = document.getElementById(`l1-visual-notes`);
+      if (svgBox) svgBox.innerHTML = data.svg;
+      if (noteBox) noteBox.innerHTML = data.notes;
+
+      [`place`, `move`, `agent`].forEach(function (k) {
+        const b = document.getElementById(`btn-l1-` + k);
+        if (b) {
+          b.className = k === key ? `btn btn--active` : `btn btn--secondary`;
+        }
+      });
+    }
+
+    function setLevel2Relation(key) {
+      const data = LEVEL2_RELATIONS[key] || LEVEL2_RELATIONS.contrast;
+      appState.level2Relation = key;
+      const bodyEl = document.getElementById(`l2-switcher-body`);
+      if (bodyEl) {
+        const rowsHtml = data.rows.map(function (r) {
+          return `
+            <tr>
+              <td><strong>` + r.type + `</strong></td>
+              <td>` + r.form + `</td>
+              <td>` + r.note + `</td>
+            </tr>
+          `;
+        }).join(``);
+        bodyEl.innerHTML = `
+          <table class="briefing-table">
+            <thead>
+              <tr>
+                <th>Tipe Konstruksi</th>
+                <th>Contoh Kalimat</th>
+                <th>Aturan Kunci</th>
+              </tr>
+            </thead>
+            <tbody>` + rowsHtml + `</tbody>
+          </table>
+        `;
+      }
+
+      [`contrast`, `cause`, `purpose`, `time`].forEach(function (k) {
+        const b = document.getElementById(`btn-l2-` + k);
+        if (b) b.className = k === key ? `btn btn--active` : `btn btn--secondary`;
+      });
+    }
+
+    function selectSyntaxSentence(idx) {
+      appState.selectedSyntaxSentence = idx;
+      const item = SYNTAX_SENTENCES[idx] || SYNTAX_SENTENCES[0];
+      if (appState.selectedTokenIdx >= item.tokens.length) {
+        appState.selectedTokenIdx = 0;
+      }
+
+      [0, 1, 2, 3].forEach(function (i) {
+        const b = document.getElementById(`btn-l3-s` + i);
+        if (b) b.className = i === idx ? `btn btn--active` : `btn btn--secondary`;
+      });
+      renderSyntaxStage();
+    }
+
+    function selectSyntaxToken(tokIdx) {
+      appState.selectedTokenIdx = tokIdx;
+      renderSyntaxStage();
+    }
+
+    function renderSyntaxStage() {
+      const stage = document.getElementById(`l3-sentence-stage`);
+      if (!stage) return;
+      const sent = SYNTAX_SENTENCES[appState.selectedSyntaxSentence] || SYNTAX_SENTENCES[0];
+      const activeTok = sent.tokens[appState.selectedTokenIdx] || sent.tokens[0];
+
+      const tokensHtml = sent.tokens.map(function (tok, i) {
+        const cls = i === appState.selectedTokenIdx ? `syntax-token syntax-token--active` : `syntax-token`;
+        return `
+          <button type="button" class="` + cls + `" onclick="selectSyntaxToken(` + i + `)">
+            <span class="token-role">` + tok.role + `</span>
+            <span class="token-text">` + tok.text + `</span>
+          </button>
+        `;
+      }).join(``);
+
+      stage.innerHTML = `
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="dossier-meta">` + sent.label + `</div>
+          <div class="syntax-tokens">` + tokensHtml + `</div>
+          <div class="aside-box">
+            <div class="dossier-meta">ANALISIS KONSTITUEN TERPILIH: ` + activeTok.role + `</div>
+            <p style="margin: var(--space-xs) 0 0 0; font-weight: 600;">"` + activeTok.text + `"</p>
+            <p style="margin: var(--space-xs) 0 0 0; font-size: 0.9375rem;">` + activeTok.detail + `</p>
+            <p style="margin: var(--space-sm) 0 0 0; font-size: 0.875rem; color: var(--secondary);"><strong>Ringkasan Struktur:</strong> ` + sent.summary + `</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuiz() {
+      const item = QUIZ_ITEMS[appState.quizIndex] || QUIZ_ITEMS[0];
+      const counterEl = document.getElementById(`quiz-counter`);
+      const promptEl = document.getElementById(`quiz-prompt`);
+      const optsEl = document.getElementById(`quiz-options`);
+      const fbEl = document.getElementById(`quiz-feedback`);
+      const scoreEl = document.getElementById(`quiz-score-readout`);
+
+      const answeredKeys = Object.keys(appState.quizAnswers);
+      let correctCount = 0;
+      answeredKeys.forEach(function (k) {
+        const qi = Number(k);
+        if (QUIZ_ITEMS[qi] && appState.quizAnswers[k] === QUIZ_ITEMS[qi].correct) {
+          correctCount += 1;
+        }
+      });
+
+      if (scoreEl) scoreEl.textContent = `SKOR UJI: ` + correctCount + ` / ` + answeredKeys.length;
+      if (counterEl) counterEl.textContent = `SOAL ` + (appState.quizIndex + 1) + ` DARI ` + QUIZ_ITEMS.length;
+      if (promptEl) promptEl.textContent = item.prompt;
+
+      const chosen = appState.quizAnswers[String(appState.quizIndex)];
+
+      if (optsEl) {
+        optsEl.innerHTML = item.options.map(function (opt, i) {
+          let cls = `btn btn--secondary`;
+          if (typeof chosen === `number`) {
+            if (i === item.correct) cls = `btn btn--positive`;
+            else if (i === chosen) cls = `btn btn--active`;
+          }
+          return `<button type="button" class="` + cls + `" style="justify-content: flex-start; text-align: left;" onclick="answerQuiz(` + i + `)">` + opt + `</button>`;
+        }).join(``);
+      }
+
+      if (fbEl) {
+        if (typeof chosen === `number`) {
+          const isOk = chosen === item.correct;
+          fbEl.className = isOk ? `feedback-box feedback-box--ok` : `feedback-box feedback-box--err`;
+          fbEl.innerHTML = `<strong>` + (isOk ? `Tepat!` : `Belum tepat.`) + `</strong> ` + item.why;
+        } else {
+          fbEl.className = `feedback-box hidden`;
+          fbEl.innerHTML = ``;
+        }
+      }
+    }
+
+    function answerQuiz(optIdx) {
+      appState.quizAnswers[String(appState.quizIndex)] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function nextQuiz() {
+      appState.quizIndex = (appState.quizIndex + 1) % QUIZ_ITEMS.length;
+      renderQuiz();
+      persistState();
+    }
+
+    function prevQuiz() {
+      appState.quizIndex = (appState.quizIndex - 1 + QUIZ_ITEMS.length) % QUIZ_ITEMS.length;
+      renderQuiz();
+      persistState();
+    }
+
+    function updateRelativePlacement() {
+      const sel = document.getElementById(`rel-case-select`);
+      const out = document.getElementById(`rel-output`);
+      const idx = sel ? Number(sel.value) : 0;
+      appState.relCaseIndex = idx;
+      const c = RELATIVE_CASES[idx] || RELATIVE_CASES[0];
+
+      if (out) {
+        out.innerHTML = `
+          <div style="font-size: 0.875rem; color: var(--on-surface-variant);">` + c.base + `</div>
+          <div class="example-item"><strong>1. Formal (Pied-Piping / Writing):</strong><br>` + c.formal + `</div>
+          <div class="example-item"><strong>2. Stranded (Natural / Speaking):</strong><br>` + c.stranded + `</div>
+          <div class="example-item"><strong>3. Zero Pronoun + Stranded:</strong><br>` + c.zero + `</div>
+          <div class="trap-row"><strong>Hindari:</strong> ` + c.invalid + `</div>
+        `;
+      }
+    }
+
+    /* =========================================================================
+       INITIALIZATION
+       ========================================================================= */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.masteredIds)) appState.masteredIds = saved.masteredIds;
+            if (typeof saved.quizIndex === `number`) appState.quizIndex = saved.quizIndex;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+            if (typeof saved.selectedSyntaxSentence === `number`) appState.selectedSyntaxSentence = saved.selectedSyntaxSentence;
+            if (typeof saved.level1Visual === `string`) appState.level1Visual = saved.level1Visual;
+            if (typeof saved.level2Relation === `string`) appState.level2Relation = saved.level2Relation;
+            if (typeof saved.relCaseIndex === `number`) appState.relCaseIndex = saved.relCaseIndex;
+          }
+        } catch (err) {
+          // Proceed with default state
+        }
+      }
+
+      const relSel = document.getElementById(`rel-case-select`);
+      if (relSel) relSel.value = String(appState.relCaseIndex);
+
+      renderTopics();
+      setLevel1Visual(appState.level1Visual);
+      setLevel2Relation(appState.level2Relation);
+      selectSyntaxSentence(appState.selectedSyntaxSentence);
+      renderQuiz();
+      updateRelativePlacement();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
