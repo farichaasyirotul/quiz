@@ -463,4 +463,29 @@ window.QUIZZES = [
     desc: "Kurikulum cleft sentences 36 modul dan penerapannya di IELTS, untuk dibaca sebelum atau sesudah latihan.",
     file: "Kurikulum_Cleft_Sentences_(36_Modul)___Aplikasi_IELTS.html"
   },
+  {
+    id: "pronoun160",
+    skill: "Grammar",
+    type: "Kuis",
+    title: "Pronoun Mastery & IELTS Application Platform",
+    desc: "Latihan 160 soal pronoun dari dasar sampai penerapan IELTS, dengan latihan menulis dan berbicara.",
+    file: "pronoun_mastery_ielts_application_platform.html",
+    total: 160
+  },
+  {
+    id: "pronoun-arsitektur",
+    skill: "Materi",
+    type: "Materi",
+    title: "Arsitektur Pronoun dalam IELTS & Sintaksis Lanjutan — Level 7–8",
+    desc: "Arsitektur pronoun dan sintaksis lanjutan untuk target Band 7–8.",
+    file: "Arsitektur_Pronoun_dalam_IELTS___Sintaksis_Lanjutan_—_Leve.html"
+  },
+  {
+    id: "pronoun-kurikulum",
+    skill: "Materi",
+    type: "Materi",
+    title: "Pronoun Mastery: Basic to IELTS — Kurikulum 64 Modul",
+    desc: "Kurikulum pronoun 64 modul dari dasar sampai IELTS, untuk dibaca sebelum atau sesudah latihan.",
+    file: "Pronoun_Mastery__Basic_to_IELTS_—_Kurikulum_64_Modul.html"
+  },
 ];
