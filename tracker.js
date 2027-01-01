@@ -402,7 +402,7 @@
     return function () {
       var s = (read("pronoun_mastery_ielts_v1") || {}).attempts || {};
       return summarize(Object.keys(s).filter(function (id) { return id in map && s[id].status; }),
-        function (id) { return s[id].status === "correct"; },
+        function (id) { return s[id].status === "correct" || s[id].status === "recovered"; },
         function (id) { return s[id].attemptsCount || 1; },
         function (id) { return s[id].status === "incorrect"; },
         function (id) { return topics[map[id]]; });
