@@ -464,7 +464,7 @@ window.QUIZZES = [
     file: "Kurikulum_Cleft_Sentences_(36_Modul)___Aplikasi_IELTS.html"
   },
   {
-    id: "pronoun160",
+    id: "pronoun160b",
     skill: "Grammar",
     type: "Kuis",
     title: "Pronoun Mastery & IELTS Application Platform",
