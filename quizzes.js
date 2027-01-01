@@ -521,4 +521,39 @@ window.QUIZZES = [
     desc: "Anatomi preposisi dan sintaksis akademik untuk target Band 7+.",
     file: "Preposition-3_Sintaksis_Akademik__Dari_Kategori_Kata.html"
   },
+  {
+    id: "gerund300",
+    skill: "Grammar",
+    type: "Kuis",
+    title: "Gerunds & To-Infinitives Mastery — Platform Latihan & Aplikasi IELTS (300 Soal)",
+    desc: "Latihan 300 soal gerund dan to-infinitive dari dasar sampai penerapan IELTS.",
+    file: "gerunds_to_infinitives_mastery_platform_latihan_aplikasi_ielts_300_soal.html",
+    total: 300
+  },
+  {
+    id: "collocamaster",
+    skill: "Cue Card",
+    type: "Kartu",
+    title: "CollocaMaster — Dependent Prepositions, Phrasal Verbs & Collocation Mastery",
+    desc: "Kartu belajar preposisi terikat, phrasal verb, dan kolokasi, dengan pengulangan berjarak.",
+    file: "cue-card_collocamaster_dependent_prepositions_phrasal_verbs_collocation_mastery.html",
+    total: 449
+  },
+  {
+    id: "nonfinite",
+    skill: "Cue Card",
+    type: "Kartu",
+    title: "NonFinite — Gerunds & To-Infinitives Mastery Platform",
+    desc: "Kartu belajar pola gerund dan to-infinitive, dengan pengulangan berjarak.",
+    file: "cue-card_nonfinite_gerunds_to_infinitives_mastery_platform.html",
+    total: 218
+  },
+  {
+    id: "gerund-kurikulum",
+    skill: "Materi",
+    type: "Materi",
+    title: "Kurikulum Masteri Gerund & To-Infinitive — Dasar hingga IELTS Band 8+",
+    desc: "Kurikulum gerund dan to-infinitive dari dasar sampai IELTS Band 8+.",
+    file: "Kurikulum_Masteri_Gerund___To-Infinitive_—_Dasar_hingga_IE.html"
+  },
 ];
