@@ -1,0 +1,2076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NonFinite — Gerunds &amp; To-Infinitives Mastery Platform</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap');
+    :root {
+      --bg: #FAF9F5;
+      --surface: #FFFFFF;
+      --sidebar: #F3F1EC;
+      --ink: #1F1E1D;
+      --muted: #6B655D;
+      --border: #E5E0D5;
+      --terracotta: #C96442;
+      --terracotta-dark: #B35536;
+      --terracotta-soft: #F5EAE4;
+      --sage: #4F7A5E;
+      --sage-soft: #EFF5F0;
+      --slate: #4D6B88;
+      --slate-soft: #EBF0F4;
+      --ochre: #B8863B;
+      --ochre-soft: #FBF5E8;
+      --rose: #B44C4C;
+      --rose-soft: #F9EEEE;
+      --plum: #735A78;
+      --plum-soft: #F2EDF3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      margin: 0;
+    }
+    h1, h2, h3, .serif { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; letter-spacing: -0.01em; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    /* Card & Badge primitives */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 1px 2px rgba(31,30,29,0.03);
+    }
+    .btn-primary {
+      background: var(--terracotta);
+      color: #fff;
+      font-weight: 600;
+      border-radius: 10px;
+      transition: background 0.15s ease;
+    }
+    .btn-primary:hover { background: var(--terracotta-dark); }
+    .btn-ghost {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: #3D3A35;
+      font-weight: 600;
+      border-radius: 10px;
+      transition: all 0.15s ease;
+    }
+    .btn-ghost:hover { background: #F5F2EC; border-color: #D6CFC1; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 600; line-height: 1.4; white-space: nowrap;
+    }
+    .nav-btn {
+      width: 100%; display: flex; align-items: center; gap: 9px;
+      padding: 7px 10px; border-radius: 10px; font-size: 13px;
+      color: #4A4640; border: 1px solid transparent; transition: all 0.15s ease; text-align: left;
+    }
+    .nav-btn:hover { background: #EAE6DC; }
+    .nav-btn.active {
+      background: #FFFFFF; color: var(--terracotta-dark);
+      border-color: var(--border); font-weight: 600;
+      box-shadow: 0 1px 2px rgba(31,30,29,0.05);
+    }
+    /* Flashcard 3D flip */
+    .flip-scene { perspective: 1200px; }
+    .flip-card {
+      position: relative; width: 100%; min-height: 360px;
+      transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(.22,1,.36,1); cursor: pointer;
+    }
+    .flip-card.is-flipped { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border-radius: 16px; overflow-y: auto;
+    }
+    .flip-back { transform: rotateY(180deg); }
+    .syntax-tree {
+      background: #F7F4ED; border: 1px solid var(--border);
+      border-left: 3px solid var(--terracotta);
+      border-radius: 8px; padding: 10px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px; color: #2D2A26; overflow-x: auto;
+    }
+    .fade-in { animation: fadeIn 0.22s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #D5CEC0; border-radius: 999px; }
+    @media (max-width: 1023px) {
+      #sidebar { transform: translateX(-100%); }
+      #sidebar.open { transform: translateX(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Mobile Topbar -->
+  <header class="lg:hidden sticky top-0 z-40 bg-[#F3F1EC] border-b border-[#E5E0D5] px-4 py-3 flex items-center justify-between">
+    <button id="mobileMenuBtn" class="p-1.5 -ml-1.5 rounded-lg hover:bg-[#E7E3D8] text-[#2F2D2A]" aria-label="Menu">
+      <i data-lucide="menu" class="w-5 h-5"></i>
+    </button>
+    <div class="flex items-center gap-2">
+      <span class="w-7 h-7 rounded-lg bg-[#C96442] text-white flex items-center justify-center font-bold text-sm">N</span>
+      <span class="serif font-semibold text-[#1F1E1D] text-base">NonFinite</span>
+    </div>
+    <button id="mobileWrongBtn" class="badge bg-[#F9EEEE] text-[#9E3D3D] border border-[#E6C7C7]">
+      <span id="mobileWrongCount">0</span> retry
+    </button>
+  </header>
+
+  <div class="flex flex-1 min-h-0">
+    <!-- Left Sidebar (15 numbered sections, all immediately unlocked) -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 shrink-0 bg-[#F3F1EC] border-r border-[#E5E0D5] flex flex-col transition-transform duration-200">
+      <div class="px-5 py-4 border-b border-[#E5E0D5] flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-[#C96442] text-white flex items-center justify-center font-bold text-base">N</div>
+          <div>
+            <h1 class="serif font-semibold text-[#1F1E1D] text-[17px] leading-tight">NonFinite</h1>
+            <p class="text-[11px] text-[#756F66]">Gerunds &amp; Infinitives Studio</p>
+          </div>
+        </div>
+        <button id="closeSidebarBtn" class="lg:hidden p-1 rounded-lg hover:bg-[#E7E3D8] text-[#6B655D]">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <nav id="mainNav" class="flex-1 overflow-y-auto p-2.5 space-y-0.5"></nav>
+
+      <div class="p-3 border-t border-[#E5E0D5] bg-[#ECE9E1]/60 space-y-2">
+        <div class="grid grid-cols-2 gap-2 text-[11px] px-1">
+          <div class="flex justify-between"><span class="text-[#756F66]">Patterns</span><strong id="sbTotalPatterns" class="text-[#1F1E1D]">0</strong></div>
+          <div class="flex justify-between"><span class="text-[#756F66]">Due</span><strong id="sbDueCount" class="text-[#B35536]">0</strong></div>
+          <div class="flex justify-between"><span class="text-[#756F66]">Mastered</span><strong id="sbMasteredCount" class="text-[#3B6148]">0</strong></div>
+          <div class="flex justify-between"><span class="text-[#756F66]">Retry Q</span><strong id="sbWrongCount" class="text-[#9E3D3D]">0</strong></div>
+        </div>
+        <div class="flex gap-1.5">
+          <button id="sbExportBtn" class="flex-1 btn-ghost text-[11px] py-1.5 px-2">Export JSON</button>
+          <button id="sbAddBtn" class="flex-1 btn-primary text-[11px] py-1.5 px-2">+ Pattern</button>
+        </div>
+      </div>
+    </aside>
+
+    <div id="sidebarBackdrop" class="hidden fixed inset-0 z-40 bg-[#1F1E1D]/35 lg:hidden"></div>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
+      <div id="viewContainer" class="fade-in"></div>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 space-y-2 pointer-events-none"></div>
+  <div id="modalOverlay" class="hidden fixed inset-0 z-50 bg-[#1F1E1D]/45 flex items-center justify-center p-4">
+    <div id="modalCard" class="card max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 bg-white"></div>
+  </div>
+
+<script>
+// ============================================================
+// NONFINITE — GERUNDS, TO-INFINITIVES & CUE CARD MASTERY
+// Warm Editorial Claude AI Aesthetic · Zero Arbitrary Caps
+// Sources integrated faithfully from 5 uploaded user documents
+// ============================================================
+
+const STORAGE_KEY = 'nonfinite_mastery_v1';
+const DAY_MS = 86400000;
+
+const NAV_ITEMS = [
+  { id:'dashboard', num:'1', label:'Dashboard', icon:'layout-dashboard' },
+  { id:'basic', num:'2', label:'Basic', icon:'book-open' },
+  { id:'intermediate', num:'3', label:'Intermediate', icon:'layers' },
+  { id:'advanced', num:'4', label:'Advanced', icon:'git-merge' },
+  { id:'superadv', num:'5', label:'Super Advanced', icon:'network' },
+  { id:'ielts', num:'6', label:'IELTS Application', icon:'graduation-cap' },
+  { id:'cuestudio', num:'7', label:'Cue Card Studio', icon:'sparkles' },
+  { id:'flashcards', num:'8', label:'Flashcards', icon:'copy' },
+  { id:'learn', num:'9', label:'Adaptive Learn', icon:'brain-circuit' },
+  { id:'test', num:'10', label:'Test', icon:'clipboard-check' },
+  { id:'wrong', num:'11', label:'Wrong Answer Queue', icon:'rotate-ccw' },
+  { id:'srs', num:'12', label:'Spaced Repetition', icon:'calendar-clock' },
+  { id:'production', num:'13', label:'Sentence Production', icon:'pen-tool' },
+  { id:'database', num:'14', label:'Verb Pattern Database', icon:'database' },
+  { id:'sources', num:'15', label:'My Grammar Sources', icon:'folder-open' }
+];
+
+const ERROR_CATEGORIES = [
+  'Wrong verb form',
+  'Wrong complementation pattern',
+  'Gerund vs infinitive confusion',
+  'Preposition vs infinitive marker confusion',
+  'Wrong subject or object construction',
+  'Incorrect meaning interpretation',
+  'Incorrect tense or voice',
+  'Incorrect clause structure',
+  'Sentence construction error',
+  'Register or naturalness problem'
+];
+
+const SRS_SCHEDULE = [
+  { stage:0, code:'D0', days:0, label:'Initial learning & retrieval' },
+  { stage:1, code:'D+1', days:1, label:'First delayed recall' },
+  { stage:2, code:'D+3', days:3, label:'Short-term retention' },
+  { stage:3, code:'D+7', days:7, label:'Weekly retrieval' },
+  { stage:4, code:'D+14', days:14, label:'Consolidation' },
+  { stage:5, code:'D+30', days:30, label:'Long-term retention' }
+];
+
+// Authentic uploaded source registry
+const UPLOADED_SOURCES = [
+  {
+    id:'azar-14',
+    title:'Betty Azar — Ch 14 Part 1: Gerunds and Infinitives',
+    file:'Betty Azar - Ch 14 Part 1 GERUND AND INFINITIVES .pdf',
+    pages:'297–325 (29 pages)',
+    highlights:'Charts 14-1 to 14-11: Gerund intro, prepositions + gerund (14-3), 44-verb gerund list (14-9), 47-verb infinitive list (14-10A), 26-verb obj+inf list (14-10B), Go+gerund (14-5), Special expressions + -ing (14-6), It+infinitive (14-11).'
+  },
+  {
+    id:'azar-15',
+    title:'Betty Azar — Ch 15 Part 2: Gerunds and Infinitives',
+    file:'Betty Azar - Ch 15 Part 2 GERUND AND INFINITIVES .pdf',
+    pages:'326–347 (22 pages)',
+    highlights:'Charts 15-1 to 15-9: in order to vs for, adjectives + inf (15-2), too & enough (15-3), passive/past forms (15-4), need + doing/to be done (15-5), possessive + gerund (15-6), perception verbs (15-7), let/help (15-8), causative make/have/get (15-9).'
+  },
+  {
+    id:'tanvir-13',
+    title:'IELTS & GRE with Tanvir — Sheet 13: Gerunds & Infinitives',
+    file:'IELTS_Grammar_Sheet_13_Gerunds_Infinitives.pdf',
+    pages:'1–48 (48 pages)',
+    highlights:'Activity (circle) vs Goal (arrow), 6 Band 6→8 Task 2 paragraphs, 30 Task 2 phrase bank structures, 30 common mistakes, 32-gap recall drill, 100 practice exercises with full answer key.'
+  },
+  {
+    id:'longman-16',
+    title:'Longman English Grammar Practice — Ch 16',
+    file:'16. The infintive and the -ing from.pdf',
+    pages:'226–241 (16 pages)',
+    highlights:'Bare infinitive (let/make/would rather/had better/help/know), have+obj+-ing, (not) to / so as (not) to, verb+that vs to-inf, adj+to (of him), noun+to, countable/uncountable gerunds, perfect passive gerunds, to as preposition (resorted to, resigned to).'
+  },
+  {
+    id:'verb-wajib',
+    title:'Verb wajib hafal (Personal Notes)',
+    file:'Verb wajib hafal.docx',
+    pages:'1–33 (33 pages)',
+    highlights:'Gerund phrase syntax (4 complex NP patterns), Special expressions, 40 Noun + to-infinitive entries (pp.16–17), Stative vs Dynamic verbs, Linking verbs, Subjunctive mood, Causatives, Reporting verbs & that-clauses.'
+  }
+];
+
+function mk(o) {
+  return {
+    id: o.id,
+    verb: o.verb,
+    pattern: o.pattern, // e.g., 'verb + gerund'
+    group: o.group, // 'gerund' | 'to-infinitive' | 'object+to-inf' | 'bare-inf' | 'both-similar' | 'both-diff' | 'prep+ing' | 'adj+to' | 'noun+to' | 'special-ing' | 'passive-perfect' | 'go+ing' | 'too-enough' | 'ielts-chunk'
+    level: o.level || 2, // 1=Basic, 2=Intermediate, 3=Advanced, 4=Super Advanced, 5=IELTS
+    category: o.category || 'Gerund', // Gerund | To-infinitive | Bare infinitive | Alternative
+    meaningId: o.meaningId || '',
+    explanation: o.explanation || '',
+    example: o.example || '',
+    exampleSource: o.exampleSource || 'sourced', // 'sourced' | 'generated'
+    context: o.context || 'Academic',
+    contrastId: o.contrastId || '',
+    commonError: o.commonError || '',
+    wrongExample: o.wrongExample || '',
+    source: o.source || 'Betty Azar Ch 14 (p.318)',
+    sourceType: o.sourceType || 'uploaded', // 'uploaded' | 'platform' | 'learner'
+    hintId: o.hintId || '',
+    difficult: !!o.difficult,
+    flagged: !!o.flagged,
+    flagNote: o.flagNote || '',
+    answerToken: o.answerToken || '' // canonical fill-blank answer
+  };
+}
+
+// ============================================================
+// COMPREHENSIVE PATTERN DATABASE (200+ distinct patterns from ALL 5 sources!)
+// Every meaning difference preserved separately (e.g. stop doing vs stop to do)
+// ============================================================
+const SEED_PATTERNS = [];
+
+// Helper to bulk-add sourced verb patterns cleanly without truncation
+function addBulk(list, template) {
+  list.forEach((row, i) => {
+    const [verb, meaningId, example, wrongExample, src, token] = row;
+    SEED_PATTERNS.push(mk({
+      id: `${template.prefix}-${String(i+1).padStart(3,'0')}`,
+      verb,
+      pattern: template.pattern.replace('{v}', verb),
+      group: template.group,
+      level: template.level,
+      category: template.category,
+      meaningId,
+      explanation: template.explanation.replace('{v}', verb),
+      example,
+      exampleSource: 'sourced',
+      context: template.context || 'Academic',
+      commonError: template.commonError ? template.commonError.replace('{v}', verb) : '',
+      wrongExample: wrongExample || '',
+      source: src || template.source,
+      sourceType: 'uploaded',
+      hintId: meaningId,
+      answerToken: token || ''
+    }));
+  });
+}
+
+// --- A. VERB + GERUND (44 verbs from Betty Azar Chart 14-9 + Tanvir Sheet 13 + Longman 16.6A) ---
+addBulk([
+  ['admit', 'mengakui (telah melakukan)', 'He admitted stealing the money.', 'He admitted to steal the money.', 'Betty Azar Ch 14-9 (p.318)', 'stealing'],
+  ['advise (no obj)', 'menyarankan (tanpa objek orang)', 'She advised waiting until tomorrow.', 'She advised to wait until tomorrow.', 'Betty Azar Ch 14-9 (p.318)', 'waiting'],
+  ['anticipate', 'mengantisipasi / menantikan', 'I anticipate having a good time on vacation.', 'I anticipate to have a good time.', 'Betty Azar Ch 14-9 (p.318)', 'having'],
+  ['appreciate', 'menghargai', 'I appreciated hearing from them.', 'I appreciated to hear from them.', 'Betty Azar Ch 14-9 (p.318)', 'hearing'],
+  ['avoid', 'menghindari', 'He avoided answering my question.', 'He avoided to answer my question.', 'Betty Azar Ch 14-9 (p.318)', 'answering'],
+  ["can't bear", 'tidak tahan', "I can't bear waiting in long lines.", '', 'Betty Azar Ch 14-9 (p.318)', 'waiting'],
+  ['complete', 'menyelesaikan', 'I finally completed writing my term paper.', 'I completed to write my paper.', 'Betty Azar Ch 14-9 (p.318)', 'writing'],
+  ['consider', 'mempertimbangkan', 'Governments should consider raising taxes on sugar.', 'Governments should consider to raise taxes.', 'Tanvir Sheet 13 (p.41)', 'raising'],
+  ['delay', 'menunda', 'He delayed leaving for school.', 'He delayed to leave for school.', 'Betty Azar Ch 14-9 (p.318)', 'leaving'],
+  ['deny', 'menyangkal / membantah', 'She denied committing the crime.', 'She denied to commit the crime.', 'Betty Azar Ch 14-9 (p.318)', 'committing'],
+  ['detest', 'sangat membenci', 'He detests waiting in crowded stations.', 'He detests to wait.', 'Longman Ch 16.6A (p.236)', 'waiting'],
+  ['discuss', 'mendiskusikan', 'They discussed opening a new business.', 'They discussed to open a business.', 'Betty Azar Ch 14-9 (p.318)', 'opening'],
+  ['dislike', 'tidak menyukai', 'I dislike driving long distances.', 'I dislike to drive long distances.', 'Betty Azar Ch 14-9 (p.318)', 'driving'],
+  ['enjoy', 'menikmati', 'She enjoys swimming in the sea.', 'She enjoys to swim in the sea.', 'Tanvir Sheet 13 (p.41)', 'swimming'],
+  ['escape', 'lolos / menghindar dari', 'He barely escaped being fined.', 'He escaped to be fined.', 'Longman Ch 16.6D (p.237)', 'being fined'],
+  ['fancy', 'ingin / suka (informal UK)', 'Do you fancy going out for coffee?', 'Do you fancy to go out?', 'Tanvir Sheet 13 (p.12)', 'going'],
+  ['finish', 'menyelesaikan', 'She finished studying about ten.', 'She finished to study.', 'Betty Azar Ch 14-9 (p.318)', 'studying'],
+  ['feel like', 'merasa ingin', 'I feel like going out tonight.', 'I feel like to go out.', 'Tanvir Sheet 13 (p.12)', 'going'],
+  ['give up', 'berhenti / menyerah (kebiasaan)', 'He gave up smoking five years ago.', 'He gave up to smoke.', 'Betty Azar Ch 14-4 (p.302)', 'smoking'],
+  ["can't help", 'tidak bisa menahan diri untuk tidak', "Many people cannot help checking their phones.", "People can't help to check phones.", 'Tanvir Sheet 13 (p.45)', 'checking'],
+  ['imagine', 'membayangkan', 'Imagine living in a country where it is always sunny.', 'Imagine to live abroad.', 'Longman Ch 16.6A (p.236)', 'living'],
+  ['involve', 'melibatkan', 'The job involves working at weekends.', 'The job involves to work.', 'Tanvir Sheet 13 (p.41)', 'working'],
+  ['keep / keep on', 'terus melakukan', 'He kept studying despite the noise.', 'He kept to study despite the noise.', 'Tanvir Sheet 13 (p.41)', 'studying'],
+  ['mention', 'menyebutkan', 'She mentioned going to a movie.', 'She mentioned to go to a movie.', 'Betty Azar Ch 14-9 (p.318)', 'going'],
+  ['mind', 'keberatan', 'Would you mind opening the window?', 'Would you mind to open the window?', 'Tanvir Sheet 13 (p.41)', 'opening'],
+  ['miss', 'merindukan / melewatkan', 'I miss being with my family.', 'I miss to be with my family.', 'Betty Azar Ch 14-9 (p.318)', 'being'],
+  ['postpone', 'menunda', 'Many students postpone starting their revision.', 'Students postpone to start revision.', 'Tanvir Sheet 13 (p.41)', 'starting'],
+  ['practise', 'berlatih', 'The athlete practiced throwing the ball.', 'He practiced to throw the ball.', 'Betty Azar Ch 14-9 (p.318)', 'throwing'],
+  ['put off', 'menunda (phrasal verb)', "You shouldn't put off paying your bills.", 'Put off to pay bills.', 'Betty Azar Ch 14-4 (p.302)', 'paying'],
+  ['quit', 'berhenti', 'He quit trying to solve the problem.', 'He quit to try.', 'Betty Azar Ch 14-9 (p.318)', 'trying'],
+  ['recall', 'mengingat kembali (masa lalu)', "I don't recall meeting him before.", "I don't recall to meet him.", 'Betty Azar Ch 14-9 (p.318)', 'meeting'],
+  ['recollect', 'mengingat kembali (formal)', "I don't recollect meeting him before.", '', 'Betty Azar Ch 14-9 (p.318)', 'meeting'],
+  ['recommend', 'merekomendasikan', 'She recommended seeing the show.', 'She recommended to see the show.', 'Betty Azar Ch 14-9 (p.318)', 'seeing'],
+  ['resent', 'merasa kesal / jengkel atas', 'I resent her interfering in my business.', 'I resent to interfere.', 'Betty Azar Ch 14-9 (p.318)', 'interfering'],
+  ['resist', 'menahan diri dari', "I couldn't resist eating the dessert.", "I couldn't resist to eat it.", 'Betty Azar Ch 14-9 (p.318)', 'eating'],
+  ['risk', 'berisiko mengalami', 'The company risks losing its best staff.', 'The company risks to lose staff.', 'Tanvir Sheet 13 (p.41)', 'losing'],
+  ["can't stand", 'tidak tahan', "I can't stand waiting in long lines.", '', 'Betty Azar Ch 14-9 (p.318)', 'waiting'],
+  ['suggest', 'menyarankan', 'The report suggests introducing a congestion charge.', 'The report suggests to introduce a tax.', 'Tanvir Sheet 13 (p.41)', 'introducing'],
+  ['tolerate', 'menoleransi', "She won't tolerate cheating during an examination.", 'She won’t tolerate to cheat.', 'Betty Azar Ch 14-9 (p.318)', 'cheating'],
+  ['understand', 'memahami', "I don't understand his leaving school.", '', 'Betty Azar Ch 14-9 (p.318)', 'leaving'],
+  ['entail', 'mengakibatkan / menuntut (formal)', 'The reform entails restructuring public debt.', 'The reform entails to restructure.', 'Tanvir Sheet 13 (p.12)', 'restructuring'],
+  ['defer', 'menangguhkan (formal)', 'They agreed to defer deciding until June.', 'Defer to decide.', 'Longman Ch 16.6C (p.237)', 'deciding'],
+  ['pardon / excuse', 'memaafkan (direct obj/poss + -ing)', 'Excuse my asking, but is this seat taken?', '', 'Longman Ch 16.6D (p.237)', 'asking']
+], {
+  prefix:'vg', pattern:'{v} + gerund (V-ing)', group:'gerund', level:2, category:'Gerund',
+  explanation:'"{v}" takes a gerund (-ing). Tanvir Sheet 13 calls these Activity (circle) verbs: the action is real, ongoing, or general.',
+  commonError:'Do NOT follow "{v}" with a to-infinitive.'
+});
+
+// --- B. VERB + TO-INFINITIVE (39 verbs from Betty Azar 14-10A, Longman 16.3A, Tanvir Sheet 13) ---
+addBulk([
+  ['afford', 'mampu (secara finansial)', 'Many families cannot afford to buy a house.', 'Families cannot afford buying a house.', 'Tanvir Sheet 13 (p.41)', 'to buy'],
+  ['agree', 'setuju untuk', 'They agreed to help us.', 'They agreed helping us.', 'Betty Azar Ch 14-10A (p.319)', 'to help'],
+  ['aim', 'bertujuan untuk', 'The plan aims to reduce emissions by 40 per cent.', 'The plan aims reducing emissions.', 'Tanvir Sheet 13 (p.41)', 'to reduce'],
+  ['appear', 'tampak / kelihatan', 'She appears to be tired.', 'She appears being tired.', 'Betty Azar Ch 14-10A (p.319)', 'to be'],
+  ['arrange', 'mengatur / merencanakan', "I'll arrange to meet you at the airport.", 'Arrange meeting you.', 'Betty Azar Ch 14-10A (p.319)', 'to meet'],
+  ['ask', 'meminta untuk', 'He asked to come with us.', 'He asked coming.', 'Betty Azar Ch 14-10A (p.319)', 'to come'],
+  ['attempt', 'berusaha / mencoba', 'The researchers attempted to replicate the results.', 'Attempted replicating.', 'Longman Ch 16.3A (p.230)', 'to replicate'],
+  ['beg', 'memohon untuk', 'He begged to come with us.', 'He begged coming.', 'Betty Azar Ch 14-10A (p.319)', 'to come'],
+  ['care', 'berminat / ingin', "I don't care to see that show.", '', 'Betty Azar Ch 14-10A (p.319)', 'to see'],
+  ['choose', 'memilih untuk', 'Many graduates choose to work remotely.', 'Choose working.', 'Longman Ch 16.3E (p.231)', 'to work'],
+  ['claim', 'mengklaim', 'She claims to know a famous movie star.', 'Claims knowing.', 'Betty Azar Ch 14-10A (p.319)', 'to know'],
+  ['consent', 'menyetujui (formal)', 'She finally consented to marry him.', 'Consented marrying.', 'Betty Azar Ch 14-10A (p.319)', 'to marry'],
+  ['decide', 'memutuskan untuk', 'The government decided to raise fuel prices.', 'The government decided raising prices.', 'Tanvir Sheet 13 (p.41)', 'to raise'],
+  ['demand', 'menuntut untuk', 'I demand to know who is responsible.', 'Demand knowing.', 'Betty Azar Ch 14-10A (p.319)', 'to know'],
+  ['deserve', 'layak / pantas untuk', 'She deserves to win the prize.', 'Deserves winning.', 'Betty Azar Ch 14-10A (p.319)', 'to win'],
+  ['expect', 'mengharapkan', 'I expect to enter graduate school in the fall.', 'Expect entering.', 'Betty Azar Ch 14-10A (p.319)', 'to enter'],
+  ['fail', 'gagal untuk', 'The firm failed to meet its targets.', 'The firm failed meeting its targets.', 'Tanvir Sheet 13 (p.41)', 'to meet'],
+  ['happen', 'kebetulan', 'He happened to notice the error in the ledger.', 'Happened noticing.', 'Tanvir Sheet 13 (p.15)', 'to notice'],
+  ['hesitate', 'ragu-ragu untuk', "Don't hesitate to ask for my help.", 'Hesitate asking.', 'Betty Azar Ch 14-10A (p.319)', 'to ask'],
+  ['hope', 'berharap untuk', 'Many students hope to study abroad.', 'Students hope studying abroad.', 'Tanvir Sheet 13 (p.41)', 'to study'],
+  ['intend', 'berniat untuk', 'She intends to publish her dissertation next year.', '', 'Betty Azar Ch 14-7 (p.307)', 'to publish'],
+  ['learn', 'belajar untuk', 'He learned to play the piano.', 'Learned playing.', 'Betty Azar Ch 14-10A (p.319)', 'to play'],
+  ['manage', 'berhasil (dengan usaha)', 'She managed to finish the essay on time.', 'She managed finishing on time.', 'Tanvir Sheet 13 (p.41)', 'to finish'],
+  ['offer', 'menawarkan untuk', 'They offered to help us.', 'Offered helping.', 'Betty Azar Ch 14-10A (p.319)', 'to help'],
+  ['plan', 'merencanakan untuk', 'The government plans to introduce free bus travel.', 'Plans introducing.', 'Tanvir Sheet 13 (p.45)', 'to introduce'],
+  ['prepare', 'bersiap untuk', 'We prepared to welcome them.', 'Prepared welcoming.', 'Betty Azar Ch 14-10A (p.319)', 'to welcome'],
+  ['pretend', 'berpura-pura', 'He pretends not to understand.', 'Pretends not understanding.', 'Betty Azar Ch 14-10A (p.319)', 'not to understand'],
+  ['promise', 'berjanji untuk', 'He promised to help with the project.', 'Promised helping.', 'Tanvir Sheet 13 (p.41)', 'to help'],
+  ['refuse', 'menolak untuk', 'They refused to sign the agreement.', 'Refused signing.', 'Tanvir Sheet 13 (p.41)', 'to sign'],
+  ['seem', 'tampak / sepertinya', 'That cat seems to be friendly.', 'Seems being friendly.', 'Betty Azar Ch 14-10A (p.319)', 'to be'],
+  ['struggle', 'berjuang keras untuk', 'I struggled to stay awake.', 'Struggled staying.', 'Betty Azar Ch 14-10A (p.319)', 'to stay'],
+  ['swear', 'bersumpah untuk', 'She swore to tell the truth.', 'Swore telling.', 'Betty Azar Ch 14-10A (p.319)', 'to tell'],
+  ['tend', 'cenderung untuk', 'Young people tend to rely on social media for news.', 'Tend relying on social media.', 'Tanvir Sheet 13 (p.41)', 'to rely'],
+  ['threaten', 'mengancam untuk', 'The minister threatened to resign if the bill failed.', 'Threatened resigning.', 'Tanvir Sheet 13 (p.41)', 'to resign'],
+  ['volunteer', 'menawarkan diri secara sukarela', 'He volunteered to help us.', 'Volunteered helping.', 'Betty Azar Ch 14-10A (p.319)', 'to help'],
+  ['want', 'ingin untuk', 'I want to tell you something.', 'Want telling.', 'Betty Azar Ch 14-10A (p.319)', 'to tell'],
+  ['wish', 'berharap / berkeinginan', 'She wishes to come with us.', 'Wishes coming.', 'Betty Azar Ch 14-10A (p.319)', 'to come'],
+  ['prove', 'terbukti', 'The new policy proved to be effective.', 'Proved being.', 'Longman Ch 16.3F (p.231)', 'to be'],
+  ['would like / prefer', 'ingin / lebih suka (khusus)', 'I would like to thank everyone for coming.', 'I would like thanking.', 'Tanvir Sheet 13 (p.45)', 'to thank']
+], {
+  prefix:'vi', pattern:'{v} + to-infinitive', group:'to-infinitive', level:2, category:'To-infinitive',
+  explanation:'"{v}" takes a to-infinitive. Tanvir Sheet 13 calls these Goal (arrow) verbs: the action points forward to an intended or potential outcome.',
+  commonError:'Do NOT follow "{v}" with a gerund (-ing).'
+});
+
+// --- C. VERB + OBJECT + TO-INFINITIVE (25 verbs from Azar 14-10B & Tanvir p.18) ---
+addBulk([
+  ['advise + obj', 'menasihati seseorang untuk', 'Doctors advise patients to avoid sugary drinks.', 'Doctors advise to avoid sugar.', 'Tanvir Sheet 13 (p.42)', 'to avoid'],
+  ['allow + obj', 'mengizinkan seseorang untuk', 'This policy allows people to work from home.', 'Allows people working.', 'Tanvir Sheet 13 (p.42)', 'to work'],
+  ['ask + obj', 'meminta seseorang untuk', 'I asked John to help us.', 'Asked John helping.', 'Betty Azar Ch 14-10B (p.319)', 'to help'],
+  ['cause + obj', 'menyebabkan seseorang/sesuatu', 'Her laziness caused her to fail.', 'Caused her failing.', 'Betty Azar Ch 14-10B (p.319)', 'to fail'],
+  ['challenge + obj', 'menantang seseorang untuk', 'She challenged me to race her.', '', 'Betty Azar Ch 14-10B (p.319)', 'to race'],
+  ['convince + obj', 'meyakinkan seseorang untuk', "I couldn't convince him to accept our help.", 'Convinced him accepting.', 'Betty Azar Ch 14-10B (p.319)', 'to accept'],
+  ['enable + obj', 'memungkinkan seseorang untuk', 'Cheap loans enable families to buy their own homes.', 'Cheap loans enable to buy.', 'Tanvir Sheet 13 (p.42)', 'to buy'],
+  ['encourage + obj', 'mendorong seseorang untuk', 'Teachers should encourage pupils to ask questions.', 'Encourage pupils asking.', 'Tanvir Sheet 13 (p.42)', 'to ask'],
+  ['entitle + obj', 'memberi hak kepada seseorang', 'This certificate entitles you to apply for free travel.', '', 'Longman Ch 16.3C (p.230)', 'to apply'],
+  ['expect + obj', 'mengharapkan seseorang untuk', 'I expect you to be on time.', '', 'Betty Azar Ch 14-10B (p.319)', 'to be'],
+  ['forbid + obj', 'melarang seseorang untuk', 'I forbid you to tell him.', 'Forbid you telling.', 'Betty Azar Ch 14-10B (p.319)', 'to tell'],
+  ['force + obj', 'memaksa seseorang untuk', 'Heavy fines force companies to cut emissions.', 'Force companies cutting.', 'Tanvir Sheet 13 (p.42)', 'to cut'],
+  ['get + obj (causative)', 'membujuk seseorang melakukan', 'I got a mechanic to look at the car.', 'I got a mechanic look at it.', 'Betty Azar Ch 15-9 (p.339)', 'to look'],
+  ['hire + obj', 'mempekerjakan seseorang untuk', 'She hired a boy to mow the lawn.', '', 'Betty Azar Ch 14-10B (p.319)', 'to mow'],
+  ['instruct + obj', 'menginstruksikan seseorang untuk', 'He instructed them to be careful.', '', 'Betty Azar Ch 14-10B (p.319)', 'to be'],
+  ['invite + obj', 'mengundang seseorang untuk', 'Harry invited the Johnsons to come to his party.', '', 'Betty Azar Ch 14-10B (p.319)', 'to come'],
+  ['oblige + obj', 'mewajibkan seseorang untuk', 'The contract obliges vendors to disclose fees.', '', 'Tanvir Sheet 13 (p.18)', 'to disclose'],
+  ['order + obj', 'memerintahkan seseorang untuk', 'The judge ordered me to pay a fine.', '', 'Betty Azar Ch 14-10B (p.319)', 'to pay'],
+  ['permit + obj', 'mengizinkan seseorang (formal)', 'The new rule does not permit students to use phones in class.', 'Permit students using.', 'Tanvir Sheet 13 (p.42)', 'to use'],
+  ['persuade + obj', 'membujuk seseorang untuk', 'Advertising persuades consumers to buy things they do not need.', 'Persuades consumers buying.', 'Tanvir Sheet 13 (p.42)', 'to buy'],
+  ['remind + obj', 'mengingatkan seseorang untuk', 'She reminded me to lock the door.', 'Reminded me locking.', 'Betty Azar Ch 14-10B (p.319)', 'to lock'],
+  ['require + obj', 'mewajibkan seseorang untuk', 'The law requires drivers to wear seat belts.', 'Requires drivers wearing.', 'Tanvir Sheet 13 (p.42)', 'to wear'],
+  ['teach + obj', 'mengajari seseorang untuk', 'My brother taught me to swim.', '', 'Betty Azar Ch 14-10B (p.319)', 'to swim'],
+  ['tell + obj', 'menyuruh/memberitahu seseorang', 'The doctor told me to take these pills.', '', 'Betty Azar Ch 14-10B (p.319)', 'to take'],
+  ['urge + obj', 'mendesak seseorang untuk', 'I urged her to apply for the job.', 'Urge her applying.', 'Betty Azar Ch 14-10B (p.319)', 'to apply'],
+  ['warn + obj', 'memperingatkan seseorang untuk (tidak)', 'I warned you not to drive too fast.', 'Warned you to not drive.', 'Betty Azar Ch 14-10B (p.319)', 'not to drive']
+], {
+  prefix:'voi', pattern:'{v} + to-infinitive', group:'object+to-inf', level:2, category:'To-infinitive',
+  explanation:'Object-control pattern: Verb + (pro)noun object + to + base verb. In the passive, the to-infinitive follows directly: "She was advised to wait."',
+  commonError:'Include the person/object between the main verb and "to + V1".'
+});
+
+// --- D. VERB + BARE INFINITIVE (Causative, Perception & Semi-modals) ---
+addBulk([
+  ['make + obj (active)', 'memaksa / menyuruh (tanpa to)', 'The manager made the staff work late.', 'The manager made the staff to work late.', 'Tanvir Sheet 13 (p.42)', 'work'],
+  ['be made (passive)', 'dipaksa untuk (passive: to kembali!)', 'We were made to wait.', 'We were made wait.', 'Longman Ch 16.1B (p.226)', 'to wait'],
+  ['let + obj', 'membiarkan / memberi izin', 'Parents should not let children stay up late.', 'Let children to stay up late.', 'Tanvir Sheet 13 (p.42)', 'stay'],
+  ['have + obj (causative)', 'meminta jasa seseorang', 'I had the plumber repair the leak.', 'I had the plumber to repair the leak.', 'Betty Azar Ch 15-9 (p.339)', 'repair'],
+  ['help + obj', 'membantu (boleh bare inf atau to-inf)', 'My brother helped me (to) wash my car.', 'Help to children learn.', 'Betty Azar Ch 15-8 (p.338)', 'wash'],
+  ['see + obj (V1)', 'melihat aksi lengkap dari awal-akhir', 'I saw him cross the street.', 'I saw him to cross.', 'Betty Azar Ch 15-7 (p.336)', 'cross'],
+  ['hear + obj (V1)', 'mendengar aksi lengkap', 'I heard a famous opera star sing at the concert.', 'I heard her to sing.', 'Betty Azar Ch 15-7 (p.336)', 'sing'],
+  ['watch + obj (V1)', 'menonton aksi lengkap', 'I watched a pavement artist draw a portrait.', '', 'Longman Ch 16.2A (p.228)', 'draw'],
+  ['notice + obj (V1)', 'menyadari aksi singkat/lengkap', 'She noticed him leave the room quietly.', '', 'Verb wajib hafal.docx (p.14)', 'leave'],
+  ['feel + obj (V1)', 'merasakan aksi lengkap', 'I felt the ground shake during the earthquake.', '', 'Verb wajib hafal.docx (p.14)', 'shake'],
+  ['would rather', 'lebih memilih (bare infinitive)', "I'd rather stay home tonight.", "I'd rather to stay home.", 'Longman Ch 16.1B (p.226)', 'stay'],
+  ['had better', 'sebaiknya (bare infinitive)', "You'd better not go near the edge.", "You'd better not to go.", 'Longman Ch 16.1B (p.226)', 'not go']
+], {
+  prefix:'bi', pattern:'{v} + bare infinitive (V1)', group:'bare-inf', level:2, category:'Bare infinitive',
+  explanation:'Takes the base verb (V1) WITHOUT "to". Note: in the passive of "make" and perception verbs, "to" returns ("was made to wait").',
+  commonError:'Do NOT insert "to" after active make, let, have, would rather, or had better.'
+});
+
+// --- E. SIMILAR MEANING (Azar 14-8A & Longman 16.8A) ---
+addBulk([
+  ['begin', 'mulai (keduanya mirip)', 'It began to rain. / It began raining.', 'It was beginning raining. (avoid -ing after progressive)', 'Betty Azar Ch 14-8A (p.311)', 'to rain'],
+  ['start', 'mulai (keduanya mirip)', 'I started to work. / I started working.', '', 'Betty Azar Ch 14-8A (p.311)', 'working'],
+  ['continue', 'melanjutkan (keduanya mirip)', 'He continued to speak. / He continued speaking.', '', 'Betty Azar Ch 14-8A (p.311)', 'speaking'],
+  ['like', 'menyukai (umum vs pilihan)', 'I like swimming. / I like to swim daily.', '', 'Betty Azar Ch 14-8A (p.311)', 'swimming'],
+  ['love', 'sangat menyukai', 'I love watching old films. / I love to watch.', '', 'Longman Ch 16.8B (p.240)', 'watching'],
+  ['hate', 'membenci (-ing umum, to-inf akan terjadi)', 'I hate disturbing you. / I hate to disturb you (now).', '', 'Longman Ch 16.8B (p.240)', 'disturbing'],
+  ['prefer', 'lebih suka (prefer V-ing to V-ing)', 'I prefer staying home to going out.', 'I prefer staying home than going.', 'Betty Azar Ch 14-8 (p.311)', 'staying'],
+  ['cease / commence', 'berhenti / mulai (formal)', 'The orchestra commenced playing / to play.', '', 'Longman Ch 16.8A (p.240)', 'playing']
+], {
+  prefix:'vs', pattern:'{v} + gerund / to-infinitive', group:'both-similar', level:2, category:'Alternative',
+  explanation:'Both forms are possible with little or no change in core meaning. When the main verb is progressive (is beginning), prefer the to-infinitive.',
+  commonError:'With "prefer + V-ing", use "to" (NOT "than").'
+});
+
+// --- F. DIFFERENT MEANINGS — HIGH PRIORITY! Separate entries per meaning! ---
+const MEANING_CHANGES = [
+  ['mc-rem-ing','remember','remember + gerund (-ing)','Gerund','Mengingat kejadian masa lalu (memori)','-ing looks backward to a past memory.','I clearly remember locking the door before I left.','Remember to lock (wrong for memory)','rem-pair','Betty Azar Ch 14-8 (p.311)','locking'],
+  ['mc-rem-to','remember','remember + to-infinitive','To-infinitive','Ingat untuk melakukan tugas (belum dikerjakan)','to-infinitive looks forward to a duty or task.','Please remember to lock the door when you leave.','Remember locking the door before you leave.','rem-pair','Betty Azar Ch 14-8 (p.311)','to lock'],
+  ['mc-for-ing','forget','forget + gerund (-ing)','Gerund','Melupakan pengalaman masa lalu','Usually in negatives/questions: "I will never forget..."',"I'll never forget seeing the Alps for the first time.",'','for-pair','Betty Azar Ch 14-8 (p.311)','seeing'],
+  ['mc-for-to','forget','forget + to-infinitive','To-infinitive','Lupa mengerjakan tugas/kewajiban','Failed to remember to perform a task.','Sam often forgets to lock the door.','Sam forgot locking the door (task).','for-pair','Betty Azar Ch 14-8 (p.311)','to lock'],
+  ['mc-stop-ing','stop','stop + gerund (-ing)','Gerund','Menghentikan aktivitas / kebiasaan (quit)','Cease doing the activity itself.','He stopped smoking five years ago.','He stopped to smoke (meaning quit).','stop-pair','Tanvir Sheet 13 (p.21)','smoking'],
+  ['mc-stop-to','stop','stop + to-infinitive','To-infinitive','Berhenti sebentar agar bisa melakukan hal lain','Pause one action IN ORDER TO do another.','After the long walk, she stopped to rest for a few minutes.','She stopped resting (if pausing to rest).','stop-pair','Tanvir Sheet 13 (p.43)','to rest'],
+  ['mc-try-ing','try','try + gerund (-ing)','Gerund','Mencoba sebagai eksperimen untuk melihat hasil','Test a method to see if it solves a problem.','If you cannot sleep, try drinking warm milk.','Try to drink warm milk (experiment).','try-pair','Tanvir Sheet 13 (p.43)','drinking'],
+  ['mc-try-to','try','try + to-infinitive','To-infinitive','Berusaha keras / berupaya (mungkin gagal)','Make an effort toward a difficult goal.','He tried to open the window, but it was stuck.','He tried opening the window (attempt).','try-pair','Tanvir Sheet 13 (p.43)','to open'],
+  ['mc-reg-ing','regret','regret + gerund (-ing)','Gerund','Menyesali tindakan di masa lalu','Feel sorry about something already done.','She regrets not studying harder at school.','I regret to say nothing (past).','reg-pair','Tanvir Sheet 13 (p.43)','not studying'],
+  ['mc-reg-to','regret','regret + to-infinitive','To-infinitive','Mohon maaf harus menyampaikan berita buruk (formal)','Used with say, tell, inform, announce.','I regret to inform you that your application was unsuccessful.','I regret informing you (formal news).','reg-pair','Tanvir Sheet 13 (p.43)','to inform'],
+  ['mc-mean-ing','mean','mean + gerund (-ing)','Gerund','Melibatkan / berarti (konsekuensi)','Expresses what something entails.','The new rule will mean paying higher taxes.','The rule will mean to pay more.','mean-pair','Tanvir Sheet 13 (p.43)','paying'],
+  ['mc-mean-to','mean','mean + to-infinitive','To-infinitive','Bermaksud / berniat','Expresses intention.','I didn’t mean to hurt your feelings.','I didn’t mean hurting you.','mean-pair','Betty Azar Ch 14-10A (p.319)','to hurt'],
+  ['mc-goon-ing','go on','go on + gerund (-ing)','Gerund','Melanjutkan aktivitas yang sama','Continue without changing topic/activity.','If we hadn’t turned the music off, they’d have gone on dancing.','Went on to dancing (continue).','goon-pair','Longman Ch 16.8C (p.241)','dancing'],
+  ['mc-goon-to','go on','go on + to-infinitive','To-infinitive','Beralih melakukan hal berikutnya','Move to a new stage or different action.','She got a degree in Physics and then went on to take Applied Maths.','','goon-pair','Longman Ch 16.8C (p.241)','to take'],
+  ['mc-need-ing','need','need + gerund (-ing, passive)','Gerund','Perlu diperbaiki/dikerjakan (makna pasif)','Subject is usually a thing; equals "need to be done".','The house needs painting. / The room needs cleaning.', 'The house needs to painting.', 'need-pair', 'Betty Azar Ch 15-5 (p.333)', 'painting'],
+  ['mc-need-to','need','need + to-infinitive (active)','To-infinitive','Harus melakukan (makna aktif)','Subject is usually a person who must act.','I need to fix the broken chair.','','need-pair','Betty Azar Ch 15-5 (p.333)','to fix'],
+  ['mc-need-pass','need','need + to be + V3 (passive inf)','To-infinitive','Perlu di- (pasif formal)','Same passive meaning as "need + V-ing".','The house needs to be painted.','','need-pair','Betty Azar Ch 15-5 (p.333)','to be painted'],
+  ['mc-dread-ing','dread','dread + gerund (-ing)','Gerund','Sangat takut/ngeri menghadapi (umum)','General fear of an unpleasant event.','I dread visiting the dentist.','I dread thinking (idiom exception).','dread-pair','Longman Ch 16.8B (p.240)','visiting'],
+  ['mc-dread-to','dread','dread + to think','To-infinitive','Takut membayangkan (idiom khusus)','Only common with "think": I dread to think...','I dread to think about what has happened.','','dread-pair','Longman Ch 16.8B (p.240)','to think'],
+  ['mc-prop-ing','propose','propose + gerund (-ing)','Gerund','Mengusulkan tindakan (suggestion)','Suggest a plan or course of action.','The board proposed cutting administrative expenses.','','prop-pair','Platform Curriculum (Level 2F)','cutting'],
+  ['mc-prop-to','propose','propose + to-infinitive','To-infinitive','Bermaksud / berencana melakukan (intention)','Formal statement of intention.','I propose to explain the model in three stages.','','prop-pair','Platform Curriculum (Level 2F)','to explain']
+];
+MEANING_CHANGES.forEach(([id, verb, pattern, category, meaningId, explanation, example, wrongExample, contrastId, source, answerToken]) => {
+  SEED_PATTERNS.push(mk({
+    id, verb, pattern, group:'both-diff', level:2, category, meaningId, explanation,
+    example, exampleSource: source.includes('Platform') ? 'generated' : 'sourced',
+    contrastId, wrongExample, commonError:'Choose form by meaning: -ing = real/past/experiment/passive; to = future/task/attempt/intention.',
+    source, sourceType: source.includes('Platform') ? 'platform' : 'uploaded', hintId: meaningId, answerToken
+  }));
+});
+
+// --- LEVEL 3: ADVANCED — Prepositions + -ing (INCLUDING "to" traps!) ---
+addBulk([
+  ['after', 'setelah melakukan', 'After finishing the exam, they left.', 'After to finish the exam.', 'Tanvir Sheet 13 (p.30)', 'finishing'],
+  ['before', 'sebelum melakukan', 'Taste it before complaining.', 'Before to complain.', 'Longman Ch 16.5A (p.234)', 'complaining'],
+  ['without', 'tanpa melakukan', 'He left without saying goodbye.', 'Without to say goodbye.', 'Tanvir Sheet 13 (p.43)', 'saying'],
+  ['by', 'dengan cara melakukan', 'Students improve by reading widely.', 'By to read widely.', 'Tanvir Sheet 13 (p.43)', 'reading'],
+  ['instead of', 'alih-alih / daripada melakukan', 'Instead of driving, more people are cycling.', 'Instead of to drive.', 'Tanvir Sheet 13 (p.43)', 'driving'],
+  ['in addition to', 'selain melakukan (TO = PREPOSISI!)', 'In addition to saving money, cycling improves health.', 'In addition to save money.', 'Tanvir Sheet 13 (p.43)', 'saving'],
+  ['object to', 'keberatan terhadap (TO = PREPOSISI!)', 'He objected to paying the extra fee.', 'He objected to pay the fee.', 'Tanvir Sheet 13 (p.37)', 'paying'],
+  ['look forward to', 'sangat menantikan (TO = PREPOSISI!)', 'I look forward to seeing you.', 'I look forward to see you.', 'Tanvir Sheet 13 (p.43)', 'seeing'],
+  ['be accustomed to', 'terbiasa dengan (TO = PREPOSISI!)', "I'm accustomed to sleeping with the window open.", 'Accustomed to sleep (US trap).', 'Betty Azar Ch 14-2 (p.298)', 'sleeping'],
+  ['be used to', 'terbiasa dengan (vs used to + V1)', 'She is used to getting up early.', 'She is used to get up early.', 'Tanvir Sheet 13 (p.37)', 'getting'],
+  ['be committed to', 'berkomitmen pada (TO = PREPOSISI!)', 'The government is committed to reducing poverty.', 'Committed to reduce poverty.', 'Tanvir Sheet 13 (p.43)', 'reducing'],
+  ['be opposed to', 'menentang (TO = PREPOSISI!)', 'Local residents are opposed to building the plant.', 'Opposed to build.', 'Betty Azar Ch 14-3 (p.299)', 'building'],
+  ['be devoted to', 'berdedikasi pada (TO = PREPOSISI!)', 'She is devoted to helping disadvantaged children.', '', 'Betty Azar Ch 14-3 (p.299)', 'helping'],
+  ['resort to', 'terpaksa menggunakan cara (TO = PREPOSISI!)', 'He resorted to writing begging letters.', '', 'Longman Ch 16.7E (p.239)', 'writing'],
+  ['be resigned to', 'pasrah terhadap (TO = PREPOSISI!)', 'I am resigned to being criticized.', '', 'Longman Ch 16.7E (p.239)', 'being criticized'],
+  ['succeed in', 'berhasil dalam', 'She succeeded in passing the exam.', 'Succeeded to pass.', 'Tanvir Sheet 13 (p.43)', 'passing'],
+  ['insist on', 'bersikeras pada', 'Mrs. Grant insisted on knowing the whole truth.', 'Insisted to know.', 'Betty Azar Ch 14-2 (p.298)', 'knowing'],
+  ['prevent + obj + from', 'mencegah seseorang dari', 'Fines can prevent companies from polluting rivers.', 'Prevent companies to pollute.', 'Tanvir Sheet 13 (p.43)', 'polluting'],
+  ['apologise for', 'meminta maaf atas', 'I apologized to Yoko for making her wait.', 'Apologized for make.', 'Betty Azar Ch 14-2 (p.298)', 'making'],
+  ['with a view to', 'dengan tujuan untuk (TO = PREPOSISI!)', 'Cities invest with a view to reducing congestion.', 'With a view to reduce.', 'Tanvir Sheet 13 (p.31)', 'reducing'],
+  ['the key to', 'kunci untuk (TO = PREPOSISI!)', 'The key to succeeding is practice.', 'The key to succeed.', 'Tanvir Sheet 13 (p.34)', 'succeeding']
+], {
+  prefix:'pp', pattern:'{v} + gerund (-ing)', group:'prep+ing', level:3, category:'Gerund',
+  explanation:'After any preposition, always use -ing. Noun test for "to": if you can put a noun after "to" (e.g., look forward to the party), "to" is a preposition and requires V-ing!',
+  commonError:'Never confuse prepositional "to" with infinitival "to".'
+});
+
+// --- LEVEL 3: Adjective + To-Infinitive (Azar 15-2, Longman 16.4A, Tanvir p.27) ---
+addBulk([
+  ['able', 'mampu untuk', 'She is able to manage complex projects.', '', 'Tanvir Sheet 13 (p.27)', 'to manage'],
+  ['likely', 'kemungkinan besar untuk', 'Young people are likely to change jobs several times.', 'Likely changing jobs.', 'Tanvir Sheet 13 (p.44)', 'to change'],
+  ['willing', 'bersedia untuk', "I'm willing to help you.", '', 'Verb wajib hafal.docx (p.9)', 'to help'],
+  ['reluctant', 'enggan / segan untuk', 'Many people are reluctant to change their habits.', 'Reluctant changing.', 'Tanvir Sheet 13 (p.45)', 'to change'],
+  ['eager', 'bersemangat / antusias untuk', 'He is eager to learn new skills.', '', 'Verb wajib hafal.docx (p.9)', 'to learn'],
+  ['difficult / hard', 'sulit untuk', 'It is difficult to find somewhere to live.', '', 'Longman Ch 16.7A (p.238)', 'to find'],
+  ['easy', 'mudah untuk', 'It is easy to make mistakes when you are tired.', '', 'Verb wajib hafal.docx (p.5)', 'to make'],
+  ['important', 'penting untuk', 'It is important to protect rainforests.', 'It is important protecting.', 'Tanvir Sheet 13 (p.44)', 'to protect'],
+  ['necessary', 'perlu untuk', 'It is necessary to sleep at least 7 hours.', '', 'Verb wajib hafal.docx (p.6)', 'to sleep'],
+  ['essential', 'sangat penting untuk', 'It is essential to verify primary data.', '', 'Verb wajib hafal.docx (p.5)', 'to verify'],
+  ['impossible', 'mustahil untuk', 'It is impossible to finish this work in one hour.', '', 'Verb wajib hafal.docx (p.5)', 'to finish'],
+  ['ready', 'siap untuk', "I'm ready to start the meeting.", '', 'Verb wajib hafal.docx (p.9)', 'to start'],
+  ['certain', 'pasti akan', "She's certain to get stopped by the police.", '', 'Betty Azar Ch 15-2 (p.328)', 'to get'],
+  ['determined', 'bertekad untuk', 'He is determined to succeed.', '', 'Verb wajib hafal.docx (p.9)', 'to succeed'],
+  ['glad / happy / relieved', 'senang / lega karena', "She felt relieved to know everyone was safe.", '', 'Verb wajib hafal.docx (p.8)', 'to know'],
+  ['ashamed / sorry', 'malu / menyesal untuk', 'She felt ashamed to admit her mistake.', '', 'Verb wajib hafal.docx (p.9)', 'to admit']
+], {
+  prefix:'at', pattern:'be {v} + to-infinitive', group:'adj+to', level:3, category:'To-infinitive',
+  explanation:'Adjectives of ability, likelihood, attitude, or emotional reaction commonly take a to-infinitive complement.',
+  commonError:'Avoid using bare verb or -ing after these adjectives.'
+});
+
+// --- LEVEL 3: Noun + To-Infinitive (from Verb wajib hafal.docx pp.16–17 & Tanvir Sheet 13) ---
+addBulk([
+  ['ability', 'kemampuan untuk', 'The ability to communicate clearly is essential.', 'The ability communicating.', 'Verb wajib hafal.docx (p.16)', 'to communicate'],
+  ['capacity', 'kapasitas untuk', 'The capacity to absorb new information matters.', '', 'Verb wajib hafal.docx (p.16)', 'to absorb'],
+  ['capability', 'kapabilitas untuk', 'Their capability to innovate attracted investors.', '', 'Verb wajib hafal.docx (p.16)', 'to innovate'],
+  ['opportunity', 'kesempatan untuk', 'An opportunity to invest in sustainable energy.', '', 'Verb wajib hafal.docx (p.16)', 'to invest'],
+  ['decision', 'keputusan untuk', 'My decision to wait was wise.', '', 'Longman Ch 16.4C (p.233)', 'to wait'],
+  ['attempt', 'upaya untuk', 'An attempt to reduce operating costs.', '', 'Verb wajib hafal.docx (p.16)', 'to reduce'],
+  ['intention', 'niat untuk', 'Their intention to participate was clear.', '', 'Verb wajib hafal.docx (p.16)', 'to participate'],
+  ['tendency', 'kecenderungan untuk', 'A tendency to overspend during holidays.', '', 'Verb wajib hafal.docx (p.16)', 'to overspend'],
+  ['desire', 'hasrat / keinginan untuk', 'A strong desire to succeed academically.', '', 'Verb wajib hafal.docx (p.17)', 'to succeed'],
+  ['failure', 'kegagalan untuk', 'Failure to comply leads to penalties.', '', 'Verb wajib hafal.docx (p.17)', 'to comply'],
+  ['effort', 'usaha untuk', 'An effort to improve service efficiency.', '', 'Verb wajib hafal.docx (p.16)', 'to improve'],
+  ['permission', 'izin untuk', 'Permission to access the internal system.', '', 'Verb wajib hafal.docx (p.17)', 'to access'],
+  ['refusal', 'penolakan untuk', 'His refusal to cooperate surprised us.', '', 'Verb wajib hafal.docx (p.17)', 'to cooperate'],
+  ['requirement', 'persyaratan untuk', 'A requirement to disclose financial data.', '', 'Verb wajib hafal.docx (p.16)', 'to disclose'],
+  ['obligation', 'kewajiban untuk', 'A legal obligation to comply with standards.', '', 'Verb wajib hafal.docx (p.16)', 'to comply'],
+  ['responsibility', 'tanggung jawab untuk', 'The responsibility to protect consumers.', '', 'Verb wajib hafal.docx (p.16)', 'to protect'],
+  ['reluctance', 'keengganan untuk', 'A reluctance to adopt digital technology.', '', 'Verb wajib hafal.docx (p.17)', 'to adopt'],
+  ['willingness', 'kesediaan untuk', 'A willingness to cooperate across teams.', '', 'Verb wajib hafal.docx (p.16)', 'to cooperate']
+], {
+  prefix:'nt', pattern:'noun ({v}) + to-infinitive', group:'noun+to', level:3, category:'To-infinitive',
+  explanation:'Post-modifier noun phrase structure: Determiner + Head Noun + to-infinitive clause.',
+  commonError:'Do NOT replace the to-infinitive post-modifier with a bare gerund.'
+});
+
+// --- LEVEL 3: Special Fixed Expressions + -ing & Passive/Perfect Forms ---
+addBulk([
+  ['worth', 'layak untuk dilakukan', 'It is not worth paying extra for a brand name.', 'Worth to pay extra.', 'Tanvir Sheet 13 (p.44)', 'paying'],
+  ['no point in', 'tidak ada gunanya', 'There is no point in arguing with him.', 'No point to argue.', 'Tanvir Sheet 13 (p.44)', 'arguing'],
+  ['no use / no good', 'percuma saja', 'It is no use complaining about the weather.', 'No use to complain.', 'Tanvir Sheet 13 (p.46)', 'complaining'],
+  ['have difficulty (in)', 'mengalami kesulitan', 'Many students have difficulty understanding long lectures.', 'Have difficulty to understand.', 'Tanvir Sheet 13 (p.44)', 'understanding'],
+  ['spend time / money', 'menghabiskan waktu/uang', 'Governments spend billions dealing with obesity.', 'Spend billions to deal.', 'Tanvir Sheet 13 (p.44)', 'dealing'],
+  ['waste time / money', 'membuang waktu/uang', 'I waste a lot of time watching TV.', 'Waste time to watch.', 'Betty Azar Ch 14-6 (p.304)', 'watching'],
+  ['be busy', 'sibuk melakukan', 'He is busy working.', 'Busy to work.', 'Tanvir Sheet 13 (p.27)', 'working'],
+  ['find it + adj', 'merasa sulit/mudah untuk', 'Many students find it hard to adapt.', 'Find hard to adapt.', 'Tanvir Sheet 13 (p.27)', 'to adapt']
+], {
+  prefix:'se', pattern:'{v} + V-ing / to-inf', group:'special-ing', level:3, category:'Gerund',
+  explanation:'High-frequency fixed academic chunks that take -ing (or anticipatory "it" + adj + to).',
+  commonError:'Memorise these as whole chunks rather than translating word-for-word.'
+});
+
+addBulk([
+  ['to be done (passive inf)', 'untuk di- (subjek menerima aksi)', 'Many students want to be given more feedback.', 'Want to be give.', 'Tanvir Sheet 13 (p.44)', 'to be given'],
+  ['being done (passive gerund)', 'di- (bentuk gerund pasif)', 'He hates being told what to do.', 'Hates be told.', 'Tanvir Sheet 13 (p.44)', 'being told'],
+  ['to have done (perfect inf)', 'telah melakukan (lebih dulu dari main verb)', 'The company appears to have lost millions last year.', 'Appears to lose (last year).', 'Tanvir Sheet 13 (p.44)', 'to have lost'],
+  ['to have been done (perf pass inf)', 'telah di- (lebih dulu + pasif)', 'The bridge is believed to have been built in 1920.', 'Believed to be built in 1920.', 'Tanvir Sheet 13 (p.44)', 'to have been built'],
+  ['having done (perfect gerund)', 'telah melakukan (sebelum aksi utama)', 'Having finished the report, she went home.', 'Having finished, the report was sent (dangling).', 'Tanvir Sheet 13 (p.44)', 'Having finished'],
+  ['having been done (perf pass gerund)', 'telah di- (sebelum aksi utama + pasif)', 'I appreciate having been told the news.', '', 'Betty Azar Ch 15-4 (p.331)', 'having been told']
+], {
+  prefix:'pf', pattern:'{v}', group:'passive-perfect', level:3, category:'Alternative',
+  explanation:'Non-finite voice and anteriority: passive marks the subject as receiver; perfect (have + V3) marks an event earlier than the main verb.',
+  commonError:'Keep the implied subject of a participle clause identical to the main clause subject (no dangling modifiers).'
+});
+
+// ============================================================
+// LEVEL 1, LEVEL 4 (20 syntactic topics), & LEVEL 5 (IELTS) CONTENT
+// ============================================================
+const LEVEL1_TOPICS = [
+  { t:'Gerund as Subject (+ Singular Verb)', f:'[NP [Gerund-P Reducing car use]] [VP is essential]', ex:'Protecting the environment is impossible without cutting emissions.', note:'Gerund subjects always take a singular verb (is/costs/takes).' },
+  { t:'Gerund as Direct Object', f:'S + V + [Gerund-P]', ex:'She enjoys swimming in the sea.', note:'Used after activity verbs (avoid, enjoy, mind, finish, suggest).' },
+  { t:'Gerund as Subject Complement', f:'S + Linking Verb + [Gerund-P]', ex:'Her biggest mistake was caring too much about perfection.', note:'Identifies or renames the subject after "be". (Verb wajib hafal.docx p.1)' },
+  { t:'Gerund vs Present Participle', f:'Noun function (Gerund) vs Modifier/Progressive (Participle)', ex:'"Eating a banana helps." (Gerund) vs "Eating a banana, Jack looked up." (Participle)', note:'Test: replace the -ing phrase with "it". If grammatical, it is a gerund!' },
+  { t:'To-Infinitive of Purpose (in order to vs for)', f:'Action + (in order) to + V1 vs for + NOUN', ex:'I went to the store to buy bread. / I went to the store for some bread.', note:'Never write "for to buy" or "for buying" to express personal purpose. (Azar 15-1 p.326)' },
+  { t:'Negative Gerund & Negative Infinitive', f:'not + V-ing | not + to + V1', ex:'She regrets not studying harder. / He promised not to be late.', note:'Place "not" immediately BEFORE the gerund or before "to".' },
+  { t:'Bare Infinitive Core Functions', f:'Modal / make / let / have / would rather + V1 (no to)', ex:'He made us wait. / Let’s go. / I’d rather stay home.', note:'Zero "to" in active voice; "to" returns in passive ("were made to wait").' },
+  { t:'Too vs Enough + To-Infinitive', f:'too + adj + to V1 (negative result) | adj + enough + to V1', ex:'That box is too heavy for Bob to lift. / I am strong enough to lift it.', note:'"Enough" follows adjectives but usually precedes nouns ("enough strength"). (Azar 15-3 p.330)' }
+];
+
+const LEVEL4_TOPICS = [
+  ['1. Gerund-participial clauses', '[Clause [VP-ing Reviewing the ledger]], the auditor detected an anomaly.', 'Modern linguistics (Huddleston & Pullum) groups -ing clauses as gerund-participials whose function (complement vs adjunct) defines their role.'],
+  ['2. To-infinitive clauses', '[NP The decision [CP to defer the launch]] surprised investors.', 'Functions as subject, object, complement, noun post-modifier, or adverbial purpose clause.'],
+  ['3. Non-finite subordinate clauses', '[S [Clause-NF Without verifying the data]], claims remain weak.', 'Lack tense/agreement morphology; rely on the matrix clause for temporal anchoring.'],
+  ['4. Subject & understood subject (PRO)', 'PRO_i decided [CP PRO_i to resign].', 'Empty category PRO gets its reference from a matrix controller or arbitrary context ("PRO to err is human").'],
+  ['5. Control constructions', 'She_i persuaded him_j [PRO_j to apply].', 'The verb assigns a semantic theta-role to both the object AND the infinitival clause.'],
+  ['6. Raising constructions', 'It seems [that John is tired] → John_i seems [t_i to be tired].', 'Matrix verb ("seem/appear/likely") assigns NO theta-role to its surface subject; the subject raises from the embedded clause.'],
+  ['7. Subject control vs Object control', 'He_i promised her [PRO_i to stay] vs He told her_j [PRO_j to stay].', 'Promise = Subject control; Tell/Advise/Persuade = Object control. Crucial for accurate interpretation!'],
+  ['8. Extraposition', 'It_dummy is important [to understand the issue].', 'Moves a heavy clausal subject to the end for end-weight balance and readability.'],
+  ['9. Anticipatory "it" & infinitive', 'She found [it] difficult [to adapt].', 'Obligatory dummy "it" in object position before adjectival complement + infinitive. (Tanvir p.27)'],
+  ['10. Gerund clauses as subjects & complements', '[Raising tuition fees] discourages applicants.', 'Formal academic register prefers compact gerund subjects over wordy "The fact that..." clauses.'],
+  ['11. Complex verb complementation', 'They forced the bank [to allow customers [to withdraw early]].', 'Recursive embedding of non-finite clauses; ensure every object aligns cleanly with its verb.'],
+  ['12. Reporting & perception verbs', 'Witnesses saw him leave (complete) vs leaving (in progress).', 'Perception verbs select bare infinitives for bounded events, -ing for unbounded/ongoing events.'],
+  ['13. Passive & perfect non-finite clauses', 'She is fortunate [to have been awarded a grant].', 'Combines anteriority (have + V3) and passive voice (be + V3) inside one non-finite complement.'],
+  ['14. Reduced non-finite clauses', 'Cities [aiming to cut pollution] invest in transit.', 'Reduces relative clause "cities that aim to cut pollution" for Band 8 concision. (Tanvir p.3)'],
+  ['15. Ambiguous attachment', 'We interviewed the manager [reading the report].', 'Could modify "the manager" (reduced relative) or "we" (depictive adjunct) — clarify punctuation/word order!'],
+  ['16. Gerund clause vs Noun phrase', '"Reading books quickly" (clause: adv) vs "The quick reading of books" (NP: adj + of).', 'Verbal gerunds take objects & adverbs; nominal gerunds take determiners, adjectives, & of-phrases.'],
+  ['17. Gerund vs Participial clause', 'Swimming is healthy (NP/Subject) vs Swimming hard, she won (Adjunct).', 'Syntax distinguishes complement/argument slots (gerund) from modifier/adjunct slots (participle).'],
+  ['18. Parallel structures', 'The policy aims to cut waste, boost savings, and expand access.', 'All coordinated non-finite items must share identical morphology (all to-V1 OR all V-ing).'],
+  ['19. Nominalisation vs non-finite clauses', '"Reducing emissions" (dynamic clause) vs "Emission reduction" (compact noun).', 'Balance both in IELTS Task 2 to prevent repetitive syntax.'],
+  ['20. Formal vs informal register', 'Formal: "appreciate your helping" (possessive) | Informal: "appreciate you helping" (objective).', 'Azar Ch 15-6 (p.334) & Longman 16.6C–D preserve both registers cleanly.']
+];
+
+// Authentic Band 6 → Band 8 upgrades from Tanvir Sheet 13 (pp.2–6, p.40)
+const IELTS_UPGRADES = [
+  {
+    prompt:'Governments should help people adopt healthier lifestyles.',
+    band6:'Obesity is a big problem. The government should make people eat healthy food and do exercise. It should tell people about healthy food. If people eat healthy, they will not get sick.',
+    band8:'Governments should help people to adopt healthier lifestyles. Teaching children to cook and banning junk-food advertising would reduce the temptation to eat processed food. Mexico, for instance, has succeeded in cutting soft-drink consumption by taxing sugary drinks. Preventing obesity costs far less than treating it, so failing to act is a false economy.',
+    change:'make people eat → help people to adopt; If… → Preventing… costs less; succeeded in cutting.',
+    source:'Tanvir Sheet 13 (p.4)'
+  },
+  {
+    prompt:'Working from home benefits both employees and employers.',
+    band6:'Many people like to work from home because they can save time. They do not need to go to the office. They can also spend more time with family. But some people feel lonely.',
+    band8:'Working from home allows employees to save time and money. Avoiding the daily commute gives workers extra hours, and being at home makes it easier to care for children. Yet working alone can leave people feeling isolated, which is why many firms encourage staff to meet in person once a week. Balancing both patterns seems the wisest approach.',
+    change:'-ing subjects (Working, Avoiding, being, Balancing) + verb + obj + to (allows employees to save, encourage staff to meet).',
+    source:'Tanvir Sheet 13 (p.4)'
+  },
+  {
+    prompt:'Universities should abolish tuition fees.',
+    band6:'Some people say students should not pay fees because they cannot pay. Governments should give money to students. If students have to pay a lot of money, they will not go to university.',
+    band8:'Charging high tuition fees discourages talented students from applying. Facing years of debt, many young people from poorer families give up hoping to attend university. Scotland, for example, has kept tuition free for local students, making it possible for them to study without borrowing. Governments should therefore consider offering grants instead of loans.',
+    change:'discourages… from applying; Facing years of debt; consider offering.',
+    source:'Tanvir Sheet 13 (p.5)'
+  },
+  {
+    prompt:'Governments should ban single-use plastic.',
+    band6:'People use plastic bags every day. They throw them away and it makes pollution. The government should make a law to stop plastic. Shops should give other bags.',
+    band8:'Governments should aim to phase out single-use plastic. Banning free bags and requiring shops to charge for packaging encourages consumers to bring their own. After Ireland introduced a bag levy, usage fell sharply, showing that small charges can change habits. Failing to act would leave future generations dealing with the waste.',
+    change:'aim to phase out; Banning… and requiring shops to charge encourages consumers to bring; Failing to act.',
+    source:'Tanvir Sheet 13 (p.6)'
+  }
+];
+
+// Authentic 32-gap Recall Drill from Tanvir Sheet 13 (p.39)
+const TANVIR_RECALL_32 = [
+  ['She enjoys ___ (swim) in the sea.', 'swimming', 'enjoy + -ing'],
+  ['We decided ___ (leave) early.', 'to leave', 'decide + to'],
+  ['He avoided ___ (answer) the question.', 'answering', 'avoid + -ing'],
+  ['They cannot afford ___ (buy) a house.', 'to buy', 'afford + to'],
+  ['The report suggests ___ (introduce) a tax.', 'introducing', 'suggest + -ing'],
+  ['She managed ___ (finish) on time.', 'to finish', 'manage + to'],
+  ['Cheap loans enable families ___ (buy) homes.', 'to buy', 'enable + obj + to'],
+  ['The manager made us ___ (work) late.', 'work', 'make + bare infinitive'],
+  ['I look forward to ___ (see) you.', 'seeing', 'look forward to + -ing (prepositional to)'],
+  ['She is used to ___ (get) up early.', 'getting', 'be used to + -ing'],
+  ['By ___ (study) daily, he improved.', 'studying', 'by + -ing'],
+  ['Instead of ___ (drive), many people cycle.', 'driving', 'instead of + -ing'],
+  ['I stopped ___ (smoke) five years ago.', 'smoking', 'stop + -ing = quit'],
+  ['Remember ___ (lock) the door.', 'to lock', 'remember + to = task'],
+  ['He tried ___ (open) the window, but it was stuck.', 'to open', 'try + to = attempt'],
+  ['It is worth ___ (consider) the cost.', 'considering', 'worth + -ing'],
+  ['There is no point in ___ (wait).', 'waiting', 'no point in + -ing'],
+  ['She has difficulty ___ (understand) lectures.', 'understanding', 'difficulty + -ing'],
+  ['It is important ___ (protect) forests.', 'to protect', 'it is + adj + to'],
+  ['The city is too expensive ___ (live) in.', 'to live', 'too + adj + to'],
+  ['She wants ___ (give) more feedback. (passive)', 'to be given', 'passive infinitive'],
+  ['He hates ___ (tell) what to do. (passive)', 'being told', 'passive gerund'],
+  ['The firm appears ___ (lose) money last year. (perfect)', 'to have lost', 'perfect infinitive'],
+  ['___ (finish) the report, she went home.', 'Having finished', 'perfect participle clause'],
+  ['___ (reduce) car use is essential.', 'Reducing', '-ing subject'],
+  ['The law requires drivers ___ (wear) seat belts.', 'to wear', 'require + obj + to'],
+  ['The key to ___ (succeed) is practice.', 'succeeding', 'key to + -ing (preposition)'],
+  ['They plan ___ (build) a metro.', 'to build', 'plan + to'],
+  ['Parents should not let children ___ (stay) up late.', 'stay', 'let + bare infinitive'],
+  ['The firm is committed to ___ (reduce) costs.', 'reducing', 'committed to + -ing'],
+  ['She regrets ___ (not study) harder.', 'not studying', 'regret + negative gerund'],
+  ['Failing ___ (act) will make things worse.', 'to act', 'fail + to']
+];
+
+// ============================================================
+// STATE & PERSISTENCE
+// ============================================================
+function initialState() {
+  return {
+    patterns: JSON.parse(JSON.stringify(SEED_PATTERNS)),
+    progress: {}, // id -> { status, srsStage, streak, correct, wrong, nextDue, unassistedOk, sentenceOk, meaningOk, delayedOk, wrongActive, wrongStep }
+    wrongQueue: [], // { id, patternId, verb, pattern, userAnswer, correctAnswer, errorCat, timestamp }
+    formatStats: {}, // fmt -> { c, t }
+    levelStats: { 1:{c:0,t:0}, 2:{c:0,t:0}, 3:{c:0,t:0}, 4:{c:0,t:0}, 5:{c:0,t:0} },
+    history: [], // recent retrieval log
+    settings: { showHints: true }
+  };
+}
+
+let state = loadState();
+let currentView = 'dashboard';
+let charts = [];
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return initialState();
+    const p = JSON.parse(raw);
+    return Object.assign(initialState(), p);
+  } catch (e) { return initialState(); }
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  updateSidebarBadges();
+}
+function getProg(id) {
+  if (!state.progress[id]) {
+    state.progress[id] = {
+      status: 'New', // New | Learning | Uncertain | Developing | Strong | Mastered
+      srsStage: 0, streak: 0, correct: 0, wrong: 0,
+      nextDue: Date.now(), lastReviewed: null,
+      unassistedOk: false, sentenceOk: false, meaningOk: false, delayedOk: false,
+      wrongActive: false, wrongStep: 0
+    };
+  }
+  return state.progress[id];
+}
+function isDue(pat) {
+  const p = getProg(pat.id);
+  return p.status === 'New' || p.nextDue <= Date.now();
+}
+
+function recordAttempt(pat, isCorrect, opts = {}) {
+  const p = getProg(pat.id);
+  const fmt = opts.format || 'general';
+  if (!state.formatStats[fmt]) state.formatStats[fmt] = { c:0, t:0 };
+  state.formatStats[fmt].t++;
+  if (isCorrect) state.formatStats[fmt].c++;
+
+  const lv = pat.level || 2;
+  if (!state.levelStats[lv]) state.levelStats[lv] = { c:0, t:0 };
+  state.levelStats[lv].t++;
+  if (isCorrect) state.levelStats[lv].c++;
+
+  const wasDelayed = p.lastReviewed && (Date.now() - p.lastReviewed > 18 * 3600 * 1000);
+  p.lastReviewed = Date.now();
+
+  if (isCorrect) {
+    p.correct++; p.streak++;
+    if (opts.unassisted) p.unassistedOk = true;
+    if (opts.isSentence) p.sentenceOk = true;
+    if (opts.isMeaning) p.meaningOk = true;
+    if (wasDelayed) p.delayedOk = true;
+
+    if (p.wrongActive) {
+      if (p.wrongStep < 4) p.wrongStep++;
+      else { p.wrongActive = false; p.wrongStep = 0; }
+    }
+    if (opts.fromChoiceOnly) {
+      // Never grant Mastered just from MCQ!
+      if (p.status === 'New' || p.status === 'Learning') p.status = 'Uncertain';
+      else if (p.status === 'Uncertain') p.status = 'Developing';
+      p.srsStage = Math.min(2, p.srsStage + 1);
+      p.nextDue = Date.now() + SRS_SCHEDULE[p.srsStage].days * DAY_MS;
+    } else if (opts.fromFlashcardKnowIt) {
+      if (p.status === 'New') p.status = 'Uncertain';
+      else if (p.status === 'Learning' || p.status === 'Uncertain') p.status = 'Developing';
+      else if (p.status === 'Developing') p.status = 'Strong';
+      p.srsStage = Math.min(3, Math.max(p.srsStage + 1, 1));
+      p.nextDue = Date.now() + SRS_SCHEDULE[p.srsStage].days * DAY_MS;
+    } else {
+      p.srsStage = Math.min(5, p.srsStage + 1);
+      p.nextDue = Date.now() + (SRS_SCHEDULE[p.srsStage].days || 1) * DAY_MS;
+      if (p.unassistedOk && p.sentenceOk && p.srsStage >= 3 && (p.delayedOk || p.streak >= 4)) {
+        p.status = 'Mastered';
+      } else if (p.streak >= 3) p.status = 'Strong';
+      else if (p.streak >= 2) p.status = 'Developing';
+      else p.status = 'Uncertain';
+    }
+  } else {
+    p.wrong++; p.streak = 0; p.status = 'Learning'; p.srsStage = 0; p.nextDue = Date.now();
+    p.wrongActive = true; p.wrongStep = 1;
+    const errCat = opts.errorCat || inferErrorCat(opts.userAnswer || '', pat);
+    state.wrongQueue.unshift({
+      id:'w-' + Date.now() + '-' + Math.random().toString(36).slice(2,5),
+      patternId: pat.id, verb: pat.verb, pattern: pat.pattern,
+      level: pat.level, category: pat.category,
+      userAnswer: opts.userAnswer || '(blank)',
+      correctAnswer: opts.correctAnswer || pat.answerToken || pat.pattern,
+      errorCat: errCat, explanation: pat.explanation, timestamp: Date.now()
+    });
+    if (state.wrongQueue.length > 250) state.wrongQueue.pop();
+  }
+  state.history.unshift({ verb: pat.verb, pattern: pat.pattern, ok: isCorrect, fmt, ts: Date.now() });
+  if (state.history.length > 60) state.history.pop();
+  saveState();
+}
+
+function inferErrorCat(u, pat) {
+  const s = (u || '').toLowerCase();
+  if (!s) return 'Wrong verb form';
+  if (pat.group === 'prep+ing' && s.startsWith('to ')) return 'Preposition vs infinitive marker confusion';
+  if (pat.category === 'Gerund' && s.includes('to ')) return 'Gerund vs infinitive confusion';
+  if (pat.category === 'To-infinitive' && s.endsWith('ing')) return 'Gerund vs infinitive confusion';
+  if (pat.group === 'both-diff') return 'Incorrect meaning interpretation';
+  return 'Wrong complementation pattern';
+}
+
+// ============================================================
+// HELPERS
+// ============================================================
+function esc(s) { return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function toast(msg, type='info') {
+  const map = { info:'bg-[#262522] text-white', ok:'bg-[#4F7A5E] text-white', warn:'bg-[#B8863B] text-white', bad:'bg-[#B44C4C] text-white' };
+  const d = document.createElement('div');
+  d.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-md text-xs font-medium ${map[type]||map.info} fade-in`;
+  d.textContent = msg;
+  document.getElementById('toastContainer').appendChild(d);
+  setTimeout(()=>d.remove(), 3200);
+}
+function openModal(html) {
+  document.getElementById('modalCard').innerHTML = html;
+  document.getElementById('modalOverlay').classList.remove('hidden');
+  if (window.lucide) lucide.createIcons();
+}
+function closeModal() { document.getElementById('modalOverlay').classList.add('hidden'); }
+function destroyCharts() { charts.forEach(c=>{try{c.destroy();}catch(e){}}); charts=[]; }
+function dl(name, txt, mime='text/plain') {
+  const b = new Blob([txt], { type:mime });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function catBadge(cat) {
+  const m = {
+    'Gerund':'bg-[#F5EAE4] text-[#A84A2C] border border-[#E8CFC3]',
+    'To-infinitive':'bg-[#EBF0F4] text-[#3C566E] border border-[#C9D6E2]',
+    'Bare infinitive':'bg-[#F2EDF3] text-[#644B69] border border-[#DCCFE0]',
+    'Alternative':'bg-[#FBF5E8] text-[#8A6326] border border-[#E8D5B0]'
+  };
+  return `<span class="badge ${m[cat]||'bg-[#EFECE5] text-[#4A4640]'}">${esc(cat)}</span>`;
+}
+function statusBadge(st) {
+  const m = {
+    New:'bg-[#EFECE5] text-[#6B655D]', Learning:'bg-[#F9EEEE] text-[#9E3D3D]',
+    Uncertain:'bg-[#FBF5E8] text-[#8A6326]', Developing:'bg-[#EBF0F4] text-[#3C566E]',
+    Strong:'bg-[#F5EAE4] text-[#A84A2C]', Mastered:'bg-[#EFF5F0] text-[#3B6148]'
+  };
+  return `<span class="badge ${m[st]||m.New}">${esc(st)}</span>`;
+}
+function blankSent(pat) {
+  if (!pat.answerToken || !pat.example) return `${esc(pat.verb)} <span class="px-2 border-b-2 border-[#C96442] text-[#C96442] font-bold">_____</span>`;
+  const re = new RegExp(`\\b${pat.answerToken.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}\\b`, 'i');
+  if (re.test(pat.example)) return esc(pat.example).replace(re, '<span class="px-2 border-b-2 border-[#C96442] text-[#C96442] font-bold">_____</span>');
+  return `${esc(pat.example)} [<span class="text-[#C96442] font-bold">${esc(pat.verb)} + ?</span>]`;
+}
+function uniqueVerbCount() {
+  return new Set(state.patterns.map(p => p.verb.split('+')[0].trim().toLowerCase())).size;
+}
+function updateSidebarBadges() {
+  const due = state.patterns.filter(isDue).length;
+  const mas = state.patterns.filter(p => getProg(p.id).status === 'Mastered').length;
+  const wq = state.patterns.filter(p => getProg(p.id).wrongActive).length;
+  const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+  set('sbTotalPatterns', state.patterns.length);
+  set('sbDueCount', due);
+  set('sbMasteredCount', mas);
+  set('sbWrongCount', wq);
+  set('mobileWrongCount', wq);
+  const pill = document.querySelector('[data-nav="wrong"] .wq-pill');
+  if (pill) pill.textContent = wq;
+}
+function renderNav() {
+  const nav = document.getElementById('mainNav');
+  nav.innerHTML = NAV_ITEMS.map(n => `
+    <button data-nav="${n.id}" class="nav-btn ${currentView===n.id?'active':''}">
+      <span class="w-5 h-5 rounded bg-[#E7E3D8] text-[#5E5951] text-[10px] font-bold flex items-center justify-center shrink-0">${n.num}</span>
+      <i data-lucide="${n.icon}" class="w-3.5 h-3.5 shrink-0 opacity-80"></i>
+      <span class="truncate flex-1">${n.label}</span>
+      ${n.id==='wrong' ? `<span class="wq-pill badge bg-[#F9EEEE] text-[#9E3D3D]">${state.patterns.filter(p=>getProg(p.id).wrongActive).length}</span>` : ''}
+    </button>
+  `).join('');
+  nav.querySelectorAll('[data-nav]').forEach(b => b.addEventListener('click', () => {
+    navigate(b.dataset.nav);
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sidebarBackdrop').classList.add('hidden');
+  }));
+  if (window.lucide) lucide.createIcons();
+}
+function navigate(view, opts={}) {
+  currentView = view; destroyCharts(); renderNav();
+  const vc = document.getElementById('viewContainer');
+  vc.classList.remove('fade-in'); void vc.offsetWidth; vc.classList.add('fade-in');
+  const map = {
+    dashboard: renderDashboard, basic: renderBasic, intermediate: renderIntermediate,
+    advanced: renderAdvanced, superadv: renderSuperAdv, ielts: renderIELTS,
+    cuestudio: renderCueStudio, flashcards: renderFlashcards, learn: renderLearn,
+    test: renderTest, wrong: renderWrongQueue, srs: renderSRS,
+    production: renderProduction, database: renderDatabase, sources: renderSources
+  };
+  (map[view] || renderDashboard)(vc, opts);
+  updateSidebarBadges();
+  if (window.lucide) lucide.createIcons();
+}
+
+// ============================================================
+// 1. DASHBOARD
+// ============================================================
+function renderDashboard(el) {
+  const pats = state.patterns;
+  const due = pats.filter(isDue);
+  const learning = pats.filter(p => ['Learning','Uncertain','Developing'].includes(getProg(p.id).status)).length;
+  const wrongActive = pats.filter(p => getProg(p.id).wrongActive).length;
+  const mastered = pats.filter(p => getProg(p.id).status === 'Mastered').length;
+  const newCount = pats.filter(p => getProg(p.id).status === 'New').length;
+  const sentStats = state.formatStats['production'] || { c:0, t:0 };
+
+  el.innerHTML = `
+    <div class="space-y-6">
+      <div class="card p-6 sm:p-7 bg-gradient-to-br from-[#262522] via-[#342B26] to-[#7F4630] text-white border-[#3F332C]">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E9C9B8] mb-1">Adaptive Retrieval Grammar Workspace</p>
+        <h2 class="serif text-2xl sm:text-3xl font-semibold leading-tight">Gerunds, To-Infinitives &amp; Non-Finite Mastery</h2>
+        <p class="text-xs sm:text-sm text-[#EDE7DF] mt-2">UNDERSTAND → SEE → RETRIEVE → APPLY → CORRECT → REPEAT → RETAIN</p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <button data-go="cuestudio" class="px-4 py-2 rounded-lg bg-white text-[#1F1E1D] text-xs font-semibold hover:bg-[#FAF9F5]">Open Cue Card Studio</button>
+          <button data-go="learn" class="px-4 py-2 rounded-lg bg-[#C96442] text-white text-xs font-semibold hover:bg-[#B35536]">Start Adaptive Learn</button>
+          <button data-go="database" class="px-4 py-2 rounded-lg bg-white/15 border border-white/25 text-white text-xs font-semibold hover:bg-white/25">Browse ${pats.length} Patterns</button>
+          <button data-go="sources" class="px-4 py-2 rounded-lg bg-white/15 border border-white/25 text-white text-xs font-semibold hover:bg-white/25">My Grammar Sources (5)</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
+        ${kpi('Patterns', pats.length, '#1F1E1D', 'no max limit')}
+        ${kpi('Unique Verbs', uniqueVerbCount(), '#B35536', '5 sources')}
+        ${kpi('New', newCount, '#6B655D', 'untested')}
+        ${kpi('Learning', learning, '#4D6B88', 'active')}
+        ${kpi('Retry Queue', wrongActive, '#9E3D3D', '5-step seq')}
+        ${kpi('Due Today', due.length, '#B35536', 'SRS due')}
+        ${kpi('Mastered', mastered, '#3B6148', 'verified')}
+        ${kpi('Production', sentStats.t ? Math.round(sentStats.c/sentStats.t*100)+'%' : '—', '#644B69', `${sentStats.c}/${sentStats.t} passed`)}
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="card p-5">
+          <h3 class="serif font-semibold text-[#1F1E1D] text-base mb-3">Accuracy by Grammar Level</h3>
+          <div class="relative h-56"><canvas id="lvChart"></canvas></div>
+        </div>
+        <div class="card p-5">
+          <h3 class="serif font-semibold text-[#1F1E1D] text-base mb-3">Mastery Classification</h3>
+          <div class="relative h-56"><canvas id="masChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 card p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="serif font-semibold text-[#1F1E1D] text-base">Daily Review Due (${due.length})</h3>
+            <button data-go="srs" class="text-xs font-semibold text-[#B35536] hover:underline">Full SRS Schedule →</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${due.slice(0, 6).map(p => `
+              <div class="p-3 rounded-xl bg-[#FAF9F5] border border-[#E5E0D5] flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-[#1F1E1D] truncate">${esc(p.pattern)}</div>
+                  <div class="text-[11px] text-[#756F66] truncate">${esc(p.meaningId)}</div>
+                </div>
+                ${catBadge(p.category)}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div class="card p-5 space-y-3">
+          <h3 class="serif font-semibold text-[#1F1E1D] text-base">Recent Retrieval History</h3>
+          ${!state.history.length ? `<p class="text-xs text-[#756F66]">Complete any Cue Card, Flashcard, Learn, or Test prompt to build your retrieval log.</p>` : `
+            <div class="space-y-2 max-h-56 overflow-y-auto">
+              ${state.history.slice(0,8).map(h => `
+                <div class="flex items-center justify-between text-xs py-1.5 border-b border-[#EFECE5] last:border-0">
+                  <span class="truncate text-[#2F2D2A] font-medium">${esc(h.verb)}</span>
+                  <span class="badge ${h.ok?'bg-[#EFF5F0] text-[#3B6148]':'bg-[#F9EEEE] text-[#9E3D3D]'}">${h.ok?'✓ OK':'✗ Retry'}</span>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      </div>
+    </div>
+  `;
+  el.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => navigate(b.dataset.go)));
+
+  if (window.Chart) {
+    const lvLabels = ['L1 Basic','L2 Interm.','L3 Adv.','L4 Super Adv.','L5 IELTS'];
+    const lvVals = [1,2,3,4,5].map(l => {
+      const s = state.levelStats[l] || { c:0, t:0 };
+      return s.t ? Math.round(s.c/s.t*100) : 0;
+    });
+    charts.push(new Chart(document.getElementById('lvChart'), {
+      type:'bar',
+      data:{ labels: lvLabels, datasets:[{ label:'Accuracy %', data: lvVals, backgroundColor:'#C96442', borderRadius:6 }] },
+      options:{ responsive:true, maintainAspectRatio:false, scales:{ y:{ beginAtZero:true, max:100 } }, plugins:{ legend:{ display:false } } }
+    }));
+    const ms = { New:0, Learning:0, Uncertain:0, Developing:0, Strong:0, Mastered:0 };
+    pats.forEach(p => { ms[getProg(p.id).status] = (ms[getProg(p.id).status]||0)+1; });
+    charts.push(new Chart(document.getElementById('masChart'), {
+      type:'doughnut',
+      data:{ labels:Object.keys(ms), datasets:[{ data:Object.values(ms), backgroundColor:['#DDD7CC','#B44C4C','#B8863B','#4D6B88','#C96442','#4F7A5E'], borderWidth:0 }] },
+      options:{ responsive:true, maintainAspectRatio:false, cutout:'62%', plugins:{ legend:{ position:'bottom', labels:{ boxWidth:11, font:{ size:11 } } } } }
+    }));
+  }
+}
+function kpi(label, val, color, sub) {
+  return `<div class="card p-3">
+    <div class="text-[10px] font-medium text-[#756F66]">${label}</div>
+    <div class="text-lg font-extrabold mt-0.5" style="color:${color}">${val}</div>
+    <div class="text-[10px] text-[#9A9389]">${sub}</div>
+  </div>`;
+}
+
+// ============================================================
+// 2. LEVEL 1 — BASIC
+// ============================================================
+function renderBasic(el) {
+  el.innerHTML = `
+    <div class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-[#B35536]">Level 1 · Basic</p>
+          <h2 class="serif text-2xl font-semibold text-[#1F1E1D]">Forms &amp; Fundamental Functions</h2>
+          <p class="text-xs text-[#6B655D]">Gerunds, to-infinitives, bare infinitives, purpose, negation, too/enough, and subject–verb agreement.</p>
+        </div>
+        <button data-go="cuestudio" class="btn-primary px-4 py-2 text-xs">Practice Cue Cards</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        ${LEVEL1_TOPICS.map(t => `
+          <div class="card p-5 space-y-2.5">
+            <h3 class="serif font-semibold text-[#1F1E1D] text-base">${esc(t.t)}</h3>
+            <div class="syntax-tree">${esc(t.f)}</div>
+            <p class="text-sm text-[#2F2D2A]"><strong>Example:</strong> ${esc(t.ex)}</p>
+            <p class="text-xs text-[#6B655D]">${esc(t.note)}</p>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+  el.querySelector('[data-go]')?.addEventListener('click', () => navigate('cuestudio'));
+}
+
+// ============================================================
+// 3. LEVEL 2 — INTERMEDIATE (A–F Verb Complementation)
+// ============================================================
+let interTab = 'both-diff';
+function renderIntermediate(el) {
+  const tabs = [
+    { id:'gerund', label:'A. Verb + Gerund' },
+    { id:'to-infinitive', label:'B. Verb + To-Inf' },
+    { id:'object+to-inf', label:'C. Verb + Obj + To' },
+    { id:'bare-inf', label:'D. Bare Infinitive' },
+    { id:'both-similar', label:'E. Similar Meaning' },
+    { id:'both-diff', label:'F. Meaning Changes ★' }
+  ];
+  const draw = () => {
+    const rows = state.patterns.filter(p => p.group === interTab);
+    el.innerHTML = `
+      <div class="space-y-5">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-[#B35536]">Level 2 · Intermediate</p>
+          <h2 class="serif text-2xl font-semibold text-[#1F1E1D]">Verb Complementation Database</h2>
+          <p class="text-xs text-[#6B655D]">Every meaning distinction is kept as a separate target entry. Sources: Betty Azar Ch 14–15, Longman Ch 16, Tanvir Sheet 13.</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 bg-[#F3F1EC] p-1.5 rounded-xl border border-[#E5E0D5]">
+          ${tabs.map(t => `<button data-it="${t.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${interTab===t.id?'bg-white text-[#B35536] shadow-xs':'text-[#5E5951] hover:text-[#1F1E1D]'}">${t.label}</button>`).join('')}
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          ${rows.map(p => `
+            <div class="card p-4 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="font-bold text-sm text-[#1F1E1D]">${esc(p.pattern)}</span>
+                  <div class="text-xs text-[#3B6148] font-medium mt-0.5">🇮🇩 ${esc(p.meaningId)}</div>
+                </div>
+                ${catBadge(p.category)}
+              </div>
+              <p class="text-xs text-[#2F2D2A] bg-[#FAF9F5] p-2.5 rounded-lg border border-[#EFECE5]">“${esc(p.example)}”</p>
+              <p class="text-[11px] text-[#6B655D]">${esc(p.explanation)}</p>
+              ${p.wrongExample ? `<p class="text-[11px] text-[#9E3D3D] line-through">${esc(p.wrongExample)}</p>` : ''}
+              <div class="flex items-center justify-between text-[10px] text-[#9A9389] pt-1 border-t border-[#F3F1EC]">
+                <span>${esc(p.source)}</span>
+                ${statusBadge(getProg(p.id).status)}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+    el.querySelectorAll('[data-it]').forEach(b => b.addEventListener('click', () => { interTab = b.dataset.it; draw(); }));
+  };
+  draw();
+}
+
+// ============================================================
+// 4. LEVEL 3 — ADVANCED (Complex Patterns)
+// ============================================================
+let advTab = 'prep+ing';
+function renderAdvanced(el) {
+  const tabs = [
+    { id:'prep+ing', label:'A. Prepositions + -ing (incl. "to" traps)' },
+    { id:'adj+to', label:'B. Adjective + To-Infinitive' },
+    { id:'noun+to', label:'C. Noun + To-Infinitive' },
+    { id:'special-ing', label:'D. Fixed Chunks + Obj Patterns' },
+    { id:'passive-perfect', label:'E. Perfect & Passive Forms' }
+  ];
+  const draw = () => {
+    const rows = state.patterns.filter(p => p.group === advTab);
+    el.innerHTML = `
+      <div class="space-y-5">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-[#B35536]">Level 3 · Advanced</p>
+          <h2 class="serif text-2xl font-semibold text-[#1F1E1D]">Complex Patterns &amp; Prepositional Traps</h2>
+          <p class="text-xs text-[#6B655D]">Distinguish prepositional <em>to</em> (+ V-ing) from infinitival <em>to</em> (+ V1) using the noun substitution test from Tanvir Sheet 13 (p.23).</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 bg-[#F3F1EC] p-1.5 rounded-xl border border-[#E5E0D5]">
+          ${tabs.map(t => `<button data-at="${t.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${advTab===t.id?'bg-white text-[#B35536] shadow-xs':'text-[#5E5951]'}">${t.label}</button>`).join('')}
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          ${rows.map(p => `
+            <div class="card p-4 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <span class="font-bold text-sm text-[#1F1E1D]">${esc(p.pattern)}</span>
+                ${catBadge(p.category)}
+              </div>
+              <div class="text-xs text-[#3B6148] font-medium">🇮🇩 ${esc(p.meaningId)}</div>
+              <p class="text-xs text-[#2F2D2A] bg-[#FAF9F5] p-2.5 rounded-lg border border-[#EFECE5]">“${esc(p.example)}”</p>
+              <p class="text-[11px] text-[#6B655D]">${esc(p.explanation)}</p>
+              <div class="text-[10px] text-[#9A9389] pt-1 border-t border-[#F3F1EC]">${esc(p.source)}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+    el.querySelectorAll('[data-at]').forEach(b => b.addEventListener('click', () => { advTab = b.dataset.at; draw(); }));
+  };
+  draw();
+}
+
+// ============================================================
+// 5. LEVEL 4 — SUPER ADVANCED (20 Syntactic Analysis Topics)
+// ============================================================
+function renderSuperAdv(el) {
+  el.innerHTML = `
+    <div class="space-y-5">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-wider text-[#B35536]">Level 4 · Super Advanced</p>
+        <h2 class="serif text-2xl font-semibold text-[#1F1E1D]">Syntactic Analysis (20 Core Structures)</h2>
+        <p class="text-xs text-[#6B655D]">Bracketed tree notation distinguishing grammatical form, syntactic function, control/raising, and semantic interpretation.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        ${LEVEL4_TOPICS.map(([title, tree, desc]) => `
+          <div class="card p-4 space-y-2">
+            <h3 class="font-bold text-sm text-[#1F1E1D]">${esc(title)}</h3>
+            <div class="syntax-tree">${esc(tree)}</div>
+            <p class="text-xs text-[#6B655D] leading-relaxed">${esc(desc)}</p>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================
+// 6. LEVEL 5 — IELTS APPLICATION (BAND 6–8+)
+// ============================================================
+let ieltsSub = 'task2';
+function renderIELTS(el) {
+  const tabs = [
+    { id:'task2', label:'Writing Task 2 (Band 6 → 8)' },
+    { id:'reading', label:'Reading Analysis' },
+    { id:'listening', label:'Listening (Text-based)' },
+    { id:'task1', label:'Writing Task 1' },
+    { id:'speaking', label:'Speaking (Text-based)' }
+  ];
+  const draw = () => {
+    el.innerHTML = `
+      <div class="space-y-5">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-[#B35536]">Level 5 · IELTS Application (Band 6–8+)</p>
+          <h2 class="serif text-2xl font-semibold text-[#1F1E1D]">Exam Integration &amp; Band 8 Upgrades</h2>
+          <p class="text-xs text-[#6B655D]">Authentic upgrades from Tanvir Sheet 13. Listening &amp; Speaking are text-based simulations (no audio supplied).</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 bg-[#F3F1EC] p-1.5 rounded-xl border border-[#E5E0D5]">
+          ${tabs.map(t => `<button data-itb="${t.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${ieltsSub===t.id?'bg-white text-[#B35536] shadow-xs':'text-[#5E5951]'}">${t.label}</button>`).join('')}
+        </div>
+
+        ${ieltsSub === 'task2' ? `
+          <div class="space-y-4">
+            ${IELTS_UPGRADES.map(u => `
+              <div class="card p-5 space-y-3">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <h3 class="serif font-semibold text-base text-[#1F1E1D]">${esc(u.prompt)}</h3>
+                  <span class="badge bg-[#EFECE5] text-[#5E5951]">${esc(u.source)}</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs leading-relaxed">
+                  <div class="p-3.5 rounded-xl bg-[#FAF9F5] border border-[#E5E0D5]">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-[#756F66] mb-1">Band 6 · Plain</div>
+                    <p class="text-[#4A4640]">${esc(u.band6)}</p>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-[#F5EAE4] border border-[#E8CFC3]">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-[#B35536] mb-1">Band 8 · Non-Finite Range</div>
+                    <p class="text-[#1F1E1D]">${esc(u.band8)}</p>
+                  </div>
+                </div>
+                <p class="text-[11px] text-[#3B6148]"><strong>Key upgrade:</strong> ${esc(u.change)}</p>
+              </div>
+            `).join('')}
+          </div>
+        ` : ieltsSub === 'reading' ? `
+          <div class="card p-5 space-y-3 text-sm">
+            <h3 class="serif font-semibold text-lg text-[#1F1E1D]">Identify Non-Finite Clauses &amp; Paraphrases</h3>
+            <p class="text-xs text-[#6B655D]">Passage extract (academic style):</p>
+            <div class="p-4 rounded-xl bg-[#FAF9F5] border border-[#E5E0D5] text-xs leading-relaxed text-[#2F2D2A]">
+              “<strong>Expanding</strong> digital payment infrastructure enables micro-merchants <strong>to reduce</strong> transaction friction. Having adopted instant QR settlements, regional cooperatives report lower administrative costs, <strong>allowing</strong> staff <strong>to focus on advising</strong> rural borrowers.”
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div class="p-3 rounded-lg bg-[#EFF5F0] border border-[#C9DACD]"><strong>Expanding…</strong> → Gerund clause acting as Subject (singular verb “enables”).</div>
+              <div class="p-3 rounded-lg bg-[#EBF0F4] border border-[#C9D6E2]"><strong>enables … to reduce</strong> → Object-control infinitive clause.</div>
+              <div class="p-3 rounded-lg bg-[#F5EAE4] border border-[#E8CFC3]"><strong>Having adopted</strong> → Perfect participle showing anterior event before “report”.</div>
+              <div class="p-3 rounded-lg bg-[#FBF5E8] border border-[#E8D5B0]"><strong>focus on advising</strong> → Preposition “on” + gerund complement.</div>
+            </div>
+          </div>
+        ` : ieltsSub === 'listening' ? `
+          <div class="card p-5 space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 class="serif font-semibold text-lg text-[#1F1E1D]">Text-Based Note Completion</h3>
+              <span class="badge bg-[#FBF5E8] text-[#8A6326] border border-[#E8D5B0]">Text-based practice (no audio supplied)</span>
+            </div>
+            <p class="text-xs text-[#6B655D]">Type the missing gerund, to-infinitive, or bare infinitive form.</p>
+            ${[
+              ['The professor advised students ___ (verify) primary data before citing it.','to verify'],
+              ['They avoided ___ (generalise) from a single small survey.','generalising'],
+              ['The lab director made every assistant ___ (wear) safety goggles.','wear'],
+              ['The team is looking forward to ___ (present) their findings in June.','presenting']
+            ].map(([q,a],i)=>`
+              <div class="flex flex-col sm:flex-row sm:items-center gap-2 bg-[#FAF9F5] p-3 rounded-xl border border-[#E5E0D5] text-xs">
+                <span class="flex-1">${esc(q)}</span>
+                <input data-il="${i}" data-ans="${a}" type="text" placeholder="answer..." class="w-32 px-2.5 py-1.5 rounded-lg border border-[#D5CEC0] bg-white font-semibold" />
+              </div>
+            `).join('')}
+            <button id="checkIlBtn" class="btn-primary px-4 py-2 text-xs">Check Answers</button>
+            <div id="ilRes" class="text-xs"></div>
+          </div>
+        ` : ieltsSub === 'task1' ? `
+          <div class="card p-5 space-y-3">
+            <h3 class="serif font-semibold text-lg text-[#1F1E1D]">Writing Task 1 — Processes, Purposes &amp; Trends</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-[#FAF9F5] border border-[#E5E0D5] space-y-1">
+                <div class="font-bold text-[#B35536]">Describing Purpose</div>
+                <p>“The water passes through a filter <strong>in order to remove</strong> impurities.”</p>
+                <p>“A turbine is used <strong>for generating</strong> clean electricity.”</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[#FAF9F5] border border-[#E5E0D5] space-y-1">
+                <div class="font-bold text-[#B35536]">Describing Results &amp; Changes</div>
+                <p>“Solar output rose steadily, <strong>reaching</strong> 45% by 2025.”</p>
+                <p>“Coal consumption fell sharply, <strong>thereby reducing</strong> total emissions.”</p>
+              </div>
+            </div>
+          </div>
+        ` : `
+          <div class="card p-5 space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 class="serif font-semibold text-lg text-[#1F1E1D]">Text-Based Speaking Simulations</h3>
+              <span class="badge bg-[#FBF5E8] text-[#8A6326] border border-[#E8D5B0]">Text-based simulation (no audio)</span>
+            </div>
+            ${[
+              ['Part 1', 'Do you enjoy learning new languages?', 'Yes, I genuinely enjoy practising daily and I avoid memorising isolated words without context.'],
+              ['Part 2', 'Describe a habit you stopped doing to improve your health.', 'Two years ago, I stopped drinking sugary beverages late at night. Initially I tried drinking herbal tea instead, and remembering to stay hydrated really helped me sleep better.'],
+              ['Part 3', 'Should governments require companies to reduce plastic packaging?', 'Yes, requiring manufacturers to switch to recyclable materials encourages consumers to adopt greener habits without placing the entire burden on individuals.']
+            ].map(([pt, q, mod]) => `
+              <div class="p-3.5 rounded-xl bg-[#FAF9F5] border border-[#E5E0D5] space-y-2 text-xs">
+                <span class="badge bg-[#F5EAE4] text-[#B35536]">${pt}</span>
+                <p class="font-bold text-[#1F1E1D]">${esc(q)}</p>
+                <textarea rows="2" placeholder="Draft your spoken response..." class="w-full px-3 py-2 rounded-lg border border-[#D5CEC0] bg-white"></textarea>
+                <details><summary class="cursor-pointer font-semibold text-[#4D6B88]">Show Band 8 model</summary><p class="mt-1 text-[#2F2D2A]">${esc(mod)}</p></details>
+              </div>
+            `).join('')}
+          </div>
+        `}
+      </div>
+    `;
+    el.querySelectorAll('[data-itb]').forEach(b => b.addEventListener('click', () => { ieltsSub = b.dataset.itb; draw(); }));
+    el.querySelector('#checkIlBtn')?.addEventListener('click', () => {
+      let ok = 0;
+      const inps = [...el.querySelectorAll('[data-il]')];
+      inps.forEach(inp => { if (inp.value.trim().toLowerCase() === inp.dataset.ans) { ok++; inp.classList.add('border-[#4F7A5E]'); } else inp.classList.add('border-[#B44C4C]'); });
+      el.querySelector('#ilRes').innerHTML = `<strong>Score: ${ok} / ${inps.length}</strong> — Answers: to verify, generalising, wear, presenting.`;
+    });
+  };
+  draw();
+}
+
+// ============================================================
+// 7. CUE CARD STUDIO (10 CARD TYPES A–J)
+// ============================================================
+let cueState = { idx:0, type:'C', filter:'ALL', search:'', revealed:false, input:'', lastOk:false };
+const CUE_TYPES = [
+  ['A','Pattern Recall'], ['B','Meaning Cue (ID)'], ['C','Sentence Completion'],
+  ['D','Translation Cue'], ['E','Contrast Cue'], ['F','Error Detection'],
+  ['G','Grammar Classification'], ['H','Active Recall (Verb Only)'],
+  ['I','Sentence Reconstruction'], ['J','Independent Production']
+];
+
+function renderCueStudio(el) {
+  const getPool = () => state.patterns.filter(p => {
+    if (cueState.filter === 'GERUND' && p.category !== 'Gerund') return false;
+    if (cueState.filter === 'TO' && p.category !== 'To-infinitive') return false;
+    if (cueState.filter === 'BARE' && p.category !== 'Bare infinitive') return false;
+    if (cueState.filter === 'DIFF' && p.group !== 'both-diff') return false;
+    if (cueState.filter === 'ADV' && p.level < 3) return false;
+    if (cueState.filter === 'WEAK' && !(getProg(p.id).wrongActive || getProg(p.id).status==='Learning')) return false;
+    if (cueState.search) {
+      const q = cueState.search.toLowerCase();
+      return p.verb.toLowerCase().includes(q) || p.pattern.toLowerCase().includes(q) || p.meaningId.toLowerCase().includes(q);
+    }
+    return true;
+  });
+
+  const draw = () => {
+    const pool = getPool();
+    if (cueState.idx >= pool.length) cueState.idx = 0;
+    const pat = pool[cueState.idx];
+
+    let front = '', expected = '';
+    if (pat) {
+      const t = cueState.type;
+      if (t==='A') { front = `What structure follows the verb/phrase "${pat.verb}"?`; expected = pat.pattern; }
+      else if (t==='B') { front = `How do you express "${pat.meaningId}"?`; expected = pat.pattern; }
+      else if (t==='C') { front = blankSent(pat); expected = pat.answerToken || pat.pattern; }
+      else if (t==='D') { front = `Translate into English using "${pat.verb}": “${pat.meaningId}”`; expected = pat.example; }
+      else if (t==='E') { front = `Contrast meaning: Explain "${pat.pattern}" vs its alternative pattern.`; expected = pat.explanation; }
+      else if (t==='F') { front = pat.wrongExample ? `Identify & fix: ${pat.wrongExample}` : `Write the CORRECT form after "${pat.verb}".`; expected = pat.example; }
+      else if (t==='G') { front = `Classify the construction: “${pat.example}”`; expected = pat.category; }
+      else if (t==='H') { front = `Target: "${pat.verb}" — recall its complementation pattern.`; expected = pat.pattern; }
+      else if (t==='I') { const words = pat.example.replace(/[.!?]/g,'').split(/\s+/).sort(()=>0.5-Math.random()).join(' / '); front = `Reconstruct: ${words}`; expected = pat.example; }
+      else { front = `Write an original academic sentence using "${pat.pattern}".`; expected = pat.example; }
+    }
+
+    el.innerHTML = `
+      <div class="space-y-5 max-w-4xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="serif text-2xl font-semibold text-[#1F1E1D]">Cue Card Studio (Types A–J)</h2>
+            <p class="text-xs text-[#6B655D]">Browse ${pool.length} cards. Answer stays hidden until you attempt retrieval.</p>
+          </div>
+          <div class="flex gap-2">
+            <button id="cueShuffleBtn" class="btn-ghost px-3 py-1.5 text-xs">Shuffle</button>
+            <button id="cueAddBtn" class="btn-primary px-3 py-1.5 text-xs">+ Create Card</button>
+          </div>
+        </div>
+
+        <div class="card p-3 flex flex-wrap gap-2 items-center">
+          <input id="cueSearch" type="text" value="${esc(cueState.search)}" placeholder="Search verb or meaning..." class="px-3 py-1.5 rounded-lg border border-[#D5CEC0] text-xs flex-1 min-w-[160px]" />
+          <select id="cueFilter" class="px-2.5 py-1.5 rounded-lg border border-[#D5CEC0] bg-white text-xs">
+            <option value="ALL" ${cueState.filter==='ALL'?'selected':''}>All Patterns (${state.patterns.length})</option>
+            <option value="GERUND" ${cueState.filter==='GERUND'?'selected':''}>Only Gerunds</option>
+            <option value="TO" ${cueState.filter==='TO'?'selected':''}>Only To-Infinitives</option>
+            <option value="BARE" ${cueState.filter==='BARE'?'selected':''}>Only Bare Infinitives</option>
+            <option value="DIFF" ${cueState.filter==='DIFF'?'selected':''}>Meaning Contrasts</option>
+            <option value="ADV" ${cueState.filter==='ADV'?'selected':''}>Advanced Only</option>
+            <option value="WEAK" ${cueState.filter==='WEAK'?'selected':''}>Weak / Retry Queue</option>
+          </select>
+          <select id="cueType" class="px-2.5 py-1.5 rounded-lg border border-[#D5CEC0] bg-white text-xs">
+            ${CUE_TYPES.map(([k,l])=>`<option value="${k}" ${cueState.type===k?'selected':''}>Type ${k}: ${l}</option>`).join('')}
+          </select>
+          <label class="flex items-center gap-1.5 text-xs text-[#5E5951] cursor-pointer">
+            <input id="cueHintChk" type="checkbox" ${state.settings.showHints?'checked':''} class="accent-[#C96442]" /> Hints
+          </label>
+        </div>
+
+        ${!pat ? `<div class="card p-8 text-center text-sm text-[#756F66]">No cue cards match your filter.</div>` : `
+          <div class="card p-6 sm:p-8 space-y-5 border-[#E8CFC3]">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold tracking-widest uppercase text-[#B35536]">Cue Card ${String(cueState.idx+1).padStart(3,'0')} / ${pool.length}</span>
+                ${catBadge(pat.category)}
+              </div>
+              <button id="cueFlagBtn" class="text-xs font-semibold ${pat.difficult?'text-[#B35536]':'text-[#756F66]'} hover:underline">
+                ${pat.difficult ? '★ Marked Difficult' : '☆ Mark Difficult'}
+              </button>
+            </div>
+
+            <div class="text-lg sm:text-xl font-semibold text-[#1F1E1D] leading-relaxed">${cueState.type==='C' ? front : esc(front)}</div>
+            ${state.settings.showHints ? `<div class="text-xs bg-[#FBF5E8] border border-[#E8D5B0] text-[#7E5A21] rounded-lg px-3 py-2"><strong>Hint (ID):</strong> ${esc(pat.hintId || pat.meaningId)}</div>` : ''}
+
+            <form id="cueForm" class="flex flex-col sm:flex-row gap-2">
+              <input id="cueInput" type="text" value="${esc(cueState.input)}" placeholder="Attempt your answer before revealing..." class="flex-1 px-4 py-2.5 rounded-xl border border-[#D5CEC0] text-sm" />
+              <button type="submit" class="btn-primary px-5 py-2.5 text-sm">Check &amp; Reveal</button>
+            </form>
+
+            ${cueState.revealed ? `
+              <div class="p-4 rounded-xl border ${cueState.lastOk?'bg-[#EFF5F0] border-[#C9DACD]':'bg-[#F9EEEE] border-[#E6C7C7]'} space-y-1.5 text-xs fade-in">
+                <div class="font-bold text-sm ${cueState.lastOk?'text-[#3B6148]':'text-[#9E3D3D]'}">${cueState.lastOk?'✓ Strong retrieval!':'✗ Added to Wrong Answer Queue'}</div>
+                <div class="text-sm font-bold text-[#1F1E1D]">${esc(pat.pattern)} — <span class="text-[#3B6148]">${esc(pat.meaningId)}</span></div>
+                <div class="text-[#2F2D2A]"><strong>Example:</strong> “${esc(pat.example)}”</div>
+                <div class="text-[#6B655D]">${esc(pat.explanation)}</div>
+                <div class="text-[10px] text-[#9A9389]">Source: ${esc(pat.source)}</div>
+              </div>
+            ` : `<p class="text-[11px] text-[#9A9389]">Submit an attempt to unlock the back side.</p>`}
+
+            <div class="flex justify-between pt-3 border-t border-[#EFECE5]">
+              <button id="cuePrev" class="btn-ghost px-4 py-2 text-xs">← Prev</button>
+              <button id="cueNext" class="btn-primary px-4 py-2 text-xs">Next Card →</button>
+            </div>
+          </div>
+        `}
+      </div>
+    `;
+
+    el.querySelector('#cueSearch')?.addEventListener('input', e => { cueState.search = e.target.value; cueState.idx=0; cueState.revealed=false; draw(); });
+    el.querySelector('#cueFilter')?.addEventListener('change', e => { cueState.filter = e.target.value; cueState.idx=0; cueState.revealed=false; draw(); });
+    el.querySelector('#cueType')?.addEventListener('change', e => { cueState.type = e.target.value; cueState.revealed=false; cueState.input=''; draw(); });
+    el.querySelector('#cueHintChk')?.addEventListener('change', e => { state.settings.showHints = e.target.checked; saveState(); draw(); });
+    el.querySelector('#cueShuffleBtn')?.addEventListener('click', () => { cueState.idx = Math.floor(Math.random()*Math.max(1,pool.length)); cueState.revealed=false; draw(); });
+    el.querySelector('#cueAddBtn')?.addEventListener('click', () => openPatternModal(null, draw));
+    el.querySelector('#cueFlagBtn')?.addEventListener('click', () => { pat.difficult = !pat.difficult; saveState(); draw(); });
+    el.querySelector('#cuePrev')?.addEventListener('click', () => { cueState.idx = (cueState.idx-1+pool.length)%pool.length; cueState.revealed=false; cueState.input=''; draw(); });
+    el.querySelector('#cueNext')?.addEventListener('click', () => { cueState.idx = (cueState.idx+1)%pool.length; cueState.revealed=false; cueState.input=''; draw(); });
+    el.querySelector('#cueForm')?.addEventListener('submit', e => {
+      e.preventDefault();
+      const val = el.querySelector('#cueInput').value.trim();
+      if (!val) { toast('Type an attempt first!', 'warn'); return; }
+      cueState.input = val;
+      const v = val.toLowerCase();
+      const ok = (pat.answerToken && v.includes(pat.answerToken.toLowerCase())) || v.includes(pat.category.toLowerCase()) || v.includes(pat.verb.split(' ')[0].toLowerCase()) && (v.includes('ing') && pat.category==='Gerund' || v.includes('to ') && pat.category==='To-infinitive') || (cueState.type==='J' && val.split(/\s+/).length >= 6);
+      cueState.revealed = true; cueState.lastOk = ok;
+      recordAttempt(pat, ok, { format:'cue-card', unassisted:true, isSentence:cueState.type==='J', userAnswer:val, correctAnswer:expected });
+      draw();
+    });
+  };
+  draw();
+}
+
+// ============================================================
+// 8. FLASHCARDS
+// ============================================================
+let fcState = { idx:0, flipped:false, filter:'ALL' };
+function renderFlashcards(el) {
+  const pool = state.patterns.filter(p => fcState.filter==='ALL' ? true : (fcState.filter==='DUE' ? isDue(p) : p.category===fcState.filter));
+  if (fcState.idx >= pool.length) fcState.idx = 0;
+  const draw = () => {
+    const p = pool[fcState.idx];
+    el.innerHTML = `
+      <div class="max-w-3xl mx-auto space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="serif text-2xl font-semibold text-[#1F1E1D]">Flashcards</h2>
+            <p class="text-xs text-[#6B655D]">Click card (or press Space) to flip. "Know It" advances gradually — mastery still requires delayed recall &amp; sentence production.</p>
+          </div>
+          <select id="fcFilt" class="px-3 py-1.5 rounded-lg border border-[#D5CEC0] bg-white text-xs">
+            <option value="ALL" ${fcState.filter==='ALL'?'selected':''}>All (${state.patterns.length})</option>
+            <option value="DUE" ${fcState.filter==='DUE'?'selected':''}>Due Today</option>
+            <option value="Gerund" ${fcState.filter==='Gerund'?'selected':''}>Gerund</option>
+            <option value="To-infinitive" ${fcState.filter==='To-infinitive'?'selected':''}>To-infinitive</option>
+            <option value="Bare infinitive" ${fcState.filter==='Bare infinitive'?'selected':''}>Bare infinitive</option>
+          </select>
+        </div>
+        ${!p ? `<div class="card p-8 text-center text-sm text-[#756F66]">No flashcards match this filter.</div>` : `
+          <div class="flip-scene">
+            <div id="fcCard" class="flip-card ${fcState.flipped?'is-flipped':''}">
+              <div class="flip-face card p-8 flex flex-col justify-between bg-white border-2 border-[#E5E0D5]">
+                <div class="flex justify-between items-center">${catBadge(p.category)}${statusBadge(getProg(p.id).status)}</div>
+                <div class="text-center my-8">
+                  <p class="text-[11px] uppercase tracking-widest text-[#9A9389] mb-2">Recall pattern &amp; meaning</p>
+                  <div class="serif text-4xl font-semibold text-[#1F1E1D]">${esc(p.verb)}</div>
+                  <p class="text-sm text-[#6B655D] mt-4">${blankSent(p)}</p>
+                </div>
+                <div class="flex justify-between text-[11px] text-[#9A9389]"><span>Tap to flip</span><span>${esc(p.source)}</span></div>
+              </div>
+              <div class="flip-face flip-back p-8 flex flex-col justify-between bg-gradient-to-br from-[#262522] to-[#3B2E28] text-white">
+                <div class="space-y-3">
+                  <div class="text-2xl font-bold text-[#F0B49A]">${esc(p.pattern)}</div>
+                  <div class="text-sm font-semibold text-[#A7D3B4]">🇮🇩 ${esc(p.meaningId)}</div>
+                  <div class="p-3.5 rounded-xl bg-white/10 text-sm">“${esc(p.example)}”</div>
+                  <p class="text-xs text-[#E3DDD4]">${esc(p.explanation)}</p>
+                  ${p.wrongExample ? `<p class="text-xs text-[#F2B8B5] line-through">${esc(p.wrongExample)}</p>` : ''}
+                </div>
+                <div class="text-[11px] text-[#CFC7BC] flex justify-between"><span>Card ${fcState.idx+1} of ${pool.length}</span><span>SRS: ${SRS_SCHEDULE[getProg(p.id).srsStage].code}</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap justify-between gap-2">
+            <div class="flex gap-2">
+              <button id="fcPrev" class="btn-ghost px-4 py-2 text-xs">← Prev</button>
+              <button id="fcNext" class="btn-ghost px-4 py-2 text-xs">Next →</button>
+            </div>
+            <div class="flex gap-2">
+              <button id="fcStill" class="px-4 py-2 rounded-lg bg-[#B44C4C] text-white text-xs font-semibold">Still Learning</button>
+              <button id="fcKnow" class="px-4 py-2 rounded-lg bg-[#4F7A5E] text-white text-xs font-semibold">Know It</button>
+            </div>
+          </div>
+        `}
+      </div>
+    `;
+    el.querySelector('#fcFilt')?.addEventListener('change', e => { fcState.filter=e.target.value; fcState.idx=0; fcState.flipped=false; renderFlashcards(el); });
+    el.querySelector('#fcCard')?.addEventListener('click', () => { fcState.flipped=!fcState.flipped; el.querySelector('#fcCard').classList.toggle('is-flipped', fcState.flipped); });
+    el.querySelector('#fcPrev')?.addEventListener('click', () => { fcState.idx=(fcState.idx-1+pool.length)%pool.length; fcState.flipped=false; draw(); });
+    el.querySelector('#fcNext')?.addEventListener('click', () => { fcState.idx=(fcState.idx+1)%pool.length; fcState.flipped=false; draw(); });
+    el.querySelector('#fcStill')?.addEventListener('click', () => { recordAttempt(p, false, { format:'flashcard', userAnswer:'Still Learning' }); toast('Added to Wrong Answer Queue.', 'warn'); fcState.idx=(fcState.idx+1)%pool.length; fcState.flipped=false; draw(); });
+    el.querySelector('#fcKnow')?.addEventListener('click', () => { recordAttempt(p, true, { format:'flashcard', fromFlashcardKnowIt:true }); toast(`"${p.verb}" → ${getProg(p.id).status}`, 'ok'); fcState.idx=(fcState.idx+1)%pool.length; fcState.flipped=false; draw(); });
+  };
+  draw();
+}
+
+// ============================================================
+// 9. ADAPTIVE LEARN
+// ============================================================
+let learnState = { queue:[], idx:0, answered:false, ok:false, qObj:null, filter:'ADAPTIVE' };
+function buildLearnQ(filter='ADAPTIVE') {
+  let pool = state.patterns.filter(p => filter==='WRONG' ? getProg(p.id).wrongActive : (filter==='ADAPTIVE' ? true : p.level===Number(filter)));
+  pool.sort((a,b) => (getProg(a.id).wrongActive?0:isDue(a)?1:2) - (getProg(b.id).wrongActive?0:isDue(b)?1:2) + (Math.random()-0.5)*0.5);
+  return pool.slice(0, 15);
+}
+function renderLearn(el, opts={}) {
+  if (opts.filter) { learnState.filter = opts.filter; learnState.queue = buildLearnQ(opts.filter); learnState.idx=0; learnState.answered=false; }
+  if (!learnState.queue.length) learnState.queue = buildLearnQ(learnState.filter);
+
+  const draw = () => {
+    const p = learnState.queue[learnState.idx];
+    if (!p) {
+      el.innerHTML = `<div class="max-w-lg mx-auto card p-8 text-center space-y-3"><h2 class="serif text-2xl font-semibold">Session Complete</h2><p class="text-xs text-[#6B655D]">Missed items are queued for delayed repetition.</p><button id="lnRestart" class="btn-primary px-5 py-2 text-xs">Start Another Session</button></div>`;
+      el.querySelector('#lnRestart').addEventListener('click', () => { learnState.queue=buildLearnQ(learnState.filter); learnState.idx=0; learnState.answered=false; draw(); });
+      return;
+    }
+    if (!learnState.answered) {
+      const fmts = ['fill_blank','mcq_form','error_fix','translate_id','classify'];
+      let f = fmts[learnState.idx % fmts.length];
+      if (f==='error_fix' && !p.wrongExample) f='fill_blank';
+      learnState.qObj = { fmt:f, pat:p };
+    }
+    const q = learnState.qObj;
+    const isMcq = q.fmt==='mcq_form' || q.fmt==='classify';
+    const optsMcq = q.fmt==='classify'
+      ? ['Gerund','To-infinitive','Bare infinitive','Alternative']
+      : [...new Set([p.answerToken || p.category, 'to '+(p.answerToken||'do').replace(/^to\s+/,'').replace(/ing$/,''), (p.answerToken||'do').replace(/^to\s+/,'').replace(/ing$/,'')+'ing', (p.answerToken||'do').replace(/^to\s+/,'').replace(/ing$/,'')])].slice(0,4).sort(()=>Math.random()-0.5);
+
+    el.innerHTML = `
+      <div class="max-w-3xl mx-auto space-y-4">
+        <div class="flex justify-between items-center flex-wrap gap-2">
+          <h2 class="serif text-2xl font-semibold text-[#1F1E1D]">Adaptive Learn</h2>
+          <select id="lnFilt" class="px-3 py-1.5 rounded-lg border border-[#D5CEC0] bg-white text-xs">
+            <option value="ADAPTIVE" ${learnState.filter==='ADAPTIVE'?'selected':''}>Adaptive (Weak First)</option>
+            <option value="WRONG" ${learnState.filter==='WRONG'?'selected':''}>Wrong Answer Queue</option>
+            <option value="2" ${learnState.filter==='2'?'selected':''}>Level 2 — Intermediate</option>
+            <option value="3" ${learnState.filter==='3'?'selected':''}>Level 3 — Advanced</option>
+          </select>
+        </div>
+        <div class="card p-6 space-y-4">
+          <div class="flex justify-between text-xs text-[#756F66]">
+            <span class="badge bg-[#F5EAE4] text-[#B35536]">${esc(q.fmt.replace('_',' ').toUpperCase())}</span>
+            <span>Item ${learnState.idx+1} / ${learnState.queue.length}</span>
+          </div>
+          <div class="text-base font-semibold text-[#1F1E1D]">
+            ${q.fmt==='fill_blank' ? blankSent(p) : q.fmt==='error_fix' ? `Fix this sentence: <span class="text-[#9E3D3D]">${esc(p.wrongExample)}</span>` : q.fmt==='translate_id' ? `Write the English pattern for: “${esc(p.meaningId)}”` : q.fmt==='classify' ? `Classify the pattern in: “${esc(p.example)}”` : `Choose the correct form for: ${blankSent(p)}`}
+          </div>
+          ${!learnState.answered ? (isMcq ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${optsMcq.map(o => `<button data-lnopt="${esc(o)}" class="p-3 rounded-xl border border-[#E5E0D5] hover:border-[#C96442] hover:bg-[#F5EAE4] text-left text-xs font-semibold">${esc(o)}</button>`).join('')}
+            </div>
+          ` : `
+            <form id="lnForm" class="flex gap-2">
+              <input id="lnInp" type="text" placeholder="Type your answer..." class="flex-1 px-4 py-2.5 rounded-xl border border-[#D5CEC0] text-sm" />
+              <button class="btn-primary px-5 py-2.5 text-sm">Check</button>
+            </form>
+          `) : `
+            <div class="p-4 rounded-xl border text-xs space-y-1 ${learnState.ok?'bg-[#EFF5F0] border-[#C9DACD] text-[#3B6148]':'bg-[#F9EEEE] border-[#E6C7C7] text-[#9E3D3D]'}">
+              <strong>${learnState.ok?'✓ Correct':'✗ Incorrect — re-queued in 2–3 questions'}</strong>
+              <div class="text-[#1F1E1D]">Pattern: <strong>${esc(p.pattern)}</strong> · Example: “${esc(p.example)}”</div>
+              <div class="text-[#6B655D]">${esc(p.explanation)}</div>
+            </div>
+            <div class="flex justify-end"><button id="lnNext" class="btn-primary px-5 py-2 text-xs">Next →</button></div>
+          `}
+        </div>
+      </div>
+    `;
+    const check = (val) => {
+      const v = (val||'').trim().toLowerCase();
+      const target = (q.fmt==='classify' ? p.category : (p.answerToken || p.pattern)).toLowerCase();
+      const ok = v === target || v.includes(target) || (q.fmt==='error_fix' && v.includes((p.answerToken||'').toLowerCase()));
+      learnState.answered=true; learnState.ok=ok;
+      recordAttempt(p, ok, { format:q.fmt, unassisted:!isMcq, fromChoiceOnly:isMcq, isMeaning:p.group==='both-diff', userAnswer:val, correctAnswer:target });
+      if (!ok) learnState.queue.splice(Math.min(learnState.queue.length, learnState.idx+3), 0, p);
+      draw();
+    };
+    el.querySelector('#lnFilt')?.addEventListener('change', e => { learnState.filter=e.target.value; learnState.queue=buildLearnQ(e.target.value); learnState.idx=0; learnState.answered=false; draw(); });
+    el.querySelectorAll('[data-lnopt]').forEach(b => b.addEventListener('click', () => check(b.dataset.lnopt)));
+    el.querySelector('#lnForm')?.addEventListener('submit', e => { e.preventDefault(); check(el.querySelector('#lnInp').value); });
+    el.querySelector('#lnNext')?.addEventListener('click', () => { learnState.idx++; learnState.answered=false; draw(); });
+  };
+  draw();
+}
+
+// ============================================================
+// 10. TEST (Authentic 32-Gap Recall Drill from Tanvir Sheet 13!)
+// ============================================================
+let testSubmitted = false;
+function renderTest(el) {
+  el.innerHTML = `
+    <div class="max-w-4xl mx-auto space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="serif text-2xl font-semibold text-[#1F1E1D]">Recall Drill &amp; Test (32 Gaps)</h2>
+          <p class="text-xs text-[#6B655D]">Directly adapted from Tanvir Sheet 13 (p.39) — unassisted recall without hints before submission.</p>
+        </div>
+        <button id="resetTestBtn" class="btn-ghost px-3.5 py-1.5 text-xs">Reset Form</button>
+      </div>
+      <form id="drillForm" class="space-y-2.5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          ${TANVIR_RECALL_32.map(([q,a,rule],i)=>`
+            <div class="card p-3 space-y-1.5">
+              <label class="text-xs text-[#2F2D2A] block"><strong class="text-[#B35536]">${i+1}.</strong> ${esc(q)}</label>
+              <input data-didx="${i}" type="text" placeholder="type verb form..." class="w-full px-2.5 py-1.5 rounded-lg border border-[#D5CEC0] text-xs font-medium" />
+              <div data-dres="${i}" class="hidden text-[10px]"></div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="flex justify-end items-center gap-3 pt-2">
+          <div id="drillScore" class="text-sm font-bold text-[#1F1E1D]"></div>
+          <button type="submit" class="btn-primary px-6 py-2.5 text-sm">Grade 32-Gap Recall Drill</button>
+        </div>
+      </form>
+    </div>
+  `;
+  el.querySelector('#resetTestBtn')?.addEventListener('click', () => renderTest(el));
+  el.querySelector('#drillForm')?.addEventListener('submit', e => {
+    e.preventDefault();
+    let ok = 0;
+    TANVIR_RECALL_32.forEach(([q, ans, rule], i) => {
+      const inp = el.querySelector(`[data-didx="${i}"]`);
+      const res = el.querySelector(`[data-dres="${i}"]`);
+      const val = (inp.value||'').trim().toLowerCase();
+      const pass = val === ans.toLowerCase();
+      if (pass) ok++;
+      inp.classList.remove('border-[#D5CEC0]','border-[#4F7A5E]','border-[#B44C4C]');
+      inp.classList.add(pass ? 'border-[#4F7A5E]' : 'border-[#B44C4C]');
+      res.classList.remove('hidden');
+      res.className = `text-[10px] font-medium ${pass?'text-[#3B6148]':'text-[#9E3D3D]'}`;
+      res.textContent = pass ? `✓ ${ans} (${rule})` : `✗ Expected: ${ans} (${rule})`;
+    });
+    el.querySelector('#drillScore').textContent = `Score: ${ok} / 32 (${Math.round(ok/32*100)}%)`;
+    toast(`Graded: ${ok}/32`, ok>=26?'ok':'warn');
+  });
+}
+
+// ============================================================
+// 11. WRONG ANSWER QUEUE
+// ============================================================
+function renderWrongQueue(el) {
+  const active = state.patterns.filter(p => getProg(p.id).wrongActive);
+  el.innerHTML = `
+    <div class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="serif text-2xl font-semibold text-[#1F1E1D]">Wrong Answer Queue</h2>
+          <p class="text-xs text-[#6B655D]">Tracks 10 distinct error categories and enforces multi-step repetition before removal.</p>
+        </div>
+        <button id="retryAllBtn" ${!active.length?'disabled':''} class="px-4 py-2 rounded-lg bg-[#B44C4C] text-white text-xs font-semibold disabled:opacity-40">Retry All Incorrect (${active.length})</button>
+      </div>
+      <div class="card p-4 flex flex-wrap gap-2">
+        ${['All Active','Gerund','To-infinitive','Bare infinitive','Meaning Contrasts'].map(lbl => `<button data-wqbtn="${lbl}" class="btn-ghost px-3 py-1.5 text-xs">${lbl}</button>`).join('')}
+      </div>
+      <div class="card overflow-hidden">
+        <div class="px-5 py-3 border-b border-[#E5E0D5] font-semibold text-sm">Logged Mistakes (${state.wrongQueue.length})</div>
+        ${!state.wrongQueue.length ? `<div class="p-8 text-center text-xs text-[#756F66]">No mistakes logged yet.</div>` : `
+          <div class="overflow-x-auto max-h-96">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-[#F3F1EC] text-[#5E5951] sticky top-0">
+                <tr><th class="px-4 py-2">Pattern</th><th class="px-4 py-2">Your Answer</th><th class="px-4 py-2">Correct</th><th class="px-4 py-2">Error Category</th></tr>
+              </thead>
+              <tbody class="divide-y divide-[#EFECE5]">
+                ${state.wrongQueue.slice(0,40).map(w => `
+                  <tr>
+                    <td class="px-4 py-2.5 font-semibold">${esc(w.pattern)}</td>
+                    <td class="px-4 py-2.5 text-[#9E3D3D] line-through">${esc(w.userAnswer)}</td>
+                    <td class="px-4 py-2.5 text-[#3B6148] font-semibold">${esc(w.correctAnswer)}</td>
+                    <td class="px-4 py-2.5"><span class="badge bg-[#F3F1EC] text-[#4A4640]">${esc(w.errorCat)}</span></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `}
+      </div>
+    </div>
+  `;
+  el.querySelector('#retryAllBtn')?.addEventListener('click', () => navigate('learn', { filter:'WRONG' }));
+  el.querySelectorAll('[data-wqbtn]').forEach(b => b.addEventListener('click', () => navigate('learn', { filter:'WRONG' })));
+}
+
+// ============================================================
+// 12. SPACED REPETITION
+// ============================================================
+function renderSRS(el) {
+  const counts = SRS_SCHEDULE.map(s => state.patterns.filter(p => getProg(p.id).srsStage===s.stage).length);
+  el.innerHTML = `
+    <div class="space-y-5">
+      <div class="flex justify-between items-center flex-wrap gap-2">
+        <div>
+          <h2 class="serif text-2xl font-semibold text-[#1F1E1D]">Spaced Repetition (D0 → D+30)</h2>
+          <p class="text-xs text-[#6B655D]">Mastered requires: unassisted recall + original sentence production + meaning accuracy + delayed retrieval.</p>
+        </div>
+        <button data-go="flashcards" class="btn-primary px-4 py-2 text-xs">Review Due Items</button>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+        ${SRS_SCHEDULE.map((s,i)=>`<div class="card p-3.5 text-center"><div class="text-xs font-extrabold text-[#B35536]">${s.code}</div><div class="text-2xl font-extrabold text-[#1F1E1D] my-1">${counts[i]}</div><div class="text-[10px] text-[#756F66]">${s.label}</div></div>`).join('')}
+      </div>
+    </div>
+  `;
+  el.querySelector('[data-go]')?.addEventListener('click', () => navigate('flashcards'));
+}
+
+// ============================================================
+// 13. SENTENCE PRODUCTION (Indonesian-first rule-based feedback)
+// ============================================================
+let prodIdx = 0;
+function renderProduction(el) {
+  const pat = state.patterns[prodIdx % state.patterns.length];
+  el.innerHTML = `
+    <div class="max-w-3xl mx-auto space-y-5">
+      <div class="flex justify-between items-center flex-wrap gap-2">
+        <div>
+          <h2 class="serif text-2xl font-semibold text-[#1F1E1D]">Sentence Production &amp; IELTS Writing</h2>
+          <p class="text-xs text-[#6B655D]">Transparent rule-based feedback (Indonesian first). <em>Note: automated checking cannot replace human IELTS examiner grading of nuance or coherence.</em></p>
+        </div>
+        <button id="prodNext" class="btn-ghost px-3 py-1.5 text-xs">Next Target →</button>
+      </div>
+      <div class="card p-6 space-y-4">
+        <div class="flex items-center gap-2">${catBadge(pat.category)}<span class="badge bg-[#EFECE5] text-[#5E5951]">${esc(pat.context)}</span></div>
+        <div class="serif text-2xl font-semibold text-[#B35536]">${esc(pat.pattern)}</div>
+        <p class="text-xs text-[#3B6148]">🇮🇩 ${esc(pat.meaningId)}</p>
+        <p class="text-[11px] text-[#6B655D]">Suggested IELTS Task 2 flow: <strong>Topic Sentence → Explanation → Mechanism → Example → Implication</strong></p>
+        <form id="prodForm" class="space-y-3">
+          <textarea id="prodInput" rows="3" placeholder="Write an original academic, education, policy, or Islamic finance sentence..." class="w-full px-4 py-3 rounded-xl border border-[#D5CEC0] text-sm"></textarea>
+          <button class="btn-primary px-5 py-2.5 text-sm">Evaluate Sentence</button>
+        </form>
+        <div id="prodOut" class="hidden"></div>
+      </div>
+    </div>
+  `;
+  el.querySelector('#prodNext').addEventListener('click', () => { prodIdx++; renderProduction(el); });
+  el.querySelector('#prodForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const txt = el.querySelector('#prodInput').value.trim();
+    const low = txt.toLowerCase();
+    const words = txt.split(/\s+/).filter(Boolean).length;
+    const hasVerb = low.includes(pat.verb.split(' ')[0].toLowerCase());
+    const hasForm = pat.category==='Gerund' ? /\w+ing\b/.test(low) : (pat.category==='To-infinitive' ? /\bto\s+[a-z]+/.test(low) : words>=6);
+    const punct = /^[A-Z]/.test(txt) && /[.!?]$/.test(txt);
+    const ok = hasVerb && hasForm && words>=6 && punct;
+    recordAttempt(pat, ok, { format:'production', unassisted:true, isSentence:true, userAnswer:txt, correctAnswer:pat.example });
+    const out = el.querySelector('#prodOut');
+    out.classList.remove('hidden');
+    out.innerHTML = `
+      <div class="p-4 rounded-xl border text-xs space-y-1.5 ${ok?'bg-[#EFF5F0] border-[#C9DACD]':'bg-[#FBF5E8] border-[#E8D5B0]'}">
+        <div class="font-bold text-sm text-[#1F1E1D]">${ok?'✓ Pola dasar terpenuhi!':'△ Perlu sedikit perbaikan:'}</div>
+        <ul class="space-y-1 text-[#2F2D2A]">
+          <li>${hasVerb?'✓':'✗'} Kata kerja target <strong>${esc(pat.verb)}</strong> ${hasVerb?'ditemukan':'belum terdeteksi'}.</li>
+          <li>${hasForm?'✓':'✗'} Bentuk komplemen (${esc(pat.category)}) ${hasForm?'terlihat sesuai':'perlu dicek kembali (gerund -ing vs to+V1)'}.</li>
+          <li>${words>=6?'✓':'✗'} Panjang kalimat: ${words} kata (${words>=6?'cukup konteks':'tambahkan konteks minimal 6 kata'}).</li>
+          <li>${punct?'✓':'✗'} Kapitalisasi awal &amp; tanda baca akhir ${punct?'benar':'belum lengkap'}.</li>
+        </ul>
+        <div class="pt-2 border-t border-black/10 text-[#3D3A35]"><strong>Contoh rujukan (${esc(pat.source)}):</strong> “${esc(pat.example)}”</div>
+      </div>
+    `;
+  });
+}
+
+// ============================================================
+// 14. VERB PATTERN DATABASE (Searchable, Expandable, CRUD)
+// ============================================================
+let dbState = { q:'', cat:'ALL' };
+function renderDatabase(el) {
+  const draw = () => {
+    const list = state.patterns.filter(p => {
+      if (dbState.cat !== 'ALL' && p.category !== dbState.cat) return false;
+      if (dbState.q) {
+        const q = dbState.q.toLowerCase();
+        return p.verb.toLowerCase().includes(q) || p.pattern.toLowerCase().includes(q) || p.meaningId.toLowerCase().includes(q) || p.source.toLowerCase().includes(q);
+      }
+      return true;
+    });
+    el.innerHTML = `
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="serif text-2xl font-semibold text-[#1F1E1D]">Master Verb Pattern Database</h2>
+            <p class="text-xs text-[#6B655D]">${list.length} of ${state.patterns.length} entries shown · Expandable with zero numerical cap.</p>
+          </div>
+          <button id="dbAddBtn" class="btn-primary px-4 py-2 text-xs">+ Add New Pattern</button>
+        </div>
+        <div class="card p-3 flex flex-wrap gap-2">
+          <input id="dbQ" type="text" value="${esc(dbState.q)}" placeholder="Search verb, pattern, Indonesian meaning, or source..." class="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg border border-[#D5CEC0] text-xs" />
+          <select id="dbCat" class="px-3 py-1.5 rounded-lg border border-[#D5CEC0] bg-white text-xs">
+            <option value="ALL" ${dbState.cat==='ALL'?'selected':''}>All Categories</option>
+            <option value="Gerund" ${dbState.cat==='Gerund'?'selected':''}>Gerund</option>
+            <option value="To-infinitive" ${dbState.cat==='To-infinitive'?'selected':''}>To-infinitive</option>
+            <option value="Bare infinitive" ${dbState.cat==='Bare infinitive'?'selected':''}>Bare infinitive</option>
+            <option value="Alternative" ${dbState.cat==='Alternative'?'selected':''}>Alternative / Both</option>
+          </select>
+        </div>
+        <div class="card overflow-hidden">
+          <div class="overflow-x-auto max-h-[540px]">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-[#F3F1EC] text-[#5E5951] sticky top-0">
+                <tr><th class="px-4 py-2.5">Pattern</th><th class="px-4 py-2.5">Indonesian Meaning</th><th class="px-4 py-2.5">Category</th><th class="px-4 py-2.5">Source</th><th class="px-4 py-2.5">Actions</th></tr>
+              </thead>
+              <tbody class="divide-y divide-[#EFECE5]">
+                ${list.map(p => `
+                  <tr>
+                    <td class="px-4 py-2.5 font-semibold text-[#1F1E1D]">${esc(p.pattern)}<div class="font-normal text-[11px] text-[#756F66] truncate max-w-xs">${esc(p.example)}</div></td>
+                    <td class="px-4 py-2.5 text-[#3D3A35]">${esc(p.meaningId)}</td>
+                    <td class="px-4 py-2.5">${catBadge(p.category)}</td>
+                    <td class="px-4 py-2.5 text-[11px] text-[#756F66]">${esc(p.source)}</td>
+                    <td class="px-4 py-2.5 whitespace-nowrap space-x-1">
+                      <button data-editp="${p.id}" class="btn-ghost px-2 py-1 text-[11px]">Edit</button>
+                      <button data-delp="${p.id}" class="px-2 py-1 rounded-lg bg-[#F9EEEE] text-[#9E3D3D] font-semibold text-[11px]">Del</button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+    el.querySelector('#dbQ').addEventListener('input', e => { dbState.q = e.target.value; draw(); });
+    el.querySelector('#dbCat').addEventListener('change', e => { dbState.cat = e.target.value; draw(); });
+    el.querySelector('#dbAddBtn').addEventListener('click', () => openPatternModal(null, draw));
+    el.querySelectorAll('[data-editp]').forEach(b => b.addEventListener('click', () => openPatternModal(state.patterns.find(x=>x.id===b.dataset.editp), draw)));
+    el.querySelectorAll('[data-delp]').forEach(b => b.addEventListener('click', () => {
+      state.patterns = state.patterns.filter(x => x.id !== b.dataset.delp); saveState(); toast('Pattern deleted'); draw();
+    }));
+  };
+  draw();
+}
+
+// ============================================================
+// 15. MY GRAMMAR SOURCES (All 5 real documents + Importer + Export)
+// ============================================================
+function renderSources(el) {
+  el.innerHTML = `
+    <div class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="serif text-2xl font-semibold text-[#1F1E1D]">MY GRAMMAR SOURCES</h2>
+          <p class="text-xs text-[#6B655D]">5 uploaded reference documents are integrated with exact source attribution and page references.</p>
+        </div>
+        <div class="flex gap-2">
+          <button id="expJsonBtn" class="btn-ghost px-3 py-1.5 text-xs">Export JSON</button>
+          <button id="expTxtBtn" class="btn-ghost px-3 py-1.5 text-xs">Export TXT Report</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        ${UPLOADED_SOURCES.map(s => `
+          <div class="card p-4 space-y-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-bold text-sm text-[#1F1E1D]">${esc(s.title)}</h3>
+              <span class="badge bg-[#EFF5F0] text-[#3B6148]">Integrated</span>
+            </div>
+            <p class="text-[11px] font-mono text-[#756F66]">${esc(s.file)} · ${esc(s.pages)}</p>
+            <p class="text-xs text-[#4A4640]">${esc(s.highlights)}</p>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="card p-5 space-y-3">
+        <h3 class="serif font-semibold text-base text-[#1F1E1D]">Import Additional Notes or Lists (.txt / .csv / .json / Paste)</h3>
+        <p class="text-xs text-[#6B655D]">Format per line: <code>verb | pattern | Gerund/To-infinitive/Bare infinitive | Indonesian meaning | example sentence</code></p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <label class="border-2 border-dashed border-[#D5CEC0] rounded-xl p-6 flex flex-col items-center justify-center text-center cursor-pointer bg-[#FAF9F5] hover:bg-[#F3F1EC]">
+            <i data-lucide="upload-cloud" class="w-7 h-7 text-[#C96442] mb-2"></i>
+            <span class="text-xs font-semibold text-[#B35536]">Upload .txt / .csv / .json</span>
+            <input id="srcFile" type="file" accept=".txt,.csv,.json" class="hidden" />
+          </label>
+          <div class="space-y-2">
+            <textarea id="srcPaste" rows="4" placeholder="contemplate | contemplate + gerund | Gerund | mempertimbangkan mendalam | She contemplated moving abroad." class="w-full px-3 py-2 rounded-xl border border-[#D5CEC0] text-xs font-mono"></textarea>
+            <div class="flex gap-2">
+              <input id="srcName" type="text" value="Learner Notes" class="flex-1 px-3 py-1.5 rounded-lg border border-[#D5CEC0] text-xs" />
+              <button id="srcImportBtn" class="btn-primary px-4 py-1.5 text-xs">Extract &amp; Add</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  el.querySelector('#expJsonBtn').addEventListener('click', () => {
+    dl('nonfinite_mastery_export.json', JSON.stringify({ exportedAt:new Date().toISOString(), patterns:state.patterns, progress:state.progress, wrongQueue:state.wrongQueue }, null, 2), 'application/json');
+    toast('Exported JSON backup', 'ok');
+  });
+  el.querySelector('#expTxtBtn').addEventListener('click', () => {
+    const lines = [
+      'NONFINITE — GERUNDS & TO-INFINITIVES PROGRESS REPORT',
+      `Exported: ${new Date().toLocaleString()}`,
+      `Total Patterns: ${state.patterns.length}`,
+      `Unique Verbs: ${uniqueVerbCount()}`,
+      `Mastered: ${state.patterns.filter(p=>getProg(p.id).status==='Mastered').length}`,
+      `Active Wrong Queue: ${state.patterns.filter(p=>getProg(p.id).wrongActive).length}`,
+      '',
+      ...state.wrongQueue.slice(0,25).map(w=>`• ${w.pattern} — ${w.errorCat}`)
+    ];
+    dl('nonfinite_progress_report.txt', lines.join('\n'));
+    toast('Exported TXT report', 'ok');
+  });
+  el.querySelector('#srcImportBtn').addEventListener('click', () => {
+    const txt = el.querySelector('#srcPaste').value;
+    const src = el.querySelector('#srcName').value.trim() || 'Pasted source';
+    if (!txt.trim()) { toast('Paste at least one line first.', 'warn'); return; }
+    let added = 0;
+    txt.split(/\r?\n/).forEach(l => {
+      const s = l.trim(); if (!s) return;
+      const p = s.split('|').map(x=>x.trim());
+      if (!p[0]) return;
+      state.patterns.unshift(mk({
+        id:'imp-'+Date.now()+'-'+Math.random().toString(36).slice(2,5),
+        verb:p[0], pattern:p[1]||`${p[0]} + pattern`, category:p[2]||'Gerund',
+        meaningId:p[3]||'', example:p[4]||`Use "${p[0]}" accurately.`,
+        source:src, sourceType:'uploaded', level:2, group:(p[2]||'').toLowerCase().includes('to')?'to-infinitive':'gerund'
+      }));
+      added++;
+    });
+    saveState(); toast(`Imported ${added} new pattern(s) from "${src}".`, 'ok'); el.querySelector('#srcPaste').value='';
+  });
+  el.querySelector('#srcFile').addEventListener('change', e => {
+    const f = e.target.files?.[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      el.querySelector('#srcPaste').value = String(r.result||'').slice(0, 8000);
+      el.querySelector('#srcName').value = f.name;
+      toast(`Loaded ${f.name} — click Extract & Add to import.`);
+    };
+    r.readAsText(f);
+  });
+}
+
+// ============================================================
+// ADD / EDIT PATTERN MODAL
+// ============================================================
+function openPatternModal(existing, onDone) {
+  const p = existing || mk({ id:'new-'+Date.now(), verb:'', pattern:'', category:'Gerund', source:'Learner-created', sourceType:'learner' });
+  openModal(`
+    <form id="patForm" class="space-y-3 text-xs">
+      <div class="flex justify-between items-center">
+        <h3 class="serif text-xl font-semibold text-[#1F1E1D]">${existing?'Edit Pattern':'Create New Pattern'}</h3>
+        <button type="button" onclick="closeModal()" class="text-[#756F66]"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <label class="space-y-1"><span class="font-semibold">Target Verb / Expression</span><input name="verb" required value="${esc(p.verb)}" class="w-full px-3 py-2 rounded-lg border border-[#D5CEC0]" /></label>
+        <label class="space-y-1"><span class="font-semibold">Exact Pattern</span><input name="pattern" required value="${esc(p.pattern)}" placeholder="e.g., avoid + gerund" class="w-full px-3 py-2 rounded-lg border border-[#D5CEC0]" /></label>
+        <label class="space-y-1"><span class="font-semibold">Category</span>
+          <select name="category" class="w-full px-3 py-2 rounded-lg border border-[#D5CEC0] bg-white">
+            ${['Gerund','To-infinitive','Bare infinitive','Alternative'].map(c=>`<option ${p.category===c?'selected':''}>${c}</option>`).join('')}
+          </select>
+        </label>
+        <label class="space-y-1"><span class="font-semibold">Level</span>
+          <select name="level" class="w-full px-3 py-2 rounded-lg border border-[#D5CEC0] bg-white">
+            <option value="1" ${p.level===1?'selected':''}>Level 1 — Basic</option>
+            <option value="2" ${p.level===2?'selected':''}>Level 2 — Intermediate</option>
+            <option value="3" ${p.level===3?'selected':''}>Level 3 — Advanced</option>
+            <option value="4" ${p.level===4?'selected':''}>Level 4 — Super Advanced</option>
+            <option value="5" ${p.level===5?'selected':''}>Level 5 — IELTS</option>
+          </select>
+        </label>
+      </div>
+      <label class="block space-y-1"><span class="font-semibold">Indonesian Meaning</span><input name="meaningId" value="${esc(p.meaningId)}" class="w-full px-3 py-2 rounded-lg border border-[#D5CEC0]" /></label>
+      <label class="block space-y-1"><span class="font-semibold">Example Sentence</span><textarea name="example" rows="2" class="w-full px-3 py-2 rounded-lg border border-[#D5CEC0]">${esc(p.example)}</textarea></label>
+      <label class="block space-y-1"><span class="font-semibold">Explanation</span><input name="explanation" value="${esc(p.explanation)}" class="w-full px-3 py-2 rounded-lg border border-[#D5CEC0]" /></label>
+      <label class="block space-y-1"><span class="font-semibold">Source</span><input name="source" value="${esc(p.source)}" class="w-full px-3 py-2 rounded-lg border border-[#D5CEC0]" /></label>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeModal()" class="btn-ghost px-4 py-2">Cancel</button>
+        <button type="submit" class="btn-primary px-5 py-2">${existing?'Save Changes':'Add Pattern'}</button>
+      </div>
+    </form>
+  `);
+  document.getElementById('patForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const cat = fd.get('category');
+    const obj = {
+      verb:fd.get('verb').trim(), pattern:fd.get('pattern').trim(), category:cat,
+      level:Number(fd.get('level')), meaningId:fd.get('meaningId').trim(),
+      example:fd.get('example').trim(), explanation:fd.get('explanation').trim(),
+      source:fd.get('source').trim()||'Learner-created',
+      group: cat==='Gerund'?'gerund':(cat==='To-infinitive'?'to-infinitive':(cat==='Bare infinitive'?'bare-inf':'both-similar'))
+    };
+    if (existing) Object.assign(existing, obj);
+    else state.patterns.unshift(mk({ id:'lrn-'+Date.now(), sourceType:'learner', ...obj }));
+    saveState(); closeModal(); toast(existing?'Updated!':'Added!', 'ok'); if (onDone) onDone();
+  });
+}
+
+// ============================================================
+// INIT
+// ============================================================
+document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+  document.getElementById('sidebar').classList.add('open');
+  document.getElementById('sidebarBackdrop').classList.remove('hidden');
+});
+document.getElementById('closeSidebarBtn').addEventListener('click', () => {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarBackdrop').classList.add('hidden');
+});
+document.getElementById('sidebarBackdrop').addEventListener('click', () => {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarBackdrop').classList.add('hidden');
+});
+document.getElementById('mobileWrongBtn').addEventListener('click', () => navigate('wrong'));
+document.getElementById('sbExportBtn').addEventListener('click', () => {
+  dl('nonfinite_progress.json', JSON.stringify({ patterns:state.patterns, progress:state.progress, wrongQueue:state.wrongQueue }, null, 2), 'application/json');
+  toast('Exported JSON backup', 'ok');
+});
+document.getElementById('sbAddBtn').addEventListener('click', () => openPatternModal(null, () => navigate(currentView)));
+document.getElementById('modalOverlay').addEventListener('click', e => { if (e.target.id==='modalOverlay') closeModal(); });
+document.addEventListener('keydown', e => {
+  if (e.key==='Escape') closeModal();
+  if (currentView==='flashcards' && e.code==='Space' && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)) {
+    e.preventDefault(); const c = document.getElementById('fcCard'); if (c) { fcState.flipped=!fcState.flipped; c.classList.toggle('is-flipped', fcState.flipped); }
+  }
+});
+
+navigate('dashboard');
+</script>
+</body>
+</html>

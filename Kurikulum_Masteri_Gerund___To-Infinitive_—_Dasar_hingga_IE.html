@@ -1,0 +1,2918 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Kurikulum Masteri Gerund &amp; To-Infinitive — Dasar hingga IELTS Band 8+</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e6f0f3;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fbeae8;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared semantic tokens */
+      --positive: #2b6e52;
+      --positive-soft: #e3f0ea;
+      --warning: #785008;
+      --warning-soft: #f5e6c4;
+      --focus: #1f4e5f;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.5rem + 3vw, 3.625rem);
+      --headline-size: clamp(1.625rem, 1.25rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    a {
+      color: var(--secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    a:hover {
+      color: var(--on-surface);
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Header & Section Bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.1875rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0;
+      max-width: 68ch;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .subsection-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: var(--space-lg) 0 var(--space-sm);
+    }
+
+    .prose {
+      max-width: 68ch;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+
+    /* Crisp white figure cards */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card--compact {
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Warm stone callout / aside */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+    .aside-box--warning {
+      border-top-color: var(--tertiary);
+      background: var(--tertiary-soft);
+    }
+    .aside-box--positive {
+      border-top-color: var(--positive);
+      background: var(--positive-soft);
+    }
+    .aside-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs);
+      display: block;
+    }
+    .aside-box--warning .aside-label {
+      color: var(--tertiary);
+    }
+    .aside-box--positive .aside-label {
+      color: var(--positive);
+    }
+
+    /* Index numbers & tags */
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.04em;
+    }
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.18rem 0.48rem;
+      border-radius: var(--rounded);
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+    }
+    .tag--blue {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag--green {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    .tag--red {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    /* Progress & Navigation Matrix */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .stage-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .stage-nav-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      text-decoration: none;
+      color: var(--on-surface);
+      transition: border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+    }
+    .stage-nav-card:hover {
+      border-color: var(--outline);
+      transform: translateY(-2px);
+      color: var(--on-surface);
+    }
+    .stage-nav-title {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      line-height: 1.3;
+    }
+    .stage-nav-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .stage-nav-status {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--secondary);
+      margin-top: auto;
+      padding-top: var(--space-xs);
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: var(--card-border);
+      margin: var(--space-sm) 0;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      align-items: baseline;
+      margin-top: var(--space-sm);
+    }
+    .stat-item .stat-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.75rem;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .stat-item .stat-lbl {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Curriculum Section wrapper */
+    .stage-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-top: var(--space-lg);
+    }
+
+    /* Adaptive 2-col and card grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: stretch;
+    }
+
+    /* Editorial example typography */
+    .ex-en {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+    .ex-hl {
+      font-weight: 700;
+      color: var(--secondary);
+      text-decoration: underline;
+      text-decoration-color: var(--primary-container);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+    .ex-bad {
+      color: var(--error);
+      text-decoration: line-through;
+    }
+    .ex-good {
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .formula-code {
+      font-family: var(--font-label);
+      font-size: 0.85em;
+      background: var(--surface-container);
+      padding: 0.12rem 0.4rem;
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      display: inline-block;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Interactive Controls & Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    .btn--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+    .btn--secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn--secondary.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn--sm {
+      min-height: 38px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 220px;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .text-input, .select-input, .textarea-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+    .select-input {
+      padding-right: 2rem;
+    }
+    .textarea-input {
+      min-height: 88px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .text-input:focus-visible, .select-input:focus-visible, .textarea-input:focus-visible {
+      border-color: var(--secondary);
+    }
+
+    /* Interactive Lab Shell */
+    .lab-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .lab-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin: 0;
+    }
+    .lab-score-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+    }
+
+    /* Quiz items */
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-item {
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-prompt {
+      font-weight: 500;
+      margin: 0;
+    }
+    .quiz-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .quiz-opt-btn.is-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      font-size: 0.875rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      display: none;
+    }
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+    .quiz-feedback.is-ok {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    .quiz-feedback.is-err {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    /* Verb Explorer Grid */
+    .verb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .verb-card {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .verb-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .verb-word {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    /* Meaning Switcher */
+    .switcher-verbs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .contrast-stage {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .contrast-card {
+      padding: var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .contrast-card.is-highlighted {
+      border-color: var(--secondary);
+      background: var(--secondary-soft);
+    }
+
+    /* Syntax Analyzer */
+    .syntax-tokens {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+    }
+    .syn-chip {
+      display: inline-flex;
+      flex-direction: column;
+      padding: 0.35rem 0.6rem;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+    .syn-chip-word {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .syn-chip-role {
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    /* IELTS Band comparison */
+    .band-compare {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .band-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+    }
+    .band-box--6 {
+      background: var(--error-soft);
+      border-color: var(--error);
+    }
+    .band-box--8 {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+    }
+
+    /* Collapsible details */
+    details.inline-detail {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--card-border);
+    }
+    details.inline-detail summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      color: var(--secondary);
+    }
+    details.inline-detail[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+    }
+
+    /* SVG Diagram container */
+    .svg-diagram-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+
+    /* List styling */
+    ul.clean-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Footer */
+    .doc-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .overview-grid {
+        grid-template-columns: 1fr;
+      }
+      .figure-card, .lab-panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- ==================== HEADER / DOSSIER OVERVIEW ==================== -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">KURIKULUM MASTERI</span>
+          <span class="dossier-meta">SINTAKSIS NON-FINITE · CEFR A2–C1 · TARGET IELTS BAND 6.0–8.5+</span>
+        </div>
+        <span class="dossier-meta">5 TAHAP TERSTRUKTUR</span>
+      </div>
+
+      <h1 class="hero-title">Gerund &amp; To-Infinitive: Kurikulum Masteri hingga IELTS Band 8+</h1>
+      <p class="standfirst">
+        Menguasai gerund dan to-infinitive bukan sekadar menghafal daftar kata kerja—melainkan memahami bagaimana bahasa Inggris mengkodekan waktu, peran argumen, fokus pasif, dan kepadatan kalimat akademik.
+      </p>
+
+      <div class="overview-grid" style="margin-top: var(--space-lg);">
+        <div class="figure-card">
+          <div class="dossier-bar-left" style="justify-content: space-between; width: 100%; margin-bottom: var(--space-xs);">
+            <span class="index-num">PETA PROGRES KURIKULUM</span>
+            <span class="tag tag--blue" id="overall-level-badge">BELUM DIMULAI</span>
+          </div>
+          <div class="progress-bar-track" aria-label="Progres penguasaan kurikulum">
+            <div class="progress-bar-fill" id="overall-progress-fill"></div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-item">
+              <div class="stat-val" id="stat-total-score">0 / 38</div>
+              <div class="stat-lbl">Butir Latihan Benar</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-val" id="stat-stages-done">0 / 5</div>
+              <div class="stat-lbl">Tahap Diselesaikan</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-val" id="stat-drafts-count">0</div>
+              <div class="stat-lbl">Kalimat IELTS Disimpan</div>
+            </div>
+          </div>
+          <div class="control-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn--secondary btn--sm" id="btn-export-notes" onclick="exportStudyNotes()">Ekspor Catatan Belajar (.txt)</button>
+            <button type="button" class="btn btn--secondary btn--sm" id="btn-reset-progress" onclick="handleResetProgress(this)">Atur Ulang Progres</button>
+            <span class="dossier-meta" id="persistence-status">Progres tersimpan otomatis</span>
+          </div>
+        </div>
+
+        <div class="aside-box">
+          <span class="aside-label">INTI LOGIKA PEMBEDA</span>
+          <p style="margin: 0 0 var(--space-sm); font-size: 0.9375rem;">
+            <strong>Gerund (-ing)</strong> berorientasi pada realitas: aktivitas yang <em>sudah terjadi</em>, <em>sedang berlangsung</em>, <em>kebiasaan</em>, atau fungsi <em>benda/objek preposisi</em>.
+          </p>
+          <p style="margin: 0; font-size: 0.9375rem;">
+            <strong>To-Infinitive (to + V1)</strong> berorientasi pada proyeksi: aktivitas yang <em>akan datang</em>, <em>tujuan</em>, <em>rencana</em>, atau sesuatu yang <em>belum terlaksana</em>.
+          </p>
+        </div>
+      </div>
+
+      <nav class="stage-nav-grid" aria-label="Navigasi Tahap Kurikulum">
+        <a href="#tahap-1" class="stage-nav-card">
+          <span class="index-num">01 · BASIC</span>
+          <span class="stage-nav-title">Bentuk &amp; Fungsi Dasar</span>
+          <span class="stage-nav-sub">Subjek, objek, preposisi, participle, bare inf, S-V agreement</span>
+          <span class="stage-nav-status" id="nav-status-1">Lab 1: 0/8</span>
+        </a>
+        <a href="#tahap-2" class="stage-nav-card">
+          <span class="index-num">02 · INTERMEDIATE</span>
+          <span class="stage-nav-title">Pola Verba &amp; Seleksi</span>
+          <span class="stage-nav-sub">Verb patterns, Adj/Noun + to-inf, jebakan preposisi to, negatif</span>
+          <span class="stage-nav-status" id="nav-status-2">Lab 2: 0/8</span>
+        </a>
+        <a href="#tahap-3" class="stage-nav-card">
+          <span class="index-num">03 · ADVANCED</span>
+          <span class="stage-nav-title">Kontras Makna &amp; Aspek</span>
+          <span class="stage-nav-sub">Remember/stop/try/mean/go on, need doing, passive &amp; perfect</span>
+          <span class="stage-nav-status" id="nav-status-3">Lab 3: 0/8</span>
+        </a>
+        <a href="#tahap-4" class="stage-nav-card">
+          <span class="index-num">04 · SUPER ADVANCED</span>
+          <span class="stage-nav-title">Sintaksis Kompleks</span>
+          <span class="stage-nav-sub">PRO, possessive/for-phrase, extraposition, raising vs control</span>
+          <span class="stage-nav-status" id="nav-status-4">Lab 4: 0/6</span>
+        </a>
+        <a href="#tahap-5" class="stage-nav-card">
+          <span class="index-num">05 · IELTS BAND 6–8+</span>
+          <span class="stage-nav-title">Aplikasi Performa IELTS</span>
+          <span class="stage-nav-sub">Reading, Listening, Writing T1/T2, Speaking, Error Clinic</span>
+          <span class="stage-nav-status" id="nav-status-5">Lab 5: 0/8</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- ==================== TAHAP 1: BASIC ==================== -->
+    <section id="tahap-1" class="stage-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">TAHAP 01 · BASIC</span>
+          <span class="dossier-meta">FOUNDATION · CEFR A2–B1 · BENTUK &amp; FUNGSI FUNDAMENTAL</span>
+        </div>
+        <span class="index-num">8 KONSEP KUNCI</span>
+      </div>
+
+      <h2 class="section-title">1. Bentuk Dasar, Fungsi Sintaksis, dan Tiga Jebakan Pemula</h2>
+      <p class="prose">
+        Pada level fondasi, kesalahan paling sering muncul karena bentuk <span class="formula-code">V-ing</span> dan <span class="formula-code">V1</span> muncul dalam berbagai peran tata bahasa yang berbeda. Gerund dan to-infinitive termasuk kategori <em>verbal noun</em>—kata benda yang dibentuk dari kata kerja, namun tetap mempertahankan sifat verba seperti mengambil objek langsung (<em>gerund/infinitive complement</em>) dan dimodifikasi oleh kata keterangan (<em>adverb</em>).
+      </p>
+
+      <div class="card-grid">
+        <article class="figure-card">
+          <span class="index-num">01 · BENTUK GERUND</span>
+          <h3 class="subsection-title" style="margin-top: var(--space-xs);">Gerund: Verb + -ing sebagai Nomina</h3>
+          <p style="margin: 0 0 var(--space-sm);">
+            Gerund berfungsi persis seperti kata benda: dapat menduduki posisi <strong>Subject</strong>, <strong>Direct Object</strong>, <strong>Object of Preposition</strong>, atau <strong>Subject Complement</strong>, namun tetap bisa membawa objek dan adverb.
+          </p>
+          <ul class="clean-list">
+            <li><span class="ex-en"><span class="ex-hl">Swimming</span> is permitted in the lake.</span> <br><span class="dossier-meta">Subject of verb "is"</span></li>
+            <li><span class="ex-en">I hate <span class="ex-hl">running</span>.</span> <br><span class="dossier-meta">Direct object of transitive verb "hate"</span></li>
+            <li><span class="ex-en">I was accepted <span class="ex-hl">after learning</span> some Italian.</span> <br><span class="dossier-meta">Object of preposition "after"</span></li>
+            <li><span class="ex-en"><span class="ex-hl">Eating a cake quickly</span> is unhealthy.</span> <br><span class="dossier-meta">Gerund phrase + direct object + adverb</span></li>
+          </ul>
+        </article>
+
+        <article class="figure-card">
+          <span class="index-num">02 · BENTUK TO-INFINITIVE</span>
+          <h3 class="subsection-title" style="margin-top: var(--space-xs);">To-Infinitive: to + Base Verb</h3>
+          <p style="margin: 0 0 var(--space-sm);">
+            Dibentuk dengan <span class="formula-code">to + base verb (V1)</span>. Selain berfungsi sebagai <strong>Noun</strong> (subjek, objek, komplemen subjek), to-infinitive sering berfungsi sebagai <strong>Adverb of Purpose</strong> (menjawab <em>mengapa / in order to</em>).
+          </p>
+          <ul class="clean-list">
+            <li><span class="ex-en"><span class="ex-hl">To dance</span> was her passion.</span> <br><span class="dossier-meta">Subject (formal; bandingkan: Dancing was her passion)</span></li>
+            <li><span class="ex-en">He helped <span class="ex-hl">to build the roof</span>.</span> <br><span class="dossier-meta">Direct object dari "helped"</span></li>
+            <li><span class="ex-en">The goal is <span class="ex-hl">to relax</span> when wearing a leash.</span> <br><span class="dossier-meta">Subject complement setelah linking verb "is"</span></li>
+            <li><span class="ex-en">He opened the box <span class="ex-hl">to reveal</span> a bullfrog.</span> <br><span class="dossier-meta">Adverbial purpose (= in order to reveal)</span></li>
+          </ul>
+        </article>
+
+        <article class="figure-card">
+          <span class="index-num">03 · OBJEK PREPOSISI</span>
+          <h3 class="subsection-title" style="margin-top: var(--space-xs);">Aturan Mutlak: Gerund Setelah Preposisi</h3>
+          <p style="margin: 0 0 var(--space-sm);">
+            Bila kata kerja diletakkan tepat setelah preposisi (<span class="formula-code">in, of, without, by, upon, for, after, before</span>), bentuk yang wajib dipakai adalah <strong>Gerund</strong>, bukan to-infinitive atau kata kerja dasar.
+          </p>
+          <ul class="clean-list">
+            <li><span class="ex-en">I got a band 7 <span class="ex-hl">by studying</span> very hard.</span></li>
+            <li><span class="ex-en">I passed my exams <span class="ex-hl">without trying</span> too hard.</span></li>
+            <li><span class="ex-en">He came here <span class="ex-hl">to study</span> English.</span> <br><span class="ex-bad">for studying</span> <span class="dossier-meta">Jangan pakai "for + -ing" untuk tujuan aksi seseorang!</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Kontras Fundamental: Gerund vs Present Participle & To-Inf vs Bare Inf -->
+      <div class="split-grid">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th colspan="3">Pembeda Kritis 1: Gerund vs. Present Participle (Sama-sama -ing)</th>
+              </tr>
+              <tr>
+                <th>Aspek</th>
+                <th>Gerund (-ing)</th>
+                <th>Present Participle (-ing)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Kelas Kata</strong></td>
+                <td>Berfungsi sebagai <strong>Noun</strong> (kata benda).</td>
+                <td>Berfungsi sebagai <strong>Adjective</strong> atau pembentuk <strong>Verb Tense</strong> (bersama auxiliary <em>be</em>).</td>
+              </tr>
+              <tr>
+                <td><strong>Uji Substitusi</strong></td>
+                <td>Dapat diganti dengan <em>it / something</em>.</td>
+                <td>Tidak dapat diganti dengan <em>it</em>; menerangkan nomina atau menyatakan aksi berlangsung.</td>
+              </tr>
+              <tr>
+                <td><strong>Contoh Kunci</strong></td>
+                <td><span class="ex-en"><strong>Swimming</strong> is good.</span><br><span class="ex-en">a brush for <strong>painting</strong></span></td>
+                <td><span class="ex-en">a <strong>running</strong> water</span> (Adj)<br><span class="ex-en">The woman <strong>standing</strong> over there</span> (Reduced Adj)<br><span class="ex-en">She <strong>was watching</strong> TV.</span> (Past Continuous)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th colspan="3">Pembeda Kritis 2: To-Infinitive vs. Bare Infinitive (Tanpa to)</th>
+              </tr>
+              <tr>
+                <th>Kondisi</th>
+                <th>Pola Bare Infinitive</th>
+                <th>Contoh &amp; Catatan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Modal Verbs</strong></td>
+                <td><span class="formula-code">can/must/should/will + V1</span></td>
+                <td><span class="ex-en">I can't <strong>lend</strong> you any money.</span></td>
+              </tr>
+              <tr>
+                <td><strong>Causative Aktif</strong></td>
+                <td><span class="formula-code">make / let / have + O + V1</span></td>
+                <td><span class="ex-en">He made me <strong>feel</strong> bad. / The teacher let us <strong>leave</strong> early.</span><br><span class="dossier-meta">Catatan Pasif: He was made <strong>to sign</strong> (memakai to!).</span></td>
+              </tr>
+              <tr>
+                <td><strong>Verb of Perception</strong></td>
+                <td><span class="formula-code">see/hear/notice + O + V1</span></td>
+                <td><span class="ex-en">I saw them <strong>kiss</strong>.</span> (aksi singkat &amp; selesai utuh)<br><span class="dossier-meta">Bandingkan: saw them <strong>kissing</strong> (aksi sedang berlangsung).</span></td>
+              </tr>
+              <tr>
+                <td><strong>Idiom &amp; Do-Support</strong></td>
+                <td><span class="formula-code">had better / would rather + V1</span></td>
+                <td><span class="ex-en">I'd rather <strong>go</strong> out another day. / Did she <strong>arrive</strong>?</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="aside-box aside-box--warning">
+        <span class="aside-label">ATURAN EMAS SUBJECT–VERB AGREEMENT (KESALAHAN PALING UMUM DI IELTS)</span>
+        <p style="margin: 0 0 var(--space-xs);">
+          Ketika sebuah <strong>gerund phrase</strong>, <strong>to-infinitive phrase</strong>, atau <strong>noun clause</strong> berfungsi sebagai subjek kalimat, kata kerja utamanya <strong>WAJIB berbentuk tunggal (singular verb)</strong>—meskipun di dalam frasa gerund tersebut terdapat kata benda jamak!
+        </p>
+        <p style="margin: 0;" class="ex-en">
+          <span class="ex-bad">Working fewer hours mean having more time.</span> &rarr;
+          <span class="ex-good">Working fewer hours <u>means</u> having more time for family.</span>
+          <br>
+          <span class="ex-good">Reducing carbon emissions <u>requires</u> cooperation between countries.</span>
+        </p>
+      </div>
+
+      <!-- Lab 1 -->
+      <div class="lab-panel" id="lab-1">
+        <div class="lab-header">
+          <div>
+            <span class="index-num">LABORATORIUM INTERAKTIF 01</span>
+            <h3 class="lab-title">Uji Diagnostik Bentuk &amp; Fungsi Dasar</h3>
+          </div>
+          <span class="lab-score-pill" id="lab1-score">Skor: 0 / 8</span>
+        </div>
+        <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+          Tentukan klasifikasi atau bentuk tata bahasa yang tepat untuk setiap kalimat berikut. Klik satu opsi untuk melihat analisis sintaksisnya.
+        </p>
+        <div class="quiz-list" id="lab1-container"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAHAP 2: INTERMEDIATE ==================== -->
+    <section id="tahap-2" class="stage-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">TAHAP 02 · INTERMEDIATE</span>
+          <span class="dossier-meta">PATTERN MASTERY · CEFR B1–B2 · SELEKSI KATA KERJA &amp; PREPOSISI</span>
+        </div>
+        <span class="index-num">10 POLA INTI</span>
+      </div>
+
+      <h2 class="section-title">2. Peta Pola Verba, Komplemen Adjektiva/Nomina, dan Jebakan Preposisi</h2>
+      <p class="prose">
+        Saat dua kata kerja berurutan, kata kerja kedua tunduk pada pola verba pertama (<span class="formula-code">V1 + V2</span>). Menguasai seleksi antara <em>gerund</em>, <em>to-infinitive</em>, dan konstruksi berobjek (<span class="formula-code">V + O + to-inf</span>) adalah pembeda utama antara penulis Band 5.5 dan Band 7.0.
+      </p>
+
+      <div class="card-grid">
+        <div class="figure-card">
+          <span class="index-num">01 · VERB + GERUND</span>
+          <h3 class="subsection-title" style="margin-top: var(--space-xs);">Kelompok Verba Berorientasi Proses/Fakta</h3>
+          <p style="margin: 0 0 var(--space-sm); font-size: 0.9375rem;">
+            Verba inti: <span class="formula-code">enjoy, avoid, consider, suggest, admit, deny</span>, serta <span class="formula-code">finish, quit (give up), postpone (put off), keep, mind, risk, practice, appreciate, delay, mention</span>.
+          </p>
+          <p class="ex-en" style="margin: 0;">Governments should consider <span class="ex-hl">raising</span> taxes. / He denied <span class="ex-hl">stealing</span> the money.</p>
+        </div>
+
+        <div class="figure-card">
+          <span class="index-num">02 · VERB + TO-INFINITIVE</span>
+          <h3 class="subsection-title" style="margin-top: var(--space-xs);">Kelompok Verba Berorientasi Tujuan/Rencana</h3>
+          <p style="margin: 0 0 var(--space-sm); font-size: 0.9375rem;">
+            Verba inti: <span class="formula-code">decide, hope, plan, afford, refuse, promise</span>, serta <span class="formula-code">agree, fail, manage, want, need, expect, pretend, seem, appear, claim, tend</span>.
+          </p>
+          <p class="ex-en" style="margin: 0;">They refused <span class="ex-hl">to accept</span> responsibility. / She managed <span class="ex-hl">to finish</span> early.</p>
+        </div>
+
+        <div class="figure-card">
+          <span class="index-num">03 · VERB + OBJECT + TO-INF</span>
+          <h3 class="subsection-title" style="margin-top: var(--space-xs);">Verba Pengaruh, Izin, &amp; Perintah</h3>
+          <p style="margin: 0 0 var(--space-sm); font-size: 0.9375rem;">
+            Verba inti: <span class="formula-code">allow, encourage, expect, persuade</span>, plus <span class="formula-code">advise, ask, enable, force, instruct, invite, order, remind, teach, tell, urge, warn</span>.
+          </p>
+          <p class="ex-en" style="margin: 0;">Technology enables people <span class="ex-hl">to work</span> from home. / He advised me <span class="ex-hl">not to take</span> the job.</p>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div class="figure-card">
+          <span class="index-num">04 · ADJECTIVE &amp; NOUN + TO-INFINITIVE</span>
+          <h3 class="subsection-title" style="margin-top: var(--space-xs);">Pola Adjektiva &amp; Nomina</h3>
+          <ul class="clean-list">
+            <li><strong>Adjective + to-infinitive:</strong> menyatakan sikap/perasaan atau batas derajat (<span class="formula-code">too/enough</span>). <br><span class="ex-en">I'm glad <span class="ex-hl">to know</span> you are ok. / He is too upset <span class="ex-hl">to talk</span> right now.</span></li>
+            <li><strong>Noun + to-infinitive:</strong> nomina dari verba rencana/saran, quantifier, atau superlative/ordinal. <br><span class="ex-en">He followed his father's advice <span class="ex-hl">to stay</span> calm. / I was the first <span class="ex-hl">to arrive</span>.</span></li>
+            <li><strong>Bentuk Negatif (<span class="formula-code">not</span> selalu di depan):</strong> <br><span class="ex-en">She promised <span class="ex-hl">not to share</span> our data. / Consider <span class="ex-hl">not going</span>.</span></li>
+          </ul>
+        </div>
+
+        <div class="figure-card">
+          <span class="index-num">05 · PREPOSITION + GERUND</span>
+          <h3 class="subsection-title" style="margin-top: var(--space-xs);">Tiga Konstruksi Preposisi + Gerund</h3>
+          <ul class="clean-list">
+            <li><strong>Adjective + Prep + Gerund:</strong> <span class="formula-code">interested in, capable of, accustomed to, afraid of, tired of, committed to, opposed to, good at</span>. <br><span class="ex-en">I am proficient at <span class="ex-hl">typing</span>.</span></li>
+            <li><strong>Noun + Prep + Gerund:</strong> <span class="formula-code">advantage of, excuse for, difficulty (in), reason for, chance of</span>. <br><span class="ex-en">There are many advantages of <span class="ex-hl">taking</span> a sabbatical.</span></li>
+            <li><strong>Verb + Prep + Gerund:</strong> <span class="formula-code">apologize for, insist on, succeed in, look forward to, prevent X from, accuse X of</span>. <br><span class="ex-en">High fees prevent students from <span class="ex-hl">studying</span>.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="aside-box aside-box--warning">
+        <span class="aside-label">WASPADA: JEBAKAN KATA "TO" SEBAGAI PREPOSISI</span>
+        <p style="margin: 0 0 var(--space-xs);">
+          Kata <span class="formula-code">to</span> tidak selalu penanda infinitive! Dalam frasa tetap berikut, <span class="formula-code">to</span> adalah <strong>preposisi</strong> sehingga wajib diikuti <strong>Noun atau Gerund (-ing)</strong>:
+        </p>
+        <p style="margin: 0;" class="ex-en">
+          <span class="ex-bad">I look forward to see you.</span> &rarr; <span class="ex-good">I look forward to <u>seeing</u> you.</span><br>
+          <span class="ex-good">Cars contribute to <u>polluting</u> the air.</span> &nbsp;|&nbsp;
+          <span class="ex-good">The firm is committed to <u>improving</u> safety.</span> &nbsp;|&nbsp;
+          <span class="ex-good">I am used to <u>waking</u> up early.</span> &nbsp;|&nbsp;
+          <span class="ex-good">In addition to <u>providing</u> training...</span>
+        </p>
+      </div>
+
+      <!-- Lab 2: Pattern Explorer + Drill -->
+      <div class="lab-panel" id="lab-2">
+        <div class="lab-header">
+          <div>
+            <span class="index-num">LABORATORIUM INTERAKTIF 02</span>
+            <h3 class="lab-title">Eksplorator Pola Verba &amp; Seleksi Kontekstual</h3>
+          </div>
+          <span class="lab-score-pill" id="lab2-score">Skor Drill: 0 / 8</span>
+        </div>
+
+        <div class="control-row">
+          <div class="field-group">
+            <label for="verb-filter-cat" class="field-label">Filter Kategori Pola</label>
+            <select id="verb-filter-cat" class="select-input" onchange="renderVerbExplorer()">
+              <option value="all">Semua Kategori (24 Pola Inti)</option>
+              <option value="v_ger">Verb + Gerund (-ing)</option>
+              <option value="v_inf">Verb + To-Infinitive</option>
+              <option value="v_obj_inf">Verb + Object + To-Infinitive</option>
+              <option value="prep_ger">Adj / Noun / Verb + Preposition + Gerund</option>
+              <option value="to_prep">Jebakan "to" sebagai Preposisi (+ -ing)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="verb-search-input" class="field-label">Cari Kata Kerja / Frasa</label>
+            <input type="text" id="verb-search-input" class="text-input" placeholder="Misal: suggest, persuade, look forward..." oninput="renderVerbExplorer()">
+          </div>
+        </div>
+
+        <div class="verb-grid" id="verb-explorer-grid"></div>
+
+        <details class="inline-detail" open>
+          <summary>Latihan Seleksi Pola Verba, Preposisi, dan Bentuk Negatif (8 Butir)</summary>
+          <div class="quiz-list" id="lab2-container"></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ==================== TAHAP 3: ADVANCED ==================== -->
+    <section id="tahap-3" class="stage-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">TAHAP 03 · ADVANCED</span>
+          <span class="dossier-meta">MEANING DISTINCTION · CEFR B2–C1 · KONTRAS MAKNA, PASIF &amp; PERFEK</span>
+        </div>
+        <span class="index-num">SAKELAR MAKNA &amp; 4 ASPEK</span>
+      </div>
+
+      <h2 class="section-title">3. Pergeseran Makna (-ing vs. to) serta Bentuk Pasif dan Perfek</h2>
+      <p class="prose">
+        Sebagian kata kerja dapat diikuti oleh <em>gerund</em> maupun <em>to-infinitive</em>. Kelompok <strong>Tanpa Perbedaan Makna</strong> (<span class="formula-code">begin, start, continue, like, love, hate, prefer, can't stand</span>) mengizinkan keduanya secara bergantian—kecuali bila verba utamanya berbentuk progresif (<span class="ex-en">It was beginning <strong>to rain</strong></span>, hindari <em>beginning raining</em>). Namun pada delapan verba kunci di bawah ini, pilihan bentuk <strong>mengubah makna kalimat secara radikal</strong>.
+      </p>
+
+      <!-- Lab 3A: Interactive Meaning-Shift Switcher -->
+      <div class="lab-panel">
+        <div class="lab-header">
+          <div>
+            <span class="index-num">LABORATORIUM INTERAKTIF 03A</span>
+            <h3 class="lab-title">Sakelar Kontras Makna (Meaning-Shift Switcher)</h3>
+          </div>
+          <span class="tag tag--blue">PILIH VERBA &amp; BANDINGKAN</span>
+        </div>
+
+        <div class="switcher-verbs" id="meaning-verb-buttons"></div>
+
+        <div class="contrast-stage" id="meaning-contrast-stage"></div>
+      </div>
+
+      <h3 class="subsection-title">Matriks 4-Kuadran: Bentuk Kompleks (Simple vs. Perfect × Active vs. Passive)</h3>
+      <p class="prose">
+        Untuk menyatakan bahwa aksi non-finite terjadi <strong>lebih dulu</strong> daripada kata kerja utama (<em>Perfect</em>), atau bahwa subjek <strong>dikenai tindakan</strong> (<em>Passive</em>), bahasa Inggris menggabungkan penanda aspek <span class="formula-code">have + V3</span> dan <span class="formula-code">be + V3</span>.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Aspek &amp; Diatesis</th>
+              <th>Pola Gerund</th>
+              <th>Contoh Gerund (Akademik / Ujian)</th>
+              <th>Pola Infinitive</th>
+              <th>Contoh Infinitive (Akademik / Ujian)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Simple Active</strong><br><span class="dossier-meta">Waktu bersamaan / umum</span></td>
+              <td><span class="formula-code">V-ing</span></td>
+              <td class="ex-en">I enjoy <strong>reading</strong>.<br>He denied <strong>stealing</strong> the money.</td>
+              <td><span class="formula-code">to + V1</span></td>
+              <td class="ex-en">I'm glad <strong>to work</strong> here. (= now)<br>He offered <strong>to help</strong> us.</td>
+            </tr>
+            <tr>
+              <td><strong>Simple Passive</strong><br><span class="dossier-meta">Dikenai aksi bersamaan</span></td>
+              <td><span class="formula-code">being + V3</span></td>
+              <td class="ex-en">He hates <strong>being lied</strong> to.<br>We were afraid of <strong>being seen</strong> together.</td>
+              <td><span class="formula-code">to be + V3</span></td>
+              <td class="ex-en">I would like <strong>to be loved</strong>.<br>He is too young <strong>to be allowed</strong> here.</td>
+            </tr>
+            <tr>
+              <td><strong>Perfect Active</strong><br><span class="dossier-meta">Aksi selesai lebih dulu</span></td>
+              <td><span class="formula-code">having + V3</span></td>
+              <td class="ex-en">She apologized for <strong>having broken</strong> the vase.<br>He apologized for <strong>having hacked</strong> the account.</td>
+              <td><span class="formula-code">to have + V3</span></td>
+              <td class="ex-en">I'm glad <strong>to have worked</strong> here. (= in the past)<br>I'd love <strong>to have seen</strong> last night's show.</td>
+            </tr>
+            <tr>
+              <td><strong>Perfect Passive</strong><br><span class="dossier-meta">Pasif &amp; selesai lebih dulu</span></td>
+              <td><span class="formula-code">having been + V3</span></td>
+              <td class="ex-en">He denied <strong>having been told</strong> the news.<br>He denied <strong>having been offered</strong> money.</td>
+              <td><span class="formula-code">to have been + V3</span></td>
+              <td class="ex-en">The portrait is thought <strong>to have been painted</strong> in 1595.<br>Nadia is fortunate <strong>to have been given</strong> a grant.</td>
+            </tr>
+            <tr>
+              <td><strong>Continuous Infinitive</strong><br><span class="dossier-meta">Sedang berlangsung saat itu</span></td>
+              <td>—</td>
+              <td class="dossier-meta">Tidak ada bentuk <em>*being doing</em>!</td>
+              <td><span class="formula-code">to be + V-ing</span></td>
+              <td class="ex-en">I'm glad <strong>to be spending</strong> this weekend with you.<br>You are not supposed <strong>to be doing</strong> this now.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="aside-box">
+        <span class="aside-label">PERUBAHAN KONTEKS SINTAKTIS (CONTEXT SHIFTS)</span>
+        <ul class="clean-list">
+          <li><strong>Aktif Bare Infinitive &rarr; Pasif To-Infinitive:</strong> <span class="ex-en">He made me <strong>feel</strong> bad</span> (tanpa <em>to</em>) berubah menjadi <span class="ex-en">He was made <strong>to sign</strong> the documents</span> (wajib memakai <em>to</em>).</li>
+          <li><strong>Korespondensi Makna Pasif:</strong> Pada verba fase (<span class="formula-code">begin, start, continue, appear, seem, tend</span>), bentuk pasif tetap sepadan: <span class="ex-en">Supermarkets started to sell fresh pasta</span> &harr; <span class="ex-en">Fresh pasta started to be sold</span>. Namun pada verba hasrat (<span class="formula-code">want, agree, hope, refuse</span>), pasif mengubah subjek semantisnya: <span class="ex-en">Petra wanted to help me</span> &ne; <span class="ex-en">I wanted to be helped by Petra</span>.</li>
+          <li><strong>Passive Reporting Verbs:</strong> Gunakan <span class="formula-code">to + V1</span> untuk fakta kini, dan <span class="formula-code">to have + V3</span> / <span class="formula-code">to have been + V3</span> untuk kejadian masa lalu (<span class="ex-en">Charles Darwin is widely reported <strong>to have worked</strong> for four hours a day</span>).</li>
+        </ul>
+      </div>
+
+      <!-- Lab 3B -->
+      <div class="lab-panel" id="lab-3">
+        <div class="lab-header">
+          <div>
+            <span class="index-num">LABORATORIUM INTERAKTIF 03B</span>
+            <h3 class="lab-title">Klinik Kontras Makna, Pasif &amp; Perfect Aspect</h3>
+          </div>
+          <span class="lab-score-pill" id="lab3-score">Skor: 0 / 8</span>
+        </div>
+        <div class="quiz-list" id="lab3-container"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAHAP 4: SUPER ADVANCED ==================== -->
+    <section id="tahap-4" class="stage-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">TAHAP 04 · SUPER ADVANCED</span>
+          <span class="dossier-meta">STRUCTURAL MASTERY · CEFR C1–C2 · SINTAKSIS NON-FINITE &amp; KONTROL ARGUMEN</span>
+        </div>
+        <span class="index-num">ARSITEKTUR KLAUSA</span>
+      </div>
+
+      <h2 class="section-title">4. Klausa Non-Finite, Subjek Tersirat, Extraposition, dan Raising vs. Control</h2>
+      <p class="prose">
+        Pada tingkat lanjutan (C1–C2), gerund dan to-infinitive bukan lagi sekadar kata tunggal, melainkan <strong>klausa non-finite</strong> (klausa tanpa penanda kala/<em>tense</em>) yang tetap memiliki struktur argumen lengkap. Tantangan utamanya adalah melacak <em>siapa pelaku aksi di dalam klausa non-finite</em>, memberi subjek eksplisit bila berbeda, dan mereduksi klausa tanpa menciptakan kalimat rancu (<em>dangling modifier</em>).
+      </p>
+
+      <div class="card-grid">
+        <div class="figure-card">
+          <span class="index-num">01 · SUBJEK EKSPLISIT GERUND</span>
+          <h3 class="subsection-title" style="margin-top: var(--space-xs);">Possessive Determiner vs. Object Pronoun</h3>
+          <p style="margin: 0 0 var(--space-sm); font-size: 0.9375rem;">
+            Bila pelaku gerund berbeda dari subjek utama, ada dua pilihan register:
+          </p>
+          <ul class="clean-list">
+            <li><strong>Formal / Akademik (Possessive + Gerund):</strong> <br><span class="ex-en">I don't understand <span class="ex-hl">his leaving</span> school.</span><br><span class="ex-en">I appreciate <span class="ex-hl">your helping</span> me.</span></li>
+            <li><strong>Komunikatif / Umum (Object Pronoun + Gerund):</strong> <br><span class="ex-en">They kept <span class="ex-hl">me waiting</span>.</span><br><span class="ex-en">Be cool, or you risk <span class="ex-hl">them losing</span> interest.</span></li>
+          </ul>
+        </div>
+
+        <div class="figure-card">
+          <span class="index-num">02 · SUBJEK EKSPLISIT INFINITIVE</span>
+          <h3 class="subsection-title" style="margin-top: var(--space-xs);">For + Noun/Pronoun + To-Infinitive</h3>
+          <p style="margin: 0 0 var(--space-sm); font-size: 0.9375rem;">
+            Untuk menandai pelaku spesifik pada klausa to-infinitive (termasuk setelah adjektiva, nomina tujuan, atau verba seperti <em>wait/arrange/plan</em>), gunakan konstruksi <span class="formula-code">for + NP + to-inf</span>:
+          </p>
+          <ul class="clean-list">
+            <li><span class="ex-en">The purpose is <span class="ex-hl">for the students to practice</span> listening.</span></li>
+            <li><span class="ex-en">I was waiting <span class="ex-hl">for him to say</span> sorry.</span></li>
+            <li><span class="ex-en">It is essential <span class="ex-hl">for governments to fund</span> training.</span></li>
+          </ul>
+        </div>
+
+        <div class="figure-card">
+          <span class="index-num">03 · EXTRAPOSITION</span>
+          <h3 class="subsection-title" style="margin-top: var(--space-xs);">Anticipatory "It" (Prinsip End-Weight)</h3>
+          <p style="margin: 0 0 var(--space-sm); font-size: 0.9375rem;">
+            Bahasa Inggris akademik menghindari subjek infinitive yang terlalu panjang di awal kalimat dengan memindahkannya ke belakang dan menaruh <em>dummy</em> <span class="formula-code">It</span> di depan:
+          </p>
+          <ul class="clean-list">
+            <li><span class="ex-en"><span class="ex-hl">It</span> is important <span class="ex-hl">to understand</span> verb complementation.</span></li>
+            <li><span class="ex-en"><span class="ex-hl">It</span> took us ages <span class="ex-hl">to find</span> the hotel.</span></li>
+            <li><span class="dossier-meta">Bandingkan: "Learning a language is hard" (gerund alami di depan) vs "It is hard to learn a language" (extraposition paling idiomatik).</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Schematic SVG: Raising vs Control -->
+      <div class="svg-diagram-box">
+        <span class="index-num">DIAGRAM SINTAKSIS · RAISING VS. CONTROL &amp; UNDERSTOOD SUBJECT (PRO)</span>
+        <h3 class="subsection-title" style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Siapa yang Mengendalikan Pelaku Klausa Non-Finite?</h3>
+        <svg viewBox="0 0 860 250" width="100%" style="max-width: 860px; height: auto; display: block;" role="img" aria-label="Diagram perbandingan Subject Control, Object Control, dan Subject-to-Subject Raising">
+          <!-- Column 1: Subject Control -->
+          <rect x="8" y="10" width="268" height="228" rx="6" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5" />
+          <text x="24" y="36" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="600">01. SUBJECT CONTROL</text>
+          <text x="24" y="62" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="16" font-weight="600">She promised [PRO to stay].</text>
+          <path d="M 38 72 C 38 106, 152 106, 152 72" fill="none" stroke="var(--data-1)" stroke-width="2" stroke-dasharray="4 3" />
+          <text x="24" y="124" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12">• "She" adalah pelaku janji SEKALIGUS</text>
+          <text x="24" y="142" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12">  pelaku aksi "to stay" (PRO = She).</text>
+          <text x="24" y="170" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11">Verba: promise, hope, decide, refuse</text>
+          <text x="24" y="192" fill="var(--tertiary)" font-family="var(--font-body)" font-size="12" font-weight="600">Pasif tidak berpadanan makna.</text>
+
+          <!-- Column 2: Object Control -->
+          <rect x="296" y="10" width="268" height="228" rx="6" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5" />
+          <text x="312" y="36" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="600">02. OBJECT CONTROL</text>
+          <text x="312" y="62" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="16" font-weight="600">They forced him [PRO to tell].</text>
+          <path d="M 412 72 C 412 106, 468 106, 468 72" fill="none" stroke="var(--data-3)" stroke-width="2" />
+          <text x="312" y="124" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12">• "him" adalah penerima paksaan</text>
+          <text x="312" y="142" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12">  SEKALIGUS pelaku "to tell" (PRO = him).</text>
+          <text x="312" y="170" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11">Verba: persuade, advise, force, enable</text>
+          <text x="312" y="192" fill="var(--positive)" font-family="var(--font-body)" font-size="12" font-weight="600">Cth: enables families to prepare.</text>
+
+          <!-- Column 3: Raising -->
+          <rect x="584" y="10" width="268" height="228" rx="6" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5" />
+          <text x="600" y="36" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11" font-weight="600">03. RAISING (S-to-S / ECM)</text>
+          <text x="600" y="62" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="15.5" font-weight="600">Changes are expected to be made.</text>
+          <path d="M 628 72 C 628 108, 775 108, 775 72" fill="none" stroke="var(--data-2)" stroke-width="2" />
+          <text x="600" y="124" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12">• Subjek "Changes" naik dari klausa</text>
+          <text x="600" y="142" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12">  bawahan; verba "seem/expect" menilai</text>
+          <text x="600" y="160" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12">  seluruh proposisi, bukan objeknya.</text>
+          <text x="600" y="186" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11">Verba: seem, appear, tend, expect, believe</text>
+          <text x="600" y="208" fill="var(--tertiary)" font-family="var(--font-body)" font-size="12" font-weight="600">Bisa pasif ganda &amp; dummy "It seems..."</text>
+        </svg>
+      </div>
+
+      <div class="split-grid">
+        <div class="figure-card">
+          <span class="index-num">04 · REDUCED CLAUSES &amp; ATTACHMENT</span>
+          <h3 class="subsection-title" style="margin-top: var(--space-xs);">Reduksi Klausa &amp; Bahaya Dangling Modifier</h3>
+          <ul class="clean-list">
+            <li><strong>Reduced Adjective Clause:</strong> Hanya sah bila <em>relative pronoun</em> berfungsi sebagai subjek. <br><span class="ex-en">The woman <em>who is standing</em> over there &rarr; The woman <span class="ex-hl">standing</span> over there.</span><br><span class="ex-bad">The man meeting me yesterday...</span> (Salah jika asalnya <em>The man that I just met</em>, karena <em>that</em> bukan subjek!).</li>
+            <li><strong>Reduced Adverb Clause:</strong> <span class="ex-en"><span class="ex-hl">Feeling tired</span>, she went to bed.</span> (= Because she felt tired) | <span class="ex-en"><span class="ex-hl">Shocked by the news</span>, he couldn't speak.</span> (Pasif) | <span class="ex-en"><span class="ex-hl">Having finished</span> his homework, Harry played games.</span> (Urutan waktu lebih dulu).</li>
+            <li><strong>Aturan Attachment (Hindari Dangling!):</strong> Subjek implisit frasa partisipial di awal kalimat <strong>wajib identik</strong> dengan subjek klausa utama! <br><span class="ex-bad">Walking along the river, a boat was noticed.</span> &rarr; <span class="ex-good">Walking along the river, <u>she</u> noticed a boat.</span></li>
+          </ul>
+        </div>
+
+        <div class="figure-card">
+          <span class="index-num">05 · ARGUMENT STRUCTURE &amp; ACADEMIC WRITING</span>
+          <h3 class="subsection-title" style="margin-top: var(--space-xs);">Komplementasi Verba &amp; Klausa Partisipial Hasil</h3>
+          <ul class="clean-list">
+            <li><strong>Kerangka Argumen Lengkap (Verb + X + Prep + Y):</strong> <span class="formula-code">provide X with Y</span>, <span class="formula-code">prevent/discourage X from -ing</span>, <span class="formula-code">attribute X to Y</span>, <span class="formula-code">expose X to Y</span>, <span class="formula-code">limit X to Y</span>.</li>
+            <li><strong>Wajib Menjaga "that" di Tulisan Akademik:</strong> Dalam lisan boleh dihilangkan, namun dalam IELTS Writing pertahankan <span class="formula-code">that</span> untuk kejelasan argumen: <span class="ex-en">I believe <strong>that</strong> experimentation on animals is unethical.</span></li>
+            <li><strong>Gerund-Participial Result Clauses (Band 8+):</strong> <br><span class="ex-en">Many countries are investing in solar power, <span class="ex-hl">reducing</span> their dependence on oil.</span><br><span class="ex-en"><span class="ex-hl">Faced with rising costs</span>, many families have cut their spending.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Lab 4: Syntax & Argument Analyzer + C1 Quiz -->
+      <div class="lab-panel" id="lab-4">
+        <div class="lab-header">
+          <div>
+            <span class="index-num">LABORATORIUM INTERAKTIF 04</span>
+            <h3 class="lab-title">Pembedah Sintaksis Non-Finite &amp; Uji Kontrol Klausa (C1–C2)</h3>
+          </div>
+          <span class="lab-score-pill" id="lab4-score">Skor: 0 / 6</span>
+        </div>
+
+        <div class="control-row">
+          <div class="field-group">
+            <label for="syntax-sample-select" class="field-label">Pilih Kalimat Kompleks untuk Dibedah</label>
+            <select id="syntax-sample-select" class="select-input" onchange="renderSyntaxAnalyzer()">
+              <option value="0">01. Changes to the taxation system are expected to be proposed.</option>
+              <option value="1">02. It is essential for governments to fund worker retraining.</option>
+              <option value="2">03. Having lost their jobs, many workers moved to the cities.</option>
+              <option value="3">04. I do not understand his leaving school before graduation.</option>
+              <option value="4">05. Many countries invest in solar power, reducing oil dependence.</option>
+              <option value="5">06. High tuition fees prevent many students from studying abroad.</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="syntax-analyzer-output"></div>
+
+        <details class="inline-detail" open>
+          <summary>Uji Sintaksis C1–C2: Raising, Control, Extraposition &amp; Attachment (6 Butir)</summary>
+          <div class="quiz-list" id="lab4-container"></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ==================== TAHAP 5: IELTS APPLICATION ==================== -->
+    <section id="tahap-5" class="stage-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">TAHAP 05 · IELTS BAND 6–8+</span>
+          <span class="dossier-meta">PERFORMANCE APPLICATION · READING · LISTENING · WRITING T1/T2 · SPEAKING</span>
+        </div>
+        <span class="index-num">APLIKASI SKOR TINGGI</span>
+      </div>
+
+      <h2 class="section-title">5. Aplikasi Terintegrasi: Strategi Reading, Listening, Writing, dan Speaking</h2>
+      <p class="prose">
+        Di ruang ujian IELTS, penguasaan gerund dan infinitive diuji secara berbeda di setiap komponen: akurasi penguraian kalimat panjang di Reading, ketepatan antisipasi kata di Listening, serta variasi struktur bebas kesalahan (<em>error-free complex sentences</em>) di Writing dan Speaking.
+      </p>
+
+      <!-- 4 Skills + Task 1/2 breakdown -->
+      <div class="card-grid">
+        <article class="figure-card">
+          <span class="index-num">01 · IELTS READING</span>
+          <h3 class="subsection-title" style="margin-top: var(--space-xs);">Mengurai Kalimat Akademik Panjang</h3>
+          <ul class="clean-list">
+            <li><strong>Subjek Gerund Panjang:</strong> Temukan <em>head noun</em> atau gerund utama sebelum verba tunggalnya: <span class="ex-en"><em>Another important benefit of <strong>saving money</strong></em> is that it enables families <strong>to prepare</strong>...</span></li>
+            <li><strong>Melacak Subjek Klausa Tereduksi:</strong> Bila melihat <span class="formula-code">V-ed / V-ing</span> di awal kalimat (<em>Faced with rising costs, many families...</em>), segera ikat maknanya ke subjek utama sesudah koma.</li>
+            <li><strong>Passive Reporting Infinitive:</strong> <span class="ex-en">is thought <strong>to have been painted</strong></span> menandakan klaim historis/lampau yang sering diuji di soal <em>True/False/Not Given</em>.</li>
+          </ul>
+        </article>
+
+        <article class="figure-card">
+          <span class="index-num">02 · IELTS LISTENING</span>
+          <h3 class="subsection-title" style="margin-top: var(--space-xs);">Sinyal Pola di Note Completion</h3>
+          <ul class="clean-list">
+            <li><strong>Prediksi Kelas Kata:</strong> Jika di soal tertulis <em>"aims to _____"</em>, telinga mencari <strong>V1 (bare/to-inf)</strong>; jika tertulis <em>"responsible for _____"</em> atau <em>"avoid _____"</em>, jawabannya sering berupa <strong>Gerund (-ing)</strong> atau Noun.</li>
+            <li><strong>Jebakan Perubahan Rencana:</strong> Pembicara sering mengoreksi diri menggunakan kontras makna: <em>"We stopped <strong>to check</strong> the map, then decided to stop <strong>using</strong> that route."</em></li>
+            <li><strong>Preposisi "to":</strong> Pada catatan <em>"committed to _____"</em> atau <em>"a solution to _____"</em>, waspadai bentuk <strong>-ing</strong> atau kata benda, bukan V1.</li>
+          </ul>
+        </article>
+
+        <article class="figure-card">
+          <span class="index-num">03 · WRITING TASK 1</span>
+          <h3 class="subsection-title" style="margin-top: var(--space-xs);">Proses, Tujuan, &amp; Tren Data</h3>
+          <ul class="clean-list">
+            <li><strong>Diagram Proses:</strong> Padukan pasif dengan infinitive tujuan: <span class="ex-en">The raw glass is heated <span class="ex-hl">in order to be moulded</span> into bottles.</span></li>
+            <li><strong>Participle Result pada Grafik:</strong> <span class="ex-en">Sales rose sharply in 2018, <span class="ex-hl">reaching</span> a peak of 80%.</span></li>
+            <li><strong>Nominalisasi + Preposisi Baku:</strong> Gunakan pasangan tetap: <span class="formula-code">a rise in prices</span> (perubahan), <span class="formula-code">demand for energy</span> (kebutuhan), <span class="formula-code">impact on health</span> (dampak), <span class="formula-code">solution to the problem</span> (tautan).</li>
+          </ul>
+        </article>
+
+        <article class="figure-card">
+          <span class="index-num">04 · SPEAKING PART 1–3</span>
+          <h3 class="subsection-title" style="margin-top: var(--space-xs);">Kelancaran Natural &amp; Variasi</h3>
+          <ul class="clean-list">
+            <li><strong>Part 1 (Hobi &amp; Kebiasaan):</strong> <span class="ex-en">I used <span class="ex-hl">to play</span> outside instead of <span class="ex-hl">staying</span> indoors. / It helps me <span class="ex-hl">stay</span> active and gives me a chance <span class="ex-hl">to clear</span> my mind.</span></li>
+            <li><strong>Part 2 (Cerita &amp; Pengalaman):</strong> <span class="ex-en">I enjoy <span class="ex-hl">spending</span> time there. / My friend ended up <span class="ex-hl">studying</span> because of me.</span></li>
+            <li><strong>Part 3 (Analisis &amp; Opini):</strong> <span class="ex-en"><span class="ex-hl">Learning</span> in a group can be more enjoyable... / <span class="ex-hl">Reducing</span> car ownership encourages elderly residents <span class="ex-hl">to stay</span> engaged.</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Writing Task 2: Band 6 vs Band 8+ Transformation -->
+      <h3 class="subsection-title">Writing Task 2: Transformasi Argumen Band 6.0 &rarr; Band 8.0+</h3>
+      <div class="band-compare">
+        <div class="band-box band-box--6">
+          <span class="tag tag--red">BAND 5.5–6.0 · KESALAHAN &amp; POLA KAKU</span>
+          <ul class="clean-list" style="margin-top: var(--space-sm);">
+            <li><span class="ex-bad">Working fewer hours mean have more time for family.</span> <br><span class="dossier-meta">Kesalahan: S-V agreement jamak ("mean") &amp; bare inf setelah mean.</span></li>
+            <li><span class="ex-bad">Governments should invest in solar power for reducing oil dependence.</span> <br><span class="dossier-meta">Kesalahan: "for + -ing" dipakai untuk tujuan tindakan subjek.</span></li>
+            <li><span class="ex-bad">High fees prevent many students to study at university.</span> <br><span class="dossier-meta">Kesalahan: "prevent" butuh preposisi "from + -ing", bukan to-inf.</span></li>
+            <li><span class="ex-bad">I look forward to see local shops to grow.</span> <br><span class="dossier-meta">Kesalahan: "to" pada "look forward to" adalah preposisi (+ -ing).</span></li>
+          </ul>
+        </div>
+
+        <div class="band-box band-box--8">
+          <span class="tag tag--green">BAND 8.0+ · AKURAT, ALAMI &amp; PADAT</span>
+          <ul class="clean-list" style="margin-top: var(--space-sm);">
+            <li><span class="ex-good">Working fewer hours means having more time for family.</span> <br><span class="dossier-meta">Gerund subject + singular verb + gerund complement.</span></li>
+            <li><span class="ex-good">Many countries are investing in solar power, reducing their dependence on oil.</span> <br><span class="dossier-meta">Participial result clause atau "in order to reduce".</span></li>
+            <li><span class="ex-good">High tuition fees prevent many students from pursuing higher education.</span> <br><span class="dossier-meta">Komplementasi tepat: prevent X from + -ing.</span></li>
+            <li><span class="ex-good">Saving money enables families to prepare for major future expenses.</span> <br><span class="dossier-meta">Gerund subject + Object Control (enable + O + to-inf).</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Lab 5A: Error Correction & Sentence Transformation -->
+      <div class="lab-panel" id="lab-5a">
+        <div class="lab-header">
+          <div>
+            <span class="index-num">LABORATORIUM INTERAKTIF 05A</span>
+            <h3 class="lab-title">Klinik Koreksi Kesalahan &amp; Transformasi Band 8+</h3>
+          </div>
+          <span class="lab-score-pill" id="lab5-score">Skor: 0 / 8</span>
+        </div>
+        <div class="quiz-list" id="lab5-container"></div>
+      </div>
+
+      <!-- Lab 5B: IELTS Complex Sentence Production Studio -->
+      <div class="lab-panel" id="lab-5b">
+        <div class="lab-header">
+          <div>
+            <span class="index-num">LABORATORIUM INTERAKTIF 05B</span>
+            <h3 class="lab-title">Studio Produksi Kalimat Kompleks IELTS (Band 8+ Synthesizer)</h3>
+          </div>
+          <span class="tag tag--blue">SIMPAN KE PROGRES</span>
+        </div>
+        <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+          Pilih topik IELTS dari materi sumber dan pola sintaksis target. Tulis kalimat Anda sendiri, jalankan pemeriksa pola otomatis, lalu bandingkan dengan model Band 8+ dan simpan ke catatan belajar Anda.
+        </p>
+
+        <div class="control-row">
+          <div class="field-group">
+            <label for="studio-topic" class="field-label">1. Topik IELTS (Dari Sumber Kurikulum)</label>
+            <select id="studio-topic" class="select-input" onchange="updateStudioPrompt()">
+              <option value="0">Jam Kerja Lebih Pendek (Shorter Working Hours)</option>
+              <option value="1">Biaya Pendidikan Tinggi (Saving &amp; Higher Education)</option>
+              <option value="2">Energi Surya &amp; Lingkungan (Solar Power &amp; Emissions)</option>
+              <option value="3">Distribusi Pangan &amp; Ekonomi Lokal (Local vs Imported Goods)</option>
+              <option value="4">Otomatisasi &amp; Pelatihan Kerja (Automation &amp; Retraining)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="studio-pattern" class="field-label">2. Pola Target Sintaksis</label>
+            <select id="studio-pattern" class="select-input" onchange="updateStudioPrompt()">
+              <option value="gerund_subj">Gerund Subject + Singular Verb</option>
+              <option value="obj_control">Verb + Object + To-Infinitive (enable/prevent/encourage)</option>
+              <option value="extraposition">Extraposition (It is + adj + for X + to-inf)</option>
+              <option value="participle_res">Participial Result / Reduced Clause (-ing / V3)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="aside-box" id="studio-guidance-box"></div>
+
+        <div class="field-group">
+          <label for="studio-user-input" class="field-label">3. Tulis Kalimat Bahasa Inggris Anda di Sini</label>
+          <textarea id="studio-user-input" class="textarea-input" placeholder="Tulis kalimat IELTS lengkap menggunakan pola target di atas..."></textarea>
+        </div>
+
+        <div class="control-row">
+          <button type="button" class="btn" onclick="evaluateStudioSentence()">Evaluasi &amp; Simpan Kalimat</button>
+          <button type="button" class="btn btn--secondary" onclick="toggleStudioModel()">Tampilkan / Sembunyikan Model Band 8+</button>
+        </div>
+
+        <div id="studio-feedback-area" style="display: none;"></div>
+        <div id="studio-model-area" class="aside-box aside-box--positive" style="display: none;"></div>
+
+        <div id="studio-saved-wrapper">
+          <span class="field-label" style="display: block; margin-bottom: var(--space-xs);">Riwayat Kalimat Tersimpan</span>
+          <div id="studio-saved-list" style="display: flex; flex-direction: column; gap: var(--space-xs);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER & SOURCES ==================== -->
+    <footer class="doc-footer">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">REFERENSI KURIKULUM</span>
+          <span class="dossier-meta">SUMBER MATERI TERVERIFIKASI</span>
+        </div>
+      </div>
+      <p style="margin: 0 0 var(--space-xs);">
+        <strong>Sumber Materi:</strong> Seluruh kaidah tata bahasa, daftar kata kerja, kontras makna, latihan, dan contoh kalimat Band 6–8+ pada kurikulum ini disusun berdasarkan materi <em>Understanding and Using English Grammar</em> (Betty Azar, Bab 14 &amp; 15), <em>From Grammar to Band 7+</em>, <em>IELTS Academic: From Accurate to Natural</em>, <em>Improve Your Grammar: The Essentials</em>, <em>Grammar Monster</em>, <em>Test-English</em> (B1–B2 Complex Forms &amp; Verb Patterns), <em>IELTS Grammar Sheets</em> (Conditionals, Prepositions, Nominalisation), <em>Grammar Guide</em>, <em>Makkar Speaking</em>, serta catatan tata bahasa dan penulisan esai IELTS (<em>Review Grammar</em>, <em>OPINION</em>, dan <em>DOUBLE QUESTION</em>).
+      </p>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // ==================== DATA DEFINITIONS (Backtick-safe for English apostrophes) ====================
+
+    var LAB1_QUESTIONS = [
+      {
+        id: `l1_q1`,
+        prompt: `Perhatikan kata bercetak tebal: "The woman <strong>standing</strong> over there is my teacher." Apakah fungsi sintaksis kata tersebut?`,
+        options: [
+          `Gerund sebagai subjek`,
+          `Present participle (reduksi adjective clause)`,
+          `Gerund sebagai objek preposisi`,
+          `Bare infinitive`
+        ],
+        answer: 1,
+        explain: `"Standing over there" menempel langsung setelah nomina "The woman" dan berasal dari "who is standing over there". Ia menerangkan nomina, sehingga merupakan Present Participle (bukan Gerund).`
+      },
+      {
+        id: `l1_q2`,
+        prompt: `Pilih kalimat dengan Subject–Verb Agreement yang benar untuk gerund phrase sebagai subjek:`,
+        options: [
+          `Working fewer hours mean having more time for family.`,
+          `Working fewer hours are meaning more time for family.`,
+          `Working fewer hours means having more time for family.`,
+          `To working fewer hours means having more time.`
+        ],
+        answer: 2,
+        explain: `Meskipun terdapat kata jamak "hours" di dalam frasa subjek, inti subjeknya adalah gerund tunggal "Working", sehingga kata kerja wajib tunggal: "means".`
+      },
+      {
+        id: `l1_q3`,
+        prompt: `Lengkapi kalimat berikut: "He made me _____ very bad about what I'd done."`,
+        options: [
+          `to feel`,
+          `feeling`,
+          `feel`,
+          `felt`
+        ],
+        answer: 2,
+        explain: `Pada kalimat aktif, causative "make/let/have + Object" diikuti oleh Bare Infinitive (tanpa "to"): "made me feel".`
+      },
+      {
+        id: `l1_q4`,
+        prompt: `Manakah fungsi dari "to reveal" dalam kalimat: "He opened the box to reveal a huge bullfrog."?`,
+        options: [
+          `Noun sebagai subjek kalimat`,
+          `Adverbial of purpose (menjelaskan tujuan "opened")`,
+          `Bare infinitive setelah modal`,
+          `Object of preposition`
+        ],
+        answer: 1,
+        explain: `"To reveal" dapat diuji dengan menggantinya menjadi "in order to reveal". Ia memodifikasi kata kerja "opened" dan menjelaskan tujuan aksi.`
+      },
+      {
+        id: `l1_q5`,
+        prompt: `Lengkapi kalimat IELTS ini secara akurat: "I passed my exams without _____ too hard."`,
+        options: [
+          `to try`,
+          `try`,
+          `trying`,
+          `tried`
+        ],
+        answer: 2,
+        explain: `Kata "without" adalah preposisi. Setiap kata kerja setelah preposisi wajib berbentuk Gerund (-ing): "without trying".`
+      },
+      {
+        id: `l1_q6`,
+        prompt: `Bandingkan: "Swimming is permitted" vs "Running water". Manakah pernyataan yang tepat?`,
+        options: [
+          `Keduanya adalah Gerund karena berakhiran -ing`,
+          `Swimming adalah Gerund (Noun); running adalah Present Participle (Adjective)`,
+          `Keduanya adalah Present Participle`,
+          `Swimming adalah Present Participle; running adalah Gerund`
+        ],
+        answer: 1,
+        explain: `"Swimming" menempati posisi subjek (Noun = Gerund). "Running" memodifikasi nomina "water" seperti kata sifat (Adjective = Present Participle).`
+      },
+      {
+        id: `l1_q7`,
+        prompt: `Pilih kalimat tujuan yang benar secara gramatikal:`,
+        options: [
+          `He came here for studying English.`,
+          `He came here for to study English.`,
+          `He came here to study English.`,
+          `He came here study English.`
+        ],
+        answer: 2,
+        explain: `Untuk menyatakan tujuan seseorang melakukan tindakan, gunakan "to + V1" atau "in order to + V1". Konstruksi "for + V-ing" dan "for to" salah untuk tujuan subjek.`
+      },
+      {
+        id: `l1_q8`,
+        prompt: `Lengkapi: "I saw them _____ in the park" jika Anda menyaksikan aksi itu singkat dari awal sampai selesai:`,
+        options: [
+          `to kiss`,
+          `kiss`,
+          `kissed`,
+          `to kissing`
+        ],
+        answer: 1,
+        explain: `Verb of perception (see, hear, notice, watch) + Object + Bare Infinitive ("kiss") menyatakan tindakan singkat yang disaksikan utuh dari awal hingga akhir.`
+      }
+    ];
+
+    var VERB_PATTERNS = [
+      { word: `enjoy`, cat: `v_ger`, label: `Verb + -ing`, example: `I enjoy spending time with my family.` },
+      { word: `avoid`, cat: `v_ger`, label: `Verb + -ing`, example: `Jack avoided looking at me.` },
+      { word: `consider`, cat: `v_ger`, label: `Verb + -ing`, example: `Governments should consider raising taxes.` },
+      { word: `suggest`, cat: `v_ger`, label: `Verb + -ing`, example: `He suggested going to the museum.` },
+      { word: `admit`, cat: `v_ger`, label: `Verb + -ing`, example: `He admitted stealing the money.` },
+      { word: `deny`, cat: `v_ger`, label: `Verb + -ing`, example: `He denied having been told the news.` },
+      { word: `decide`, cat: `v_inf`, label: `Verb + to-inf`, example: `They decided to move to Los Angeles.` },
+      { word: `hope`, cat: `v_inf`, label: `Verb + to-inf`, example: `We hope to finish before the end of the month.` },
+      { word: `plan`, cat: `v_inf`, label: `Verb + to-inf`, example: `I am planning to have a party.` },
+      { word: `afford`, cat: `v_inf`, label: `Verb + to-inf`, example: `I can't afford to buy it.` },
+      { word: `refuse`, cat: `v_inf`, label: `Verb + to-inf`, example: `They refuse to accept responsibility.` },
+      { word: `promise`, cat: `v_inf`, label: `Verb + to-inf`, example: `He promised not to share our information.` },
+      { word: `allow`, cat: `v_obj_inf`, label: `V + O + to-inf`, example: `He allowed the children to stay up late.` },
+      { word: `encourage`, cat: `v_obj_inf`, label: `V + O + to-inf`, example: `He encouraged me to try again.` },
+      { word: `expect`, cat: `v_obj_inf`, label: `V + O + to-inf`, example: `Supporters expect the manager to stay.` },
+      { word: `persuade`, cat: `v_obj_inf`, label: `V + O + to-inf`, example: `They persuaded him to tell the truth.` },
+      { word: `enable`, cat: `v_obj_inf`, label: `V + O + to-inf`, example: `It enables families to prepare for future expenses.` },
+      { word: `capable of`, cat: `prep_ger`, label: `Adj + Prep + -ing`, example: `You are capable of doing better work.` },
+      { word: `advantage of`, cat: `prep_ger`, label: `Noun + Prep + -ing`, example: `There are advantages of taking a sabbatical.` },
+      { word: `prevent ... from`, cat: `prep_ger`, label: `V + O + Prep + -ing`, example: `High fees prevent students from studying.` },
+      { word: `look forward to`, cat: `to_prep`, label: `Preposisi "to" + -ing`, example: `We are looking forward to seeing you soon.` },
+      { word: `be committed to`, cat: `to_prep`, label: `Preposisi "to" + -ing`, example: `The firm is committed to improving safety.` },
+      { word: `be used/accustomed to`, cat: `to_prep`, label: `Preposisi "to" + -ing`, example: `I am used to waking up early.` },
+      { word: `contribute to`, cat: `to_prep`, label: `Preposisi "to" + -ing`, example: `Cars contribute to polluting the air.` }
+    ];
+
+    var LAB2_QUESTIONS = [
+      {
+        id: `l2_q1`,
+        prompt: `Pilih bentuk yang benar: "We are looking forward to _____ you at the conference."`,
+        options: [`see`, `seeing`, `be seeing`, `have see`],
+        answer: 1,
+        explain: `Dalam frasa "look forward to", kata "to" adalah preposisi, bukan bagian dari to-infinitive. Karena itu wajib diikuti Gerund: "seeing".`
+      },
+      {
+        id: `l2_q2`,
+        prompt: `Lengkapi kalimat: "The doctor ordered Mr. Gray _____."`,
+        options: [`to not smoke`, `not smoke`, `not to smoke`, `not smoking`],
+        answer: 2,
+        explain: `Verba "order + Object + to-infinitive" memakai "not" tepat sebelum "to": "ordered Mr. Gray not to smoke".`
+      },
+      {
+        id: `l2_q3`,
+        prompt: `Bandingkan "advise" tanpa objek: "He advised _____ a Fiat."`,
+        options: [`to buy`, `buying`, `buy`, `bought`],
+        answer: 1,
+        explain: `Kata kerja seperti "advise" dan "allow" mengambil Gerund bila TIDAK ada objek orang ("He advised buying"), tetapi mengambil to-infinitive bila ada objek ("He advised me to buy").`
+      },
+      {
+        id: `l2_q4`,
+        prompt: `Lengkapi pola Adjective + Infinitive: "He is too upset _____ right now."`,
+        options: [`talking`, `for talking`, `to talk`, `talk`],
+        answer: 2,
+        explain: `Struktur "too + adjective + to-infinitive" (atau "adjective + enough + to-infinitive") selalu memakai "to + V1": "too upset to talk".`
+      },
+      {
+        id: `l2_q5`,
+        prompt: `Pilih bentuk yang tepat setelah ordinal/superlative: "He is the best player _____ in Scotland."`,
+        options: [`playing`, `to ever play`, `ever play`, `for playing`],
+        answer: 1,
+        explain: `Setelah superlative ("the best") dan ordinal numbers ("the first, the second"), bahasa Inggris menggunakan to-infinitive: "to ever play" / "the first to arrive".`
+      },
+      {
+        id: `l2_q6`,
+        prompt: `Lengkapi kalimat IELTS Writing ini: "In addition to _____ training, firms should pay fair wages."`,
+        options: [`provide`, `to provide`, `providing`, `provided`],
+        answer: 2,
+        explain: `"In addition to" mengandung preposisi "to", sehingga wajib diikuti oleh Gerund: "In addition to providing training".`
+      },
+      {
+        id: `l2_q7`,
+        prompt: `Pilih verba yang tepat: "Technology _____ people to work remotely from home."`,
+        options: [`makes`, `lets`, `enables`, `suggests`],
+        answer: 2,
+        explain: `"Enable" mengikuti pola "Verb + Object + to-infinitive" ("enables people to work"). "Make" dan "let" tanpa "to", sedangkan "suggest" tidak mengambil "O + to-inf".`
+      },
+      {
+        id: `l2_q8`,
+        prompt: `Lengkapi: "The rain prevented us _____ the work on time."`,
+        options: [`to complete`, `from completing`, `complete`, `of completing`],
+        answer: 1,
+        explain: `Pola komplementasi baku untuk verba penghambat (prevent/stop/discourage) adalah "prevent X from + -ing".`
+      }
+    ];
+
+    var MEANING_CONTRASTS = [
+      {
+        verb: `remember`,
+        gerund: {
+          form: `remember + V-ing`,
+          sentence: `I remember locking the door this morning.`,
+          timeline: `MEMORI MASA LALU`,
+          nuance: `Anda melakukan aksi lebih dulu (mengunci pintu), lalu sekarang Anda mengingat memori kejadian itu.`
+        },
+        infinitive: {
+          form: `remember + to V1`,
+          sentence: `Remember to lock the door tonight.`,
+          timeline: `TUGAS / KEWAJIBAN`,
+          nuance: `Anda ingat lebih dulu akan tanggung jawab Anda, lalu Anda melakukannya.`
+        }
+      },
+      {
+        verb: `forget`,
+        gerund: {
+          form: `forget + V-ing`,
+          sentence: `I'll never forget seeing the Alps for the first time.`,
+          timeline: `PENGALAMAN LAMPAU`,
+          nuance: `Lupa (atau tidak pernah melupakan) suatu kenangan yang sudah benar-benar terjadi di masa lalu.`
+        },
+        infinitive: {
+          form: `forget + to V1`,
+          sentence: `Sam often forgets to lock the door.`,
+          timeline: `LUPA TUGAS`,
+          nuance: `Lupa melaksanakan kewajiban atau tugas yang seharusnya dikerjakan (sehingga pintunya tidak terkunci).`
+        }
+      },
+      {
+        verb: `stop`,
+        gerund: {
+          form: `stop + V-ing`,
+          sentence: `He stopped smoking last year.`,
+          timeline: `BERHENTI TOTAL`,
+          nuance: `Menghentikan aktivitas atau kebiasaan itu sendiri (ia berhenti merokok sama sekali).`
+        },
+        infinitive: {
+          form: `stop + to V1`,
+          sentence: `He stopped to smoke during the long drive.`,
+          timeline: `BERHENTI DEMI AKSI LAIN`,
+          nuance: `Berhenti melakukan aktivitas lain (mis. menyetir/berjalan) dengan tujuan ("in order to") merokok.`
+        }
+      },
+      {
+        verb: `try`,
+        gerund: {
+          form: `try + V-ing`,
+          sentence: `The room was hot, so I tried opening the window.`,
+          timeline: `EKSPERIMEN METODE`,
+          nuance: `Mencoba suatu cara/eksperimen untuk melihat apakah cara tersebut berhasil memecahkan masalah.`
+        },
+        infinitive: {
+          form: `try + to V1`,
+          sentence: `I'm trying to learn English, and I tried to open the stuck door.`,
+          timeline: `UPAYA / USAHA KERAS`,
+          nuance: `Berusaha keras atau mengerahkan tenaga untuk melakukan sesuatu yang tidak mudah.`
+        }
+      },
+      {
+        verb: `regret`,
+        gerund: {
+          form: `regret + V-ing`,
+          sentence: `I regret lending him some money; he never paid me back.`,
+          timeline: `PENYESALAN MASA LALU`,
+          nuance: `Merasa menyesal atas tindakan yang sudah terlanjur dilakukan di masa lampau.`
+        },
+        infinitive: {
+          form: `regret + to V1`,
+          sentence: `We regret to inform you that your application was unsuccessful.`,
+          timeline: `BERITA BURUK FORMAL`,
+          nuance: `Ungkapan sopan dan formal saat menyampaikan kabar buruk ("dengan menyesal kami sampaikan...").`
+        }
+      },
+      {
+        verb: `mean`,
+        gerund: {
+          form: `mean + V-ing`,
+          sentence: `Learning a language properly will mean working harder.`,
+          timeline: `KONSEKUENSI / MELIBATKAN`,
+          nuance: `Bermakna "melibatkan" atau "membawa konsekuensi" terjadinya aktivitas tersebut.`
+        },
+        infinitive: {
+          form: `mean + to V1`,
+          sentence: `I didn't mean to hurt your feelings. / I meant to call you.`,
+          timeline: `NIAT / MAKSUD`,
+          nuance: `Bermakna "berniat" atau "bermaksud" melakukan sesuatu (sama dengan "intend").`
+        }
+      },
+      {
+        verb: `go on`,
+        gerund: {
+          form: `go on + V-ing`,
+          sentence: `The speaker went on talking about the same chart for twenty minutes.`,
+          timeline: `MELANJUTKAN HAL SAMA`,
+          nuance: `Terus melanjutkan aktivitas yang sama tanpa berpindah topik atau tahapan.`
+        },
+        infinitive: {
+          form: `go on + to V1`,
+          sentence: `After outlining the causes, the essay goes on to propose solutions.`,
+          timeline: `BERALIH KE TAHAP BARU`,
+          nuance: `Melangkah ke tahap atau poin pembahasan berikutnya setelah menyelesaikan bagian sebelumnya.`
+        }
+      },
+      {
+        verb: `need`,
+        gerund: {
+          form: `need + V-ing (Aktif Bermakna Pasif)`,
+          sentence: `This place needs taking care of.`,
+          timeline: `BERMAKNA PASIF`,
+          nuance: `Subjek benda mati tidak melakukan aksi; "needs taking care of" setara dengan "needs to be taken care of".`
+        },
+        infinitive: {
+          form: `need + to be + V3`,
+          sentence: `This place needs to be taken care of.`,
+          timeline: `INFINITIVE PASIF`,
+          nuance: `Bentuk pasif eksplisit yang lebih umum di tulisan akademik dan menyatakan hal yang sama persis.`
+        }
+      }
+    ];
+
+    var LAB3_QUESTIONS = [
+      {
+        id: `l3_q1`,
+        prompt: `Konteks: Saat berjalan di koridor, saya bertemu teman lama lalu berhenti berjalan agar bisa mengobrol dengannya. Pilih kalimat yang tepat:`,
+        options: [
+          `I stopped talking to him.`,
+          `I stopped to talk to him.`,
+          `I stopped having talked to him.`,
+          `I stopped to talking to him.`
+        ],
+        answer: 1,
+        explain: `"Stop + to-infinitive" bermakna berhenti dari aktivitas sebelumnya demi (in order to) melakukan aktivitas baru, yaitu berbicara dengan teman lama.`
+      },
+      {
+        id: `l3_q2`,
+        prompt: `Lengkapi kalimat pasif-perfek ini: "The portrait is thought _____ in 1595."`,
+        options: [
+          `to paint`,
+          `to be painted`,
+          `to have been painted`,
+          `having been painted`
+        ],
+        answer: 2,
+        explain: `Setelah passive reporting verb ("is thought"), peristiwa masa lalu (tahun 1595) yang bersifat pasif wajib memakai Perfect Passive Infinitive: "to have been painted".`
+      },
+      {
+        id: `l3_q3`,
+        prompt: `Lengkapi: "He denied _____ money to sabotage the project." (Ia menyangkal pernah ditawari uang sebelumnya)`,
+        options: [
+          `to be offered`,
+          `offering`,
+          `having been offered`,
+          `to have offered`
+        ],
+        answer: 2,
+        explain: `"Deny" diikuti Gerund. Karena subjek "He" dikenai tawaran (pasif) di waktu yang lebih dulu, gunakan Perfect Passive Gerund: "having been offered".`
+      },
+      {
+        id: `l3_q4`,
+        prompt: `Kalimat mana yang menyatakan eksperimen metode, bukan usaha keras?`,
+        options: [
+          `The baby wouldn't stop crying, so I tried to change his diapers.`,
+          `The baby wouldn't stop crying, so I tried changing his diapers.`,
+          `I tried to learn Chinese for two years.`,
+          `I regret to inform you of the delay.`
+        ],
+        answer: 1,
+        explain: `"Tried changing" berarti menguji satu metode untuk melihat apakah tangisan bayi berhenti. "Tried to..." berarti berupaya keras.`
+      },
+      {
+        id: `l3_q5`,
+        prompt: `Ubah menjadi kalimat pasif yang benar: "They made him sign the documents at gunpoint."`,
+        options: [
+          `He was made sign the documents at gunpoint.`,
+          `He was made signing the documents at gunpoint.`,
+          `He was made to sign the documents at gunpoint.`,
+          `He made to be signed the documents.`
+        ],
+        answer: 2,
+        explain: `Meskipun "make + O + V1" tidak memakai "to" di bentuk aktif, saat diubah menjadi pasif, "to" wajib muncul kembali: "be made to + V1".`
+      },
+      {
+        id: `l3_q6`,
+        prompt: `Pilih bentuk yang benar: "I'd love _____ last night's performance, but I had to work late."`,
+        options: [
+          `to see`,
+          `seeing`,
+          `to have seen`,
+          `having seen`
+        ],
+        answer: 2,
+        explain: `Setelah "would love / would like / would prefer / would hate", untuk merujuk ke peristiwa masa lalu yang terlewatkan ("last night"), gunakan Perfect Infinitive: "to have seen".`
+      },
+      {
+        id: `l3_q7`,
+        prompt: `Pilih perbaikan untuk kesalahan gramatikal ini: "You are not supposed being doing this right now."`,
+        options: [
+          `to been doing`,
+          `to be doing`,
+          `being done`,
+          `to do having`
+        ],
+        answer: 1,
+        explain: `Ekspresi "be supposed to" membutuhkan to-infinitive, dan aksi yang sedang berlangsung saat ini memakai Continuous Infinitive: "to be doing".`
+      },
+      {
+        id: `l3_q8`,
+        prompt: `Manakah yang setara artinya dengan: "The urban infrastructure needs to be upgraded immediately."?`,
+        options: [
+          `The urban infrastructure needs upgrading immediately.`,
+          `The urban infrastructure needs to upgrade immediately.`,
+          `The urban infrastructure needs having upgraded.`,
+          `The urban infrastructure needs upgrade.`
+        ],
+        answer: 0,
+        explain: `Setelah "need" dengan subjek benda/non-pelaku, "need + V-ing" ("needs upgrading") bermakna pasif dan setara dengan "needs to be upgraded".`
+      }
+    ];
+
+    var SYNTAX_SAMPLES = [
+      {
+        sentence: `Changes to the taxation system are expected to be proposed.`,
+        tokens: [
+          { w: `Changes to the taxation system`, r: `Raised Subject` },
+          { w: `are expected`, r: `Matrix Passive` },
+          { w: `to be proposed`, r: `Passive Infinitive` }
+        ],
+        category: `Subject-to-Subject Raising + Passive Infinitive`,
+        understood: `Tidak ada pelaku manusia yang disebutkan (agentless passive). "Changes" berasal dari objek klausa aktif: "We expect [the government to propose changes]."`,
+        equivalent: `It is expected that changes to the taxation system will be proposed.`,
+        note: `Karena "expect" adalah verba Raising/ECM, baik kata kerja utama maupun klausa infinitive-nya dapat dibuat pasif secara bersamaan.`
+      },
+      {
+        sentence: `It is essential for governments to fund worker retraining.`,
+        tokens: [
+          { w: `It`, r: `Dummy Subject (Extraposition)` },
+          { w: `is essential`, r: `Linking V + Adj` },
+          { w: `for governments`, r: `Explicit Infinitive Subject` },
+          { w: `to fund worker retraining`, r: `Extraposed Infinitive Clause` }
+        ],
+        category: `Extraposition + For-Phrase Explicit Subject`,
+        understood: `Subjek eksplisit klausa infinitive adalah "governments" yang diperkenalkan oleh "for".`,
+        equivalent: `For governments to fund worker retraining is essential. (Struktur asli sebelum extraposition)`,
+        note: `Sangat direkomendasikan di IELTS Writing Task 2 karena menjaga kalimat seimbang (end-weight) dan memberi subjek spesifik pada rekomendasi kebijakan.`
+      },
+      {
+        sentence: `Having lost their jobs, many workers moved to the cities.`,
+        tokens: [
+          { w: `Having lost their jobs`, r: `Perfect Participial Clause` },
+          { w: `many workers`, r: `Matrix Subject (Controller)` },
+          { w: `moved to the cities`, r: `Main Clause` }
+        ],
+        category: `Non-Finite Adverbial Clause (Perfect Participle)`,
+        understood: `Understood subject (PRO) di dalam "Having lost" wajib terikat ke subjek utama "many workers" (mereka kehilangan pekerjaan lebih dulu, lalu pindah).`,
+        equivalent: `After they had lost their jobs, many workers moved to the cities.`,
+        note: `Pastikan subjek utama sesudah koma benar-benar pihak yang kehilangan pekerjaan agar tidak terjadi dangling participle.`
+      },
+      {
+        sentence: `I do not understand his leaving school before graduation.`,
+        tokens: [
+          { w: `I`, r: `Matrix Subject` },
+          { w: `do not understand`, r: `Transitive Verb` },
+          { w: `his`, r: `Possessive Determiner (Explicit Subject)` },
+          { w: `leaving school before graduation`, r: `Gerund Clause (Direct Object)` }
+        ],
+        category: `Possessive Determiner + Gerund Clause (Formal Register)`,
+        understood: `Pelaku aksi "leaving" adalah "he" (ditandai oleh possessive "his"), bukan subjek utama "I".`,
+        equivalent: `I do not understand why he left school before graduation. / (Informal: ...him leaving school).`,
+        note: `Dalam tulisan akademik atau esai formal, possessive determiner ("his/their/its") lebih disukai daripada object pronoun ("him/them").`
+      },
+      {
+        sentence: `Many countries invest in solar power, reducing oil dependence.`,
+        tokens: [
+          { w: `Many countries`, r: `Matrix Subject` },
+          { w: `invest in solar power`, r: `Main Clause` },
+          { w: `, reducing oil dependence`, r: `Gerund-Participial Result Clause` }
+        ],
+        category: `Academic Participial Result Clause`,
+        understood: `Klausa "-ing" setelah koma merujuk pada hasil keseluruhan proposisi utama (tindakan berinvestasi pada tenaga surya itu sendiri mengurangi ketergantungan minyak).`,
+        equivalent: `Many countries invest in solar power, which reduces their dependence on oil.`,
+        note: `Salah satu struktur paling efektif untuk menaikkan skor Grammatical Range & Accuracy pada IELTS Writing Task 1 dan Task 2.`
+      },
+      {
+        sentence: `High tuition fees prevent many students from studying abroad.`,
+        tokens: [
+          { w: `High tuition fees`, r: `Matrix Subject (Cause)` },
+          { w: `prevent`, r: `Object-Control Verb` },
+          { w: `many students`, r: `Direct Object (Controller)` },
+          { w: `from studying abroad`, r: `Prepositional Gerund Clause` }
+        ],
+        category: `Verb Complementation & Argument Structure (V + X + from + -ing)`,
+        understood: `Pelaku potensial "studying abroad" adalah "many students" (objek langsung dari "prevent").`,
+        equivalent: `Because tuition fees are high, many students are unable to study abroad.`,
+        note: `Jangan mengganti "from studying" dengan "*to study" setelah "prevent/stop/discourage".`
+      }
+    ];
+
+    var LAB4_QUESTIONS = [
+      {
+        id: `l4_q1`,
+        prompt: `Manakah kalimat yang BEBAS dari kesalahan "dangling modifier" (keterikatan subjek non-finite yang keliru)?`,
+        options: [
+          `Walking along the river, a small wooden boat was noticed.`,
+          `Faced with rising living costs, household budgets were cut.`,
+          `Feeling exhausted after the exam, she went to bed early.`,
+          `Having finished the report, the computer was turned off.`
+        ],
+        answer: 2,
+        explain: `Subjek klausa utama "she" adalah pelaku langsung dari "Feeling exhausted". Pada opsi lain, "boat", "budgets", dan "computer" tidak bisa berjalan, menghadapi biaya, atau menyelesaikan laporan.`
+      },
+      {
+        id: `l4_q2`,
+        prompt: `Klausa manakah yang TIDAK BOLEH direduksi menjadi participle clause?`,
+        options: [
+          `The woman who is standing over there is my tutor.`,
+          `The policy which was introduced in 2015 reduced waste.`,
+          `The man that I just met at the station is the tour guide.`,
+          `Students who work long hours often feel exhausted.`
+        ],
+        answer: 2,
+        explain: `Adjective clause hanya dapat direduksi apabila konektornya (who/which/that) sekaligus berfungsi sebagai SUBJEK klausa tersebut. Pada "that I just met", subjeknya adalah "I", sehingga tidak bisa direduksi.`
+      },
+      {
+        id: `l4_q3`,
+        prompt: `Identifikasi perbedaan konstruksi pada: "John seems to be a good listener" vs "John hopes to win the prize."`,
+        options: [
+          `Keduanya adalah Object Control`,
+          `"seem" adalah Subject-to-Subject Raising; "hope" adalah Subject Control`,
+          `"seem" adalah Subject Control; "hope" adalah Raising`,
+          `Keduanya membutuhkan for-phrase`
+        ],
+        answer: 1,
+        explain: `"Seem" tidak memberi peran pelaku kepada "John" (bisa diparafrase: "It seems that John is..."), maka ini Raising. "Hope" menuntut "John" sebagai pihak yang berharap (Subject Control).`
+      },
+      {
+        id: `l4_q4`,
+        prompt: `Pilih kalimat formal akademik dengan subjek gerund eksplisit yang paling tepat:`,
+        options: [
+          `The board objected to them delaying the launch.`,
+          `The board objected to their delaying the launch.`,
+          `The board objected to they delaying the launch.`,
+          `The board objected to their delay to launch.`
+        ],
+        answer: 1,
+        explain: `Setelah preposisi "to" pada "objected to", ragam akademik formal memakai Possessive Determiner + Gerund: "their delaying".`
+      },
+      {
+        id: `l4_q5`,
+        prompt: `Pilih cara menghubungkan dua klausa ketika subjek tujuannya BERBEDA: "I will give you my key _____ you can get in."`,
+        options: [
+          `in order to`,
+          `for`,
+          `so that`,
+          `to`
+        ],
+        answer: 2,
+        explain: `Ketika pelaku tujuan ("you") berbeda dari pelaku aksi utama ("I"), gunakan "so that + Subject + Modal/Verb" (atau "for you to get in"), bukan "in order to".`
+      },
+      {
+        id: `l4_q6`,
+        prompt: `Manakah versi Extraposition + For-Phrase yang paling natural untuk esai IELTS?`,
+        options: [
+          `For rural residents to access healthcare easily is crucial.`,
+          `It is crucial for rural residents to have easy access to healthcare.`,
+          `It is crucial that rural residents having easy access to healthcare.`,
+          `To have easy access for rural residents is crucial.`
+        ],
+        answer: 1,
+        explain: `Extraposition menempatkan "It" di awal dan menggeser "for + Noun + to-infinitive" ke belakang sehingga alur informasi jernih dan idiomatik.`
+      }
+    ];
+
+    var LAB5_QUESTIONS = [
+      {
+        id: `l5_q1`,
+        prompt: `[Writing Task 2 Error Correction] Perbaiki: "Another important benefit of saving money are that it enable families prepare for expenses."`,
+        options: [
+          `...is that it enables families to prepare for major future expenses.`,
+          `...are that it enables families preparing for expenses.`,
+          `...is that it enable families for preparing expenses.`,
+          `...is that enabling families to prepare for expenses.`
+        ],
+        answer: 0,
+        explain: `Inti subjeknya tunggal ("Another important benefit"), jadi gunakan "is"; "it" diikuti "enables" + Object ("families") + to-infinitive ("to prepare").`
+      },
+      {
+        id: `l5_q2`,
+        prompt: `[Listening Note Completion] Anda mendengar: "The council is committed to expanding public transit, though budget limits prevent them from starting until May." Catatan: "Council aims to avoid _____ the project before May."`,
+        options: [
+          `to start`,
+          `start`,
+          `starting`,
+          `started`
+        ],
+        answer: 2,
+        explain: `Di catatan soal, kata kerjanya adalah "avoid". Karena "avoid" wajib diikuti Gerund (-ing), kata yang mengisi rumpang adalah "starting".`
+      },
+      {
+        id: `l5_q3`,
+        prompt: `[Writing Task 1 Process] Pilih kalimat proses yang paling akurat untuk Band 8:`,
+        options: [
+          `The mixture is heated for separating the solid particles.`,
+          `The mixture is heated in order to separate the solid particles.`,
+          `Heating the mixture, the solid particles are separated.`,
+          `The mixture is heated so that separate the solid particles.`
+        ],
+        answer: 1,
+        explain: `"In order to + V1" tepat untuk menyatakan tujuan tahapan proses; opsi A salah ("for + -ing"), opsi C dangling participle, dan opsi D salah setelah "so that".`
+      },
+      {
+        id: `l5_q4`,
+        prompt: `[Writing Task 2 Academic Style] Manakah yang lebih tepat untuk tulisan akademik IELTS dibanding lisan?`,
+        options: [
+          `I believe experimentation on animals is unethical.`,
+          `I believe that experimentation on animals is unethical.`,
+          `I believe experimenting on animals to unethical.`,
+          `Experimentation on animals is believed unethical by me.`
+        ],
+        answer: 1,
+        explain: `Dalam berbicara "that" sering dihilangkan, namun dalam IELTS Writing dan ragam akademik formal, mempertahankan "that" meningkatkan kejernihan struktur.`
+      },
+      {
+        id: `l5_q5`,
+        prompt: `[Writing Task 2 Prepositions] Perbaiki kalimat Band 6 ini: "Urbanisation contributes to pollute air and increases demand of housing."`,
+        options: [
+          `...contributes to polluting the air and increases demand for housing.`,
+          `...contributes to pollute the air and increases demand for housing.`,
+          `...contributes in polluting the air and increases demand to housing.`,
+          `...contributes to polluting the air and increases demand on housing.`
+        ],
+        answer: 0,
+        explain: `"Contribute to" menggunakan preposisi "to + V-ing" ("polluting"), dan nomina "demand" berpasangan dengan preposisi "for" ("demand for housing").`
+      },
+      {
+        id: `l5_q6`,
+        prompt: `[Speaking Part 1–3 Naturalness] Pilih respons Speaking Part 3 yang paling alami dan kaya tata bahasa:`,
+        options: [
+          `Learning alone give more freedom because you can to go at your own speed.`,
+          `Learning alone gives you more freedom because it allows you to go at your own pace.`,
+          `To learn alone is giving more freedom for going at your own speed.`,
+          `Learn alone gives more freedom because you are allowed go at your own pace.`
+        ],
+        answer: 1,
+        explain: `Gerund subject ("Learning alone") + singular verb ("gives") dipadukan dengan "allow + O + to-infinitive" ("allows you to go") menghasilkan kelancaran alami Band 8.`
+      },
+      {
+        id: `l5_q7`,
+        prompt: `[Reading Complex Parsing] Dalam kalimat: "Faced with automation, workers are advised to acquire digital skills", siapakah yang dimaksud dengan "Faced with automation"?`,
+        options: [
+          `Automation itu sendiri`,
+          `Digital skills`,
+          `Workers (subjek klausa utama)`,
+          `Pemerintah`
+        ],
+        answer: 2,
+        explain: `"Faced with automation" adalah reduced passive clause (= Because they are faced with automation) yang subjeknya terikat langsung ke "workers".`
+      },
+      {
+        id: `l5_q8`,
+        prompt: `[Sentence Transformation] Ubah menjadi versi Band 8+ yang ringkas tanpa kehilangan makna: "Many factories automated their lines. Consequently, they reduced labour costs."`,
+        options: [
+          `Many factories automated their lines, reducing labour costs.`,
+          `Many factories automated their lines, reduced labour costs.`,
+          `Automated their lines, labour costs were reduced by factories.`,
+          `Many factories automated their lines for reducing labour costs.`
+        ],
+        answer: 0,
+        explain: `Participial result clause (", reducing labour costs") menggabungkan sebab dan akibat secara elegan dalam satu kalimat kompleks yang akurat.`
+      }
+    ];
+
+    var STUDIO_TOPICS = [
+      {
+        title: `Shorter Working Hours`,
+        context: `Ide inti: Jam kerja yang lebih singkat memberi waktu bagi keluarga serta menjaga fokus kerja yang produktif.`,
+        models: {
+          gerund_subj: `Working fewer hours means having more time to spend with family and pursue personal interests.`,
+          obj_control: `Shorter working weeks enable employees to sustain deep concentration during their hours at work.`,
+          extraposition: `It is essential for modern employers to recognise that output depends more on focus than on long hours.`,
+          participle_res: `Many progressive firms have shortened the working week, boosting both employee wellbeing and sustained productivity.`
+        }
+      },
+      {
+        title: `Saving & Higher Education Costs`,
+        context: `Ide inti: Menabung membantu keluarga menanggung biaya kuliah, akomodasi, dan materi belajar yang besar.`,
+        models: {
+          gerund_subj: `Saving money consistently provides families with greater security against rising university tuition fees.`,
+          obj_control: `An important benefit of saving money is that it enables families to prepare for major future expenses.`,
+          extraposition: `It is prudent for parents to set aside funds early so that their children can afford university accommodation.`,
+          participle_res: `Faced with substantial tuition and accommodation costs, many households have begun prioritising long-term savings.`
+        }
+      },
+      {
+        title: `Solar Power & Emissions`,
+        context: `Ide inti: Investasi pada energi terbarukan menekan ketergantungan bahan bakar fosil dan emisi karbon.`,
+        models: {
+          gerund_subj: `Reducing carbon emissions requires coordinated long-term investment in clean energy infrastructure.`,
+          obj_control: `Government subsidies encourage energy companies to transition from coal to solar power.`,
+          extraposition: `It is vital for industrialised nations to accelerate renewable energy adoption before emissions peak.`,
+          participle_res: `Many countries are investing heavily in solar power, reducing their dependence on imported oil.`
+        }
+      },
+      {
+        title: `Local vs. Cross-Border Food Distribution`,
+        context: `Ide inti: Distribusi makanan lintas negara meningkatkan jejak karbon, sedangkan belanja di warung lokal memperkuat solidaritas sosial.`,
+        models: {
+          gerund_subj: `Buying groceries from local neighbourhood stalls helps preserve community solidarity and mutual support.`,
+          obj_control: `Supporting local producers allows small-scale farmers to sustain their livelihoods without relying on long supply chains.`,
+          extraposition: `It is increasingly important for consumers to consider the environmental impact of purchasing imported food.`,
+          participle_res: `Consumers frequently purchase imported goods, inadvertently increasing carbon emissions from cross-border distribution.`
+        }
+      },
+      {
+        title: `Automation & Retraining`,
+        context: `Ide inti: Otomatisasi menggantikan pekerjaan rutin, sehingga pelatihan ulang tenaga kerja menjadi mendesak.`,
+        models: {
+          gerund_subj: `Ignoring the rapid pace of workplace automation risks leaving thousands of workers without relevant skills.`,
+          obj_control: `Publicly funded programmes can persuade mid-career workers to acquire digital competencies.`,
+          extraposition: `It is urgent for governments to fund vocational training so that displaced workers remain employable.`,
+          participle_res: `Having lost routine factory roles to automation, many workers are now retraining in technical fields.`
+        }
+      }
+    ];
+
+    var PATTERN_HINTS = {
+      gerund_subj: {
+        label: `Gerund Subject + Singular Verb`,
+        tip: `Mulai kalimat dengan Gerund atau Gerund Phrase (mis. "Working...", "Reducing...", "Saving..."), lalu ikuti langsung dengan kata kerja TUNGGAL ("means", "requires", "helps", "prevents").`
+      },
+      obj_control: {
+        label: `Verb + Object + To-Infinitive`,
+        tip: `Gunakan verba kontrol objek seperti "enable / allow / encourage / persuade / require + [Object] + to [V1]" (atau "prevent/discourage + [Object] + from + [V-ing]").`
+      },
+      extraposition: {
+        label: `Extraposition (It is + adj + for X + to-inf)`,
+        tip: `Mulai dengan dummy "It is [essential/crucial/important/prudent] for [pihak terkait] to [base verb]..." agar subjek panjang bergeser rapi ke belakang.`
+      },
+      participle_res: {
+        label: `Participial Result / Reduced Clause`,
+        tip: `Gunakan klausa pembuka "Faced with..." / "Having + V3..." (subjek sesudah koma wajib sama!) atau tambahkan klausa hasil di akhir kalimat dengan ", reducing..." / ", boosting...".`
+      }
+    };
+
+    // ==================== APPLICATION STATE & PERSISTENCE ====================
+
+    var appState = {
+      answers: {
+        lab1: {},
+        lab2: {},
+        lab3: {},
+        lab4: {},
+        lab5: {}
+      },
+      activeMeaningVerb: `remember`,
+      meaningFocus: `both`,
+      savedSentences: []
+    };
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+          var statusEl = document.getElementById(`persistence-status`);
+          if (statusEl) statusEl.textContent = `Progres tersimpan`;
+        }
+      } catch (e) {
+        // Ignore storage error gracefully
+      }
+    }
+
+    function restoreState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (saved.answers && typeof saved.answers === `object`) {
+        [`lab1`, `lab2`, `lab3`, `lab4`, `lab5`].forEach(function (k) {
+          if (saved.answers[k] && typeof saved.answers[k] === `object`) {
+            appState.answers[k] = saved.answers[k];
+          }
+        });
+      }
+      if (typeof saved.activeMeaningVerb === `string`) {
+        appState.activeMeaningVerb = saved.activeMeaningVerb;
+      }
+      if (Array.isArray(saved.savedSentences)) {
+        appState.savedSentences = saved.savedSentences;
+      }
+    }
+
+    // ==================== QUIZ RENDERER ====================
+
+    function renderQuizLab(labKey, questions, containerId) {
+      var container = document.getElementById(containerId);
+      if (!container) return;
+
+      var html = questions.map(function (q, idx) {
+        var userChoice = appState.answers[labKey][q.id];
+        var answered = typeof userChoice === `number`;
+        var isCorrect = answered && userChoice === q.answer;
+
+        var optsHtml = q.options.map(function (opt, oIdx) {
+          var cls = `quiz-opt-btn`;
+          if (answered) {
+            if (oIdx === q.answer) cls += ` is-correct`;
+            else if (oIdx === userChoice) cls += ` is-wrong`;
+          }
+          return `<button type="button" class="${cls}" onclick="selectQuizOption('${labKey}', '${q.id}', ${oIdx})">${opt}</button>`;
+        }).join(``);
+
+        var fbCls = `quiz-feedback`;
+        var fbText = ``;
+        if (answered) {
+          fbCls += ` is-visible ` + (isCorrect ? `is-ok` : `is-err`);
+          fbText = (isCorrect ? `Tepat! ` : `Belum tepat. `) + q.explain;
+        }
+
+        return `
+          <div class="quiz-item">
+            <p class="quiz-prompt"><span class="index-num">0${idx + 1}</span> &nbsp;${q.prompt}</p>
+            <div class="quiz-options">${optsHtml}</div>
+            <div class="${fbCls}">${fbText}</div>
+          </div>
+        `;
+      }).join(``);
+
+      container.innerHTML = html;
+    }
+
+    function selectQuizOption(labKey, qId, optionIdx) {
+      appState.answers[labKey][qId] = optionIdx;
+      renderAllQuizzes();
+      updateProgressUI();
+      persistState();
+    }
+
+    function renderAllQuizzes() {
+      renderQuizLab(`lab1`, LAB1_QUESTIONS, `lab1-container`);
+      renderQuizLab(`lab2`, LAB2_QUESTIONS, `lab2-container`);
+      renderQuizLab(`lab3`, LAB3_QUESTIONS, `lab3-container`);
+      renderQuizLab(`lab4`, LAB4_QUESTIONS, `lab4-container`);
+      renderQuizLab(`lab5`, LAB5_QUESTIONS, `lab5-container`);
+    }
+
+    // ==================== LAB 2: VERB EXPLORER ====================
+
+    function renderVerbExplorer() {
+      var grid = document.getElementById(`verb-explorer-grid`);
+      var catEl = document.getElementById(`verb-filter-cat`);
+      var searchEl = document.getElementById(`verb-search-input`);
+      if (!grid || !catEl || !searchEl) return;
+
+      var cat = catEl.value;
+      var query = searchEl.value.trim().toLowerCase();
+
+      var filtered = VERB_PATTERNS.filter(function (item) {
+        var matchCat = (cat === `all`) || (item.cat === cat);
+        var matchText = !query || item.word.toLowerCase().indexOf(query) !== -1 || item.example.toLowerCase().indexOf(query) !== -1;
+        return matchCat && matchText;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="aside-box" style="grid-column: 1 / -1;">Tidak ada pola kata kerja yang cocok dengan kata kunci "${escapeHtml(searchEl.value)}". Coba hapus kata pencarian atau pilih "Semua Kategori".</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(function (item) {
+        var tagClass = `tag--blue`;
+        if (item.cat === `v_ger`) tagClass = `tag--green`;
+        else if (item.cat === `to_prep`) tagClass = `tag--red`;
+        else if (item.cat === `v_obj_inf`) tagClass = ``;
+
+        return `
+          <div class="verb-card">
+            <div class="verb-head">
+              <span class="verb-word">${item.word}</span>
+              <span class="tag ${tagClass}">${item.label}</span>
+            </div>
+            <div class="ex-en" style="font-size: 0.9rem;">${item.example}</div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    // ==================== LAB 3A: MEANING SWITCHER ====================
+
+    function setMeaningVerb(verbKey) {
+      appState.activeMeaningVerb = verbKey;
+      renderMeaningSwitcher();
+      persistState();
+    }
+
+    function renderMeaningSwitcher() {
+      var btnWrap = document.getElementById(`meaning-verb-buttons`);
+      var stage = document.getElementById(`meaning-contrast-stage`);
+      if (!btnWrap || !stage) return;
+
+      btnWrap.innerHTML = MEANING_CONTRASTS.map(function (item) {
+        var active = item.verb === appState.activeMeaningVerb ? `is-active` : ``;
+        return `<button type="button" class="btn btn--secondary btn--sm ${active}" onclick="setMeaningVerb('${item.verb}')">${item.verb}</button>`;
+      }).join(``);
+
+      var selected = MEANING_CONTRASTS.find(function (m) { return m.verb === appState.activeMeaningVerb; }) || MEANING_CONTRASTS[0];
+
+      stage.innerHTML = `
+        <div class="contrast-card is-highlighted">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-xs); margin-bottom: var(--space-xs);">
+            <span class="tag tag--green">${selected.gerund.form}</span>
+            <span class="dossier-meta">${selected.gerund.timeline}</span>
+          </div>
+          <p class="ex-en" style="margin: 0 0 var(--space-xs); font-weight: 600;">${selected.gerund.sentence}</p>
+          <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface);">${selected.gerund.nuance}</p>
+        </div>
+
+        <div class="contrast-card is-highlighted">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-xs); margin-bottom: var(--space-xs);">
+            <span class="tag tag--blue">${selected.infinitive.form}</span>
+            <span class="dossier-meta">${selected.infinitive.timeline}</span>
+          </div>
+          <p class="ex-en" style="margin: 0 0 var(--space-xs); font-weight: 600;">${selected.infinitive.sentence}</p>
+          <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface);">${selected.infinitive.nuance}</p>
+        </div>
+      `;
+    }
+
+    // ==================== LAB 4: SYNTAX ANALYZER ====================
+
+    function renderSyntaxAnalyzer() {
+      var selectEl = document.getElementById(`syntax-sample-select`);
+      var outEl = document.getElementById(`syntax-analyzer-output`);
+      if (!selectEl || !outEl) return;
+
+      var idx = parseInt(selectEl.value, 10) || 0;
+      var item = SYNTAX_SAMPLES[idx] || SYNTAX_SAMPLES[0];
+
+      var tokensHtml = item.tokens.map(function (t) {
+        return `
+          <div class="syn-chip">
+            <span class="syn-chip-word">${t.w}</span>
+            <span class="syn-chip-role">${t.r}</span>
+          </div>
+        `;
+      }).join(``);
+
+      outEl.innerHTML = `
+        <div class="syntax-tokens">${tokensHtml}</div>
+        <div class="split-grid" style="margin-top: var(--space-md);">
+          <div class="aside-box">
+            <span class="aside-label">KLASIFIKASI &amp; UNDERSTOOD SUBJECT</span>
+            <p style="margin: 0 0 var(--space-xs);"><strong>Struktur:</strong> ${item.category}</p>
+            <p style="margin: 0; font-size: 0.9375rem;">${item.understood}</p>
+          </div>
+          <div class="aside-box">
+            <span class="aside-label">PARAFRASE FINITE &amp; CATATAN C1</span>
+            <p style="margin: 0 0 var(--space-xs);" class="ex-en"><strong>Ekuivalen:</strong> ${item.equivalent}</p>
+            <p style="margin: 0; font-size: 0.9375rem;">${item.note}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== LAB 5B: IELTS COMPLEX SENTENCE STUDIO ====================
+
+    function updateStudioPrompt() {
+      var topicEl = document.getElementById(`studio-topic`);
+      var patEl = document.getElementById(`studio-pattern`);
+      var guideBox = document.getElementById(`studio-guidance-box`);
+      var modelArea = document.getElementById(`studio-model-area`);
+      if (!topicEl || !patEl || !guideBox) return;
+
+      var tIdx = parseInt(topicEl.value, 10) || 0;
+      var topic = STUDIO_TOPICS[tIdx] || STUDIO_TOPICS[0];
+      var patKey = patEl.value;
+      var patInfo = PATTERN_HINTS[patKey] || PATTERN_HINTS.gerund_subj;
+
+      guideBox.innerHTML = `
+        <span class="aside-label">PANDUAN TUGAS: ${topic.title.toUpperCase()} — ${patInfo.label.toUpperCase()}</span>
+        <p style="margin: 0 0 var(--space-xs); font-size: 0.9375rem;">${topic.context}</p>
+        <p style="margin: 0; font-size: 0.9375rem;"><strong>Target Pola:</strong> ${patInfo.tip}</p>
+      `;
+
+      if (modelArea && modelArea.style.display !== `none`) {
+        modelArea.innerHTML = `
+          <span class="aside-label">MODEL BAND 8.0+ (${patInfo.label.toUpperCase()})</span>
+          <p class="ex-en" style="margin: 0; font-weight: 600;">${topic.models[patKey]}</p>
+        `;
+      }
+    }
+
+    function toggleStudioModel() {
+      var topicEl = document.getElementById(`studio-topic`);
+      var patEl = document.getElementById(`studio-pattern`);
+      var modelArea = document.getElementById(`studio-model-area`);
+      if (!topicEl || !patEl || !modelArea) return;
+
+      if (modelArea.style.display === `none`) {
+        var tIdx = parseInt(topicEl.value, 10) || 0;
+        var topic = STUDIO_TOPICS[tIdx] || STUDIO_TOPICS[0];
+        var patKey = patEl.value;
+        var patInfo = PATTERN_HINTS[patKey];
+
+        modelArea.innerHTML = `
+          <span class="aside-label">MODEL BAND 8.0+ (${patInfo.label.toUpperCase()})</span>
+          <p class="ex-en" style="margin: 0; font-weight: 600;">${topic.models[patKey]}</p>
+        `;
+        modelArea.style.display = `block`;
+      } else {
+        modelArea.style.display = `none`;
+      }
+    }
+
+    function evaluateStudioSentence() {
+      var inputEl = document.getElementById(`studio-user-input`);
+      var topicEl = document.getElementById(`studio-topic`);
+      var patEl = document.getElementById(`studio-pattern`);
+      var fbArea = document.getElementById(`studio-feedback-area`);
+      if (!inputEl || !topicEl || !patEl || !fbArea) return;
+
+      var text = inputEl.value.trim();
+      if (text.length < 15) {
+        fbArea.className = `aside-box aside-box--warning`;
+        fbArea.style.display = `block`;
+        fbArea.innerHTML = `<span class="aside-label">VALIDASI INPUT</span><p style="margin: 0;">Mohon tulis kalimat bahasa Inggris lengkap minimal 15 karakter sebelum mengevaluasi.</p>`;
+        return;
+      }
+
+      var lower = text.toLowerCase();
+      var warnings = [];
+      var positives = [];
+
+      // Diagnostic pattern checks
+      if (/\bfor\s+[a-z]+ing\b/.test(lower)) {
+        warnings.push(`Terdeteksi pola "for + V-ing". Untuk menyatakan tujuan aksi subjek, ganti dengan "to + V1" atau "in order to + V1".`);
+      }
+      if (/\blook forward to\s+(see|meet|hear|work|study|receive)\b/.test(lower) || /\bcommitted to\s+(improve|reduce|fund|build)\b/.test(lower) || /\bused to\s+(wake|work|live)\b/.test(lower)) {
+        warnings.push(`Periksa preposisi "to" (look forward to / committed to / used to): wajib diikuti Gerund (-ing), bukan V1.`);
+      }
+      if (/\bprevent\s+[a-z\s]+\s+to\s+[a-z]+/.test(lower)) {
+        warnings.push(`Setelah "prevent + Object", gunakan "from + V-ing", bukan "to + V1".`);
+      }
+      if (/^[a-z]+ing\b/.test(lower)) {
+        positives.push(`Kalimat diawali struktur -ing (Gerund Subject atau Participial Clause) yang kuat untuk kohesi akademik.`);
+      }
+      if (/\b(enables|allows|encourages|persuades|requires)\s+.+\s+to\s+[a-z]+/.test(lower)) {
+        positives.push(`Pola Object Control (Verb + Object + to-infinitive) terdeteksi dengan tepat.`);
+      }
+      if (/^it\s+is\s+[a-z]+\s+for\s+.+\s+to\s+[a-z]+/.test(lower)) {
+        positives.push(`Struktur Extraposition + For-Phrase terdeteksi dengan rapi.`);
+      }
+      if (/,\s*[a-z]+ing\b/.test(lower)) {
+        positives.push(`Penggunaan Participial Result Clause setelah koma memberi nuansa sintaksis Band 8+.`);
+      }
+
+      var tIdx = parseInt(topicEl.value, 10) || 0;
+      var topic = STUDIO_TOPICS[tIdx] || STUDIO_TOPICS[0];
+      var patKey = patEl.value;
+      var patInfo = PATTERN_HINTS[patKey];
+
+      var fbHtml = `<span class="aside-label">HASIL ANALISIS SINTAKSIS OTOMATIS</span>`;
+      if (warnings.length > 0) {
+        fbArea.className = `aside-box aside-box--warning`;
+        fbHtml += `<ul class="clean-list">` + warnings.map(function (w) { return `<li><strong>Perhatian:</strong> ${w}</li>`; }).join(``) + `</ul>`;
+      } else {
+        fbArea.className = `aside-box aside-box--positive`;
+        fbHtml += `<p style="margin: 0 0 var(--space-xs);"><strong>Bebas Jebakan Umum!</strong> Tidak ditemukan kesalahan klasik (seperti <em>for + -ing</em> atau jebakan preposisi <em>to</em>).</p>`;
+      }
+      if (positives.length > 0) {
+        fbHtml += `<ul class="clean-list" style="margin-top: var(--space-xs);">` + positives.map(function (p) { return `<li>${p}</li>`; }).join(``) + `</ul>`;
+      }
+      fbHtml += `<p style="margin: var(--space-xs) 0 0; font-size: 0.875rem;">Kalimat telah disimpan ke daftar riwayat belajar Anda. Bandingkan juga dengan Model Band 8+.</p>`;
+
+      fbArea.style.display = `block`;
+      fbArea.innerHTML = fbHtml;
+
+      appState.savedSentences.unshift({
+        topic: topic.title,
+        pattern: patInfo.label,
+        text: text,
+        warnings: warnings.length
+      });
+      if (appState.savedSentences.length > 15) {
+        appState.savedSentences = appState.savedSentences.slice(0, 15);
+      }
+
+      renderSavedSentences();
+      updateProgressUI();
+      persistState();
+    }
+
+    function renderSavedSentences() {
+      var listEl = document.getElementById(`studio-saved-list`);
+      if (!listEl) return;
+
+      if (!appState.savedSentences || appState.savedSentences.length === 0) {
+        listEl.innerHTML = `<div class="aside-box" style="padding: var(--space-sm) var(--space-md);"><span style="font-size: 0.875rem; color: var(--on-surface-variant);">Belum ada kalimat tersimpan. Tulis kalimat di atas lalu klik "Evaluasi &amp; Simpan Kalimat" untuk memulai portofolio latihan Anda.</span></div>`;
+        return;
+      }
+
+      listEl.innerHTML = appState.savedSentences.map(function (entry, i) {
+        var statusTag = entry.warnings === 0
+          ? `<span class="tag tag--green">BERSIH</span>`
+          : `<span class="tag tag--red">${entry.warnings} CATATAN</span>`;
+        return `
+          <div class="figure-card figure-card--compact" style="display: flex; justify-content: space-between; align-items: start; gap: var(--space-sm);">
+            <div>
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center; margin-bottom: var(--space-xs);">
+                <span class="index-num">${entry.topic}</span>
+                <span class="tag tag--blue">${entry.pattern}</span>
+                ${statusTag}
+              </div>
+              <div class="ex-en" style="font-size: 0.95rem;">${escapeHtml(entry.text)}</div>
+            </div>
+            <button type="button" class="btn btn--secondary btn--sm" onclick="removeSavedSentence(${i})" aria-label="Hapus kalimat tersimpan">Hapus</button>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function removeSavedSentence(idx) {
+      appState.savedSentences.splice(idx, 1);
+      renderSavedSentences();
+      updateProgressUI();
+      persistState();
+    }
+
+    // ==================== PROGRESS, EXPORT & RESET ====================
+
+    function computeLabScore(labKey, questions) {
+      var correct = 0;
+      var answered = 0;
+      questions.forEach(function (q) {
+        var c = appState.answers[labKey][q.id];
+        if (typeof c === `number`) {
+          answered += 1;
+          if (c === q.answer) correct += 1;
+        }
+      });
+      return { correct: correct, answered: answered, total: questions.length };
+    }
+
+    function updateProgressUI() {
+      var s1 = computeLabScore(`lab1`, LAB1_QUESTIONS);
+      var s2 = computeLabScore(`lab2`, LAB2_QUESTIONS);
+      var s3 = computeLabScore(`lab3`, LAB3_QUESTIONS);
+      var s4 = computeLabScore(`lab4`, LAB4_QUESTIONS);
+      var s5 = computeLabScore(`lab5`, LAB5_QUESTIONS);
+
+      var allLabs = [s1, s2, s3, s4, s5];
+      var totalCorrect = 0;
+      var totalItems = 0;
+      var stagesCompleted = 0;
+
+      allLabs.forEach(function (s, idx) {
+        totalCorrect += s.correct;
+        totalItems += s.total;
+        if (s.answered === s.total) stagesCompleted += 1;
+
+        var pill = document.getElementById(`lab${idx + 1}-score`);
+        if (pill) {
+          pill.textContent = (idx === 1 ? `Skor Drill: ` : `Skor: `) + s.correct + ` / ` + s.total;
+        }
+        var navSt = document.getElementById(`nav-status-${idx + 1}`);
+        if (navSt) {
+          navSt.textContent = `Lab ${idx + 1}: ${s.correct}/${s.total}` + (s.answered === s.total ? ` (Selesai)` : ``);
+        }
+      });
+
+      var pct = totalItems > 0 ? Math.round((totalCorrect / totalItems) * 100) : 0;
+      var fill = document.getElementById(`overall-progress-fill`);
+      if (fill) fill.style.width = pct + `%`;
+
+      var statScore = document.getElementById(`stat-total-score`);
+      if (statScore) statScore.textContent = `${totalCorrect} / ${totalItems}`;
+
+      var statStages = document.getElementById(`stat-stages-done`);
+      if (statStages) statStages.textContent = `${stagesCompleted} / 5`;
+
+      var statDrafts = document.getElementById(`stat-drafts-count`);
+      if (statDrafts) statDrafts.textContent = String(appState.savedSentences.length);
+
+      var badge = document.getElementById(`overall-level-badge`);
+      if (badge) {
+        if (totalCorrect === 0 && stagesCompleted === 0) {
+          badge.textContent = `BELUM DIMULAI`;
+        } else if (pct < 40) {
+          badge.textContent = `TAHAP FONDASI (${pct}%)`;
+        } else if (pct < 75) {
+          badge.textContent = `PROGRES MENENGAH (${pct}%)`;
+        } else {
+          badge.textContent = `SIAP BAND 8+ (${pct}%)`;
+        }
+      }
+    }
+
+    function exportStudyNotes() {
+      var s1 = computeLabScore(`lab1`, LAB1_QUESTIONS);
+      var s2 = computeLabScore(`lab2`, LAB2_QUESTIONS);
+      var s3 = computeLabScore(`lab3`, LAB3_QUESTIONS);
+      var s4 = computeLabScore(`lab4`, LAB4_QUESTIONS);
+      var s5 = computeLabScore(`lab5`, LAB5_QUESTIONS);
+
+      var lines = [
+        `CATATAN PROGRES KURIKULUM: GERUND & TO-INFINITIVE`,
+        `===================================================`,
+        `Tahap 1 (Basic Foundation): ${s1.correct}/${s1.total}`,
+        `Tahap 2 (Intermediate Verb Patterns): ${s2.correct}/${s2.total}`,
+        `Tahap 3 (Advanced Meaning & Aspect): ${s3.correct}/${s3.total}`,
+        `Tahap 4 (Super Advanced Syntax): ${s4.correct}/${s4.total}`,
+        `Tahap 5 (IELTS Band 6-8+ Application): ${s5.correct}/${s5.total}`,
+        ``,
+        `PORTOFOLIO KALIMAT KOMPLEKS IELTS:`
+      ];
+
+      if (appState.savedSentences.length === 0) {
+        lines.push(`(Belum ada kalimat tersimpan di Studio Produksi Kalimat.)`);
+      } else {
+        appState.savedSentences.forEach(function (entry, idx) {
+          lines.push(`${idx + 1}. [${entry.topic} | ${entry.pattern}] ${entry.text}`);
+        });
+      }
+
+      var content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `kurikulum-gerund-infinitive-progres.txt`
+        });
+      } else {
+        var statusEl = document.getElementById(`persistence-status`);
+        if (statusEl) statusEl.textContent = `Ekspor tersedia saat dijalankan di Gemini Notebook`;
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik lagi untuk konfirmasi reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Atur Ulang Progres`;
+      appState = {
+        answers: { lab1: {}, lab2: {}, lab3: {}, lab4: {}, lab5: {} },
+        activeMeaningVerb: `remember`,
+        meaningFocus: `both`,
+        savedSentences: []
+      };
+      renderAllViews();
+      updateProgressUI();
+      persistState();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function renderAllViews() {
+      renderAllQuizzes();
+      renderVerbExplorer();
+      renderMeaningSwitcher();
+      renderSyntaxAnalyzer();
+      updateStudioPrompt();
+      renderSavedSentences();
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreState(saved);
+        }
+      } catch (e) {
+        // Fallback silently to default state
+      }
+
+      renderAllViews();
+      updateProgressUI();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        // Ignore outside host
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      initApp();
+    });
+  </script>
+</body>
+</html>
