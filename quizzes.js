@@ -556,4 +556,21 @@ window.QUIZZES = [
     desc: "Kurikulum gerund dan to-infinitive dari dasar sampai IELTS Band 8+.",
     file: "Kurikulum_Masteri_Gerund___To-Infinitive_—_Dasar_hingga_IE.html"
   },
+  {
+    id: "adjadv120",
+    skill: "Grammar",
+    type: "Kuis",
+    title: "Adjectives & Adverbs Mastery — IELTS & Academic English Platform",
+    desc: "Latihan 120 soal adjective dan adverb dari dasar sampai penerapan IELTS, dengan 40 modul belajar.",
+    file: "adjectives_adverbs_mastery_ielts_academic_english_platform.html",
+    total: 120
+  },
+  {
+    id: "adjadv-kurikulum",
+    skill: "Materi",
+    type: "Materi",
+    title: "Adjectives & Adverbs Mastery Curriculum — Peta Jalan IELTS Band 7+",
+    desc: "Peta jalan adjective dan adverb menuju IELTS Band 7+, untuk dibaca sebelum atau sesudah latihan.",
+    file: "Adjectives___Adverbs_Mastery_Curriculum_—_Peta_Jalan_IELTS.html"
+  },
 ];
