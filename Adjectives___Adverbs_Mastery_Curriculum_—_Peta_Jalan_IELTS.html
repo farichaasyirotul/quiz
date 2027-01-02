@@ -1,0 +1,3270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Adjectives &amp; Adverbs Mastery Curriculum — Peta Jalan IELTS Band 7+</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Semantic & tag containers */
+      --positive: #2b6e52;
+      --positive-container: #e6f2ec;
+      --warning: #d99000;
+      --tag-gold-bg: #f5e6c4;
+      --error-container: #fbeae8;
+      --secondary-container: #e4eef2;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --button-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.5rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.72rem, 0.7rem + 0.1vw, 0.78rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1220px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    .page-grid * { min-width: 0; }
+
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+
+    /* Dossier bars & typography */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-pill--slate {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .dossier-pill--pine {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    h1.hero-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.06;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 65ch;
+    }
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.14;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .section-deck {
+      font-family: var(--font-body);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 65ch;
+    }
+    h3.topic-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Cards */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    /* Overview KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .kpi-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .kpi-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Progress bar */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin: var(--space-sm) 0;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: var(--button-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { background: var(--surface-container); }
+    .btn:active { transform: translateY(1px); }
+    .btn--primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn--primary:hover { background: var(--secondary); border-color: var(--secondary); }
+    .btn--sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+    .btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn--danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .btn--danger-armed:hover {
+      background: var(--error);
+    }
+
+    /* Sticky Right Aside */
+    .sticky-rail {
+      position: sticky;
+      top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .rail-nav {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .rail-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-sm) var(--space-sm);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-left: 2px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .rail-link:hover {
+      background: var(--surface-container-low);
+      border-left-color: var(--secondary);
+    }
+    .rail-link .rail-count {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Roadmap Band Trajectory SVG Card */
+    .roadmap-visual {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .roadmap-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      padding-top: var(--space-sm);
+    }
+
+    /* High Priority Matrix 01-08 */
+    .priority-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .priority-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .priority-card:hover {
+      background: var(--surface-container);
+    }
+    .priority-card.is-selected {
+      box-shadow: inset 0 0 0 2px var(--secondary);
+      background: var(--surface-container-low);
+    }
+    .priority-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      width: 100%;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+    .priority-tag {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--tertiary);
+      background: var(--tag-gold-bg);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      text-transform: uppercase;
+    }
+    .priority-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.1rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .priority-desc {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+    .priority-spotlight {
+      margin-top: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Topic Cards inside Levels */
+    .topic-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .topic-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .topic-card.is-mastered {
+      border-left: 4px solid var(--positive);
+    }
+    .topic-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .topic-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      flex: 1;
+    }
+    .mastery-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--background);
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      user-select: none;
+    }
+    .mastery-toggle input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--positive);
+      cursor: pointer;
+    }
+    .topic-card.is-mastered .mastery-toggle {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* Rule tables and comparison boxes */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .compare-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--background);
+    }
+    .compare-box--good {
+      background: var(--positive-container);
+      border-color: var(--positive);
+    }
+    .compare-box--bad {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+    .compare-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .compare-box--good .compare-label { color: var(--positive); }
+    .compare-box--bad .compare-label { color: var(--error); }
+
+    .example-list {
+      margin: var(--space-sm) 0 0 0;
+      padding-left: var(--space-lg);
+    }
+    .example-list li {
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: var(--space-md) 0;
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+      font-size: 0.92rem;
+    }
+    table.briefing-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    table.briefing-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .mono-formula {
+      font-family: var(--font-label);
+      font-size: 0.85em;
+      background: var(--surface-container);
+      padding: 0.1rem 0.35rem;
+      border-radius: var(--badge-radius);
+      color: var(--secondary);
+    }
+
+    /* Collapsible details */
+    details.deep-dive {
+      margin-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+    }
+    details.deep-dive summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--secondary);
+      padding: var(--space-xs) 0;
+      list-style-position: inside;
+    }
+    details.deep-dive[open] summary {
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Interactive Labs */
+    .lab-panel {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-right: var(--card-border);
+      border-bottom: var(--card-border);
+      border-left: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .lab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 200px;
+    }
+    .control-group label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--on-surface);
+    }
+    .control-select {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-sm);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .chip-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .chip-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .lab-output {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .lab-verdict {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--badge-radius);
+      margin-bottom: var(--space-xs);
+    }
+    .lab-verdict--ok {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .lab-verdict--bad {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Diagnostic Quiz */
+    .quiz-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quiz-opt-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover { background: var(--surface-container); }
+    .quiz-opt-btn.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      display: none;
+    }
+    .quiz-feedback.is-visible { display: block; }
+    .quiz-feedback--ok {
+      background: var(--positive-container);
+      color: var(--on-surface);
+      border-left: 3px solid var(--positive);
+    }
+    .quiz-feedback--bad {
+      background: var(--error-container);
+      color: var(--on-surface);
+      border-left: 3px solid var(--error);
+    }
+
+    /* Footer / Sources */
+    .sources-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Mobile & Tablet Breakpoints */
+    @media (max-width: 960px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      aside.sticky-rail {
+        position: static;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      aside { display: none; }
+      .topic-card, .lab-panel, .quiz-item {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <main class="main-column">
+      <!-- HERO / DOSSIER OPENING -->
+      <header id="overview">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Curriculum Dossier</span>
+            <span class="dossier-meta">IELTS Band 7+ Roadmap · 4 Level · 39 Topik Inti · 8 Prioritas Utama</span>
+          </div>
+          <span class="dossier-meta" id="save-status-badge">Siap belajar</span>
+        </div>
+
+        <h1 class="hero-title">Adjectives &amp; Adverbs Mastery Curriculum</h1>
+        <p class="standfirst">
+          Peta jalan penguasaan adjektiva dan adverbia bahasa Inggris dari fondasi fungsi kata hingga presisi akademik IELTS Band 7+ — disusun bertahap dengan laboratorium kalimat interaktif dan pelacak penguasaan materi.
+        </p>
+
+        <!-- Key Metrics & Progress -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Struktur Kurikulum</span>
+            <span class="kpi-value">4 Level</span>
+            <span class="kpi-note">Basic hingga Super Advanced IELTS</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Topik Terkuasai</span>
+            <span class="kpi-value"><span id="kpi-mastered">0</span> / 39</span>
+            <span class="kpi-note" id="kpi-pct-note">0% roadmap selesai</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Area Prioritas</span>
+            <span class="kpi-value">01–08</span>
+            <span class="kpi-note">Fokus dampak skor Band 7+</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Skor Diagnostik</span>
+            <span class="kpi-value"><span id="kpi-quiz">0</span> / 8</span>
+            <span class="kpi-note">Uji intuisi lintas level</span>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <div>
+              <span class="kpi-label">Pelacak Progres Belajar Anda</span>
+              <div style="font-weight:600; margin-top:var(--space-xs);" id="progress-headline">
+                Mulai centang topik pada tiap level atau uji kemampuan di Laboratorium Diagnostik.
+              </div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+              <button type="button" class="btn btn--sm" onclick="exportProgressSummary()">Ekspor Catatan (.txt)</button>
+              <button type="button" class="btn btn--sm" id="reset-progress-btn" onclick="handleResetProgress(this)">Reset Progres</button>
+            </div>
+          </div>
+          <div class="progress-track" aria-label="Progres penguasaan kurikulum">
+            <div class="progress-fill" id="main-progress-fill"></div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-md); font-family:var(--font-label); font-size:var(--label-size); color:var(--on-surface-variant);">
+            <span>L1 Basic: <strong id="lvl1-stat">0/6</strong></span>
+            <span>L2 Intermediate: <strong id="lvl2-stat">0/9</strong></span>
+            <span>L3 Advanced: <strong id="lvl3-stat">0/12</strong></span>
+            <span>L4 Super Advanced: <strong id="lvl4-stat">0/12</strong></span>
+          </div>
+        </div>
+      </header>
+
+      <!-- VISUAL ROADMAP SVG: PROGRESSION BAND 5 -> BAND 8+ -->
+      <section class="roadmap-visual" aria-labelledby="roadmap-viz-title">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill dossier-pill--slate">Learning Roadmap</span>
+            <span class="dossier-meta">Kurva Transisi Akurasi &amp; Kompleksitas Kalimat</span>
+          </div>
+        </div>
+        <h2 class="section-title" id="roadmap-viz-title">Mengapa Adjectives &amp; Adverbs Menentukan Skor Band 7+?</h2>
+        <p class="section-deck">
+          Dalam penilaian IELTS Writing dan Speaking, 50% nilai datang dari <em>Grammatical Range &amp; Accuracy</em> dan <em>Lexical Resource</em>. Pembelajar Band 5–6 biasanya terpeleset pada posisi dasar dan bentuk partisipel; Band 7+ menuntut kolokasi alami, <em>hedging</em> akademik, dan bebas dari <em>dangling modifier</em> maupun <em>faulty comparison</em>.
+        </p>
+
+        <div class="roadmap-svg-wrap">
+          <svg viewBox="0 0 760 220" width="100%" style="min-width:580px; height:auto; display:block;" role="img" aria-label="Diagram empat level kurikulum dari Band 5 ke Band 8+">
+            <!-- Horizontal gridlines -->
+            <line x1="40" y1="170" x2="720" y2="170" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="40" y1="120" x2="720" y2="120" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+            <line x1="40" y1="70" x2="720" y2="70" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+
+            <!-- Y axis labels -->
+            <text x="32" y="174" text-anchor="end" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface-variant)">B5.5</text>
+            <text x="32" y="124" text-anchor="end" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface-variant)">B6.5</text>
+            <text x="32" y="74" text-anchor="end" font-family="Geist Mono, monospace" font-size="11" fill="var(--secondary)" font-weight="600">B7.5+</text>
+
+            <!-- Connecting trajectory line -->
+            <polyline points="115,152 290,118 475,84 650,48" fill="none" stroke="var(--data-1)" stroke-width="3"/>
+
+            <!-- Level 1 Node -->
+            <circle cx="115" cy="152" r="8" fill="var(--background)" stroke="var(--data-1)" stroke-width="3"/>
+            <rect x="48" y="182" width="134" height="26" rx="3" fill="var(--surface-container)"/>
+            <text x="115" y="199" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">L1 BASIC (6 Topik)</text>
+            <text x="115" y="135" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">Kelas Kata &amp; LV</text>
+
+            <!-- Level 2 Node -->
+            <circle cx="290" cy="118" r="8" fill="var(--background)" stroke="var(--data-1)" stroke-width="3"/>
+            <rect x="215" y="182" width="150" height="26" rx="3" fill="var(--surface-container)"/>
+            <text x="290" y="199" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">L2 INTERMEDIATE (9)</text>
+            <text x="290" y="100" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">Komplemen &amp; Derajat</text>
+
+            <!-- Level 3 Node -->
+            <circle cx="475" cy="84" r="8" fill="var(--background)" stroke="var(--data-2)" stroke-width="3"/>
+            <rect x="403" y="182" width="144" height="26" rx="3" fill="var(--surface-container)"/>
+            <text x="475" y="199" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">L3 ADVANCED (12)</text>
+            <text x="475" y="66" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="var(--tertiary)">-ed/-ing &amp; Extreme</text>
+
+            <!-- Level 4 Node -->
+            <circle cx="650" cy="48" r="10" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <rect x="570" y="182" width="160" height="26" rx="3" fill="var(--primary-container)"/>
+            <text x="650" y="199" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="var(--on-primary-container)">L4 IELTS BAND 7+ (12)</text>
+            <text x="650" y="29" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--secondary)">Hedging &amp; Collocations</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- HIGH PRIORITY AREAS 01 - 08 -->
+      <section id="priority-areas" aria-labelledby="priority-heading">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Priority Matrix</span>
+            <span class="dossier-meta">8 Area Prioritas Tinggi · Klik kartu untuk membedah jebakan Band 7+</span>
+          </div>
+        </div>
+        <h2 class="section-title" id="priority-heading">8 Area Prioritas Tinggi untuk Skor IELTS Band 7+</h2>
+        <p class="section-deck">
+          Jika waktu belajar Anda terbatas, delapan area berikut menyumbang kesalahan paling sering sekaligus peluang lonjakan skor tertinggi. Klik salah satu kartu untuk melihat contoh kontras Band 5.5 vs Band 8.0 dan tautan langsung ke modul levelnya.
+        </p>
+
+        <div class="priority-grid" id="priority-grid">
+          <button type="button" class="priority-card is-selected" data-priority="01" onclick="selectPriority('01')">
+            <div class="priority-card-head">
+              <span class="index-num">01</span>
+              <span class="priority-tag">Level 1 &amp; 3</span>
+            </div>
+            <div class="priority-title">Adjective vs adverb distinction</div>
+            <div class="priority-desc">Menentukan fungsi kata berdasarkan posisi dan konteks klausa.</div>
+          </button>
+
+          <button type="button" class="priority-card" data-priority="02" onclick="selectPriority('02')">
+            <div class="priority-card-head">
+              <span class="index-num">02</span>
+              <span class="priority-tag">Level 2 &amp; 4</span>
+            </div>
+            <div class="priority-title">Adverb placement and scope</div>
+            <div class="priority-desc">Memahami bagian kalimat yang diterangkan adverb agar bebas ambigu.</div>
+          </button>
+
+          <button type="button" class="priority-card" data-priority="03" onclick="selectPriority('03')">
+            <div class="priority-card-head">
+              <span class="index-num">03</span>
+              <span class="priority-tag">Level 2 &amp; 3</span>
+            </div>
+            <div class="priority-title">Adjective complements</div>
+            <div class="priority-desc">Adjective + preposition, infinitive, dan clause pelengkap makna.</div>
+          </button>
+
+          <button type="button" class="priority-card" data-priority="04" onclick="selectPriority('04')">
+            <div class="priority-card-head">
+              <span class="index-num">04</span>
+              <span class="priority-tag">Level 2 &amp; 3</span>
+            </div>
+            <div class="priority-title">Gradable vs non-gradable</div>
+            <div class="priority-desc">Memilih intensifier berdasarkan skala atau titik ekstrem makna.</div>
+          </button>
+
+          <button type="button" class="priority-card" data-priority="05" onclick="selectPriority('05')">
+            <div class="priority-card-head">
+              <span class="index-num">05</span>
+              <span class="priority-tag">Level 2–4</span>
+            </div>
+            <div class="priority-title">Comparative structures</div>
+            <div class="priority-desc">Perbandingan seimbang dan menghindari <em>faulty comparison</em>.</div>
+          </button>
+
+          <button type="button" class="priority-card" data-priority="06" onclick="selectPriority('06')">
+            <div class="priority-card-head">
+              <span class="index-num">06</span>
+              <span class="priority-tag">Level 3</span>
+            </div>
+            <div class="priority-title">Participial adjectives</div>
+            <div class="priority-desc">Membedakan makna aktif penyebab (-ing) dan pasif penerima (-ed).</div>
+          </button>
+
+          <button type="button" class="priority-card" data-priority="07" onclick="selectPriority('07')">
+            <div class="priority-card-head">
+              <span class="index-num">07</span>
+              <span class="priority-tag">Level 4</span>
+            </div>
+            <div class="priority-title">Academic collocations</div>
+            <div class="priority-desc">Menggunakan pasangan modifier yang natural dan presisi.</div>
+          </button>
+
+          <button type="button" class="priority-card" data-priority="08" onclick="selectPriority('08')">
+            <div class="priority-card-head">
+              <span class="index-num">08</span>
+              <span class="priority-tag">Level 4</span>
+            </div>
+            <div class="priority-title">Hedging and stance adverbs</div>
+            <div class="priority-desc">Menyampaikan tingkat kepastian klaim secara akademis.</div>
+          </button>
+        </div>
+
+        <div class="priority-spotlight" id="priority-spotlight" aria-live="polite">
+          <!-- Populated dynamically by selectPriority() -->
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- LEVEL 1 — BASIC                                           -->
+      <!-- ========================================================= -->
+      <section id="level-1" aria-labelledby="l1-heading">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Level 1 · Basic</span>
+            <span class="dossier-meta">6 Topik · Fondasi Fungsi &amp; Posisi Dasar</span>
+          </div>
+          <span class="dossier-meta" id="l1-badge">0 / 6 Dikuasai</span>
+        </div>
+        <h2 class="section-title" id="l1-heading">Level 1 — Mengenali Adjective, Adverb, dan Fungsi Dasarnya</h2>
+        <p class="section-deck">
+          Hampir seluruh kesalahan dasar pada Band 5.5–6.0 berakar pada satu kekeliruan: menyamakan kata sifat dengan kata keterangan atau memisahkan kata kerja dari objeknya. Kuasai tiga aturan wajib hafal di level ini sebelum melangkah lebih jauh.
+        </p>
+
+        <div class="topic-list">
+          <!-- L1.1 -->
+          <article class="topic-card" data-topic-id="l1-1">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">1.1</span>
+                <h3 class="topic-title">Adjective vs Adverb (Fungsi Kata Berdasarkan Konteks)</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l1-1', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <p>
+              <strong>Adjective</strong> menerangkan kata benda (<em>noun</em>) atau kata ganti (<em>pronoun</em>) dan tidak pernah menerima akhiran jamak <span class="mono-formula">-s</span> (salah: <em>beautifuls pictures</em>). Sebaliknya, <strong>Adverb</strong> menerangkan kata kerja aksi (<em>verb</em>), adjektiva, adverbia lain, atau seluruh kalimat.
+            </p>
+            <div class="compare-grid">
+              <div class="compare-box compare-box--good">
+                <span class="compare-label">Pola Benar</span>
+                <ul class="example-list">
+                  <li>He is a <strong>good</strong> player. (<em>good</em> &rarr; noun <em>player</em>)</li>
+                  <li>Gordon plays very <strong>well</strong>. (<em>well</em> &rarr; verb <em>plays</em>)</li>
+                  <li>We had <strong>heavy</strong> snow yesterday. It snowed <strong>heavily</strong>.</li>
+                  <li>He has an <strong>angry</strong> look. He looked at me <strong>angrily</strong>.</li>
+                </ul>
+              </div>
+              <div class="compare-box compare-box--bad">
+                <span class="compare-label">Kesalahan Umum</span>
+                <ul class="example-list">
+                  <li><em>She sings good.</em> &rarr; Seharusnya <strong>well</strong> (menjelaskan verb aksi).</li>
+                  <li><em>He passed the exam brilliant.</em> &rarr; Seharusnya <strong>brilliantly</strong>.</li>
+                  <li><em>I saw some beautifuls pictures.</em> &rarr; Adjective tidak pernah jamak.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- L1.2 -->
+          <article class="topic-card" data-topic-id="l1-2">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">1.2</span>
+                <h3 class="topic-title">Basic Word Formation (-ly) &amp; Pengecualiannya</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l1-2', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <p>
+              Sebagian besar <em>adverb of manner</em> dibentuk dengan menambahkan sufiks <span class="mono-formula">-ly</span> pada descriptive adjective: <em>quiet &rarr; quietly</em>, <em>brilliant &rarr; brilliantly</em>, <em>comfortable &rarr; comfortably</em>, <em>angry &rarr; angrily</em>. Namun, perhatikan dua fakta penting:
+            </p>
+            <ul class="example-list">
+              <li><strong>Banyak adverb tidak berakhiran -ly:</strong> <em>fast, never, well, very, most, least, more, less, now, far, there</em>.</li>
+              <li><strong>Kata kerja tidak selalu berarti adverb jika berakhiran -ly:</strong> kata seperti <em>friendly, lovely, lonely, lively</em> adalah <strong>adjective</strong>, bukan adverb!</li>
+            </ul>
+          </article>
+
+          <!-- L1.3 -->
+          <article class="topic-card" data-topic-id="l1-3">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">1.3</span>
+                <h3 class="topic-title">Position of Adjectives (Sebelum Noun vs Sesudah Linking Verb)</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l1-3', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <p>
+              Dalam bahasa Inggris, adjective tidak diletakkan sesudah noun seperti dalam struktur bahasa Indonesia (<em>mobil baru</em> &ne; <em>car new</em>). Ada dua posisi utama:
+            </p>
+            <div class="compare-grid">
+              <div class="compare-box">
+                <span class="compare-label">1. Sebelum Noun (Attributive)</span>
+                <p>Pola: <span class="mono-formula">Adjective + Noun / Pronoun</span></p>
+                <ul class="example-list">
+                  <li>It is an <strong>expensive</strong> guitar. (Bukan: <em>a guitar expensive</em>)</li>
+                  <li>She has a <strong>new</strong> car. / a <strong>cheerful</strong> one (<em>one</em> = pronoun)</li>
+                </ul>
+              </div>
+              <div class="compare-box">
+                <span class="compare-label">2. Sesudah Linking Verb (Predicative)</span>
+                <p>Pola: <span class="mono-formula">Subject + Linking Verb + Adjective</span></p>
+                <ul class="example-list">
+                  <li>This guitar <strong>is</strong> expensive. / Are your classmates <strong>nice</strong>?</li>
+                  <li>Jack <strong>was</strong> old. (Berfungsi sebagai <em>Subject Complement</em>)</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- L1.4 -->
+          <article class="topic-card" data-topic-id="l1-4">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">1.4</span>
+                <h3 class="topic-title">Basic Adverb Positions &amp; Aturan V + Object</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l1-4', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <p>
+              Adverb menempati tiga posisi utama: <strong>Initial</strong> (awal kalimat), <strong>Mid</strong> (sebelum kata kerja utama, atau setelah <em>be</em> / auxiliary pertama), dan <strong>End</strong> (akhir kalimat).
+            </p>
+            <div class="aside-box" style="margin-top:var(--space-sm);">
+              <strong>Aturan Ketat #1 — Jangan Pisahkan Verb dari Direct Object:</strong><br>
+              Salah: <em>Please drive carefully your car tomorrow.</em><br>
+              Benar: <em>Please <strong>drive your car carefully</strong> tomorrow.</em> (<span class="mono-formula">V + Object + Manner + Time</span>)<br>
+              <strong>Aturan Ketat #2 — Posisi dengan Verb &lsquo;be&rsquo;:</strong><br>
+              Bandingkan: <em>She <strong>still</strong> lives in Greece</em> (sebelum main verb) vs <em>She is <strong>still</strong> in Greece</em> (sesudah <em>be</em>).
+            </div>
+          </article>
+
+          <!-- L1.5 -->
+          <article class="topic-card" data-topic-id="l1-5">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">1.5</span>
+                <h3 class="topic-title">Adjectives After Linking Verbs (Verbs of the Senses)</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l1-5', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <p>
+              Selain <em>be (am/is/are/was/were)</em>, kata kerja persepsi indra dan kondisi (<strong>feel, look, smell, sound, taste, seem, appear</strong>) juga berfungsi sebagai <em>linking verb</em>. Setelah kata kerja ini, gunakan <strong>adjective</strong> tanpa perlu noun lagi — bukan adverb.
+            </p>
+            <ul class="example-list">
+              <li><em>This soup tastes <strong>horrible</strong>.</em> (Bukan <em>horribly</em> — menerangkan kondisi sup)</li>
+              <li><em>These cookies smell <strong>delicious</strong>. / Your idea sounds <strong>interesting</strong>.</em></li>
+              <li><em>You look <strong>tired</strong>. / He seems <strong>cheerful</strong>.</em></li>
+            </ul>
+            <p style="margin-top:var(--space-sm); font-size:0.92rem; color:var(--on-surface-variant);">
+              Catatan penting: Jika <em>look</em> dipakai sebagai tindakan aktif melihat seseorang (<em>He looked at me...</em>), gunakan adverb: <em>angrily</em>.
+            </p>
+          </article>
+
+          <!-- L1.6 -->
+          <article class="topic-card" data-topic-id="l1-6">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">1.6</span>
+                <h3 class="topic-title">Adverbs of Manner, Time, Place, Frequency</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l1-6', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <div class="table-wrap">
+              <table class="briefing-table">
+                <thead>
+                  <tr>
+                    <th>Jenis Adverb</th>
+                    <th>Pertanyaan</th>
+                    <th>Contoh</th>
+                    <th>Posisi Baku</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Manner</strong></td>
+                    <td>How?</td>
+                    <td><em>well, slowly, carefully, brilliantly</em></td>
+                    <td>End (setelah V + DO); Mid pada pasif</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Frequency</strong></td>
+                    <td>How often?</td>
+                    <td><em>always, often, sometimes, usually, never</em></td>
+                    <td>Mid (sebelum main verb / sesudah <em>be</em> &amp; aux 1)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Place</strong></td>
+                    <td>Where?</td>
+                    <td><em>in the US, in our room, at home</em></td>
+                    <td>End (setelah Manner)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Time</strong></td>
+                    <td>When?</td>
+                    <td><em>tomorrow, last night, every year, soon</em></td>
+                    <td>End (paling akhir) atau Initial (penekanan)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Rumus urutan di akhir kalimat yang wajib diingat: <span class="mono-formula">Manner + Place + Time</span>. Contoh: <em>Anna danced <strong>wonderfully</strong> (M) <strong>in the ballet</strong> (P) <strong>last night</strong> (T).</em>
+            </p>
+          </article>
+        </div>
+
+        <!-- INTERACTIVE LAB 1 -->
+        <div class="lab-panel" aria-labelledby="lab1-title">
+          <div class="lab-header">
+            <div>
+              <span class="dossier-pill">Lab Interaktif 1</span>
+              <h3 class="topic-title" id="lab1-title" style="margin-top:var(--space-xs);">Detektor Kelas Kata &amp; Urutan Posisi Dasar</h3>
+            </div>
+          </div>
+          <p style="font-size:0.94rem;">
+            Pilih konteks kalimat di bawah ini dan uji pilihan kata yang tepat. Perhatikan apakah kata kerja di dalamnya adalah <em>Linking Verb</em> atau <em>Action Verb</em>.
+          </p>
+          <div class="lab-controls">
+            <div class="control-group">
+              <label for="lab1-scenario">1. Pilih Skenario Kalimat</label>
+              <select id="lab1-scenario" class="control-select" onchange="runLab1()">
+                <option value="0">The soup tastes ___ today. (Linking Verb)</option>
+                <option value="1">Gordon plays tennis very ___. (Action Verb)</option>
+                <option value="2">She looked at the report ___. (Action Verb + Object)</option>
+                <option value="3">Please drive ___ tomorrow. (V + Object + Manner + Time)</option>
+                <option value="4">She ___ lives in Jakarta. (Mid-position Adverb)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="lab1-choice">2. Uji Pilihan Bentuk</label>
+              <select id="lab1-choice" class="control-select" onchange="runLab1()">
+                <option value="a">Pilihan A</option>
+                <option value="b">Pilihan B</option>
+              </select>
+            </div>
+          </div>
+          <div class="lab-output" id="lab1-output" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- LEVEL 2 — INTERMEDIATE                                    -->
+      <!-- ========================================================= -->
+      <section id="level-2" aria-labelledby="l2-heading">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill dossier-pill--slate">Level 2 · Intermediate</span>
+            <span class="dossier-meta">9 Topik · Struktur, Komplemen &amp; Perbandingan</span>
+          </div>
+          <span class="dossier-meta" id="l2-badge">0 / 9 Dikuasai</span>
+        </div>
+        <h2 class="section-title" id="l2-heading">Level 2 — Menguasai Struktur, Komplemen, dan Perbandingan</h2>
+        <p class="section-deck">
+          Di tingkat menengah, fokus bergeser dari sekadar memilih kata menjadi memahami apa yang mengikuti kata sifat (<em>complements</em>), kata mana yang diterangkan adverb (<em>scope</em>), dan cara membentuk perbandingan yang akurat.
+        </p>
+
+        <div class="topic-list">
+          <!-- L2.1 -->
+          <article class="topic-card" data-topic-id="l2-1">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">2.1</span>
+                <h3 class="topic-title">Attributive vs Predicative Adjectives</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l2-1', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <p>
+              <strong>Attributive adjectives</strong> berada langsung di dalam frasa benda sebelum <em>head noun</em> (<em>an <strong>old</strong> man, a <strong>comfortable</strong> bed</em>), berfungsi memodifikasi noun secara langsung. <strong>Predicative adjectives</strong> muncul setelah <em>linking verb</em> sebagai <em>subject complement</em> (<em>The guitar is <strong>expensive</strong>; He seems <strong>cheerful</strong></em>).
+            </p>
+          </article>
+
+          <!-- L2.2 -->
+          <article class="topic-card" data-topic-id="l2-2">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">2.2</span>
+                <h3 class="topic-title">Adjective Complements (Prepositional, Infinitive &amp; Clause)</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l2-2', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <p>
+              Adjective complement selalu muncul tepat di sebelah adjective yang dilengkapi maknanya dan <strong>selalu terdiri lebih dari satu kata</strong>. Tanpa komplemen ini, makna adjective terasa menggantung:
+            </p>
+            <ul class="example-list">
+              <li><strong>Prepositional Phrase:</strong> <em>We are excited <strong>about your wedding</strong>. / My father is unhappy <strong>with my work</strong>.</em></li>
+              <li><strong>Infinitive Phrase:</strong> <em>I am delighted <strong>to see you again</strong>. / The little boy is scared <strong>to see his results</strong>.</em></li>
+              <li><strong>Clause:</strong> <em>I am delighted <strong>that all my students have passed</strong>. / I am unsure <strong>why you raised this point</strong>.</em></li>
+            </ul>
+          </article>
+
+          <!-- L2.3 -->
+          <article class="topic-card" data-topic-id="l2-3">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">2.3</span>
+                <h3 class="topic-title">Adverb Placement and Scope (Siapa Menerangkan Apa)</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l2-3', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <p>
+              Adverb tidak hanya memodifikasi verb, melainkan juga adjective dan adverb lain. Posisi menentukan <strong>scope</strong> (cakupan makna). Perhatikan kalimat: <em>She sang an <strong>insanely</strong> sad song <strong>extremely</strong> <strong>well</strong>.</em>
+            </p>
+            <ul class="example-list">
+              <li><strong>insanely</strong> memodifikasi adjective <em>sad</em>.</li>
+              <li><strong>extremely</strong> memodifikasi adverb <em>well</em>.</li>
+              <li><strong>well</strong> memodifikasi verb <em>sang</em>.</li>
+            </ul>
+            <p style="margin-top:var(--space-sm);">
+              Pada kalimat <strong>pasif</strong>, adverb of manner hampir selalu berpindah ke posisi tengah (setelah auxiliary pertama): <em>Thousands of people are <strong>wrongly</strong> imprisoned in the US every year.</em>
+            </p>
+          </article>
+
+          <!-- L2.4 -->
+          <article class="topic-card" data-topic-id="l2-4">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">2.4</span>
+                <h3 class="topic-title">Adverbs of Degree (Nuansa Pretty, Rather, Quite, Barely)</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l2-4', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <div class="table-wrap">
+              <table class="briefing-table">
+                <thead>
+                  <tr>
+                    <th>Degree Adverb</th>
+                    <th>Nuansa &amp; Register</th>
+                    <th>Contoh Penggunaan</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Pretty</strong></td>
+                    <td>Cukup / lumayan (informal, percakapan)</td>
+                    <td><em>We had a <strong>pretty</strong> busy day. / a <strong>pretty</strong> good driver.</em></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Rather</strong></td>
+                    <td>Lebih formal; sering untuk sifat negatif atau hal positif yang tak terduga</td>
+                    <td><em>The dish was <strong>rather</strong> bland. / His work is <strong>rather</strong> impressive.</em></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Quite</strong></td>
+                    <td>&ldquo;Cukup&rdquo; pada gradable; berarti &ldquo;sepenuhnya&rdquo; pada non-gradable &amp; opinion verbs</td>
+                    <td><em><strong>quite</strong> good</em> (cukup) vs <em><strong>quite</strong> sure / incredible</em> (mutlak)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Almost / Barely / Nearly</strong></td>
+                    <td>Hampir / nyaris tidak — posisi mid sebelum main verb / sesudah modal</td>
+                    <td><em>I could <strong>barely</strong> see you. / Emma <strong>almost</strong> died.</em></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- L2.5 -->
+          <article class="topic-card" data-topic-id="l2-5">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">2.5</span>
+                <h3 class="topic-title">Comparative and Superlative Adjectives</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l2-5', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <ul class="example-list">
+              <li><strong>Pembentukan:</strong> 1 silabel &amp; 2 silabel berakhiran <span class="mono-formula">-y</span> memakai <span class="mono-formula">-er/-est</span> (<em>healthy &rarr; healthier &rarr; healthiest</em>); CVC menggandakan konsonan akhir (<em>big &rarr; bigger &rarr; biggest</em>).</li>
+              <li><strong>Modifier Komparatif:</strong> Gunakan <em>much, a lot, far, considerably</em> (selisih besar) atau <em>a bit, slightly, marginally</em> (selisih kecil): <em>much more stressful than</em>.</li>
+              <li><strong>Modifier Superlatif:</strong> Gunakan <em>by far + superlative</em> (<em>by far the best pizza I&rsquo;ve ever tasted</em>) serta superlatif dengan <em>present perfect + ever</em>.</li>
+              <li><strong>Than me vs Than I am:</strong> Keduanya benar — <em>object pronoun</em> (<em>taller than me</em>) atau <em>subject + auxiliary</em> (<em>taller than I am</em>).</li>
+              <li><strong>Any / No + Comparative:</strong> <em>no</em> untuk kalimat positif (<em>was no better than</em>); <em>any</em> untuk kalimat negatif (<em>wasn&rsquo;t any better than</em>).</li>
+            </ul>
+          </article>
+
+          <!-- L2.6 -->
+          <article class="topic-card" data-topic-id="l2-6">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">2.6</span>
+                <h3 class="topic-title">Comparative and Superlative Adverbs</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l2-6', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <p>
+              Adverb berakhiran <span class="mono-formula">-ly</span> selalu membentuk perbandingan dengan <span class="mono-formula">more/less ... than</span> dan <span class="mono-formula">most/least</span>: <em>efficiently &rarr; more efficiently &rarr; most efficiently</em>; <em>Fall Tor plc is trading <strong>less successfully than</strong> its competitors.</em> Adverb pendek satu silabel memakai <span class="mono-formula">-er/-est</span>: <em>soon &rarr; sooner &rarr; soonest</em>; <em>fast &rarr; faster &rarr; fastest</em>.
+            </p>
+          </article>
+
+          <!-- L2.7 -->
+          <article class="topic-card" data-topic-id="l2-7">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">2.7</span>
+                <h3 class="topic-title">Intensifiers and Modifiers (Too, Very, So, Such, Enough)</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l2-7', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <div class="compare-grid">
+              <div class="compare-box compare-box--bad">
+                <span class="compare-label">Jebakan Klasik</span>
+                <ul class="example-list">
+                  <li><em>The hotel was <strong>too</strong> beautiful!</em> (<strong>Too</strong> berarti berlebihan/bermasalah!)</li>
+                  <li><em>It was <strong>so a</strong> nice day.</em> (<strong>So</strong> tidak langsung bertemu artikel + noun!)</li>
+                  <li><em>I&rsquo;m <strong>very</strong> tired to go out.</em> (Bukan <em>very</em> jika diikuti <em>to-infinitive</em> akibat)</li>
+                </ul>
+              </div>
+              <div class="compare-box compare-box--good">
+                <span class="compare-label">Bentuk Tepat</span>
+                <ul class="example-list">
+                  <li>The hotel was <strong>really / very</strong> beautiful!</li>
+                  <li>It was <strong>such a</strong> nice day. (<span class="mono-formula">such + a/an + adj + noun</span>)</li>
+                  <li>I&rsquo;m <strong>too tired to go</strong> out. / <strong>enough money to sustain</strong>.</li>
+                  <li><strong>Too much</strong> + uncountable; <strong>too many</strong> + plural; <strong>much too</strong> + adj.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- L2.8 -->
+          <article class="topic-card" data-topic-id="l2-8">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">2.8</span>
+                <h3 class="topic-title">Adjective + Preposition (Dependent Prepositions)</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l2-8', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <p>
+              Banyak adjective memiliki pasangan preposisi tetap yang tidak bisa diterjemahkan secara harfiah dari bahasa Indonesia:
+            </p>
+            <div class="table-wrap">
+              <table class="briefing-table">
+                <thead>
+                  <tr>
+                    <th>Pasangan Baku</th>
+                    <th>Contoh Akademik / Umum</th>
+                    <th>Jebakan yang Dihindari</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>interested in</strong></td>
+                    <td><em>She is interested <strong>in</strong> studying medicine.</em></td>
+                    <td>Bukan <em>interested with / on</em></td>
+                  </tr>
+                  <tr>
+                    <td><strong>good at</strong></td>
+                    <td><em>He is very good <strong>at</strong> painting / analysing data.</em></td>
+                    <td>Diikuti <span class="mono-formula">-ing</span> jika kata kerja</td>
+                  </tr>
+                  <tr>
+                    <td><strong>excited about / unhappy with</strong></td>
+                    <td><em>We are excited <strong>about</strong> the reform, yet unhappy <strong>with</strong> the cost.</em></td>
+                    <td>Perhatikan beda preposisi tiap adjektiva</td>
+                  </tr>
+                  <tr>
+                    <td><strong>scared of / dependent on</strong></td>
+                    <td><em>Cities remain heavily dependent <strong>on</strong> fossil fuels.</em></td>
+                    <td>Bukan <em>dependent to / from</em></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- L2.9 -->
+          <article class="topic-card" data-topic-id="l2-9">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">2.9</span>
+                <h3 class="topic-title">Adverb + Adjective / Adverb + Adverb</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l2-9', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <p>
+              Adverb yang memodifikasi adjective atau adverb lain disebut <strong>Degree Adverb</strong> dan selalu diletakkan tepat di depan kata yang diterangkannya:
+            </p>
+            <ul class="example-list">
+              <li><strong>Adverb + Adjective:</strong> <em>a <strong>thoroughly</strong> modern intellect</em>; <em><strong>extremely</strong> big</em>; <em><strong>very</strong> happy</em>.</li>
+              <li><strong>Adverb + Adverb:</strong> <em>She drives <strong>extremely</strong> fast</em>; <em>worth doing <strong>very</strong> slowly</em>.</li>
+            </ul>
+            <p style="margin-top:var(--space-sm); font-size:0.92rem; color:var(--error);">
+              Kesalahan umum siswa: meletakkan adverb derajat di belakang (<em>drives fast extremely</em> &rarr; salah! Harus <em>drives extremely fast</em>).
+            </p>
+          </article>
+        </div>
+
+        <!-- INTERACTIVE LAB 2 -->
+        <div class="lab-panel" aria-labelledby="lab2-title">
+          <div class="lab-header">
+            <div>
+              <span class="dossier-pill dossier-pill--slate">Lab Interaktif 2</span>
+              <h3 class="topic-title" id="lab2-title" style="margin-top:var(--space-xs);">Simulator Intensifier &amp; Modifier Komparatif</h3>
+            </div>
+          </div>
+          <p style="font-size:0.94rem;">
+            Gabungkan modifier dengan konstruksi target untuk melihat apakah kombinasi tersebut akurat secara gramatikal dan bagaimana nuansa maknanya.
+          </p>
+          <div class="lab-controls">
+            <div class="control-group">
+              <label for="lab2-mod">1. Pilih Intensifier / Modifier</label>
+              <select id="lab2-mod" class="control-select" onchange="runLab2()">
+                <option value="too">too</option>
+                <option value="very">very</option>
+                <option value="so">so</option>
+                <option value="such">such</option>
+                <option value="much">much</option>
+                <option value="byfar">by far</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="lab2-target">2. Pilih Konstruksi Target</label>
+              <select id="lab2-target" class="control-select" onchange="runLab2()">
+                <option value="tired">... tired to go out</option>
+                <option value="niceday">... a nice day</option>
+                <option value="stressful">... more stressful than my last job</option>
+                <option value="best">... the best solution we have</option>
+                <option value="beautiful">... beautiful! (pujian positif)</option>
+              </select>
+            </div>
+          </div>
+          <div class="lab-output" id="lab2-output" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- LEVEL 3 — ADVANCED                                        -->
+      <!-- ========================================================= -->
+      <section id="level-3" aria-labelledby="l3-heading">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Level 3 · Advanced</span>
+            <span class="dossier-meta">12 Topik · Kompleksitas Makna &amp; Jebakan Gramatikal</span>
+          </div>
+          <span class="dossier-meta" id="l3-badge">0 / 12 Dikuasai</span>
+        </div>
+        <h2 class="section-title" id="l3-heading">Level 3 — Menguasai Kompleksitas &amp; Menghindari Kesalahan Lanjutan</h2>
+        <p class="section-deck">
+          Pada tingkat lanjut, Anda tidak lagi hanya mengejar kalimat yang benar secara tata bahasa dasar, melainkan membedakan nuansa makna aktif-pasif (<em>-ing</em> vs <em>-ed</em>), batasan gradasi kata sifat, kata majemuk, dan koordinasi multi-adverb dalam satu kalimat utuh.
+        </p>
+
+        <div class="topic-list">
+          <!-- L3.1 -->
+          <article class="topic-card" data-topic-id="l3-1">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">3.1</span>
+                <h3 class="topic-title">Participial Adjectives (-ed vs -ing)</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l3-1', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <div class="compare-grid">
+              <div class="compare-box">
+                <span class="compare-label">Present Participle (-ing) = Aktif / Penyebab</span>
+                <p>Menjelaskan sifat orang/benda yang <strong>memicu perasaan</strong> atau sedang melakukan aksi.</p>
+                <ul class="example-list">
+                  <li><em>This book is <strong>interesting</strong>.</em> (Bukunya memicu rasa tertarik)</li>
+                  <li><em>the <strong>losing</strong> team</em> (tim yang sedang mengalami kekalahan)</li>
+                  <li><em>There is no <strong>running</strong> water.</em> (Berbeda dengan Gerund: <em>Running</em> was tough)</li>
+                </ul>
+              </div>
+              <div class="compare-box">
+                <span class="compare-label">Past Participle (-ed/V3) = Pasif / Perasaan</span>
+                <p>Menjelaskan <strong>apa yang dirasakan</strong> seseorang atau kondisi dikenai aksi.</p>
+                <ul class="example-list">
+                  <li><em>I am <strong>interested</strong> in this book.</em> (Perasaan saya terhadap buku)</li>
+                  <li><em>the <strong>lost</strong> ring</em> (cincin yang telah hilang)</li>
+                  <li><em>I&rsquo;m <strong>bored</strong> because the lesson is <strong>boring</strong>.</em> (Hati-hati: <em>I&rsquo;m boring</em> = saya membosankan!)</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- L3.2 -->
+          <article class="topic-card" data-topic-id="l3-2">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">3.2</span>
+                <h3 class="topic-title">Gradable vs Non-Gradable Adjectives (Absolute &amp; Extreme)</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l3-2', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <p>
+              <strong>Gradable adjectives</strong> adalah sebuah skala seperti termometer (bisa naik atau turun: <em>cold, tired, big, bad</em>), cocok dengan <em>a bit, quite, very, extremely</em>. <strong>Non-gradable adjectives</strong> adalah titik akhir dan terbagi dua: <strong>Absolute</strong> (<em>finished, dead, perfect</em>) dan <strong>Extreme</strong> (<em>freezing, exhausted, enormous, awful/terrible</em>) — keduanya sudah membawa arti &ldquo;very&rdquo;, sehingga harus memakai <em>absolutely, totally, completely</em>.
+            </p>
+            <div class="aside-box" style="margin-top:var(--space-sm);">
+              <strong>Tes Cepat &ldquo;Very&rdquo;:</strong> Coba letakkan <em>very</em> di depan kata sifatnya. <em>Very angry?</em> Masuk akal &rarr; <strong>Gradable</strong>. <em>Very freezing / very exhausted?</em> Janggal karena maknanya menjadi &ldquo;sangat sangat lelah&rdquo; &rarr; <strong>Extreme</strong> (gunakan <em>absolutely exhausted</em>).
+            </div>
+          </article>
+
+          <!-- L3.3 -->
+          <article class="topic-card" data-topic-id="l3-3">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">3.3</span>
+                <h3 class="topic-title">Adjective Order (Urutan Descriptive Adjectives)</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l3-3', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <p>
+              Ketika lebih dari satu descriptive adjective menjelaskan satu noun sebelum kata benda tersebut, urutannya mengikuti hierarki dari penilaian subjektif ke sifat fisik paling permanen:
+            </p>
+            <div class="table-wrap">
+              <table class="briefing-table">
+                <thead>
+                  <tr>
+                    <th>1. Opinion</th>
+                    <th>2. Size</th>
+                    <th>3. Age</th>
+                    <th>4. Shape</th>
+                    <th>5. Colour</th>
+                    <th>6. Origin</th>
+                    <th>7. Material</th>
+                    <th>8. Purpose + Noun</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><em>expensive</em></td>
+                    <td><em>large</em></td>
+                    <td><em>modern</em></td>
+                    <td><em>round</em></td>
+                    <td><em>black</em></td>
+                    <td><em>French</em></td>
+                    <td><em>wooden</em></td>
+                    <td><em>dining table</em></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="font-size:0.9rem; color:var(--on-surface-variant);">
+              Tips IELTS: Hindari menumpuk lebih dari 2–3 adjective sekaligus sebelum satu noun agar kalimat tetap natural dan ritmis.
+            </p>
+          </article>
+
+          <!-- L3.4 -->
+          <article class="topic-card" data-topic-id="l3-4">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">3.4</span>
+                <h3 class="topic-title">Compound Adjectives (Noun + V-ing / V3 dengan Hyphen)</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l3-4', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <p>
+              Gabungan dua kata atau lebih yang berfungsi sebagai satu kesatuan kata sifat untuk menerangkan noun (diberi tanda hubung/<em>hyphen</em> jika berada di depan noun). Dua pola terproduktif untuk IELTS:
+            </p>
+            <div class="compare-grid">
+              <div class="compare-box">
+                <span class="compare-label">Noun + Present Participle (V-ing)</span>
+                <ul class="example-list">
+                  <li>a <strong>time-consuming</strong> task</li>
+                  <li>an <strong>English-speaking</strong> country</li>
+                  <li>a <strong>record-breaking</strong> achievement</li>
+                  <li>a <strong>mouth-watering</strong> meal / <strong>thought-provoking</strong> lecture</li>
+                </ul>
+              </div>
+              <div class="compare-box">
+                <span class="compare-label">Noun + Past Participle (V3)</span>
+                <ul class="example-list">
+                  <li><strong>home-made</strong> bread / <strong>sun-dried</strong> tomatoes</li>
+                  <li>a <strong>middle-aged</strong> man</li>
+                  <li>a <strong>wind-powered</strong> boat / <strong>grass-fed</strong> beef</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- L3.5 -->
+          <article class="topic-card" data-topic-id="l3-5">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">3.5</span>
+                <h3 class="topic-title">Adjective vs Adverb &amp; Pasangan Kata yang Berubah Makna</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l3-5', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <p>
+              Menambahkan <span class="mono-formula">-ly</span> atau memilih bentuk turunan yang keliru dapat mengubah total makna kalimat akademik:
+            </p>
+            <div class="table-wrap">
+              <table class="briefing-table">
+                <thead>
+                  <tr>
+                    <th>Pasangan Kata</th>
+                    <th>Makna Bentuk 1</th>
+                    <th>Makna Bentuk 2</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>economic</strong> vs <strong>economical</strong></td>
+                    <td>Berkaitan dengan ekonomi (<em>economic growth</em>)</td>
+                    <td>Hemat biaya / efisien (<em>an economical car</em>)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>historic</strong> vs <strong>historical</strong></td>
+                    <td>Penting dalam sejarah (<em>a historic victory</em>)</td>
+                    <td>Terkait peristiwa masa lalu (<em>historical records</em>)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>sensible</strong> vs <strong>sensitive</strong></td>
+                    <td>Masuk akal / bijak (<em>a sensible decision</em>)</td>
+                    <td>Peka / mudah tersinggung (<em>sensitive data/skin</em>)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>hard</strong> vs <strong>hardly</strong></td>
+                    <td>Keras / giat (<em>work hard</em>)</td>
+                    <td>Hampir tidak (<em>hardly knew anyone</em>)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>late</strong> vs <strong>lately</strong></td>
+                    <td>Terlambat (<em>arrived late</em>)</td>
+                    <td>Akhir-akhir ini (<em>seen him lately</em>)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- L3.6 -->
+          <article class="topic-card" data-topic-id="l3-6">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">3.6</span>
+                <h3 class="topic-title">Flat Adverbs (Adverb Tanpa Akhiran -ly)</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l3-6', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <p>
+              <em>Flat adverbs</em> adalah kata keterangan yang bentuknya sama persis dengan bentuk adjektivanya (<em>fast, hard, early, late, high, straight</em>). Contoh: <em>She drives <strong>fast</strong></em> (bukan <em>fastly</em>); <em>They arrived <strong>early</strong></em>. Jangan tertukar dengan <em>hardly</em> atau <em>lately</em> yang memiliki makna berbeda sama sekali.
+            </p>
+          </article>
+
+          <!-- L3.7 -->
+          <article class="topic-card" data-topic-id="l3-7">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">3.7</span>
+                <h3 class="topic-title">Limiting and Focusing Adverbs (Just, Even, Only, Barely, Almost)</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l3-7', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <p>
+              Focusing adverbs mengarahkan perhatian pembaca ke satu bagian spesifik kalimat dan umumnya berada di <strong>mid position</strong> (sebelum kata kerja utama atau setelah auxiliary pertama), bukan melayang di awal klausa tanpa fokus:
+            </p>
+            <ul class="example-list">
+              <li>Salah: <em>He just ran in and <strong>even</strong> he didn&rsquo;t say hello.</em></li>
+              <li>Benar: <em>He <strong>just</strong> ran in and he didn&rsquo;t <strong>even</strong> say hello.</em></li>
+              <li><em>I could <strong>barely</strong> see you in the dark. / Emma <strong>almost</strong> died in prison last year.</em></li>
+            </ul>
+          </article>
+
+          <!-- L3.8 -->
+          <article class="topic-card" data-topic-id="l3-8">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">3.8</span>
+                <h3 class="topic-title">Sentence Adverbs (Comment Adverbs)</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l3-8', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <p>
+              <em>Sentence/Comment adverbs</em> (<em>obviously, honestly, luckily, apparently, frankly, certainly, actually, perhaps</em>) memodifikasi seluruh kalimat untuk menyatakan sikap atau evaluasi pembicara. Posisi utamanya berada di <strong>awal kalimat diikuti koma</strong> (atau kadang di mid position):
+            </p>
+            <ul class="example-list">
+              <li><em><strong>Obviously</strong>, we must do something quickly.</em></li>
+              <li><em><strong>Luckily</strong>, my father wasn&rsquo;t seriously injured when he fell.</em></li>
+              <li><em><strong>Apparently</strong>, Tom nearly broke his arm when he was skiing.</em></li>
+            </ul>
+          </article>
+
+          <!-- L3.9 -->
+          <article class="topic-card" data-topic-id="l3-9">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">3.9</span>
+                <h3 class="topic-title">Adverb Position and Emphasis</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l3-9', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <p>
+              Selain aturan standar, memindahkan adverb memberi penekanan retoris dalam penulisan:
+            </p>
+            <ul class="example-list">
+              <li><strong>Initial Time / Frequency:</strong> <em>Usually, they were quickly sent to their rooms</em> (<em>sometimes, usually, normally</em> bisa di awal untuk menekankan kebiasaan).</li>
+              <li><strong>Mid-position pada Passive:</strong> <em>weren&rsquo;t <strong>seriously</strong> injured</em>; <em>were <strong>quickly</strong> sent</em> (wajib di posisi tengah setelah <em>be</em> untuk penekanan kondisi).</li>
+              <li><strong>Modal + Auxiliary Pilihan:</strong> <em>He would have <strong>never</strong> believed me</em> atau <em>He would <strong>never</strong> have believed me</em>.</li>
+            </ul>
+          </article>
+
+          <!-- L3.10 -->
+          <article class="topic-card" data-topic-id="l3-10">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">3.10</span>
+                <h3 class="topic-title">Multiple Adverbs in One Sentence</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l3-10', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <p>
+              Saat menyusun beberapa adverb sekaligus dalam satu kalimat, gunakan kerangka orkestrasi berikut:
+              <span class="mono-formula">[Comment] , S + [Aux] + [Frequency/Degree] + V (+ Obj) + [Manner] + [Place] + [Time]</span>
+            </p>
+            <ul class="example-list">
+              <li><em><strong>Honestly</strong> (Comment), she <strong>often</strong> (Freq) behaves <strong>badly</strong> (Manner).</em></li>
+              <li><em>I will <strong>probably</strong> (Prob) be leaving <strong>early</strong> (Manner/Time) <strong>tomorrow</strong> (Time).</em></li>
+              <li><em>My mother <strong>usually</strong> (Freq) sleeps <strong>a little</strong> (Degree) <strong>in the afternoon</strong> (Time).</em></li>
+            </ul>
+          </article>
+
+          <!-- L3.11 -->
+          <article class="topic-card" data-topic-id="l3-11">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">3.11</span>
+                <h3 class="topic-title">Adjective Complements with Infinitives and Clauses</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l3-11', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <p>
+              Untuk Band 7+, perluas adjective menggunakan pola klausa dan infinitive berikut:
+            </p>
+            <ul class="example-list">
+              <li><strong>It + be + adjective + to-infinitive:</strong> <em>It is fantastic <strong>to be here</strong>.</em> / <em>It is essential <strong>to address this issue</strong>.</em></li>
+              <li><strong>Attitude Adjective + to-infinitive:</strong> <em>I&rsquo;m glad <strong>to know you are ok</strong>.</em></li>
+              <li><strong>Adjective + that / wh-clause:</strong> <em>Anna was disappointed <strong>that you promoted Sarah</strong>.</em> / <em>John seems certain <strong>who contacted the media</strong>.</em></li>
+            </ul>
+            <p style="margin-top:var(--space-sm); font-size:0.9rem; color:var(--on-surface-variant);">
+              Bedakan dengan cermat: dalam <em>I was happy <strong>that</strong> I was promoted</em>, klausa tersebut adalah <em>adjective complement</em>; sedangkan dalam <em>I was happy <strong>when</strong> I was promoted</em>, klausa waktu tersebut memodifikasi verb <em>was</em>.
+            </p>
+          </article>
+
+          <!-- L3.12 -->
+          <article class="topic-card" data-topic-id="l3-12">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">3.12</span>
+                <h3 class="topic-title">Comparative Structures (as&hellip;as &amp; Double Comparative the&hellip;the)</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l3-12', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <ul class="example-list">
+              <li><strong>Selisih Nyaris Sama:</strong> Gunakan <em>almost, nearly, not quite, roughly, more or less, just, exactly</em> sebelum <span class="mono-formula">as + adj + as</span>: <em>She&rsquo;s <strong>almost as tall as</strong> her brother.</em></li>
+              <li><strong>Selisih Sangat Besar:</strong> Gunakan <em>nowhere near, not nearly, not at all</em>: <em>The new restaurant is <strong>nowhere near as crowded as</strong> the one downtown.</em></li>
+              <li><strong>Posisi Artikel dengan &lsquo;as&rsquo;:</strong> <em>2018 was <strong>not as difficult a year as</strong> 2019.</em> (Artikel <em>a</em> jatuh setelah adjective!)</li>
+              <li><strong>Double Comparative (<span class="mono-formula">the... the...</span>):</strong> Menunjukkan hubungan proporsional: <em><strong>The higher</strong> the price, <strong>the lower</strong> the demand.</em></li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- INTERACTIVE LAB 3 -->
+        <div class="lab-panel" aria-labelledby="lab3-title">
+          <div class="lab-header">
+            <div>
+              <span class="dossier-pill">Lab Interaktif 3</span>
+              <h3 class="topic-title" id="lab3-title" style="margin-top:var(--space-xs);">Penguji Skala Gradable vs Extreme &amp; Participle (-ed/-ing)</h3>
+            </div>
+          </div>
+          <p style="font-size:0.94rem;">
+            Pilih mode pengujian di bawah ini untuk melihat batas kompatibilitas intensifier dan perbedaan makna aktif-pasif pada kata sifat partisipel.
+          </p>
+          <div class="chip-row">
+            <button type="button" class="chip-btn is-active" id="l3-mode-grad" onclick="setLab3Mode('gradable')">Tes Gradable vs Extreme</button>
+            <button type="button" class="chip-btn" id="l3-mode-part" onclick="setLab3Mode('participle')">Tes Participle (-ed vs -ing)</button>
+          </div>
+
+          <div id="lab3-grad-controls" class="lab-controls">
+            <div class="control-group">
+              <label for="lab3-adv">Pilih Modifier</label>
+              <select id="lab3-adv" class="control-select" onchange="runLab3()">
+                <option value="very">very</option>
+                <option value="abit">a bit</option>
+                <option value="absolutely">absolutely</option>
+                <option value="completely">completely</option>
+                <option value="quite">quite</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="lab3-adj">Pilih Adjective</label>
+              <select id="lab3-adj" class="control-select" onchange="runLab3()">
+                <option value="cold">cold (Gradable)</option>
+                <option value="freezing">freezing (Extreme)</option>
+                <option value="tired">tired (Gradable)</option>
+                <option value="exhausted">exhausted (Extreme)</option>
+                <option value="finished">finished (Absolute)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="lab3-part-controls" class="lab-controls" style="display:none;">
+            <div class="control-group">
+              <label for="lab3-subject">Subjek / Target Kalimat</label>
+              <select id="lab3-subject" class="control-select" onchange="runLab3()">
+                <option value="film">The film / lecture (Objek/Penyebab)</option>
+                <option value="speaker">I / The students (Penerima Perasaan)</option>
+                <option value="news">The economic announcement (Penyebab)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="lab3-ending">Akhiran Partisipel</label>
+              <select id="lab3-ending" class="control-select" onchange="runLab3()">
+                <option value="ing">-ing (boring / surprising)</option>
+                <option value="ed">-ed (bored / surprised)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="lab-output" id="lab3-output" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- LEVEL 4 — SUPER ADVANCED & IELTS APPLICATION              -->
+      <!-- ========================================================= -->
+      <section id="level-4" aria-labelledby="l4-heading">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill dossier-pill--pine">Level 4 · Super Advanced &amp; IELTS Band 7+</span>
+            <span class="dossier-meta">12 Topik · Presisi Akademik, Kolokasi &amp; Register</span>
+          </div>
+          <span class="dossier-meta" id="l4-badge">0 / 12 Dikuasai</span>
+        </div>
+        <h2 class="section-title" id="l4-heading">Level 4 — Aplikasi Presisi dalam Academic English &amp; IELTS Band 7+</h2>
+        <p class="section-deck">
+          Perbedaan antara Band 6.5 dan Band 7.5–8.0 tidak terletak pada kata-kata langka yang dipaksakan, melainkan pada kolokasi yang natural, klaim yang terukur (<em>hedging</em>), perbandingan seimbang, dan kalimat kompleks bebas dari cacat modifikasi.
+        </p>
+
+        <div class="topic-list">
+          <!-- L4.1 -->
+          <article class="topic-card" data-topic-id="l4-1">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">4.1</span>
+                <h3 class="topic-title">Evaluative Adjectives</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l4-1', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <p>
+              Dalam IELTS Writing Task 2, hindari kata sifat generik seperti <em>good, bad, big</em>. Gunakan <strong>evaluative adjectives</strong> yang presisi menilai dampak atau kualitas kebijakan:
+            </p>
+            <ul class="example-list">
+              <li><strong>effective</strong> (mencapai hasil yang diinginkan) vs <strong>efficient</strong> (bekerja tanpa memboroskan sumber daya).</li>
+              <li><strong>crucial / indispensable / viable</strong> untuk menilai kelayakan solusi, serta <strong>flawed / detrimental / unacceptable</strong> untuk mengkritik argumen lawan secara objektif.</li>
+            </ul>
+          </article>
+
+          <!-- L4.2 -->
+          <article class="topic-card" data-topic-id="l4-2">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">4.2</span>
+                <h3 class="topic-title">Epistemic and Stance Adverbs</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l4-2', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <p>
+              <em>Stance &amp; epistemic adverbs</em> menandai posisi intelektual penulis terhadap sebuah proposisi tanpa perlu menulis <em>&ldquo;In my opinion, I think...&rdquo;</em> secara berulang:
+            </p>
+            <ul class="example-list">
+              <li><em><strong>Arguably</strong>, investing in public transit yields greater long-term returns.</em> (Mengajukan klaim kuat namun terbuka terhadap diskusi)</li>
+              <li><em><strong>Evidently / Clearly</strong>, urban density correlates with housing costs.</em></li>
+              <li><em><strong>Fundamentally</strong>, this policy alters how municipalities allocate funds.</em></li>
+            </ul>
+          </article>
+
+          <!-- L4.3 -->
+          <article class="topic-card" data-topic-id="l4-3">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">4.3</span>
+                <h3 class="topic-title">Hedging and Boosting</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l4-3', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <p>
+              Tulisan Band 6 sering terjebak klaim mutlak (<em>Technology always destroys social life</em>). Akademisi Band 7–8 menyeimbangkan <strong>Hedging</strong> (melunakkan klaim agar akurat secara empiris) dan <strong>Boosting</strong> (menguatkan bukti yang solid):
+            </p>
+            <div class="compare-grid">
+              <div class="compare-box">
+                <span class="compare-label">Hedging (Melunakkan Klaim)</span>
+                <ul class="example-list">
+                  <li><em>marginally, slightly, somewhat, largely, broadly, arguably, to some extent</em></li>
+                  <li>Contoh: <em>Costs fell <strong>marginally</strong>, while productivity rose <strong>slightly</strong>.</em></li>
+                </ul>
+              </div>
+              <div class="compare-box">
+                <span class="compare-label">Boosting (Menguatkan Bukti)</span>
+                <ul class="example-list">
+                  <li><em>significantly, dramatically, considerably, overwhelmingly, undeniably, by far</em></li>
+                  <li>Contoh: <em>Public transport is <strong>far</strong> cheaper and <strong>significantly</strong> cleaner.</em></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- L4.4 -->
+          <article class="topic-card" data-topic-id="l4-4">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">4.4</span>
+                <h3 class="topic-title">Adverbs of Frequency vs Probability</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l4-4', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <p>
+              Jangan mencampuradukkan seberapa <em>sering</em> sesuatu terjadi (<strong>frequency</strong>: <em>consistently, invariably, occasionally, rarely</em>) dengan seberapa <em>mungkin</em> klaim itu benar (<strong>probability/deduction</strong>: <em>probably, presumably, inevitably, potentially, conceivably</em>). Perhatikan pula deduksi negatif dengan modal: gunakan <em>can&rsquo;t</em> bukan <em>mustn&rsquo;t</em> (<em>They <strong>can&rsquo;t</strong> know many people</em>, bukan <em>mustn&rsquo;t know</em>).
+            </p>
+          </article>
+
+          <!-- L4.5 -->
+          <article class="topic-card" data-topic-id="l4-5">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">4.5</span>
+                <h3 class="topic-title">Adverbial Modifiers and Clause Scope</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l4-5', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <p>
+              Letakkan <em>adjunct / adverbial modifier</em> tepat di samping kata atau klausa yang hendak dimodifikasi untuk mencegah ambiguitas struktural (<strong>Squinting Modifier</strong>):
+            </p>
+            <div class="compare-grid">
+              <div class="compare-box compare-box--bad">
+                <span class="compare-label">Ambigu (Squinting)</span>
+                <p><em>Cycling uphill <strong>quickly</strong> strengthens your calf muscles.</em></p>
+                <p style="font-size:0.86rem;">Pembaca bingung: apakah <em>quickly</em> menjelaskan cara bersepeda (<em>cycling quickly</em>) atau kecepatan menguatkan otot (<em>quickly strengthens</em>)?</p>
+              </div>
+              <div class="compare-box compare-box--good">
+                <span class="compare-label">Jelas Cakupannya</span>
+                <p><em><strong>Quickly</strong> cycling uphill strengthens...</em> (cara bersepeda) atau <em>Cycling uphill strengthens your calf muscles <strong>quickly</strong>.</em> (efek cepat)</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- L4.6 -->
+          <article class="topic-card" data-topic-id="l4-6">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">4.6</span>
+                <h3 class="topic-title">Degree Modification and Semantic Intensity (IELTS Task 1 &amp; 2)</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l4-6', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <p>
+              Dalam IELTS Task 1 (mendeskripsikan grafik dan tren), variasi pasangan adjektiva dan adverbia menentukan ketepatan intensitas perubahan:
+            </p>
+            <ul class="example-list">
+              <li><strong>Kenaikan (Noun Phrase):</strong> <em>a steady / sharp / dramatic / significant / slight / gradual / rapid increase</em>.</li>
+              <li><strong>Penurunan (Noun Phrase):</strong> <em>a sharp fall / steep decline / slight drop / gradual decline / significant reduction</em>.</li>
+              <li><strong>Pola Verb + Adverb:</strong> <em>rose steadily / declined sharply / fluctuated marginally / grew substantially over the past decade</em>.</li>
+            </ul>
+          </article>
+
+          <!-- L4.7 -->
+          <article class="topic-card" data-topic-id="l4-7">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">4.7</span>
+                <h3 class="topic-title">Position of Adverbs in Complex Sentences &amp; Tanda Baca Linker</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l4-7', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <p>
+              Dalam kalimat majemuk dan kompleks, bedakan <strong>sentence-adverbs</strong> (<em>however, therefore, moreover, consequently</em>) dari <strong>conjunctions</strong> (<em>but, so, although, because, while</em>). Sentence-adverbs <strong>tidak boleh</strong> menghubungkan dua klausa hanya dengan koma (<em>comma splice</em>):
+            </p>
+            <div class="compare-grid">
+              <div class="compare-box compare-box--bad">
+                <span class="compare-label">Comma Splice (Kesalahan Berat)</span>
+                <p><em>Costs rose, however firms continued hiring.</em></p>
+                <p><em>Costs rose, therefore firms cut jobs.</em></p>
+              </div>
+              <div class="compare-box compare-box--good">
+                <span class="compare-label">Tanda Baca Akademik</span>
+                <p><em>Costs rose<strong>; however,</strong> firms continued hiring.</em></p>
+                <p><em>Costs rose<strong>; therefore,</strong> firms cut jobs.</em> (atau gunakan titik sebelum <em>Therefore,</em>)</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- L4.8 -->
+          <article class="topic-card" data-topic-id="l4-8">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">4.8</span>
+                <h3 class="topic-title">Avoiding Misplaced and Dangling Modifiers</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l4-8', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <p>
+              Saat menggunakan <em>participle clause</em> di awal kalimat untuk meraih Band 7+ (<span class="mono-formula">V-ing</span> aktif, <span class="mono-formula">V3</span> pasif, <span class="mono-formula">Having + V3</span> selesai lebih dulu), <strong>subjek setelah koma wajib cocok</strong> dengan pelaku atau penerima frasa partisipel tersebut:
+            </p>
+            <ul class="example-list">
+              <li><strong>Aktif (-ing):</strong> <em><strong>Walking along the river</strong>, <u>she</u> noticed a boat.</em> (Bukan: <em>...a boat was noticed</em> &rarr; dangling!)</li>
+              <li><strong>Pasif (-ed/V3):</strong> <em><strong>Built in 1889</strong>, <u>the tower</u> is one of the most visited monuments.</em> / <em><strong>Faced with rising costs</strong>, <u>many families</u> have cut spending.</em></li>
+              <li><strong>Urutan Waktu (Having + V3):</strong> <em><strong>Having finished the report</strong>, <u>she</u> went home.</em></li>
+            </ul>
+          </article>
+
+          <!-- L4.9 -->
+          <article class="topic-card" data-topic-id="l4-9">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">4.9</span>
+                <h3 class="topic-title">Faulty Comparison &amp; Parallelism</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l4-9', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <p>
+              Dua kesalahan perbandingan tingkat tinggi yang sering memangkas skor menjadi Band 6: membandingkan bentuk gramatikal tidak paralel dan membandingkan entitas berbeda jenis.
+            </p>
+            <div class="compare-grid">
+              <div class="compare-box compare-box--bad">
+                <span class="compare-label">Faulty / Non-Parallel</span>
+                <ul class="example-list">
+                  <li><em>To be rich is better than <strong>being poor</strong>.</em> (Infinitive vs Gerund)</li>
+                  <li><em>Working from home is both <strong>more flexible</strong> and <strong>it saves money</strong>.</em></li>
+                  <li><em>Sales in Asia were twice as high as <strong>Europe</strong>.</em> (Penjualan vs Benua!)</li>
+                </ul>
+              </div>
+              <div class="compare-box compare-box--good">
+                <span class="compare-label">Paralel &amp; Seimbang (Band 8)</span>
+                <ul class="example-list">
+                  <li><em>To be rich is better than <strong>to be poor</strong>.</em></li>
+                  <li><em>Working from home is both <strong>more flexible</strong> and <strong>cheaper</strong>.</em></li>
+                  <li><em>Sales in Asia were twice as high as <strong>those in Europe</strong>.</em></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- L4.10 -->
+          <article class="topic-card" data-topic-id="l4-10">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">4.10</span>
+                <h3 class="topic-title">Adjective / Adverb Collocations (Kemitraan Alami Band 7–8)</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l4-10', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <p>
+              Adverb derajat tidak dapat dipertukarkan secara bebas. Menguasai pasangan kolokasi baku berikut langsung menaikkan skor <em>Lexical Resource</em>:
+            </p>
+            <div class="table-wrap">
+              <table class="briefing-table">
+                <thead>
+                  <tr>
+                    <th>Pola Kolokasi</th>
+                    <th>Pasangan Alami (Wajib Hafal)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>highly + adj</strong></td>
+                    <td><em>highly effective, highly educated, highly competitive, highly unlikely, highly recommended</em></td>
+                  </tr>
+                  <tr>
+                    <td><strong>deeply + adj</strong></td>
+                    <td><em>deeply concerned, deeply rooted, deeply troubled, deeply flawed</em></td>
+                  </tr>
+                  <tr>
+                    <td><strong>widely + V3</strong></td>
+                    <td><em>widely believed, widely available, widely accepted, widely criticised</em></td>
+                  </tr>
+                  <tr>
+                    <td><strong>heavily + V3</strong></td>
+                    <td><em>heavily dependent, heavily criticised, heavily polluted, heavily subsidised</em></td>
+                  </tr>
+                  <tr>
+                    <td><strong>closely / strictly + V3</strong></td>
+                    <td><em>closely linked / related / monitored; strictly enforced / controlled / prohibited</em></td>
+                  </tr>
+                  <tr>
+                    <td><strong>strongly / seriously + verb</strong></td>
+                    <td><em>strongly recommend / believe / oppose; seriously damage / threaten / affect</em></td>
+                  </tr>
+                  <tr>
+                    <td><strong>significantly / dramatically + verb</strong></td>
+                    <td><em>significantly reduce / improve; dramatically increase / alter; clearly demonstrate</em></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- L4.11 -->
+          <article class="topic-card" data-topic-id="l4-11">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">4.11</span>
+                <h3 class="topic-title">Concise Academic Modification</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l4-11', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <p>
+              Kalimat Band 8 menggabungkan dua gagasan sederhana secara padat melalui <em>participle modifier</em> hasil/alasan, <em>compound adjective</em>, atau korelatif paralel <span class="mono-formula">not only ... but also</span>:
+            </p>
+            <ul class="example-list">
+              <li><strong>Participle Result:</strong> <em>Many countries are investing in solar power, <strong>reducing their dependence on oil</strong>.</em></li>
+              <li><strong>Not only... but also:</strong> <em>Exercise <strong>not only</strong> improves health <strong>but also</strong> boosts mood.</em></li>
+              <li><strong>Prepositional vs Clause Reduction:</strong> <em>Despite the high cost</em> (bukan <em>Despite of</em>) / <em>Although the cost is high</em> (bukan <em>Although the cost</em>).</li>
+            </ul>
+          </article>
+
+          <!-- L4.12 -->
+          <article class="topic-card" data-topic-id="l4-12">
+            <div class="topic-header">
+              <div class="topic-title-group">
+                <span class="index-num">4.12</span>
+                <h3 class="topic-title">Precision and Register in IELTS Writing</h3>
+              </div>
+              <label class="mastery-toggle">
+                <input type="checkbox" onchange="toggleTopic('l4-12', this.checked)">
+                <span>Kuasai topik ini</span>
+              </label>
+            </div>
+            <p>
+              Register akademik menuntut ketepatan struktur dan keragaman tanpa pengulangan mekanis:
+            </p>
+            <ul class="example-list">
+              <li>Hindari memakai konektor seperti <em>Moreover</em> tiga kali dalam satu esai; gabungkan ide di dalam kalimat memakai <em>participle</em> atau <em>relative clause</em>.</li>
+              <li>Jangan campur <span class="mono-formula">because</span> (butuh klausa) dengan <span class="mono-formula">because of</span> (hanya noun): <em>Because of the expense</em> vs <em>Because it was expensive</em>.</li>
+              <li>Gantikan <em>very + adj</em> berulang dengan adjektiva presisi atau kolokasi kuat (<em>very big problem</em> &rarr; <em>a deeply rooted issue</em>).</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- INTERACTIVE LAB 4: BAND 6 -> BAND 8 UPGRADER -->
+        <div class="lab-panel" aria-labelledby="lab4-title">
+          <div class="lab-header">
+            <div>
+              <span class="dossier-pill dossier-pill--pine">Lab Interaktif 4</span>
+              <h3 class="topic-title" id="lab4-title" style="margin-top:var(--space-xs);">IELTS Band 6 &rarr; Band 8 Sentence Upgrader</h3>
+            </div>
+          </div>
+          <p style="font-size:0.94rem;">
+            Pilih contoh kalimat esai IELTS di bawah ini, lalu klik langkah transformasi untuk melihat bagaimana perbaikan adjektiva, adverbia, dan struktur modifikasi melesatkan skor kalimat dari Band 6.0 ke Band 8.0.
+          </p>
+          <div class="chip-row" id="lab4-case-buttons">
+            <button type="button" class="chip-btn is-active" data-case="0" onclick="selectLab4Case(0)">1. Collocation</button>
+            <button type="button" class="chip-btn" data-case="1" onclick="selectLab4Case(1)">2. Faulty Comparison</button>
+            <button type="button" class="chip-btn" data-case="2" onclick="selectLab4Case(2)">3. Dangling Modifier</button>
+            <button type="button" class="chip-btn" data-case="3" onclick="selectLab4Case(3)">4. Hedging &amp; Data</button>
+            <button type="button" class="chip-btn" data-case="4" onclick="selectLab4Case(4)">5. Linker &amp; Comma Splice</button>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+            <button type="button" class="btn btn--sm is-active" id="lab4-stage-0" onclick="setLab4Stage(0)">Tahap 1: Draft Band 6.0</button>
+            <button type="button" class="btn btn--sm" id="lab4-stage-1" onclick="setLab4Stage(1)">Tahap 2: Diagnosis Cacat</button>
+            <button type="button" class="btn btn--sm" id="lab4-stage-2" onclick="setLab4Stage(2)">Tahap 3: Upgrade Band 8.0</button>
+          </div>
+
+          <div class="lab-output" id="lab4-output" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- DIAGNOSTIC QUIZ (8 SOAL LINTAS LEVEL)                     -->
+      <!-- ========================================================= -->
+      <section id="diagnostic-lab" aria-labelledby="quiz-heading">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Diagnostic Assessment</span>
+            <span class="dossier-meta">8 Soal Kalibrasi · Menguji 8 Area Prioritas Tinggi</span>
+          </div>
+          <span class="dossier-meta" id="quiz-score-badge">Skor: 0 / 8</span>
+        </div>
+        <h2 class="section-title" id="quiz-heading">Uji Intuisi Lintas Level (Level 1–4)</h2>
+        <p class="section-deck">
+          Setiap soal di bawah ini mewakili satu dari delapan area prioritas tinggi IELTS Band 7+. Pilih jawaban terbaik untuk melihat analisis aturan secara langsung.
+        </p>
+
+        <div id="quiz-container"></div>
+      </section>
+
+      <!-- SOURCES FOOTER -->
+      <footer class="sources-footer">
+        <p>
+          <strong>Sumber Materi Kurikulum:</strong> Disarikan dan distrukturkan dari catatan tata bahasa <em>Review Grammar (Test-English &amp; Grammar Monster)</em>, <em>Betty Azar — Understanding and Using English Grammar</em>, <em>From Grammar to Band 7 Plus</em>, <em>IELTS Academic: From Accurate to Natural</em>, <em>IELTS Grammar Sheet (Prepositions &amp; Conditionals)</em>, <em>Improve Your Grammar: The Essentials</em>, <em>TOEFL &amp; IELTS Buddy</em>, serta <em>English Grammar Guide</em>.
+        </p>
+      </footer>
+    </main>
+
+    <!-- STICKY ASIDE INDEX RAIL -->
+    <aside class="sticky-rail" aria-label="Navigasi kurikulum dan ringkasan cepat">
+      <div class="figure-card">
+        <span class="kpi-label">Navigasi Kurikulum</span>
+        <nav class="rail-nav" style="margin-top:var(--space-sm);">
+          <a class="rail-link" href="#overview"><span>Ringkasan &amp; Progres</span><span class="rail-count" id="rail-total">0/39</span></a>
+          <a class="rail-link" href="#priority-areas"><span>8 Prioritas Tinggi</span><span class="rail-count">01–08</span></a>
+          <a class="rail-link" href="#level-1"><span>Level 1 · Basic</span><span class="rail-count" id="rail-l1">0/6</span></a>
+          <a class="rail-link" href="#level-2"><span>Level 2 · Intermediate</span><span class="rail-count" id="rail-l2">0/9</span></a>
+          <a class="rail-link" href="#level-3"><span>Level 3 · Advanced</span><span class="rail-count" id="rail-l3">0/12</span></a>
+          <a class="rail-link" href="#level-4"><span>Level 4 · Band 7+ IELTS</span><span class="rail-count" id="rail-l4">0/12</span></a>
+          <a class="rail-link" href="#diagnostic-lab"><span>Uji Diagnostik</span><span class="rail-count" id="rail-quiz">0/8</span></a>
+        </nav>
+      </div>
+
+      <div class="aside-box">
+        <span class="kpi-label">Aturan Emas Wajib Hafal</span>
+        <ol style="margin:var(--space-sm) 0 0 0; padding-left:var(--space-md); font-size:0.875rem; line-height:1.5;">
+          <li style="margin-bottom:var(--space-xs);"><strong>LV + Adjective</strong> (<em>looks tired, tastes horrible</em>).</li>
+          <li style="margin-bottom:var(--space-xs);"><strong>Action Verb + Adverb</strong> (<em>speaks fluently</em>), jangan pisahkan <strong>V + Object</strong>.</li>
+          <li style="margin-bottom:var(--space-xs);">Akhir kalimat: <strong>Manner + Place + Time</strong>.</li>
+          <li style="margin-bottom:var(--space-xs);"><strong>-ed</strong> = perasaan; <strong>-ing</strong> = pemicu sifat.</li>
+          <li style="margin-bottom:var(--space-xs);"><strong>Extreme adj</strong> tolak <em>very</em>; pakai <em>absolutely</em>.</li>
+          <li><strong>Participle awal</strong> wajib cocok subjeknya setelah koma.</li>
+        </ol>
+      </div>
+    </aside>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // STATE MANAGEMENT (with notebookAppApi persistence)
+    // =========================================================================
+    const LEVEL_TOPICS = {
+      l1: [`l1-1`, `l1-2`, `l1-3`, `l1-4`, `l1-5`, `l1-6`],
+      l2: [`l2-1`, `l2-2`, `l2-3`, `l2-4`, `l2-5`, `l2-6`, `l2-7`, `l2-8`, `l2-9`],
+      l3: [`l3-1`, `l3-2`, `l3-3`, `l3-4`, `l3-5`, `l3-6`, `l3-7`, `l3-8`, `l3-9`, `l3-10`, `l3-11`, `l3-12`],
+      l4: [`l4-1`, `l4-2`, `l4-3`, `l4-4`, `l4-5`, `l4-6`, `l4-7`, `l4-8`, `l4-9`, `l4-10`, `l4-11`, `l4-12`]
+    };
+
+    const ALL_TOPICS = [
+      ...LEVEL_TOPICS.l1,
+      ...LEVEL_TOPICS.l2,
+      ...LEVEL_TOPICS.l3,
+      ...LEVEL_TOPICS.l4
+    ];
+
+    let appState = {
+      mastered: [],
+      quizAnswers: {},
+      selectedPriority: `01`,
+      lab4Case: 0,
+      lab4Stage: 0
+    };
+
+    // =========================================================================
+    // DATA: PRIORITY MATRIX 01-08
+    // =========================================================================
+    const PRIORITY_DATA = {
+      "01": {
+        num: `01`,
+        title: `Adjective vs Adverb Distinction`,
+        levelLink: `#level-1`,
+        levelText: `Pelajari di Level 1.1 & 1.5`,
+        why: `Kesalahan paling sering di Band 5.5–6.0 adalah memakai adjective setelah kata kerja aksi (seperti "she sings good") atau sebaliknya memakai adverb setelah linking verb indra (seperti "it smells deliciously").`,
+        band5: `The manager spoke calm during the crisis, and the policy sounded well.`,
+        band8: `The manager spoke calmly during the crisis, and the policy sounded sound / reasonable.`
+      },
+      "02": {
+        num: `02`,
+        title: `Adverb Placement and Scope`,
+        levelLink: `#level-2`,
+        levelText: `Pelajari di Level 2.3 & 4.5`,
+        why: `Menaruh adverb di posisi yang salah dapat memisahkan kata kerja dari objek langsungnya atau menciptakan ambiguitas (squinting modifier) tentang bagian kalimat mana yang sedang diterangkan.`,
+        band5: `People read carefully the report, and cycling uphill quickly strengthens muscles.`,
+        band8: `People read the report carefully, and quickly cycling uphill strengthens calf muscles.`
+      },
+      "03": {
+        num: `03`,
+        title: `Adjective Complements`,
+        levelLink: `#level-2`,
+        levelText: `Pelajari di Level 2.2 & 3.11`,
+        why: `Penulisan Band 7+ menuntut variasi komplemen setelah adjektiva (prepositional phrase, to-infinitive, dan that/wh-clause) dengan preposisi dependen yang tepat.`,
+        band5: `Citizens are worried for inflation and they are keen for seeing new reforms.`,
+        band8: `Citizens are deeply concerned about inflation and eager to see substantive reforms.`
+      },
+      "04": {
+        num: `04`,
+        title: `Gradable vs Non-Gradable Adjectives`,
+        levelLink: `#level-3`,
+        levelText: `Pelajari di Level 3.2`,
+        why: `Menggabungkan "very" dengan extreme adjective ("very exhausted", "very freezing") adalah penanda lemahnya kontrol leksikal. Extreme & absolute adjectives menuntut modifier mutlak.`,
+        band5: `Working two shifts makes commuters very exhausted and the winter is very freezing.`,
+        band8: `Working two shifts leaves commuters absolutely exhausted, while winter temperatures are utterly freezing.`
+      },
+      "05": {
+        num: `05`,
+        title: `Comparative Structures & Avoiding Faulty Comparison`,
+        levelLink: `#level-4`,
+        levelText: `Pelajari di Level 2.5, 3.12 & 4.9`,
+        why: `IELTS Task 1 dan Task 2 sangat bergantung pada perbandingan. Kesalahan muncul saat membandingkan dua entitas berbeda jenis (penjualan vs negara) atau struktur yang tidak paralel.`,
+        band5: `Sales in Asia were much higher than Europe, and working remotely is cheaper than to commute.`,
+        band8: `Sales in Asia were considerably higher than those in Europe, and working remotely is both cheaper and more flexible than commuting.`
+      },
+      "06": {
+        num: `06`,
+        title: `Participial Adjectives (-ed vs -ing)`,
+        levelLink: `#level-3`,
+        levelText: `Pelajari di Level 3.1`,
+        why: `Tertukarnya -ed (merasakan) dan -ing (memicu perasaan) mengubah makna secara fatal—misalnya "I am boring" berarti Anda membuat orang lain bosan.`,
+        band5: `Many students feel boring in traditional lectures because the material is not interested.`,
+        band8: `Many students feel bored during traditional lectures because the material is rarely engaging or interesting.`
+      },
+      "07": {
+        num: `07`,
+        title: `Academic Collocations`,
+        levelLink: `#level-4`,
+        levelText: `Pelajari di Level 4.10`,
+        why: `Untuk menembus Lexical Resource Band 7–8, modifier tidak cukup hanya "benar" secara gramatika, melainkan harus berpasangan secara alami (e.g., "deeply concerned", bukan "strongly concerned"; "heavily polluted", bukan "seriously polluted").`,
+        band5: `Experts strongly believe that big cities are very polluted and very dependent on cars.`,
+        band8: `Experts widely believe that major cities remain heavily polluted and overly dependent on private vehicles.`
+      },
+      "08": {
+        num: `08`,
+        title: `Hedging and Stance Adverbs`,
+        levelLink: `#level-4`,
+        levelText: `Pelajari di Level 4.2 & 4.3`,
+        why: `Over-generalization menurunkan nilai Task Response & Lexical Resource. Penulis Band 8 menggunakan epistemic adverbs dan hedging untuk menyajikan argumen yang terukur dan bernuansa.`,
+        band5: `Online education always reduces quality and is definitely worse than face-to-face classes.`,
+        band8: `Online education can arguably compromise interaction; however, it remains largely effective for self-directed learners.`
+      }
+    };
+
+    // =========================================================================
+    // DATA: LAB 1 (LEVEL 1)
+    // =========================================================================
+    const LAB1_DATA = [
+      {
+        aLabel: `horrible (Adjective)`,
+        bLabel: `horribly (Adverb)`,
+        correct: `a`,
+        sentenceA: `The soup tastes horrible today.`,
+        sentenceB: `The soup tastes horribly today.`,
+        explainOk: `Tepat! "Taste" adalah linking verb (verb of the senses). Ia menghubungkan subjek "the soup" ke kondisi sifatnya (subject complement), sehingga wajib memakai adjective "horrible".`,
+        explainBad: `Kurang tepat. "Taste" di sini tidak sedang melakukan tindakan mencicipi, melainkan menjelaskan kondisi sup (linking verb). Gunakan adjective "horrible", bukan adverb.`
+      },
+      {
+        aLabel: `good (Adjective)`,
+        bLabel: `well (Adverb)`,
+        correct: `b`,
+        sentenceA: `Gordon plays tennis very good.`,
+        sentenceB: `Gordon plays tennis very well.`,
+        explainOk: `Tepat! "Plays" adalah action verb. Adverb dari "good" bersifat tidak beraturan menjadi "well". (Bandingkan: He is a good player.)`,
+        explainBad: `Kurang tepat. "Good" adalah adjective yang hanya menerangkan noun. Untuk menerangkan kata kerja aksi "plays", gunakan adverb "well".`
+      },
+      {
+        aLabel: `angry (Adjective)`,
+        bLabel: `angrily (Adverb)`,
+        correct: `b`,
+        sentenceA: `She looked at the report angry.`,
+        sentenceB: `She looked at the report angrily.`,
+        explainOk: `Tepat! Di sini "looked at" bermakna tindakan aktif menatap laporan, bukan linking verb penampilan. Oleh karena itu dibutuhkan adverb of manner "angrily".`,
+        explainBad: `Hati-hati! "Look" tanpa "at" adalah linking verb (She looked angry), tetapi "look at + object" adalah action verb sehingga membutuhkan adverb "angrily".`
+      },
+      {
+        aLabel: `carefully your car`,
+        bLabel: `your car carefully`,
+        correct: `b`,
+        sentenceA: `Please drive carefully your car tomorrow.`,
+        sentenceB: `Please drive your car carefully tomorrow.`,
+        explainOk: `Tepat! Aturan wajib: jangan pernah memisahkan verb ("drive") dari direct object-nya ("your car"). Urutan yang benar adalah V + Object + Manner + Time.`,
+        explainBad: `Kesalahan struktur paling sering! Jangan selipkan adverb "carefully" di antara kata kerja "drive" dan objeknya "your car".`
+      },
+      {
+        aLabel: `still lives (sebelum main verb)`,
+        bLabel: `lives still (setelah main verb)`,
+        correct: `a`,
+        sentenceA: `She still lives in Jakarta.`,
+        sentenceB: `She lives still in Jakarta.`,
+        explainOk: `Tepat! Untuk kata kerja biasa selain "be" (Present/Past Simple), adverb seperti "still", "never", dan "often" ditempatkan di posisi tengah SEBELUM main verb.`,
+        explainBad: `Kurang tepat. Jika main verb bukan "be", adverb diletakkan sebelum main verb ("still lives"). Posisi setelah verb hanya berlaku untuk "be" (She is still in Jakarta).`
+      }
+    ];
+
+    // =========================================================================
+    // DATA: LAB 2 (LEVEL 2)
+    // =========================================================================
+    const LAB2_MATRIX = {
+      "too|tired": { ok: true, phrase: `too tired to go out`, msg: `Tepat! "Too + adjective + to-infinitive" menyatakan tingkat berlebih yang menimbulkan akibat/masalah (terlalu lelah sehingga tidak bisa keluar).` },
+      "very|tired": { ok: false, phrase: `very tired to go out`, msg: `Salah secara struktural! "Very" tidak berpasangan dengan "to-infinitive" untuk menyatakan akibat berlebih. Gunakan "too tired to go out".` },
+      "so|tired": { ok: false, phrase: `so tired to go out`, msg: `Tidak alami dalam pola infinitive akibat. Gunakan "so tired that I couldn't go out" atau "too tired to go out".` },
+      "such|niceday": { ok: true, phrase: `such a nice day`, msg: `Tepat! "Such" berpasangan dengan frasa benda (dengan atau tanpa adjective): such + a/an + adjective + singular countable noun.` },
+      "so|niceday": { ok: false, phrase: `so a nice day`, msg: `Kesalahan umum! "So" hanya langsung diikuti adjective atau adverb tanpa noun ("so nice"). Jika ada noun ("a nice day"), wajib memakai "such".` },
+      "very|niceday": { ok: false, phrase: `very a nice day`, msg: `Urutan salah! Jika memakai "very", artikel harus mendahului: "a very nice day".` },
+      "much|stressful": { ok: true, phrase: `much more stressful than my last job`, msg: `Tepat! "Much", "a lot", "far", dan "considerably" sah digunakan sebelum bentuk komparatif untuk menegaskan perbedaan besar.` },
+      "very|stressful": { ok: false, phrase: `very more stressful than...`, msg: `Salah! "Very" TIDAK BOLEH memodifikasi bentuk komparatif (more/-er). Gunakan "much", "far", atau "a lot".` },
+      "byfar|best": { ok: true, phrase: `by far the best solution we have`, msg: `Tepat! "By far" dipakai bersama bentuk superlatif untuk menegaskan keunggulan paling mencolok dalam satu kelompok.` },
+      "very|best": { ok: true, phrase: `the very best solution (posisi setelah 'the')`, msg: `Catatan posisi: "very" bisa menguatkan superlatif hanya jika diletakkan SETELAH "the" ("the very best"), bukan "very the best".` },
+      "very|beautiful": { ok: true, phrase: `really / very beautiful!`, msg: `Tepat! Untuk pujian positif sederhana tanpa konotasi masalah, gunakan "very" atau "really".` },
+      "too|beautiful": { ok: false, phrase: `too beautiful!`, msg: `Jebakan! Dalam bahasa Inggris, "too" membawa makna negatif/berlebihan ("terlalu... sampai merepotkan"). Untuk pujian, gunakan "really" atau "very".` }
+    };
+
+    // =========================================================================
+    // DATA: LAB 3 (LEVEL 3)
+    // =========================================================================
+    let lab3Mode = `gradable`;
+
+    const LAB3_GRAD_RULES = {
+      "very|cold": { ok: true, msg: `"Very cold" tepat — "cold" adalah gradable adjective yang memiliki skala suhu.` },
+      "abit|cold": { ok: true, msg: `"A bit cold" tepat — modifier ringan cocok untuk gradable adjective.` },
+      "quite|cold": { ok: true, msg: `"Quite cold" tepat — berarti cukup dingin pada skala gradable.` },
+      "absolutely|cold": { ok: false, msg: `Janggal! "Absolutely" adalah modifier mutlak untuk extreme/absolute adjectives (seperti freezing), bukan gradable biasa (cold).` },
+      "completely|cold": { ok: false, msg: `Janggal! "Completely" dipasangkan dengan non-gradable atau absolute adjective, bukan "cold".` },
+      "very|freezing": { ok: false, msg: `Salah! "Freezing" adalah extreme adjective yang sudah mengandung makna "very cold". Mengatakan "very freezing" sama saja dengan "very very cold".` },
+      "abit|freezing": { ok: false, msg: `Salah! Extreme adjective seperti "freezing" tidak memiliki tingkatan kecil ("sedikit membeku").` },
+      "absolutely|freezing": { ok: true, msg: `Tepat & ekspresif! "Absolutely freezing" adalah pasangan standar untuk extreme adjective.` },
+      "completely|freezing": { ok: true, msg: `Tepat! "Completely" dapat memperkuat extreme adjective tertentu untuk efek dramatis.` },
+      "quite|freezing": { ok: true, msg: `Tepat! Sebelum non-gradable adjective, "quite" bergeser makna menjadi "completely / absolutely".` },
+      "very|tired": { ok: true, msg: `"Very tired" tepat — "tired" bersifat gradable.` },
+      "abit|tired": { ok: true, msg: `"A bit tired" tepat — menyatakan tingkat kelelahan ringan.` },
+      "quite|tired": { ok: true, msg: `"Quite tired" tepat — cukup lelah.` },
+      "absolutely|tired": { ok: false, msg: `Tidak alami! Untuk "absolutely", naikkan adjektivanya ke bentuk extreme: "absolutely exhausted".` },
+      "completely|tired": { ok: false, msg: `Kurang alami; pasangan bakunya adalah "completely exhausted".` },
+      "very|exhausted": { ok: false, msg: `Salah! "Exhausted" adalah extreme adjective (= sangat lelah sekali). Gunakan "absolutely / totally / completely exhausted".` },
+      "abit|exhausted": { ok: false, msg: `Salah! Tidak ada tingkatan "sedikit sangat lelah sekali". Gunakan "a bit tired".` },
+      "absolutely|exhausted": { ok: true, msg: `Tepat! "Absolutely exhausted" adalah kolokasi Band 7+ yang alami.` },
+      "completely|exhausted": { ok: true, msg: `Tepat! "Completely exhausted" sangat natural.` },
+      "quite|exhausted": { ok: true, msg: `Tepat! Di sini "quite" bermakna "sepenuhnya lelah".` },
+      "very|finished": { ok: false, msg: `Salah! "Finished" adalah absolute adjective (antara sudah selesai atau belum—tidak bisa "sedikit selesai" atau "sangat selesai").` },
+      "abit|finished": { ok: false, msg: `Salah! Absolute adjective tidak punya derajat.` },
+      "absolutely|finished": { ok: true, msg: `Tepat! "Absolutely finished" menekankan kondisi tuntas 100%.` },
+      "completely|finished": { ok: true, msg: `Tepat! "Completely finished" adalah pasangan baku untuk absolute adjective.` },
+      "quite|finished": { ok: true, msg: `Tepat! Sebelum absolute adjective, "quite" bermakna "sepenuhnya".` }
+    };
+
+    const LAB3_PART_RULES = {
+      "film|ing": { ok: true, text: `The film was boring. / The lecture was interesting.`, msg: `Tepat! Akhiran -ing menjelaskan sifat film/kuliah yang menjadi PENYEBAB rasa bosan atau tertarik pada audiens.` },
+      "film|ed": { ok: false, text: `The film was bored.`, msg: `Kesalahan fatal! Film tidak memiliki perasaan sehingga tidak bisa merasa "bored". Gunakan "boring".` },
+      "speaker|ing": { ok: false, text: `I am boring in this class.`, msg: `Hati-hati makna! "I am boring" artinya orang lain menganggap ANDA membosankan. Untuk menyatakan apa yang Anda rasakan, gunakan "I am bored".` },
+      "speaker|ed": { ok: true, text: `I am bored in this class. / The students felt interested.`, msg: `Tepat! Akhiran -ed menyatakan perasaan yang dialami oleh subjek manusia (penerima stimulus).` },
+      "news|ing": { ok: true, text: `The economic announcement was surprising.`, msg: `Tepat! Pengumuman tersebut memicu keterkejutan pada publik (makna aktif/penyebab).` },
+      "news|ed": { ok: false, text: `The economic announcement was surprised.`, msg: `Salah! Pengumuman adalah benda mati yang tidak bisa mengalami perasaan terkejut. Gunakan "surprising".` }
+    };
+
+    // =========================================================================
+    // DATA: LAB 4 (IELTS BAND 6 -> BAND 8 UPGRADER)
+    // =========================================================================
+    const LAB4_CASES = [
+      {
+        title: `Academic Collocations & Evaluative Adjectives`,
+        draft: `Many experts strongly think that big cities are very polluted and very dependent on cars, which is a very bad problem.`,
+        diagnosis: `Penggunaan "very" diulang 3 kali; "strongly think" kurang akademis dibanding "widely believe / strongly argue"; "very polluted" dan "very dependent" bisa ditingkatkan dengan kolokasi adverb + participle; "very bad problem" terlalu samar.`,
+        upgrade: `Experts <strong>widely believe</strong> that major cities remain <strong>heavily polluted</strong> and <strong>overly dependent</strong> on private vehicles, posing a <strong>deeply rooted</strong> environmental challenge.`
+      },
+      {
+        title: `Faulty Comparison & Parallel Structure`,
+        draft: `Working from home is both more flexible and it saves money, while productivity in tech firms was higher than manufacturing.`,
+        diagnosis: `Ada dua cacat perbandingan: (1) "both more flexible [adj] and it saves money [clause]" melanggar struktur paralel; (2) "productivity in tech firms" dibandingkan dengan "manufacturing" (sektor), bukan produktivitas sektor tersebut.`,
+        upgrade: `Working from home is both <strong>more flexible</strong> and <strong>more economical</strong>, while productivity in technology firms was <strong>considerably higher than that</strong> in the manufacturing sector.`
+      },
+      {
+        title: `Avoiding Dangling Participle Modifiers`,
+        draft: `Faced with rising living costs, spending on non-essential goods has been cut by many families.`,
+        diagnosis: `Dangling modifier! Frasa pasif "Faced with rising living costs" harus merujuk ke subjek tepat setelah koma. Di kalimat draft, subjeknya adalah "spending" (pengeluaran tidak bisa "menghadapi biaya hidup").`,
+        upgrade: `<strong>Faced with</strong> rising living costs, <strong>many families</strong> have <strong>significantly reduced</strong> their expenditure on non-essential goods.`
+      },
+      {
+        title: `Hedging, Boosting & Semantic Intensity (Task 1/2)`,
+        draft: `Between 2010 to 2020, urban air quality became always worse and dropped very big in all cities.`,
+        diagnosis: `Tiga cacat: (1) preposisi "between 2010 to 2020" salah (seharusnya "and"); (2) klaim mutlak "always" dan "all cities" perlu di-hedge; (3) "dropped very big" bukan kolokasi tren data yang valid.`,
+        upgrade: `<strong>Between 2010 and 2020</strong>, urban air quality <strong>deteriorated substantially</strong>, falling <strong>sharply</strong> across <strong>most major</strong> metropolitan areas.`
+      },
+      {
+        title: `Sentence Adverbs & Avoiding Comma Splice`,
+        draft: `Public subsidies rose sharply, however local rail networks remained poorly maintained, therefore commuters preferred driving.`,
+        diagnosis: `Comma splice ganda! "However" dan "therefore" adalah sentence-adverbs (bukan conjunctions seperti "but/so"), sehingga tidak boleh menghubungkan dua klausa hanya dengan koma.`,
+        upgrade: `Public subsidies rose <strong>sharply; however,</strong> local rail networks remained <strong>poorly</strong> maintained<strong>; consequently,</strong> commuters <strong>largely</strong> preferred driving.`
+      }
+    ];
+
+    // =========================================================================
+    // DATA: DIAGNOSTIC QUIZ (8 ITEMS MATCHING PRIORITY 01-08)
+    // =========================================================================
+    const QUIZ_DATA = [
+      {
+        id: `q1`,
+        priority: `01 · Adj vs Adv`,
+        question: `1. Pilih kalimat yang menggunakan bentuk kata sifat dan kata keterangan secara tepat:`,
+        options: [
+          `The new policy sounds fairly and the committee spoke calm.`,
+          `The new policy sounds fair and the committee spoke calmly.`,
+          `The new policy sounds fair and the committee spoke calm.`,
+          `The new policy sounds fairly and the committee spoke calmly.`
+        ],
+        correctIdx: 1,
+        explanation: `"Sounds" adalah linking verb sehingga wajib diikuti adjective ("fair"), sedangkan "spoke" adalah action verb sehingga membutuhkan adverb ("calmly").`
+      },
+      {
+        id: `q2`,
+        priority: `02 · Adverb Placement`,
+        question: `2. Manakah susunan kalimat dengan multi-adverb yang paling alami dan bebas kesalahan?`,
+        options: [
+          `Luckily, the driver wasn't injured seriously at the junction yesterday.`,
+          `Luckily, the driver wasn't seriously injured at the junction yesterday.`,
+          `The driver luckily wasn't injured at the junction seriously yesterday.`,
+          `At the junction yesterday, wasn't seriously injured the driver luckily.`
+        ],
+        correctIdx: 1,
+        explanation: `Comment adverb ("Luckily") di awal + koma; pada kalimat pasif ("wasn't injured"), adverb of manner ("seriously") menempati posisi tengah setelah "be"; lalu Place ("at the junction") diikuti Time ("yesterday").`
+      },
+      {
+        id: `q3`,
+        priority: `03 · Adjective Complements`,
+        question: `3. Lengkapi kalimat akademik berikut: "Residents remain deeply concerned ___ the rising cost of housing."`,
+        options: [`for`, `with`, `about`, `to`],
+        correctIdx: 2,
+        explanation: `Pasangan preposisi baku untuk "concerned" (merasa khawatir) adalah "concerned about". (Catatan: "unhappy with", "excited about", "scared of").`
+      },
+      {
+        id: `q4`,
+        priority: `04 · Gradable vs Extreme`,
+        question: `4. Manakah kombinasi modifier + adjective yang SALAH secara semantik?`,
+        options: [
+          `absolutely exhausted`,
+          `quite incredible`,
+          `very freezing`,
+          `extremely stressful`
+        ],
+        correctIdx: 2,
+        explanation: `"Freezing" adalah extreme adjective yang sudah mengandung arti "very cold", sehingga tidak boleh dipasangkan dengan "very". Gunakan "absolutely / completely freezing".`
+      },
+      {
+        id: `q5`,
+        priority: `05 · Comparative Structures`,
+        question: `5. Pilih kalimat perbandingan yang bebas dari faulty comparison dan non-parallelism:`,
+        options: [
+          `Living in a suburb is much cheaper than to commute from the city centre.`,
+          `Output in the service sector was twice as high as manufacturing.`,
+          `Output in the service sector was twice as high as that in manufacturing.`,
+          `2018 was not as a difficult year as 2019.`
+        ],
+        correctIdx: 2,
+        explanation: `"That" merujuk kembali ke "output" agar yang dibandingkan setara (output vs output). Opsi A tidak paralel; opsi D salah posisi artikel ("not as difficult a year as").`
+      },
+      {
+        id: `q6`,
+        priority: `06 · Participial Adjectives`,
+        question: `6. Pilih pasangan yang tepat untuk konteks: "The audit findings were ___, leaving investors deeply ___."`,
+        options: [
+          `alarmed / alarming`,
+          `alarming / alarmed`,
+          `alarming / alarming`,
+          `alarmed / alarmed`
+        ],
+        correctIdx: 1,
+        explanation: `Temuan audit memicu rasa cemas ("alarming", makna aktif/penyebab), sedangkan para investor merasakan kecemasan tersebut ("alarmed", perasaan pasif).`
+      },
+      {
+        id: `q7`,
+        priority: `07 · Academic Collocations`,
+        question: `7. Pilih kolokasi adverb + participle yang paling natural untuk esai IELTS Band 8:`,
+        options: [
+          `heavy polluted`,
+          `widely criticised`,
+          `strongly aware`,
+          `deeply available`
+        ],
+        correctIdx: 1,
+        explanation: `"Widely criticised" (sering dikritik secara luas) adalah kolokasi baku. Yang lain seharusnya: "heavily polluted", "fully aware", dan "readily available".`
+      },
+      {
+        id: `q8`,
+        priority: `08 · Hedging & Stance`,
+        question: `8. Manakah kalimat yang menerapkan hedging akademik serta tanda baca sentence-adverb yang benar?`,
+        options: [
+          `Tuition rose, however applications dropped a bit.`,
+          `Tuition rose; however, applications declined marginally.`,
+          `Tuition always destroys applications; therefore it must be banned.`,
+          `Despite of rising tuition, applications stayed high.`
+        ],
+        correctIdx: 1,
+        explanation: `Titik koma sebelum "; however," menghindari comma splice, dan "declined marginally" melakukan hedging data secara formal tanpa klaim mutlak.`
+      }
+    ];
+
+    // =========================================================================
+    // PERSISTENCE HELPERS
+    // =========================================================================
+    async function saveAppState() {
+      const badge = document.getElementById(`save-status-badge`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+          if (badge) badge.textContent = `Progres tersimpan`;
+        } catch (err) {
+          if (badge) badge.textContent = `Gagal menyimpan`;
+        }
+      } else {
+        if (badge) badge.textContent = `Mode lokal aktif`;
+      }
+    }
+
+    // =========================================================================
+    // PRIORITY SPOTLIGHT
+    // =========================================================================
+    function selectPriority(code) {
+      appState.selectedPriority = code;
+      const cards = document.querySelectorAll(`.priority-card`);
+      cards.forEach(function (card) {
+        if (card.dataset.priority === code) {
+          card.classList.add(`is-selected`);
+        } else {
+          card.classList.remove(`is-selected`);
+        }
+      });
+
+      const item = PRIORITY_DATA[code];
+      const spot = document.getElementById(`priority-spotlight`);
+      if (!spot || !item) return;
+
+      spot.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+          <div style="display:flex; align-items:center; gap:var(--space-sm);">
+            <span class="index-num">PRIORITAS ${item.num}</span>
+            <h3 class="topic-title">${item.title}</h3>
+          </div>
+          <a class="btn btn--sm" href="${item.levelLink}">${item.levelText} &rarr;</a>
+        </div>
+        <p style="margin-bottom:var(--space-md);">${item.why}</p>
+        <div class="compare-grid" style="margin:0;">
+          <div class="compare-box compare-box--bad">
+            <span class="compare-label">Contoh Band 5.5–6.0</span>
+            <p style="margin:0;">${item.band5}</p>
+          </div>
+          <div class="compare-box compare-box--good">
+            <span class="compare-label">Contoh Band 8.0</span>
+            <p style="margin:0;">${item.band8}</p>
+          </div>
+        </div>
+      `;
+      saveAppState();
+    }
+
+    // =========================================================================
+    // TOPIC MASTERY CHECKBOXES & PROGRESS BARS
+    // =========================================================================
+    function toggleTopic(topicId, isChecked) {
+      const idx = appState.mastered.indexOf(topicId);
+      if (isChecked && idx === -1) {
+        appState.mastered.push(topicId);
+      } else if (!isChecked && idx !== -1) {
+        appState.mastered.splice(idx, 1);
+      }
+      updateMasteryUI();
+      saveAppState();
+    }
+
+    function updateMasteryUI() {
+      const masteredSet = new Set(appState.mastered);
+
+      ALL_TOPICS.forEach(function (id) {
+        const card = document.querySelector(`.topic-card[data-topic-id="${id}"]`);
+        if (!card) return;
+        const cb = card.querySelector(`input[type="checkbox"]`);
+        const isDone = masteredSet.has(id);
+        if (isDone) {
+          card.classList.add(`is-mastered`);
+        } else {
+          card.classList.remove(`is-mastered`);
+        }
+        if (cb) cb.checked = isDone;
+      });
+
+      const l1Done = LEVEL_TOPICS.l1.filter(function (id) { return masteredSet.has(id); }).length;
+      const l2Done = LEVEL_TOPICS.l2.filter(function (id) { return masteredSet.has(id); }).length;
+      const l3Done = LEVEL_TOPICS.l3.filter(function (id) { return masteredSet.has(id); }).length;
+      const l4Done = LEVEL_TOPICS.l4.filter(function (id) { return masteredSet.has(id); }).length;
+      const totalDone = l1Done + l2Done + l3Done + l4Done;
+      const totalCount = ALL_TOPICS.length;
+      const pct = Math.round((totalDone / totalCount) * 100);
+
+      const elTotal = document.getElementById(`kpi-mastered`);
+      const elPctNote = document.getElementById(`kpi-pct-note`);
+      const elFill = document.getElementById(`main-progress-fill`);
+      const elHeadline = document.getElementById(`progress-headline`);
+      if (elTotal) elTotal.textContent = String(totalDone);
+      if (elPctNote) elPctNote.textContent = `${pct}% roadmap selesai`;
+      if (elFill) elFill.style.width = `${pct}%`;
+
+      if (elHeadline) {
+        if (totalDone === 0) {
+          elHeadline.textContent = `Mulai centang topik pada tiap level atau uji kemampuan di Laboratorium Diagnostik.`;
+        } else if (totalDone < totalCount) {
+          elHeadline.textContent = `${totalDone} dari ${totalCount} topik telah Anda kuasai (${pct}%). Lanjutkan ke topik berikutnya.`;
+        } else {
+          elHeadline.textContent = `Seluruh 39 topik Adjectives & Adverbs Mastery Curriculum telah tuntas dikuasai!`;
+        }
+      }
+
+      const statMap = [
+        [`lvl1-stat`, `${l1Done}/6`],
+        [`lvl2-stat`, `${l2Done}/9`],
+        [`lvl3-stat`, `${l3Done}/12`],
+        [`lvl4-stat`, `${l4Done}/12`],
+        [`l1-badge`, `${l1Done} / 6 Dikuasai`],
+        [`l2-badge`, `${l2Done} / 9 Dikuasai`],
+        [`l3-badge`, `${l3Done} / 12 Dikuasai`],
+        [`l4-badge`, `${l4Done} / 12 Dikuasai`],
+        [`rail-total`, `${totalDone}/39`],
+        [`rail-l1`, `${l1Done}/6`],
+        [`rail-l2`, `${l2Done}/9`],
+        [`rail-l3`, `${l3Done}/12`],
+        [`rail-l4`, `${l4Done}/12`]
+      ];
+      statMap.forEach(function (pair) {
+        const el = document.getElementById(pair[0]);
+        if (el) el.textContent = pair[1];
+      });
+    }
+
+    // =========================================================================
+    // LAB 1 RUNNER
+    // =========================================================================
+    function runLab1() {
+      const selScenario = document.getElementById(`lab1-scenario`);
+      const selChoice = document.getElementById(`lab1-choice`);
+      const out = document.getElementById(`lab1-output`);
+      if (!selScenario || !selChoice || !out) return;
+
+      const idx = parseInt(selScenario.value, 10) || 0;
+      const item = LAB1_DATA[idx];
+      if (!item) return;
+
+      // Update option labels to match active scenario
+      const optA = selChoice.querySelector(`option[value="a"]`);
+      const optB = selChoice.querySelector(`option[value="b"]`);
+      if (optA) optA.textContent = item.aLabel;
+      if (optB) optB.textContent = item.bLabel;
+
+      const picked = selChoice.value;
+      const isCorrect = picked === item.correct;
+      const sentence = picked === `a` ? item.sentenceA : item.sentenceB;
+      const explain = isCorrect ? item.explainOk : item.explainBad;
+
+      out.innerHTML = `
+        <span class="lab-verdict ${isCorrect ? `lab-verdict--ok` : `lab-verdict--bad`}">
+          ${isCorrect ? `Struktur Tepat` : `Perlu Koreksi`}
+        </span>
+        <div style="font-family:var(--font-headline); font-size:1.15rem; font-weight:600; margin-bottom:var(--space-xs);">
+          &ldquo;${sentence}&rdquo;
+        </div>
+        <p style="margin:0; font-size:0.93rem;">${explain}</p>
+      `;
+    }
+
+    // =========================================================================
+    // LAB 2 RUNNER
+    // =========================================================================
+    function runLab2() {
+      const modEl = document.getElementById(`lab2-mod`);
+      const targetEl = document.getElementById(`lab2-target`);
+      const out = document.getElementById(`lab2-output`);
+      if (!modEl || !targetEl || !out) return;
+
+      const key = `${modEl.value}|${targetEl.value}`;
+      const match = LAB2_MATRIX[key];
+
+      if (match) {
+        out.innerHTML = `
+          <span class="lab-verdict ${match.ok ? `lab-verdict--ok` : `lab-verdict--bad`}">
+            ${match.ok ? `Kombinasi Valid` : `Kombinasi Tidak Tepat`}
+          </span>
+          <div style="font-family:var(--font-headline); font-size:1.15rem; font-weight:600; margin-bottom:var(--space-xs);">
+            ${match.phrase}
+          </div>
+          <p style="margin:0; font-size:0.93rem;">${match.msg}</p>
+        `;
+      } else {
+        out.innerHTML = `
+          <span class="lab-verdict lab-verdict--bad">Pasangan Tidak Kompatibel</span>
+          <p style="margin:0; font-size:0.93rem;">
+            Modifier <strong>${modEl.value}</strong> tidak dipasangkan dengan konstruksi tersebut. Coba uji pasangan seperti <em>too + tired to go out</em>, <em>such + a nice day</em>, <em>much + more stressful</em>, atau <em>by far + the best</em>.
+          </p>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // LAB 3 RUNNER
+    // =========================================================================
+    function setLab3Mode(mode) {
+      lab3Mode = mode;
+      const btnGrad = document.getElementById(`l3-mode-grad`);
+      const btnPart = document.getElementById(`l3-mode-part`);
+      const boxGrad = document.getElementById(`lab3-grad-controls`);
+      const boxPart = document.getElementById(`lab3-part-controls`);
+
+      if (btnGrad) btnGrad.classList.toggle(`is-active`, mode === `gradable`);
+      if (btnPart) btnPart.classList.toggle(`is-active`, mode === `participle`);
+      if (boxGrad) boxGrad.style.display = mode === `gradable` ? `flex` : `none`;
+      if (boxPart) boxPart.style.display = mode === `participle` ? `flex` : `none`;
+      runLab3();
+    }
+
+    function runLab3() {
+      const out = document.getElementById(`lab3-output`);
+      if (!out) return;
+
+      if (lab3Mode === `gradable`) {
+        const advEl = document.getElementById(`lab3-adv`);
+        const adjEl = document.getElementById(`lab3-adj`);
+        if (!advEl || !adjEl) return;
+        const rule = LAB3_GRAD_RULES[`${advEl.value}|${adjEl.value}`];
+        const advText = advEl.options[advEl.selectedIndex].text;
+        const adjWord = adjEl.value;
+        if (!rule) return;
+
+        out.innerHTML = `
+          <span class="lab-verdict ${rule.ok ? `lab-verdict--ok` : `lab-verdict--bad`}">
+            ${rule.ok ? `Kompatibel` : `Kontradiksi Skala`}
+          </span>
+          <div style="font-family:var(--font-headline); font-size:1.15rem; font-weight:600; margin-bottom:var(--space-xs);">
+            ${advText} ${adjWord}
+          </div>
+          <p style="margin:0; font-size:0.93rem;">${rule.msg}</p>
+        `;
+      } else {
+        const subjEl = document.getElementById(`lab3-subject`);
+        const endEl = document.getElementById(`lab3-ending`);
+        if (!subjEl || !endEl) return;
+        const rule = LAB3_PART_RULES[`${subjEl.value}|${endEl.value}`];
+        if (!rule) return;
+
+        out.innerHTML = `
+          <span class="lab-verdict ${rule.ok ? `lab-verdict--ok` : `lab-verdict--bad`}">
+            ${rule.ok ? `Makna Partisipel Tepat` : `Makna Tertukar (-ed vs -ing)`}
+          </span>
+          <div style="font-family:var(--font-headline); font-size:1.15rem; font-weight:600; margin-bottom:var(--space-xs);">
+            &ldquo;${rule.text}&rdquo;
+          </div>
+          <p style="margin:0; font-size:0.93rem;">${rule.msg}</p>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // LAB 4 RUNNER
+    // =========================================================================
+    function selectLab4Case(caseIdx) {
+      appState.lab4Case = caseIdx;
+      const btns = document.querySelectorAll(`#lab4-case-buttons .chip-btn`);
+      btns.forEach(function (b) {
+        b.classList.toggle(`is-active`, parseInt(b.dataset.case, 10) === caseIdx);
+      });
+      renderLab4();
+      saveAppState();
+    }
+
+    function setLab4Stage(stageIdx) {
+      appState.lab4Stage = stageIdx;
+      for (let i = 0; i < 3; i++) {
+        const btn = document.getElementById(`lab4-stage-${i}`);
+        if (btn) btn.classList.toggle(`is-active`, i === stageIdx);
+      }
+      renderLab4();
+      saveAppState();
+    }
+
+    function renderLab4() {
+      const out = document.getElementById(`lab4-output`);
+      const item = LAB4_CASES[appState.lab4Case] || LAB4_CASES[0];
+      const stage = appState.lab4Stage || 0;
+      if (!out || !item) return;
+
+      if (stage === 0) {
+        out.innerHTML = `
+          <span class="lab-verdict lab-verdict--bad">Draft Band 6.0 · ${item.title}</span>
+          <p style="font-family:var(--font-headline); font-size:1.12rem; margin:var(--space-xs) 0 0 0;">
+            &ldquo;${item.draft}&rdquo;
+          </p>
+        `;
+      } else if (stage === 1) {
+        out.innerHTML = `
+          <span class="lab-verdict lab-verdict--bad">Diagnosis Kelemahan · ${item.title}</span>
+          <p style="margin:var(--space-xs) 0 0 0;">${item.diagnosis}</p>
+        `;
+      } else {
+        out.innerHTML = `
+          <span class="lab-verdict lab-verdict--ok">Upgrade Presisi Band 8.0 · ${item.title}</span>
+          <p style="font-family:var(--font-headline); font-size:1.15rem; margin:var(--space-xs) 0 0 0; color:var(--on-surface);">
+            &ldquo;${item.upgrade}&rdquo;
+          </p>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // DIAGNOSTIC QUIZ
+    // =========================================================================
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      let html = ``;
+      QUIZ_DATA.forEach(function (q) {
+        const chosen = appState.quizAnswers[q.id];
+        const hasAnswered = typeof chosen === `number`;
+        const isRight = hasAnswered && chosen === q.correctIdx;
+
+        let optsHtml = ``;
+        q.options.forEach(function (optText, idx) {
+          let cls = `quiz-opt-btn`;
+          if (hasAnswered) {
+            if (idx === q.correctIdx) cls += ` is-correct`;
+            else if (idx === chosen) cls += ` is-wrong`;
+          }
+          optsHtml += `<button type="button" class="${cls}" onclick="answerQuiz('${q.id}', ${idx})">${optText}</button>`;
+        });
+
+        html += `
+          <div class="quiz-item">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-xs);">
+              <span class="index-num">${q.priority}</span>
+            </div>
+            <div style="font-weight:600; font-size:1.02rem;">${q.question}</div>
+            <div class="quiz-options">${optsHtml}</div>
+            <div class="quiz-feedback ${hasAnswered ? `is-visible ${isRight ? `quiz-feedback--ok` : `quiz-feedback--bad`}` : ``}">
+              <strong>${isRight ? `Benar!` : `Kurang tepat.`}</strong> ${q.explanation}
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      updateQuizScoreUI();
+    }
+
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function updateQuizScoreUI() {
+      let score = 0;
+      QUIZ_DATA.forEach(function (q) {
+        if (appState.quizAnswers[q.id] === q.correctIdx) score++;
+      });
+      const elKpi = document.getElementById(`kpi-quiz`);
+      const elBadge = document.getElementById(`quiz-score-badge`);
+      const elRail = document.getElementById(`rail-quiz`);
+      if (elKpi) elKpi.textContent = String(score);
+      if (elBadge) elBadge.textContent = `Skor: ${score} / 8`;
+      if (elRail) elRail.textContent = `${score}/8`;
+    }
+
+    // =========================================================================
+    // RESET & EXPORT (NO confirm/alert)
+    // =========================================================================
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn--danger-armed`);
+        btn.textContent = `Klik lagi untuk konfirmasi reset`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn--danger-armed`);
+            btn.textContent = `Reset Progres`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn--danger-armed`);
+      btn.textContent = `Reset Progres`;
+
+      appState.mastered = [];
+      appState.quizAnswers = {};
+      updateMasteryUI();
+      renderQuiz();
+      saveAppState();
+    }
+
+    function exportProgressSummary() {
+      const masteredSet = new Set(appState.mastered);
+      let quizScore = 0;
+      QUIZ_DATA.forEach(function (q) {
+        if (appState.quizAnswers[q.id] === q.correctIdx) quizScore++;
+      });
+
+      const lines = [
+        `ADJECTIVES & ADVERBS MASTERY CURRICULUM — RINGKASAN PROGRES`,
+        `===========================================================`,
+        `Total Topik Dikuasai: ${appState.mastered.length} / ${ALL_TOPICS.length}`,
+        `Skor Uji Diagnostik : ${quizScore} / ${QUIZ_DATA.length}`,
+        ``,
+        `Daftar Topik yang Sudah Dikuasai:`,
+        ...ALL_TOPICS.filter(function (id) { return masteredSet.has(id); }).map(function (id) { return `- [x] ${id.toUpperCase()}`; }),
+        ``,
+        `Topik yang Masih Perlu Dipelajari:`,
+        ...ALL_TOPICS.filter(function (id) { return !masteredSet.has(id); }).map(function (id) { return `- [ ] ${id.toUpperCase()}`; })
+      ];
+      const content = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `ielts-adjectives-adverbs-progress.txt`
+        });
+      } else {
+        const badge = document.getElementById(`save-status-badge`);
+        if (badge) badge.textContent = `Ekspor tersedia di Gemini Notebook`;
+      }
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.mastered)) appState.mastered = saved.mastered;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+            if (typeof saved.selectedPriority === `string`) appState.selectedPriority = saved.selectedPriority;
+            if (typeof saved.lab4Case === `number`) appState.lab4Case = saved.lab4Case;
+            if (typeof saved.lab4Stage === `number`) appState.lab4Stage = saved.lab4Stage;
+          }
+        } catch (err) {
+          // Proceed gracefully with default state
+        }
+      }
+
+      selectPriority(appState.selectedPriority);
+      updateMasteryUI();
+      runLab1();
+      runLab2();
+      runLab3();
+      selectLab4Case(appState.lab4Case);
+      setLab4Stage(appState.lab4Stage);
+      renderQuiz();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
