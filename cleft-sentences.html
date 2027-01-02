@@ -452,6 +452,110 @@
     margin-bottom: 4px;
   }
 
+  /* Question Number Navigator Grid */
+  .qnav-panel {
+    background: var(--surface-container-low);
+    border: 1px solid var(--outline-variant);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .qnav-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .qnav-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--on-surface-variant);
+  }
+  .qnav-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 500;
+  }
+  .qnav-swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    display: inline-block;
+    border: 1.5px solid var(--outline-variant);
+  }
+  .qnav-swatch.unanswered { background: #f5f3ec; border-color: #cfc9bc; }
+  .qnav-swatch.correct { background: var(--positive-bg); border-color: var(--positive); }
+  .qnav-swatch.recovered { background: var(--positive-bg); border: 1.5px dashed var(--positive); }
+  .qnav-swatch.incorrect { background: var(--error-bg); border-color: var(--error); }
+  .qnav-swatch.marked { background: var(--warning-bg); border-color: var(--data-2); }
+  .qnav-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+    gap: 6px;
+    max-height: 220px;
+    overflow-y: auto;
+    padding: 2px;
+  }
+  .qnav-btn {
+    position: relative;
+    height: 34px;
+    border-radius: 7px;
+    border: 1.5px solid #cfc9bc;
+    background: #f5f3ec;
+    color: var(--on-surface);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.1s, border-color 0.15s, background 0.15s;
+  }
+  .qnav-btn:hover { background: var(--surface-container-high); }
+  .qnav-btn.correct {
+    background: var(--positive-bg);
+    border-color: var(--positive);
+    color: var(--positive);
+  }
+  .qnav-btn.recovered {
+    background: var(--positive-bg);
+    border: 1.5px dashed var(--positive);
+    color: var(--positive);
+  }
+  .qnav-btn.incorrect {
+    background: var(--error-bg);
+    border-color: var(--error);
+    color: var(--error);
+  }
+  .qnav-btn.marked-only {
+    background: var(--warning-bg);
+    border-color: var(--data-2);
+    color: var(--warning);
+  }
+  .qnav-btn.current {
+    outline: 2.5px solid var(--primary);
+    outline-offset: 1px;
+    font-weight: 700;
+    z-index: 2;
+  }
+  .qnav-star {
+    position: absolute;
+    top: -5px;
+    right: -4px;
+    font-size: 10px;
+    line-height: 1;
+    color: #d99000;
+    text-shadow: 0 0 2px #fff;
+    pointer-events: none;
+  }
+
   /* Quiz UI */
   .quiz-box {
     background: var(--surface-container-low);
@@ -795,6 +899,7 @@ const DEFAULT_STATE = {
     stageFilter: "all",
     typeFilter: "all",
     index: 0,
+    showQnav: true,
     revealWritten: {}
   },
   sandbox: {
@@ -870,7 +975,7 @@ function isGrammarLevelCompleted(lvl) {
 }
 
 function isIeltsUnlocked() {
-  return [1, 2, 3, 4].every(lvl => isGrammarLevelCompleted(lvl));
+  return true;
 }
 
 function masteryBand(pct, checkedCount) {
@@ -1070,8 +1175,8 @@ function renderDashboard() {
 
     <div class="callout ${ieltsOpen ? "callout-ok" : "callout-warn"} mt-4">
       ${ieltsOpen
-        ? "<strong>Tahap IELTS Application &amp; Final Assessment telah terbuka!</strong> Anda telah menyelesaikan fondasi Basic hingga Super Advanced."
-        : "<strong>Urutan belajar wajib:</strong> Selesaikan Level 1–4 (Basic → Super Advanced) terlebih dahulu sebelum membuka IELTS Application dan Integrated Final Assessment. Tandai seluruh modul pada tiap level atau capai minimal 70% pada minimal separuh soal kuis level tersebut."
+        ? "<strong>Semua bagian terbuka:</strong> Level 1–4, IELTS Application (Reading, Listening, Writing, Speaking), dan Integrated Final Assessment bisa langsung diakses kapan saja."
+        : "<strong>Urutan belajar:</strong> Selesaikan Level 1–4 terlebih dahulu."
       }
     </div>
 
@@ -1138,7 +1243,7 @@ function renderRoadmap() {
   return `
     <div class="page-kicker">Urutan Pembelajaran Wajib</div>
     <h2 class="page-title">Roadmap 9 Tahap Penguasaan</h2>
-    <p class="page-lead">Setiap tahap membangun fondasi sintaksis dan pragmatik menuju penerapan IELTS yang akurat. Tahap 5–9 otomatis terbuka setelah seluruh empat level grammar selesai dipelajari.</p>
+    <p class="page-lead">Setiap tahap membangun fondasi sintaksis dan pragmatik menuju penerapan IELTS yang akurat. Seluruh tahap (1–9, termasuk bagian IELTS) terbuka dan dapat diakses langsung sesuai kebutuhan belajarmu.</p>
     ${steps.map(s => `
       <div class="rm-item ${s.done ? "done" : (s.unlocked ? "unlocked" : "locked")}">
         <div class="flex-row" style="align-items:flex-start;">
@@ -1383,7 +1488,7 @@ function renderIeltsHub() {
   return `
     <div class="page-kicker">Aplikasi Akademik &amp; Ujian</div>
     <h2 class="page-title">IELTS Application Hub</h2>
-    <p class="page-lead">Selamat — keempat level grammar telah tuntas. Terapkan Cleft Sentences secara strategis dan proporsional pada keempat keterampilan IELTS berikut.</p>
+    <p class="page-lead">Seluruh bagian IELTS terbuka tanpa penguncian. Terapkan Cleft Sentences secara strategis dan proporsional pada keempat keterampilan IELTS berikut.</p>
     <div class="grid grid-2">
       ${skills.map(s => {
         const sc = getSectionScore(s.key);
@@ -1500,6 +1605,20 @@ function moveQuiz(delta) {
   const pool = getActiveCorePool();
   if (!pool.length) return;
   state.quiz.index = Math.max(0, Math.min(pool.length - 1, state.quiz.index + delta));
+  saveState();
+  render();
+}
+
+function goToQuizIndex(idx) {
+  const pool = getActiveCorePool();
+  if (!pool.length) return;
+  state.quiz.index = Math.max(0, Math.min(pool.length - 1, Number(idx) || 0));
+  saveState();
+  render();
+}
+
+function toggleQnav() {
+  state.quiz.showQnav = !state.quiz.showQnav;
   saveState();
   render();
 }
@@ -1658,11 +1777,63 @@ function renderQuizView(forcedMode) {
       ? `<div class="callout callout-info small"><strong>Text-Based Only:</strong> Tidak menggunakan mikrofon/rekaman. Evaluasi teks ini <em>tidak</em> mengukur pengucapan (pronunciation) maupun kefasihan (fluency).</div>`
       : "");
 
+  let cntUnanswered = 0, cntCorrect = 0, cntWrong = 0, cntMarked = 0;
+  const navButtonsHtml = pool.map((item, idx) => {
+    const r = store[item.id];
+    const mk = Boolean(state.marked[item.id]);
+    if (mk) cntMarked++;
+    let cls = "unanswered";
+    let statusLabel = "Belum dikerjakan";
+    if (r && r.checked) {
+      if (r.correct && r.everWrong) {
+        cls = "recovered";
+        statusLabel = "Benar (Recovered)";
+        cntCorrect++;
+      } else if (r.correct) {
+        cls = "correct";
+        statusLabel = "Benar";
+        cntCorrect++;
+      } else {
+        cls = "incorrect";
+        statusLabel = "Salah";
+        cntWrong++;
+      }
+    } else {
+      cntUnanswered++;
+      if (mk) {
+        cls = "marked-only";
+        statusLabel = "Ditandai (Belum dikerjakan)";
+      }
+    }
+    if (mk && r && r.checked) statusLabel += " + Ditandai";
+    const isCur = idx === state.quiz.index;
+    const starHtml = mk ? `<span class="qnav-star" aria-hidden="true">&#9733;</span>` : "";
+    return `<button type="button" class="qnav-btn ${cls} ${isCur ? "current" : ""}" onclick="goToQuizIndex(${idx})" title="No. ${idx + 1} (${esc(item.id)}) — ${esc(statusLabel)}" aria-label="Soal nomor ${idx + 1}: ${esc(statusLabel)}">${idx + 1}${starHtml}</button>`;
+  }).join("");
+
+  const showNav = state.quiz.showQnav !== false;
+  const qnavPanelHtml = `
+    <div class="qnav-panel">
+      <div class="qnav-header">
+        <div class="qnav-legend">
+          <strong style="color:var(--on-surface);">Nomor Soal (${pool.length}):</strong>
+          <span class="qnav-legend-item"><span class="qnav-swatch unanswered"></span>Belum: ${cntUnanswered}</span>
+          <span class="qnav-legend-item"><span class="qnav-swatch correct"></span>Benar: ${cntCorrect}</span>
+          <span class="qnav-legend-item"><span class="qnav-swatch incorrect"></span>Salah: ${cntWrong}</span>
+          <span class="qnav-legend-item"><span class="qnav-swatch marked"></span>Ditandai: ${cntMarked}</span>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="toggleQnav()">${showNav ? "Sembunyikan Nomor" : "Tampilkan Nomor"}</button>
+      </div>
+      ${showNav ? `<div class="qnav-grid" role="navigation" aria-label="Navigasi nomor soal">${navButtonsHtml}</div>` : ""}
+    </div>
+  `;
+
   return `
     <div class="page-kicker">${esc(hm.k)}</div>
     <h2 class="page-title">${esc(hm.t)}</h2>
     <p class="page-lead">${esc(hm.d)}</p>
     ${filterBar}
+    ${qnavPanelHtml}
     ${modeNotice}
 
     <div class="quiz-box mt-2">
@@ -2044,7 +2215,5 @@ document.getElementById("backdrop").addEventListener("click", closeDrawer);
 
 render();
 </script>
-<script src="quizzes.js"></script>
-<script src="tracker.js"></script>
 </body>
 </html>
